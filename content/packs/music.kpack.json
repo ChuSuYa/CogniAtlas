@@ -1,0 +1,507 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-music",
+  "name": "音乐与音频制作",
+  "nameEn": "Music & Audio Production",
+  "description": "知域官方首批知识包：覆盖合成器 ADSR 包络、母带动态范围压缩与声学泛音列",
+  "descriptionEn": "CogniAtlas official starter pack: covers synthesizer ADSR envelopes, mastering dynamic range compression, and the acoustic harmonic series.",
+  "cards": [
+    {
+      "id": "au-adsr-envelope",
+      "domainId": "music",
+      "subDomainId": "au-acoustics",
+      "topicId": "au-envelope",
+      "titleZh": "ADSR 包络",
+      "titleEn": "ADSR Envelope",
+      "intuition": "用起音、衰减、延音、释音四道时间折线，把呆板波形雕成拨弦、鼓点或弦乐",
+      "intuitionEn": "Four time-and-level stages—Attack, Decay, Sustain, Release—sculpt raw oscillator waves into plucks, drums, or lush strings.",
+      "difficulty": "beginner",
+      "tags": [
+        "合成器",
+        "音色设计",
+        "包络发生器",
+        "声学"
+      ],
+      "tagsEn": [
+        "Synthesizer",
+        "Sound Design",
+        "Envelope Generator",
+        "Acoustics"
+      ],
+      "definition": "ADSR 包络发生器是电子合成器与现代音频制作雕塑声音时间形态的核心工具，定义按下琴键到松手归零之间的四个阶段：起音（Attack，从零冲到峰值的时间）、衰减（Decay，从峰值回落到稳态的时间）、延音（Sustain，按住不放期间维持的音量高度，唯一是电平而非时间）与释音（Release，松键后尾音消散归零的时间）。除了驱动音量，ADSR 同样常被路由至滤波器截止频率或音高，赋予静态振荡器鲜活生命力。",
+      "definitionEn": "An ADSR envelope generator is the primary contour-sculpting tool in electronic synthesizers and modern audio design, defining a note's evolution from key press to silence across four parameters: Attack (time to ramp from zero to peak), Decay (time to fall from peak to steady state), Sustain (the amplitude level held while the key stays pressed—the only level rather than time parameter), and Release (time to fade back to zero after key-off). Beyond amplitude, routing ADSR to filter cutoff or pitch breathes expressive organic motion into static oscillators.",
+      "naming": "取 Attack（起音）、Decay（衰减）、Sustain（延音）、Release（释音）四个英文首字母组合而成。",
+      "namingEn": "An acronym formed from the four sequential contour stages: Attack, Decay, Sustain, and Release.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：同样拉动空气发声，拨一下吉他弦瞬间达到最响接着快速回落（极短 Attack、短 Decay、低 Sustain），而拉响大提琴弓则缓缓渐强、只要弓在走就稳稳长鸣（长 Attack、高 Sustain），撤弓后琴箱余韵袅袅散去（长 Release）——ADSR 正是把所有乐器发声的“性格轮廓”抽象成四个可量化旋钮。不像在哪里：真实原声乐器的起音与尾音还伴随复杂的非线性泛音变化与厅堂混响，纯音量 ADSR 需配合滤波器包络才够逼真。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Plucking a guitar string spikes instantly to peak volume then dies away quickly (short Attack, short Decay, low Sustain), whereas bowing a cello swells smoothly, holds steadily while the bow moves (long Attack, high Sustain), and rings gently after lifting the bow (long Release)—ADSR distills every instrument's dynamic personality into four dials. Where it differs: Acoustic instruments also shift complex overtones and room reverberation over time, so amplitude ADSR usually pairs with a filter envelope for lifelike realism."
+      },
+      "steps": [
+        {
+          "phaseId": "attack-decay",
+          "title": "起音冲顶（Attack）与回落（Decay）",
+          "body": "触发音符后包络以设定斜率冲至 100% 峰值形成瞬态冲击力，随后迅速或柔和地回落至延音平台。"
+        },
+        {
+          "phaseId": "sustain-hold",
+          "title": "延音平台（Sustain）稳态持续",
+          "body": "只要琴键持续按下，信号便停驻在 Sustain 设定的百分比电平上：管风琴高达 100%，打击乐则设为 0%。"
+        },
+        {
+          "phaseId": "release-tail",
+          "title": "松键释音（Release）柔和收尾",
+          "body": "松开琴键瞬间包络离开平台平顺衰减回零，短释音干脆利落，长释音营造空灵铺底氛围。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "attack-decay",
+          "title": "Attack peak ramp followed by Decay falloff",
+          "body": "On note trigger, the contour climbs at the Attack rate to 100% transient peak, then drops briskly or gently toward the sustain plateau."
+        },
+        {
+          "phaseId": "sustain-hold",
+          "title": "Sustain plateau holds steady while the key stays down",
+          "body": "As long as the gate stays open, amplitude rests at the Sustain percentage—near 100% for organs and 0% for percussive plucks."
+        },
+        {
+          "phaseId": "release-tail",
+          "title": "Release tail fades smoothly back to silence after key-off",
+          "body": "Releasing the key initiates a smooth fade to zero: short Release stays punchy and tight, while long Release creates atmospheric trails."
+        }
+      ],
+      "useCases": [
+        "合成器音色设计：短 A/D 零 S 捏出弹跳 Pluck 拨弦，长 A/R 高 S 捏出电影感 Pad 氛围铺底",
+        "程序化 Web Audio 音效合成（如本应用内置的悬停与点击微交互音）消除开关瞬间的生硬爆音（Click）"
+      ],
+      "useCasesEn": [
+        "Synthesizer sound design: dialing short A/D with zero S for snappy plucks, or slow A/R with high S for cinematic ambient pads",
+        "Procedural Web Audio UI synthesis (like hover and click micro-sounds) to prevent harsh zero-crossing clicks on start and stop"
+      ],
+      "pitfalls": [
+        "把 Attack 或 Release 设为严格 0.0ms 导致音频波形在非零点瞬间跳变，在耳机里听见刺耳的电子咔哒爆音"
+      ],
+      "pitfallsEn": [
+        "Setting Attack or Release to a literal 0.0ms, forcing an instantaneous waveform jump off zero that produces audible electronic clicks and pops"
+      ],
+      "relatedIds": [
+        "au-dynamic-compression",
+        "au-harmonic-series",
+        "ds-easing-springs"
+      ],
+      "references": [
+        {
+          "title": "Synth School Part 2: Envelopes & Modulators — Sound On Sound",
+          "source": "Sound On Sound",
+          "url": "https://www.soundonsound.com/techniques/synth-school-part-2",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Learning Synths: Envelopes — Ableton",
+          "source": "Ableton",
+          "url": "https://learningsynths.ableton.com/en/envelopes",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "ADSR 合成器包络四阶段雕塑",
+          "titleEn": "ADSR ENVELOPE GENERATOR",
+          "tracks": [
+            {
+              "labelZh": "包络形态",
+              "labelEn": "ENVELOPE",
+              "kind": "envelope",
+              "envelopePoints": [
+                [
+                  0.04,
+                  0
+                ],
+                [
+                  0.2,
+                  1
+                ],
+                [
+                  0.38,
+                  0.56
+                ],
+                [
+                  0.72,
+                  0.56
+                ],
+                [
+                  0.94,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "events": [
+                {
+                  "t": 0.13,
+                  "labelZh": "A 起音",
+                  "labelEn": "ATTACK"
+                },
+                {
+                  "t": 0.29,
+                  "labelZh": "D 衰减",
+                  "labelEn": "DECAY"
+                },
+                {
+                  "t": 0.55,
+                  "labelZh": "S 延音电平",
+                  "labelEn": "SUSTAIN"
+                },
+                {
+                  "t": 0.84,
+                  "labelZh": "R 释音",
+                  "labelEn": "RELEASE"
+                }
+              ]
+            },
+            {
+              "labelZh": "琴键触发",
+              "labelEn": "GATE / KEY",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.04,
+                  "dur": 0.68,
+                  "accent": true,
+                  "labelZh": "按下琴键 (Note On)",
+                  "labelEn": "KEY HELD"
+                },
+                {
+                  "t": 0.72,
+                  "dur": 0.22,
+                  "dim": true,
+                  "labelZh": "松键尾音",
+                  "labelEn": "NOTE OFF"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "attack-decay",
+            "start": 0,
+            "end": 0.38,
+            "labelZh": "起音与衰减 A/D",
+            "labelEn": "Attack & Decay"
+          },
+          {
+            "id": "sustain-hold",
+            "start": 0.38,
+            "end": 0.72,
+            "labelZh": "延音维持 S",
+            "labelEn": "Sustain Level"
+          },
+          {
+            "id": "release-tail",
+            "start": 0.72,
+            "end": 1,
+            "labelZh": "松键释音 R",
+            "labelEn": "Release Tail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-dynamic-compression",
+      "domainId": "music",
+      "subDomainId": "au-mixing",
+      "topicId": "au-dynamics",
+      "titleZh": "动态压缩",
+      "titleEn": "Dynamic Range Compression",
+      "intuition": "像反应极快的自动推子手，压下过响尖峰并整体抬升音量，让人声与鼓点紧实清晰",
+      "intuitionEn": "An ultra-fast automatic fader tames loud spikes and raises quiet details so vocals and drums sit punchy and clear.",
+      "difficulty": "intermediate",
+      "tags": [
+        "混音",
+        "阈值与压缩比",
+        "瞬态控制",
+        "响度"
+      ],
+      "tagsEn": [
+        "Mixing",
+        "Threshold & Ratio",
+        "Transient Control",
+        "Loudness"
+      ],
+      "definition": "动态范围压缩（DRC）用于缩小音频信号最响峰值与最轻细节之间的音量落差。当输入电平超过设定阈值（Threshold），压缩器按照压缩比（Ratio，如 4:1 表示超出部分每增 4dB 输出仅增 1dB）自动压低增益；拐点（Knee）控制介入是干脆还是柔和，启动时间（Attack）决定是否放过鼓点最初的脆利瞬态，释放时间（Release）控制恢复原音量的节奏，最后通过补偿增益（Makeup Gain）整体抬升响度，令微弱气息清晰可闻且峰值绝不削波。",
+      "definitionEn": "Dynamic range compression (DRC) narrows the volume gap between an audio signal's loudest peaks and softest nuances. Whenever input exceeds the Threshold, the compressor attenuates gain according to the Ratio (e.g., 4:1 turns every 4 dB overshoot into just 1 dB output). Knee shapes how abruptly compression engages, Attack governs whether crisp drum transients sneak through before clamping, and Release sets how smoothly gain recovers. Applying Makeup Gain afterward lifts overall loudness so delicate breaths stay audible without clipping peaks.",
+      "naming": "Dynamic Range 指声音最大与最小声压跨度，Compression 指可控地收紧这段落差区间。",
+      "namingEn": "Dynamic Range denotes the span between the quietest and loudest sound levels; Compression describes controllably tightening that span.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：晚上在家看电影，对白轻得听不清，一到爆炸戏又震得邻居投诉——如果旁边坐着一位反应速度毫秒级的音响师，只要声音冲破安全红线（Threshold）就顺手往下压推子（Ratio），爆炸结束立刻复位（Release），再把总旋钮调大一点（Makeup Gain），你就能舒服听清每句耳语又不会被吓一跳。不像在哪里：压缩过度（尤其无限比硬限幅）会彻底拍扁音乐应有的强弱起伏与呼吸感，引发令人迅速听觉疲劳的“响度战争”扁平砖墙。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Watching an action movie late at night where whispers vanish yet explosions rattle the walls—imagine a millisecond-reflex engineer riding the volume knob, dipping down whenever dialogue crosses a safety line (Threshold) by a set factor (Ratio), releasing once calm returns (Release), and nudging overall volume up (Makeup Gain) so every line stays clear without jolts. Where it differs: Over-compression (especially brick-wall limiting) crushes musical phrasing and contrast, creating fatiguing 'loudness war' flatness."
+      },
+      "steps": [
+        {
+          "phaseId": "raw-peaks",
+          "title": "未压缩波形峰值悬殊、轻声被淹没",
+          "body": "人声或鼓组原始录音动态落差极大，少数尖峰逼近削波顶棚而轻柔词尾几乎听不清。"
+        },
+        {
+          "phaseId": "threshold-clamp",
+          "title": "越过阈值按 Attack 与 Ratio 温柔压峰",
+          "body": "设定合适阈值与中速 Attack，放过敲击脆响头后平滑削平过高尖峰，避免失真刺耳。"
+        },
+        {
+          "phaseId": "makeup-glue",
+          "title": "补偿增益整体抬升获得紧实凝聚听感",
+          "body": "削峰腾出余量后统一抬升电平，主唱始终稳稳贴在伴奏前方，总轨获得浑然一体的胶水黏合感。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "raw-peaks",
+          "title": "Uncompressed waveforms swing wildly between spikes and whispers",
+          "body": "Raw vocal or drum tracks span huge dynamic swings, with isolated transients nearing clipping while soft endings sink below the mix."
+        },
+        {
+          "phaseId": "threshold-clamp",
+          "title": "Signals above threshold are smoothly tamed by Attack and Ratio",
+          "body": "A balanced threshold and medium Attack let crisp initial hits pass before gently clamping excessive peaks without harsh distortion."
+        },
+        {
+          "phaseId": "makeup-glue",
+          "title": "Makeup gain lifts average energy for tight, cohesive glue",
+          "body": "With headroom reclaimed by peak taming, uniform gain boost keeps lead vocals steady up front and glues mix buses together."
+        }
+      ],
+      "useCases": [
+        "播客与流行人声混音（常用 3:1–4:1 柔拐点压缩）确保每个字在嘈杂通勤环境下都清晰可懂",
+        "电子音乐侧链压缩（Sidechain Compression）：每逢底鼓敲响瞬间自动压低贝斯与铺底音量，腾出澎湃律动呼吸空间"
+      ],
+      "useCasesEn": [
+        "Podcast and pop vocal mixing (typically 3:1–4:1 with soft knee) so every syllable stays intelligible even on noisy commutes",
+        "Electronic sidechain compression ducking bass and synth pads on every kick drum hit to carve tight rhythmic breathing room"
+      ],
+      "pitfalls": [
+        "把 Release 设得过快又给高压缩比，会让背景底噪随节拍一鼓一缩地剧烈起伏，产生廉价的“抽吸（Pumping）”瑕疵"
+      ],
+      "pitfallsEn": [
+        "Combining an ultra-fast Release with a high compression ratio, causing background noise to surge between beats in a jarring 'pumping' artifact"
+      ],
+      "relatedIds": [
+        "au-adsr-envelope",
+        "au-harmonic-series",
+        "ph-fourier-transform"
+      ],
+      "references": [
+        {
+          "title": "Compression Made Easy — Sound On Sound",
+          "source": "Sound On Sound",
+          "url": "https://www.soundonsound.com/techniques/compression-made-easy",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "DynamicsCompressorNode — Web Audio API MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "dynamic-compression",
+          "titleZh": "原始宽动态波形 VS 阈值压缩平衡",
+          "titleEn": "UNCOMPRESSED VS DYNAMIC COMPRESSION",
+          "leftZh": "原始波形 · 峰值刺出",
+          "leftEn": "RAW WIDE PEAKS",
+          "rightZh": "4:1 压缩 · 平稳紧实",
+          "rightEn": "COMPRESSED 4:1"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "raw-peaks",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "原始尖峰",
+            "labelEn": "Raw Peaks"
+          },
+          {
+            "id": "threshold-clamp",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "阈值压制",
+            "labelEn": "Threshold Clamp"
+          },
+          {
+            "id": "makeup-glue",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "补偿凝聚",
+            "labelEn": "Makeup Level"
+          }
+        ]
+      }
+    },
+    {
+      "id": "au-harmonic-series",
+      "domainId": "music",
+      "subDomainId": "au-acoustics",
+      "topicId": "au-harmonics",
+      "titleZh": "泛音列",
+      "titleEn": "Harmonic Series",
+      "intuition": "一根弦同时按整倍频共振出基频与一串泛音，不同强弱配比就是乐器的音色指纹",
+      "intuitionEn": "One vibrating string resonates simultaneously at its fundamental and integer overtones, whose balance creates each instrument's timbre.",
+      "difficulty": "beginner",
+      "tags": [
+        "声学物理",
+        "基频",
+        "音色",
+        "和声起源"
+      ],
+      "tagsEn": [
+        "Acoustic Physics",
+        "Fundamental",
+        "Timbre",
+        "Harmony Origins"
+      ],
+      "definition": "自然界中几乎没有乐器只发出单一频率的纯正弦波。拨动一根琴弦或吹响管乐空气柱时，它不仅以整体长度振动发出决定音高的最低频率——基频（1f，如中央 A4 = 440Hz），还会同步按 1/2、1/3、1/4 段产生整数倍驻波频率（2f 八度、3f 纯十二度、4f 双八度……），构成无穷递增的泛音列（谐波序列）。正是不同乐器共鸣腔对各阶泛音能量强弱的独特筛选，造就了小提琴、单簧管与钢琴截然不同的音色（Timbre），并天然奠定了人类音乐中八度、纯五度与大三和弦的协和物理根基。",
+      "definitionEn": "Almost no real-world instrument emits a pure single-frequency sine wave. Plucking a string or exciting an air column makes it vibrate both as a whole—producing the lowest pitch-defining frequency, the fundamental (1f, e.g., A4 = 440 Hz)—and simultaneously in halves, thirds, and quarters, generating integer-multiple standing waves (2f octave, 3f perfect twelfth, 4f double octave) known as the harmonic series. Each instrument's body selectively amplifies or damps different harmonics, sculpting unique timbre (violin vs. clarinet vs. piano) and laying the physical foundation of octaves, fifths, and major triads.",
+      "naming": "Harmonic 源自希腊语“和谐/调和”，揭示整数倍频率振动叠加时天然呈现协和共振的数学之美。",
+      "namingEn": "Harmonic derives from the Greek for 'fitting together in concord,' reflecting the natural consonance of integer-ratio vibrating frequencies.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：钢琴和小提琴一起奏响同一个中央 C 音高，就像两道主食材同为鸡肉（相同基频 1f）的菜肴，但各自撒上的香料配方比例截然不同（各阶泛音能量配比），入口瞬间就能尝出谁是白切鸡、谁是咖喱鸡（辨识出音色）。不像在哪里：铜锣、钟磬与军鼓等打击乐器的金属振动面不遵循简单一维驻波，会产生非整数倍的“非谐泛音（Inharmonic Overtones）”，所以听起来充满复杂闪烁的金属质感而非明确单一唱名音高。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: A piano and violin playing the exact same middle C are like two dishes built on the same base protein (shared fundamental 1f) seasoned with completely different spice blends (each harmonic's relative strength)—one taste tells them apart instantly (timbre). Where it differs: Metal gongs, bells, and snare drums vibrate as complex 2D plates rather than 1D strings, producing non-integer 'inharmonic overtones' that sound shimmering and metallic rather than cleanly pitched."
+      },
+      "steps": [
+        {
+          "phaseId": "fundamental-1f",
+          "title": "基频 1f 整体振动决定核心音高",
+          "body": "琴弦以全长形成单一波腹驻波，产生能量最强的第一谐波，人耳据此锁定乐音的基本音高。"
+        },
+        {
+          "phaseId": "overtone-modes",
+          "title": "整数倍分段共振衍生 2f / 3f / 4f 泛音",
+          "body": "同一根弦叠加半弦（2f 高八度）、三分之一弦（3f 纯五度泛音）与四分之一弦（4f）的高频驻波。"
+        },
+        {
+          "phaseId": "timbre-fingerprint",
+          "title": "频谱能量包络铸就独一无二的音色",
+          "body": "右侧频谱柱呈现不同谐波衰减比例：单簧管富含奇次泛音显空灵木质，小提琴泛音丰沛显明亮华丽。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "fundamental-1f",
+          "title": "Whole-string 1f vibration anchors perceived musical pitch",
+          "body": "The string oscillates across its full length in one standing loop, generating the strongest first harmonic that the ear identifies as pitch."
+        },
+        {
+          "phaseId": "overtone-modes",
+          "title": "Integer subdivisions add 2f, 3f, and 4f standing overtones",
+          "body": "Simultaneous half-string (2f octave), third-string (3f fifth overtone), and quarter-string (4f) modes layer atop the fundamental."
+        },
+        {
+          "phaseId": "timbre-fingerprint",
+          "title": "Spectral amplitude profiles forge distinct instrument timbres",
+          "body": "The spectrum bars show each harmonic's decay: hollow woodwinds emphasize odd harmonics, while bright violins radiate dense upper partials."
+        }
+      ],
+      "useCases": [
+        "混音中使用均衡器（EQ）或谐波激励器微调 2–4kHz 泛音区让贝斯在手机小扬声器里也能听见清晰轮廓",
+        "减法合成器用锯齿波（含全谐波）或方波（仅奇次谐波）经低通滤波实时模拟各类经典乐器音色"
+      ],
+      "useCasesEn": [
+        "Boosting 2–4 kHz harmonic overtones with EQ or exciters so bass guitar lines stay audible even through tiny smartphone speakers",
+        "Subtractive synthesis sculpting sawtooth (all harmonics) or square waves (odd harmonics only) through low-pass filters to recreate acoustic timbres"
+      ],
+      "pitfalls": [
+        "混淆“第 n 谐波”与“第 n 泛音”编号——基频 1f 是第 1 谐波，而 2f 才是第 1 泛音（第 2 谐波），工程与声学中优先直接用 1f/2f/3f 谐波倍数避免歧义"
+      ],
+      "pitfallsEn": [
+        "Confusing the nth harmonic with the nth overtone—the fundamental 1f is the 1st harmonic, whereas 2f is the 1st overtone (2nd harmonic); prefer 1f/2f/3f multiples to stay unambiguous"
+      ],
+      "relatedIds": [
+        "ph-fourier-transform",
+        "au-adsr-envelope",
+        "ph-doppler-effect"
+      ],
+      "references": [
+        {
+          "title": "Normal Modes of a Standing Sound Wave — OpenStax University Physics Vol. 1",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "PeriodicWave & Harmonics — Web Audio API MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "wave-spectrum",
+        "params": {
+          "mode": "harmonics",
+          "titleZh": "基频与整倍频泛音驻波频谱",
+          "titleEn": "HARMONIC SERIES & OVERTONES"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "fundamental-1f",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "基频 1f 驻波",
+            "labelEn": "Fundamental 1f"
+          },
+          {
+            "id": "overtone-modes",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "高阶整倍泛音",
+            "labelEn": "2f / 3f Overtones"
+          },
+          {
+            "id": "timbre-fingerprint",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "频谱音色指纹",
+            "labelEn": "Timbre Spectrum"
+          }
+        ]
+      }
+    }
+  ]
+}

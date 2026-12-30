@@ -1,0 +1,1243 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-game",
+  "name": "游戏手感、关卡架构与系统经济",
+  "nameEn": "Game Feel, Level Architecture & Economy Systems",
+  "description": "知域官方游戏设计知识包：覆盖土狼时间与输入缓冲、顿帧与创伤震屏、能力门控与防软锁图、情绪张力与节奏波谷、经济产出与回收漏斗以及 MDA 设计框架",
+  "descriptionEn": "Official CogniAtlas pack for game design: coyote time and input buffering, hit-stop and trauma shake, ability gating and lock-key graphs, tension-release pacing, virtual economy faucets and sinks, and the MDA framework.",
+  "cards": [
+    {
+      "id": "gm-coyote-buffer",
+      "domainId": "game",
+      "subDomainId": "gm-feel",
+      "topicId": "gm-coyote",
+      "titleZh": "土狼时间与输入缓冲",
+      "titleEn": "Coyote Time & Input Buffering",
+      "intuition": "离开悬崖后多给百毫秒宽容起跳，落地前提前按键暂存触发，让严苛操作显丝滑",
+      "intuitionEn": "Grants a brief post-ledge jump grace window and queues early pre-landing presses so tight platforming feels crisp and fair.",
+      "difficulty": "beginner",
+      "tags": [
+        "操控手感",
+        "平台跳跃",
+        "输入容错",
+        "帧窗口"
+      ],
+      "tagsEn": [
+        "Game Feel",
+        "Platformer Controls",
+        "Input Forgiveness",
+        "Timing Windows"
+      ],
+      "definition": "土狼时间（Coyote Time）与输入缓冲（Input Buffering）是平台动作游戏里最核心的一对隐形操控容错机制。当角色跑出平台边缘已经悬空时，土狼时间会在 80 至 120 毫秒（约 5～7 帧）内仍然允许玩家成功触发起跳，弥补人眼视觉滞后带来的“晚按几帧”挫败感；输入缓冲则解决相反的“早按几帧”问题——如果玩家在角色即将触地前 100 毫秒内提前按下跳跃或攻击键，引擎不会把该输入直接丢弃，而是暂存进倒计时缓冲区，在双脚接触地面的第一帧瞬间自动执行，令操作听起来仿佛拥有读心术般的精准跟手。",
+      "definitionEn": "Coyote time and input buffering form the twin invisible pillars of forgiving platformer game feel. When a character runs past a ledge into midair, coyote time preserves the ability to trigger a grounded jump for roughly 80 to 120 milliseconds (5 to 7 frames), forgiving human reaction latency; input buffering solves the mirror error by caching a jump or attack pressed slightly before landing (or before recovery ends) inside a short countdown queue and firing it on the very first legal frame, making controls feel telepathically responsive.",
+      "naming": "Coyote Time 源自经典卡通《歪心狼与哔哔鸟》（Wile E. Coyote），狼每次冲出悬崖都要先在空中悬停片刻、低头看一眼才往下掉。",
+      "namingEn": "Coyote Time references classic Wile E. Coyote cartoons, where the character hangs suspended past a cliff edge for a beat before gravity kicks in.",
+      "analogy": {
+        "audience": "前端交互与网络协议工程师视角",
+        "content": "像在哪里：输入缓冲就像前端事件队列的短时指令暂存器——在组件尚未完成过渡态解锁前就收到的点击不会无声吞掉，而是等就绪信号一到立即派发；土狼时间则像分布式租约续期里的宽限窗口（Grace Period），允许略微迟到的合法请求照常放行。不像在哪里：网络协议里的宽限期往往记录在监控告警日志里提醒系统异常，而游戏操控宽容窗越隐形越好——玩家根本不会察觉自己其实在空气里起了跳，只会由衷赞叹自己技术精准。"
+      },
+      "analogyEn": {
+        "audience": "Frontend & Distributed Systems Engineer",
+        "content": "Where it fits: Input buffering mirrors a short command queue that catches user clicks during a state transition and executes them immediately upon unlock, while coyote time works like a lease grace period honoring slightly late valid requests. Where it breaks down: Network grace windows trigger ops warnings, whereas platformer forgiveness is designed to stay completely invisible—players never realize they jumped off thin air and simply credit the game with razor-sharp controls."
+      },
+      "steps": [
+        {
+          "phaseId": "ledge-leave",
+          "title": "角色高速跑离平台边缘瞬间",
+          "body": "物理引擎检测到地面射线碰撞丢失，但并不立刻封锁起跳资格，而是启动约 100ms 的土狼倒计时。"
+        },
+        {
+          "phaseId": "grace-window",
+          "title": "土狼宽容窗内响应迟到跳跃键",
+          "body": "玩家在离崖数帧后才按下跳跃键，系统判定倒计时未归零，立即重置垂直速度并清零计时器防止二连跳。"
+        },
+        {
+          "phaseId": "pre-land-press",
+          "title": "空中即将触地前暂存提前按键",
+          "body": "角色下落距地面仅差数像素时玩家提前按下跳跃，引擎将该指令写入约 100ms 的缓冲计时槽。"
+        },
+        {
+          "phaseId": "buffered-exec",
+          "title": "触地首帧自动消费缓冲无缝起跳",
+          "body": "脚底碰撞箱接触平台的第一帧立即消耗缓冲信号触发起跳，彻底消除“明明按了却没跳出来”的吃键错觉。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "ledge-leave",
+          "title": "Character Runs Off Ledge Edge",
+          "body": "The ground-check ray loses contact, yet instead of locking jumping immediately, the controller starts a ~100 ms coyote timer."
+        },
+        {
+          "phaseId": "grace-window",
+          "title": "Late Jump Succeeds Inside Grace Window",
+          "body": "Pressing jump a few frames past the edge still triggers a full jump impulse while zeroing the timer to prevent double-triggering."
+        },
+        {
+          "phaseId": "pre-land-press",
+          "title": "Cache Early Input Before Landing",
+          "body": "Pressing jump just pixels above the floor stores the intent in a ~100 ms buffer timer rather than discarding the input."
+        },
+        {
+          "phaseId": "buffered-exec",
+          "title": "Consume Buffer on First Grounded Frame",
+          "body": "The exact frame feet touch ground, the buffered press fires automatically, eliminating frustrating dropped-input moments."
+        }
+      ],
+      "useCases": [
+        "《蔚蓝》（Celeste）与《空洞骑士》等硬核平台跳跃游戏，同时叠加土狼时间、输入缓冲与撞头边缘微推让高难关卡手感极佳",
+        "动作格斗游戏（《艾尔登法环》《街霸》）将闪避与连段攻击按键缓存至前招收尾帧，提升出招连贯性",
+        "赛车与音游利用判定偏移宽容窗吸收蓝牙手柄与显示器刷新带来的输入延迟"
+      ],
+      "useCasesEn": [
+        "Precision platformers like Celeste and Hollow Knight layering coyote time, jump buffering, and corner nudging for effortless flow.",
+        "Action RPGs and fighting games queuing dodge rolls and combo follow-ups during attack recovery frames.",
+        "Rhythm and arcade titles tuning forgiveness windows to absorb display lag and wireless controller latency."
+      ],
+      "pitfalls": [
+        "把输入缓冲窗口拉得太长（如超过 250ms），会导致玩家在受击后意外触发半秒前误按的翻滚直接滚下悬崖，反成“粘滞失控”",
+        "起跳成功后忘记立刻清零土狼计时器，玩家快速连按两下就能利用残余时间凭空二段跳破坏关卡高度设计"
+      ],
+      "pitfallsEn": [
+        "Setting input buffers too long (above ~250 ms) causes stale panicked presses to fire late—infamously rolling players off cliffs after taking a hit.",
+        "Forgetting to zero the coyote timer upon jumping lets rapid double-taps exploit leftover milliseconds for an unintended midair double jump."
+      ],
+      "relatedIds": [
+        "gm-hitstop-trauma",
+        "fe-debounce-throttle",
+        "ds-easing-springs"
+      ],
+      "references": [
+        {
+          "title": "Celeste & Forgiving Platformer Design — Game Maker's Toolkit",
+          "source": "Game Maker's Toolkit",
+          "url": "https://gmtk.substack.com/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Input Buffering & Coyote Time in Platformers — Game Developer",
+          "source": "Game Developer",
+          "url": "https://www.gamedeveloper.com/design/improving-platformer-feel-with-coyote-time-and-jump-buffering",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "土狼时间与输入缓冲",
+          "titleEn": "COYOTE TIME & INPUT BUFFERING",
+          "tracks": [
+            {
+              "labelZh": "角色状态",
+              "labelEn": "GROUNDED",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.02,
+                  "dur": 0.22,
+                  "labelZh": "平台上",
+                  "labelEn": "On Ledge"
+                },
+                {
+                  "t": 0.24,
+                  "dur": 0.14,
+                  "labelZh": "宽容窗",
+                  "labelEn": "Grace",
+                  "accent": true
+                },
+                {
+                  "t": 0.38,
+                  "dur": 0.32,
+                  "labelZh": "空中下落",
+                  "labelEn": "Airborne",
+                  "dim": true
+                },
+                {
+                  "t": 0.7,
+                  "dur": 0.28,
+                  "labelZh": "触地着陆",
+                  "labelEn": "Landed"
+                }
+              ]
+            },
+            {
+              "labelZh": "玩家按键",
+              "labelEn": "PRESSES",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.32,
+                  "labelZh": "离崖晚按",
+                  "labelEn": "Late Press",
+                  "accent": true
+                },
+                {
+                  "t": 0.6,
+                  "dur": 0.12,
+                  "labelZh": "落地前预按",
+                  "labelEn": "Early Queue",
+                  "accent": true
+                }
+              ]
+            },
+            {
+              "labelZh": "起跳执行",
+              "labelEn": "EXECUTE",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.33,
+                  "labelZh": "宽容起跳!",
+                  "labelEn": "Grace Jump!",
+                  "accent": true
+                },
+                {
+                  "t": 0.71,
+                  "labelZh": "触地瞬跳!",
+                  "labelEn": "Land Jump!",
+                  "accent": true
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "ledge-leave",
+            "start": 0,
+            "end": 0.24,
+            "labelZh": "高速跑离崖边",
+            "labelEn": "Leave Ledge"
+          },
+          {
+            "id": "grace-window",
+            "start": 0.24,
+            "end": 0.45,
+            "labelZh": "离崖宽容起跳",
+            "labelEn": "Grace Window"
+          },
+          {
+            "id": "pre-land-press",
+            "start": 0.45,
+            "end": 0.7,
+            "labelZh": "着陆前输入暂存",
+            "labelEn": "Pre-Land Queue"
+          },
+          {
+            "id": "buffered-exec",
+            "start": 0.7,
+            "end": 1,
+            "labelZh": "触地首帧瞬发",
+            "labelEn": "Instant Trigger"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm-hitstop-trauma",
+      "domainId": "game",
+      "subDomainId": "gm-feel",
+      "topicId": "gm-hitstop",
+      "titleZh": "顿帧与创伤震屏",
+      "titleEn": "Hit-Stop & Trauma Shake",
+      "intuition": "命中瞬间冻结数帧凸显肉搏阻力，再按创伤值平方叠加柏林噪声震屏平滑衰减",
+      "intuitionEn": "Freezing frames on impact sells heavy weight while squared trauma driving smooth noise creates punchy, non-nauseating camera shake.",
+      "difficulty": "intermediate",
+      "tags": [
+        "打击感",
+        "顿帧卡肉",
+        "创伤震屏",
+        "动作游戏"
+      ],
+      "tagsEn": [
+        "Hit-Stop",
+        "Camera Shake",
+        "Trauma Model",
+        "Combat Juice"
+      ],
+      "definition": "打击感（Game Feel / Juice）之所以能让轻量像素剑挥出沉重劈砍力道，核心倚仗顿帧（Hit-Stop）与基于创伤模型的相机震屏（Trauma Shake）。当武器攻击判定框与敌人受击框相交的一刹那，顿帧会在 30 至 120 毫秒（2～7 帧）内冻结双方动画或骤降局部时间流速，借短暂停滞模拟刀刃切入骨肉的物理阻力并留给大脑确认命中的阅读空隙；紧随其后的创伤震屏则维护一个 [0, 1] 区间线性衰减的“创伤值 T”，将相机平移与旋转震幅映射为 T² 或 T³ 乘以连续柏林噪声，从而在连续爆发爆炸时自然叠加而不溢出、收尾时干脆利落不晕眩。",
+      "definitionEn": "Convincing combat weight relies heavily on pairing hit-stop with trauma-driven camera shake. At the exact frame an attack hitbox connects, hit-stop freezes attacker and target animations (or drops local timescale) for 30 to 120 milliseconds, visually communicating physical resistance and giving the eye a beat to register the blow. Trauma shake maintains a clamped scalar trauma value T in [0, 1] that decays linearly over time, mapping camera translation and rotational jitter to T-squared (or T-cubed) multiplied by smooth Perlin noise so stacked explosions feel violent at peak yet settle smoothly without motion sickness.",
+      "naming": "Hit-Stop 又称 Freeze Frame 或“卡肉”（Hit-Lag）；Trauma Shake 模型由游戏开发者 Squirrel Eiserloh 在 GDC 2016 演讲中普及。",
+      "namingEn": "Hit-Stop is also known as freeze frames or hit-lag; the squared Trauma Shake architecture was popularized by Squirrel Eiserloh at GDC 2016.",
+      "analogy": {
+        "audience": "影视剪辑与音频合成工程师视角",
+        "content": "像在哪里：顿帧非常像功夫片剪辑里拳头砸中下巴时故意抽帧或定格 3 帧的视觉停顿，把动能瞬间凝结成冲击张力；创伤值的平方衰减曲线则像合成器的 ADSR 包络控制低频震动——触发瞬间陡峭起振（Attack），随后呈非线性指数式迅速收拢（Decay），绝不会像粗糙线性随机抖动那样拖泥带水。不像在哪里：电影定格会冻结整个画面声音，而游戏顿帧通常只暂停受击双方动画，却故意保持火花粒子微动、手柄马达震动与相机轻晃，避免玩家误以为游戏掉帧卡死了。"
+      },
+      "analogyEn": {
+        "audience": "Film Editor & Sound Designer",
+        "content": "Where it fits: Hit-stop resembles classic martial-arts editing holding on a punch impact for a few extra frames to sell kinetic transfer, while squared trauma decay mirrors an audio synthesizer envelope that spikes crisply on attack and falls cleanly toward silence. Where it breaks down: Film freezes the whole frame, whereas good game hit-stop pauses only character poses while keeping sparks, hit-flash shaders, and subtle rotational jiggle alive so players never mistake juice for a framerate stutter."
+      },
+      "steps": [
+        {
+          "phaseId": "impact-hit",
+          "title": "攻防判定框交叠注入创伤值",
+          "body": "重击命中目标的瞬间触发受击白闪、音效爆发，并根据招式权重向相机系统累加创伤值 T（上限封顶 1.0）。"
+        },
+        {
+          "phaseId": "freeze-hold",
+          "title": "局部冻结数帧营造劈砍阻滞感",
+          "body": "暂停攻击者与受击者骨骼动画 4～6 帧同时允许目标微幅抖动，把轻飘穿模感转化为扎实沉重的切割阻力。"
+        },
+        {
+          "phaseId": "trauma-decay",
+          "title": "时间恢复与 T² 噪声震屏平滑收尾",
+          "body": "时间缩放恢复 1.0x 释放击飞冲量，相机按 T² 驱动平滑柏林噪声快速收敛归零，确保后续连招视野清晰。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "impact-hit",
+          "title": "Hitbox Overlap Injects Trauma",
+          "body": "On contact, the game flashes the hit shader, fires an impact crunch, and adds weighted trauma T (clamped to 1.0) to the camera."
+        },
+        {
+          "phaseId": "freeze-hold",
+          "title": "Freeze Frames Sell Physical Resistance",
+          "body": "Pausing character animation for 4 to 6 frames while letting sparks and target micro-jitter play conveys tangible blade resistance."
+        },
+        {
+          "phaseId": "trauma-decay",
+          "title": "Resume Knockback with T^2 Decay",
+          "body": "Normal timescale returns to launch knockback while Perlin shake scaled by T-squared tapers rapidly to zero for clear follow-up readability."
+        }
+      ],
+      "useCases": [
+        "《怪物猎人》大剑真蓄力斩长达 10 帧以上的强卡肉配合局部闪光，让玩家隔着屏幕感受到巨刃斩入甲壳的厚重阻力",
+        "《哈迪斯》《核子王座》等俯视角肉鸽射击游戏，利用创伤值累加控制连环爆炸时的方向性微震与角旋转晃动",
+        "格斗游戏（《街头霸王》《任天堂明星大乱斗》）用差异化顿帧时长清晰区分轻拳、重击与破防终结技"
+      ],
+      "useCasesEn": [
+        "Monster Hunter greatsword charged slashes using lengthy hit-stop frames to make heavy blades feel like they bite deep through armor.",
+        "Top-down roguelikes like Hades and Nuclear Throne scaling rotational and directional Perlin shake through clamped trauma values during chain explosions.",
+        "Fighting games like Street Fighter and Super Smash Bros. varying hit-stop duration to distinguish light jabs from devastating finishers."
+      ],
+      "pitfalls": [
+        "给高频轻武器连击也塞入过长全局顿帧，或者在多人联机里冻结整个世界时钟，会让玩家觉得游戏严重卡顿掉帧",
+        "直接用每帧纯白噪声随机数剧烈位移相机而不加旋转与平方衰减，既显得廉价僵硬，又极易诱发玩家 3D 眩晕"
+      ],
+      "pitfallsEn": [
+        "Applying heavy global hit-stop to rapid light attacks—or pausing the whole world in multiplayer—makes combat feel like unbearable framerate lag.",
+        "Applying raw frame-by-frame random offsets without Perlin smoothing or squared falloff looks jittery and triggers motion sickness quickly."
+      ],
+      "relatedIds": [
+        "gm-coyote-buffer",
+        "ds-easing-springs",
+        "au-adsr-envelope"
+      ],
+      "references": [
+        {
+          "title": "Math for Game Programmers: Juicing Your Cameras With Math — GDC Vault",
+          "source": "GDC Vault",
+          "url": "https://www.gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Game Feel & Hit-Stop Principles — Game Developer",
+          "source": "Game Developer",
+          "url": "https://www.gamedeveloper.com/design/the-art-of-screenshake",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "顿帧与创伤震屏",
+          "titleEn": "HIT-STOP & TRAUMA SHAKE",
+          "tracks": [
+            {
+              "labelZh": "攻击判定",
+              "labelEn": "HITBOX",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.12,
+                  "labelZh": "前摇",
+                  "labelEn": "Windup",
+                  "dim": true
+                },
+                {
+                  "t": 0.26,
+                  "labelZh": "重击命中!",
+                  "labelEn": "IMPACT!",
+                  "accent": true
+                },
+                {
+                  "t": 0.72,
+                  "labelZh": "收招",
+                  "labelEn": "Recover",
+                  "dim": true
+                }
+              ]
+            },
+            {
+              "labelZh": "时间流速",
+              "labelEn": "TIMESCALE",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.02,
+                  "dur": 0.24,
+                  "labelZh": "1.0x 挥砍",
+                  "labelEn": "1.0x Swing"
+                },
+                {
+                  "t": 0.26,
+                  "dur": 0.15,
+                  "labelZh": "0.0x 冻结",
+                  "labelEn": "Freeze 6f",
+                  "accent": true
+                },
+                {
+                  "t": 0.41,
+                  "dur": 0.57,
+                  "labelZh": "1.0x 击飞恢复",
+                  "labelEn": "1.0x Knockback"
+                }
+              ]
+            },
+            {
+              "labelZh": "震幅曲线",
+              "labelEn": "SHAKE^2",
+              "kind": "envelope",
+              "envelopePoints": [
+                [0, 0.05],
+                [0.25, 0.06],
+                [0.27, 0.96],
+                [0.41, 0.86],
+                [0.54, 0.5],
+                [0.68, 0.22],
+                [0.82, 0.09],
+                [1, 0.05]
+              ],
+              "events": [
+                {
+                  "t": 0.28,
+                  "labelZh": "峰值 T=1",
+                  "labelEn": "Peak T=1"
+                },
+                {
+                  "t": 0.58,
+                  "labelZh": "T² 平滑衰减",
+                  "labelEn": "T^2 Decay"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "impact-hit",
+            "start": 0,
+            "end": 0.26,
+            "labelZh": "攻击前摇与命中",
+            "labelEn": "Windup & Impact"
+          },
+          {
+            "id": "freeze-hold",
+            "start": 0.26,
+            "end": 0.44,
+            "labelZh": "冻结帧阻滞反馈",
+            "labelEn": "Freeze Frame Hold"
+          },
+          {
+            "id": "trauma-decay",
+            "start": 0.44,
+            "end": 1,
+            "labelZh": "T² 震屏平滑衰减",
+            "labelEn": "T^2 Shake Decay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm-ability-gating",
+      "domainId": "game",
+      "subDomainId": "gm-level",
+      "topicId": "gm-metroidvania",
+      "titleZh": "能力门控与防软锁图",
+      "titleEn": "Ability Gating & Lock-Key Graph",
+      "intuition": "以角色新技能而非普通钥匙充当区域锁，借有向依赖图严格校验零死锁循环探索",
+      "intuitionEn": "Movement or combat abilities act as expressive keys while directed dependency graphs guarantee zero unwinnable soft-locks.",
+      "difficulty": "intermediate",
+      "tags": [
+        "银河城关卡",
+        "锁钥结构图",
+        "能力门控",
+        "防软锁校验"
+      ],
+      "tagsEn": [
+        "Metroidvania",
+        "Lock-Key Graph",
+        "Ability Gating",
+        "Soft-Lock Prevention"
+      ],
+      "definition": "能力门控（Ability Gating）是银河恶魔城（Metroidvania）与箱庭冒险关卡的核心骨架：设计师不用枯燥的“红钥匙开红门”，而是将高不可攀的悬崖、易碎墙壁或毒雾通道作为天然“环境锁”，把二段跳、冲刺、爬墙或蓄力斩等永久角色技能作为“钥匙”。在白盒搭建前，关卡设计师会把所有区域、能力节点与单向通路抽象为有向锁钥依赖图（Lock-Key Dependency Graph），利用图可达性分析严格校验“钥匙绝不会坐落在它自己锁住的房间背后”，也不存在跌入深坑却缺技能返回且无法读档的致命软锁（Soft-Lock）。",
+      "definitionEn": "Ability gating anchors Metroidvania and interconnected level design: instead of generic red keys opening red doors, physical obstacles—tall ledges, cracked walls, or wide chasms—serve as expressive locks opened by permanent skills like double-jump, air-dash, or wall-cling. Before building art, designers model rooms, gates, and upgrades as a directed lock-key dependency graph, running reachability checks to guarantee no key ever sits behind its own lock and no one-way drop traps a player in an unwinnable soft-lock.",
+      "naming": "Ability Gating 指用能力作为通行门槛；Soft-Lock（软锁）指程序并未崩溃但玩家因进度依赖死循环而永远无法通关的状态。",
+      "namingEn": "Ability Gating uses player abilities as traversal gates; Soft-Lock describes an uncrashable yet unwinnable progression deadlock.",
+      "analogy": {
+        "audience": "软件构建与包管理工程师视角",
+        "content": "像在哪里：关卡锁钥图本质上是一张带有拓扑排序约束的有向无环依赖图（DAG）——如果区域 B 的进入依赖技能 K，那么通往技能 K 的可达路径上绝对不能包含区域 B，否则就像两个软件模块发生循环依赖导致编译器死锁；同时，打通高阶区域后常顺手踹开一扇单向捷径门连回主枢纽，宛如在复杂调用链路里加了一级高速缓存直连。不像在哪里：包依赖解析只求无环即可，优秀关卡还要刻意在开局让玩家先“看见但够不着”锁住的宝箱，种下探索悬念。"
+      },
+      "analogyEn": {
+        "audience": "Build & Dependency Systems Engineer",
+        "content": "Where it fits: A level's lock-key structure is essentially a topological dependency graph—if Zone B requires Ability K, K must be reachable from the start without traversing B, avoiding circular build deadlocks; kicking open a one-way shortcut back to the hub acts like adding a fast cached return path. Where it breaks down: Package managers just avoid cycles, whereas great level design deliberately teases unreachable ledges early so players remember them when earning new powers."
+      },
+      "steps": [
+        {
+          "phaseId": "hub-tease",
+          "title": "主枢纽初遇可见却不可达的门障",
+          "body": "在探索早期清晰展示高台裂墙或宽阔裂谷，既自然限制玩家路线，又在玩家脑海中种下好奇锚点。"
+        },
+        {
+          "phaseId": "side-acquire",
+          "title": "沿安全支线获取核心机制新能力",
+          "body": "引导玩家进入当前能力完全可达的支线密室，通过小型教学试炼获得冲刺或二段跳，并立即验证其基础手感。"
+        },
+        {
+          "phaseId": "return-unlock",
+          "title": "携新能力重返旧区突破门障",
+          "body": "玩家带着新技能重游主枢纽，原本阻路的地形瞬间变成流畅跑酷舞台，赋予强烈的成长正反馈与顿悟感。"
+        },
+        {
+          "phaseId": "loop-safety",
+          "title": "开启单向捷径并完成图可达防软锁检验",
+          "body": "在新旧区域间打通环状回程捷径缩短跑图枯燥感，并通过全图可达算法确保任意存档点都不会陷入死路。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "hub-tease",
+          "title": "Tease Unreachable Gate from Hub",
+          "body": "Show a high ledge or cracked barrier early from the central hub, planting a memorable visual hook while steering initial flow."
+        },
+        {
+          "phaseId": "side-acquire",
+          "title": "Earn New Ability Along Safe Detour",
+          "body": "Lead the player down an accessible branch into a mini-trial shrine that awards air-dash or wall-jump and tests it safely."
+        },
+        {
+          "phaseId": "return-unlock",
+          "title": "Backtrack & Reinterpret Old Space",
+          "body": "Returning with the new skill transforms former barriers into effortless playgrounds, rewarding mastery and spatial memory."
+        },
+        {
+          "phaseId": "loop-safety",
+          "title": "Open Shortcut & Verify Zero Soft-Locks",
+          "body": "Unlocking a one-way shortcut reconnects the hub while reachability audits prove every save state remains escapable and completable."
+        }
+      ],
+      "useCases": [
+        "《超级银河战士》《空洞骑士》与《奥日》整张互连大地图设计，靠 6～8 个核心移动技能盘活数十小时立体探索",
+        "《黑暗之魂 1》传火祭祀场立体捷径网络，虽然以物理闸门与电梯为主，但同样遵循严格的有向连通环路设计",
+        "随机化模组（Randomizer）自动生成可通关种子时，直接用锁钥依赖图求解器验证每个宝箱摆放不会死锁"
+      ],
+      "useCasesEn": [
+        "Interconnected worlds in Super Metroid, Hollow Knight, and Ori using a handful of movement abilities to unlock dozens of hours of exploration.",
+        "Dark Souls' vertical Firelink Shrine shortcut loops keeping travel brisk while respecting strict directional progression.",
+        "Game Randomizer generators running graph-reachability solvers to prove every shuffled item seed can be completed without soft-locks."
+      ],
+      "pitfalls": [
+        "在玩家只带一次性消耗品钥匙的房间后面设置了必经的同类门锁，或设置跳下后必须具备二段跳才能爬出的单向深井，引发灾难性软锁",
+        "仅仅把能力做成“只能开特定颜色门”的按键工具，却不让该能力丰富日常跑图与战斗体验，令玩家觉得乏味生硬"
+      ],
+      "pitfallsEn": [
+        "Dropping players into a one-way pit whose only exit requires an ability they do not yet own—or letting consumable keys be spent on optional locks before mandatory ones—creates fatal soft-locks.",
+        "Designing abilities solely as glorified color-coded door keys without enhancing moment-to-moment movement or combat feels shallow and artificial."
+      ],
+      "relatedIds": [
+        "gm-tension-pacing",
+        "gm-mda-framework",
+        "ps-flow-channel"
+      ],
+      "references": [
+        {
+          "title": "Boss Keys: Designing Metroidvania & Zelda Dungeon Graphs — GMTK",
+          "source": "Game Maker's Toolkit",
+          "url": "https://www.youtube.com/playlist?list=PLc38fcMFcV_ul4D6OChdWhsNsYY3NA5B2",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Metroidvania Level Architecture & Progression Gating",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Metroidvania",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "能力门控与防软锁图",
+          "titleEn": "ABILITY GATING & LOCK-KEY GRAPH",
+          "nodes": [
+            {
+              "id": "hub",
+              "x": 0.16,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "中心枢纽",
+              "en": "Start Hub",
+              "subZh": "起点与捷径",
+              "subEn": "Core Area",
+              "highlightPhase": [0, 0.26]
+            },
+            {
+              "id": "gate",
+              "x": 0.52,
+              "y": 0.25,
+              "w": 0.19,
+              "zh": "高台门障",
+              "en": "Locked Gate",
+              "subZh": "需空中冲刺",
+              "subEn": "Needs Dash",
+              "highlightPhase": [0.22, 0.44],
+              "dimmed": true
+            },
+            {
+              "id": "shrine",
+              "x": 0.52,
+              "y": 0.78,
+              "w": 0.19,
+              "zh": "支线圣殿",
+              "en": "Side Powerup",
+              "subZh": "习得新能力",
+              "subEn": "Gain Dash",
+              "highlightPhase": [0.42, 0.72]
+            },
+            {
+              "id": "region",
+              "x": 0.84,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "破门新区",
+              "en": "Unlock Zone",
+              "subZh": "连通回环",
+              "subEn": "Loop Access",
+              "highlightPhase": [0.7, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "hub",
+              "to": "gate",
+              "start": 0.04,
+              "end": 0.26,
+              "labelZh": "初遇受阻",
+              "labelEn": "Tease Lock",
+              "dashed": true
+            },
+            {
+              "from": "hub",
+              "to": "shrine",
+              "start": 0.26,
+              "end": 0.52,
+              "labelZh": "支线探索",
+              "labelEn": "Detour",
+              "accent": true
+            },
+            {
+              "from": "shrine",
+              "to": "gate",
+              "start": 0.52,
+              "end": 0.74,
+              "labelZh": "携能返程",
+              "labelEn": "Backtrack",
+              "accent": true
+            },
+            {
+              "from": "gate",
+              "to": "region",
+              "start": 0.72,
+              "end": 0.94,
+              "labelZh": "解锁跨越",
+              "labelEn": "Unlock",
+              "accent": true
+            },
+            {
+              "from": "region",
+              "to": "hub",
+              "start": 0.84,
+              "end": 1,
+              "labelZh": "回环捷径",
+              "labelEn": "Shortcut",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6.5,
+        "phases": [
+          {
+            "id": "hub-tease",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "初遇高台悬念",
+            "labelEn": "Gate Tease"
+          },
+          {
+            "id": "side-acquire",
+            "start": 0.25,
+            "end": 0.52,
+            "labelZh": "支线获取能力",
+            "labelEn": "Acquire Skill"
+          },
+          {
+            "id": "return-unlock",
+            "start": 0.52,
+            "end": 0.76,
+            "labelZh": "重返破门跃迁",
+            "labelEn": "Return & Unlock"
+          },
+          {
+            "id": "loop-safety",
+            "start": 0.76,
+            "end": 1,
+            "labelZh": "回环防软锁",
+            "labelEn": "Safe Loopback"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm-tension-pacing",
+      "domainId": "game",
+      "subDomainId": "gm-level",
+      "topicId": "gm-pacing",
+      "titleZh": "情绪张力与节奏波谷",
+      "titleEn": "Tension & Release Pacing",
+      "intuition": "持续满载激战只会带来感官麻木，唯有波峰交错喘息波谷才能把终局高潮推向极致",
+      "intuitionEn": "Non-stop intensity breeds sensory numbness; alternating rising combat peaks with recovery valleys makes the climax unforgettable.",
+      "difficulty": "beginner",
+      "tags": [
+        "关卡节奏",
+        "张力曲线",
+        "情绪波谷",
+        "AI 导演"
+      ],
+      "tagsEn": [
+        "Level Pacing",
+        "Intensity Curve",
+        "Breather Valleys",
+        "AI Director"
+      ],
+      "definition": "情绪张力与节奏波谷（Tension & Release Pacing）指设计师在时间轴上主动编排游戏压力、探索静谧与爆发高潮的起伏波形。人类神经系统对恒定刺激会产生快速适应与疲劳——如果一款游戏从头到尾塞满震耳爆炸与无限刷怪，玩家非但不会持续兴奋，反而会在十五分钟内陷入麻木倦怠。卓越的关卡会绘制类似锯齿爬升的张力曲线：在每次激烈遭遇战波峰之后，刻意穿插一段搜刮补给、欣赏风景、轻度解谜或聆听角色对话的“节奏波谷”，让情绪回落蓄能，从而在下一次更高烈度的 Boss 战时释放更强烈的对比震撼。",
+      "definitionEn": "Tension and release pacing choreographs the ebb and flow of player stress, quiet exploration, and dramatic climax across a session. Because human perception adapts quickly to constant stimulation, relentless wall-to-wall combat induces fatigue and emotional flatness within minutes. Skilled designers sculpt a rising sawtooth intensity curve: following every intense combat peak with a deliberate recovery valley—looting, scenic traversal, light puzzling, or quiet narrative beats—so contrast resets player sensitivity and amplifies the impact of the climactic encounter.",
+      "naming": "Tension & Release 借用音乐作曲学与戏剧结构术语，意指紧张蓄势与舒缓释放交替推进的韵律法则。",
+      "namingEn": "Tension & Release borrows directly from musical composition and dramatic arc theory, describing alternating cycles of buildup and resolution.",
+      "analogy": {
+        "audience": "音乐作曲与交响乐制作视角",
+        "content": "像在哪里：好的游戏关卡节奏完全像一首编排精妙的电影配乐或电子舞曲（EDM）——全曲响度一直顶在 0 dB 爆音的“响度战争”混音听起来反而显得扁平乏力；唯有在副歌爆发（Drop）之前刻意抽空低音鼓、留出安静空灵的过渡段（Breakdown 波谷），下一秒重低音砸下时听众才会浑身起鸡皮疙瘩。不像在哪里：乐曲时间轴是完全线性固定的，而游戏里玩家的推进速度千差万别，因此动态游戏需要靠“AI 导演”实时监测玩家血量与弹药来动态制造波峰波谷。"
+      },
+      "analogyEn": {
+        "audience": "Music Producer & Composer",
+        "content": "Where it fits: Level pacing mirrors musical dynamics—a brickwalled track slammed at peak loudness feels flat and exhausting, whereas stripping drums back into a quiet breakdown valley makes the next drop hit with goosebump power. Where it breaks down: Songs unfold along a fixed timeline, while players explore at wildly different speeds, pushing games like Left 4 Dead to invent dynamic AI Directors that sculpt valleys in real time."
+      },
+      "steps": [
+        {
+          "phaseId": "opener-valley",
+          "title": "开场试探峰与安全喘息波谷",
+          "body": "先用一场小规模热身战斗介绍新机制，随即切入安静补给廊道或观景台，让玩家回味技巧并恢复心率。"
+        },
+        {
+          "phaseId": "escalate-breather",
+          "title": "阶梯抬升中段冲突与节奏变奏",
+          "body": "逐波提高敌人组合复杂度与环境压迫感，在每次险胜后安排短促搜刮或环境叙事波谷重置感官基线。"
+        },
+        {
+          "phaseId": "climax-cooldown",
+          "title": "终局高潮峰值与凯旋余韵退潮",
+          "body": "在充分蓄势后释放最高强度的 Boss 决战波峰，获胜后给予舒缓长波谷让玩家细品战利品与通关成就感。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "opener-valley",
+          "title": "Opening Skirmish & Recovery Valley",
+          "body": "Introduce a fresh mechanic through a crisp warm-up fight, immediately followed by a calm vista or resupply beat to let heart rates settle."
+        },
+        {
+          "phaseId": "escalate-breather",
+          "title": "Escalating Peaks with Contrast Breathers",
+          "body": "Step up encounter complexity across waves while weaving light puzzles or storytelling valleys in between to prevent sensory numbness."
+        },
+        {
+          "phaseId": "climax-cooldown",
+          "title": "Climactic Peak & Triumphant Cooldown",
+          "body": "Unleash the highest-intensity boss climax after a short quiet prelude, then reward victory with a spacious cooldown to savor closure."
+        }
+      ],
+      "useCases": [
+        "Valve《求生之路》（Left 4 Dead）著名的 AI Director 系统，实时根据小队受伤率与紧张度动态在尸潮高峰与平静搜刮间切换",
+        "《最后生还者》《神秘海域》在生死枪战后穿插慢节奏推箱子、对话闲聊与绝美风景，拉满情绪过山车反差",
+        "《生化危机》系列标志性的安全屋与柔和打字机配乐，构筑经典恐惧压迫与片刻安宁的极强节奏对比"
+      ],
+      "useCasesEn": [
+        "Valve's Left 4 Dead AI Director dynamically oscillating between intense zombie crescendos and quiet scavenging valleys based on survivor stress.",
+        "Naughty Dog set-pieces alternating white-knuckle firefights with quiet character banter, traversal, and breathtaking vistas.",
+        "Resident Evil save rooms pairing soothing music with safe inventory management to sharpen the contrast of surrounding survival horror."
+      ],
+      "pitfalls": [
+        "害怕玩家走神而把地图每一寸都塞满刷怪点和警报提示，结果制造出毫无层次的疲劳轰炸，导致中途流失",
+        "波谷拖沓过长且缺乏轻度互动（如漫长无聊的空跑走廊），使玩家彻底出戏滑向无聊区"
+      ],
+      "pitfallsEn": [
+        "Packing every hallway with endless combat out of fear players will get bored produces monotonous sensory burnout and early drop-off.",
+        "Stretching recovery valleys into long, empty jogs devoid of exploration or micro-interactions lets momentum collapse into boredom."
+      ],
+      "relatedIds": [
+        "ps-flow-channel",
+        "gm-ability-gating",
+        "film-montage"
+      ],
+      "references": [
+        {
+          "title": "The AI Systems of Left 4 Dead — Valve GDC Presentation",
+          "source": "Valve",
+          "url": "https://steamcdn-a.akamaihd.net/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Pacing in Level Design — Game Developer",
+          "source": "Game Developer",
+          "url": "https://www.gamedeveloper.com/design/pacing-in-games",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "情绪张力与节奏波谷",
+          "titleEn": "TENSION & RELEASE PACING",
+          "xAxisZh": "关卡推进时间轴",
+          "xAxisEn": "LEVEL PROGRESSION",
+          "yAxisZh": "玩家情绪张力",
+          "yAxisEn": "INTENSITY / STRESS",
+          "calloutZh": "蓄势后的高潮峰值",
+          "calloutEn": "Climax Peak",
+          "secondaryZh": "恒定高压疲劳基线",
+          "secondaryEn": "Flat Fatigue Line",
+          "curvePoints": [
+            [0, 0.22],
+            [0.14, 0.56],
+            [0.25, 0.28],
+            [0.43, 0.72],
+            [0.55, 0.34],
+            [0.76, 0.92],
+            [0.88, 0.42],
+            [1, 0.24]
+          ],
+          "baselinePoints": [
+            [0, 0.76],
+            [0.35, 0.76],
+            [0.7, 0.76],
+            [1, 0.76]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "opener-valley",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "热身波峰与喘息谷",
+            "labelEn": "Opener & Valley"
+          },
+          {
+            "id": "escalate-breather",
+            "start": 0.34,
+            "end": 0.66,
+            "labelZh": "中段抬升与回落",
+            "labelEn": "Escalate & Reset"
+          },
+          {
+            "id": "climax-cooldown",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "终局高潮与余韵",
+            "labelEn": "Climax & Release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm-faucet-sink",
+      "domainId": "game",
+      "subDomainId": "gm-systems",
+      "topicId": "gm-faucet-sink",
+      "titleZh": "经济产出与回收漏斗",
+      "titleEn": "Economy Faucets & Sinks",
+      "intuition": "怪物任务不断往池里灌金币，必须匹配修理税收等永久回收孔才能遏制恶性通胀",
+      "intuitionEn": "Quests and loot constantly mint virtual currency; permanent sinks like repairs and auction taxes must drain it to prevent hyperinflation.",
+      "difficulty": "intermediate",
+      "tags": [
+        "虚拟经济",
+        "水龙头与下水道",
+        "通胀调控",
+        "数值策划"
+      ],
+      "tagsEn": [
+        "Virtual Economy",
+        "Faucets & Sinks",
+        "Inflation Control",
+        "Systems Design"
+      ],
+      "definition": "经济产出与回收漏斗（Faucets & Sinks，俗称“水龙头与下水道模型”）是多人在线游戏与长线数值系统维持物价稳定的底层经济学框架。游戏世界里的每一项打怪掉落、任务奖励与日常签到都是凭空增发货币的“产出水龙头（Faucet）”；玩家之间在拍卖行买卖物品只是货币在不同钱包间转移（零销毁）；唯有装备耐久修理、NPC 商店消费、拍卖行成交抽税、高阶强化损毁与外观解锁才是把货币彻底从全服账本抹除的“回收漏斗（Sink）”。一旦总产出长期高于总回收，全服货币池便会膨胀溢流，引发基础物资价格飞涨的恶性通胀，彻底摧毁新人体验。",
+      "definitionEn": "The faucets-and-sinks model governs macroeconomic balance in MMOs and live-service virtual economies. Every quest reward, monster drop, and login bonus acts as a currency faucet minting fresh gold into circulation; player-to-player trading merely redistributes that money without shrinking total supply. Only permanent system sinks—repair bills, vendor consumables, auction-house transaction taxes, crafting failures, and prestige mounts—delete currency from the server ledger. Whenever aggregate inflow outpaces outflow over months, excess currency triggers runaway inflation that prices newcomers out of the economy.",
+      "naming": "Faucet（水龙头）喻指往浴缸持续放水的货币产出端，Sink（排水漏斗/下水道）喻指将多余货币永久排出的系统回收端。",
+      "namingEn": "Faucet evokes a tap pouring fresh currency into a bathtub, while Sink represents the drain permanently removing excess supply.",
+      "analogy": {
+        "audience": "宏观经济与后端流量控制视角",
+        "content": "像在哪里：虚拟货币池就像一只持续注水的分布式消息队列缓冲池，全服玩家刷怪是无数上游生产者并发灌入消息，修理与交易税是下游稳定消费速率；一旦出现工作室脚本外挂疯狂拧大水龙头而缺乏弹性回收（反压），池子就会爆仓发生“货币积压通胀”。不像在哪里：现实央行可以通过加息放缓信贷且企业会破产倒闭，而游戏里玩家绝不能因交不起税被罚到破产弃坑，因此系统回收往往要包装成炫耀性外观、便捷传送或刺激的词条洗练让玩家心甘情愿买单。"
+      },
+      "analogyEn": {
+        "audience": "Macroeconomics & Backend Systems Engineer",
+        "content": "Where it fits: A game's circulating currency acts like a bounded queue where player farming pumps inflow and system sinks drain outflow; bot farms cracking faucets wide open without matching sinks cause queue overflow in the form of hyperinflation. Where it breaks down: Central banks can raise interest rates even if firms fail, whereas games cannot bankrupt players into quitting—so effective sinks must feel desirable, disguised as prestige cosmetics, fast-travel convenience, or exciting gear crafting."
+      },
+      "steps": [
+        {
+          "phaseId": "faucet-mint",
+          "title": "产出端持续向经济体注入新货币",
+          "body": "玩家完成主线任务、击杀副本首领或售卖战利品给系统 NPC，服务器账本不断凭空铸造并释放新金币。"
+        },
+        {
+          "phaseId": "wallet-pool",
+          "title": "货币汇聚进全服活跃存量池",
+          "body": "新增货币累积在活跃玩家钱包与公会银行中，全服人均持币量决定后续拍卖行竞价的购买力基数。"
+        },
+        {
+          "phaseId": "p2p-velocity",
+          "title": "玩家间自由交易产生流通速度",
+          "body": "拍卖行与摆摊让稀有材料流向高需求玩家，注意此环节本身并不减少货币总量，仅依靠交易税抽成形成小幅回收。"
+        },
+        {
+          "phaseId": "sink-burn",
+          "title": "系统漏斗永久销毁多余存量稳物价",
+          "body": "通过高阶装备修理、拍卖行 5%～15% 成交税、赛季顶级外观与词条重铸持续销毁过剩金币，保持物价长期平稳。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "faucet-mint",
+          "title": "Faucets Mint Fresh Supply",
+          "body": "Quests, boss loot, and NPC vendor sales continuously create brand-new currency units on the server ledger."
+        },
+        {
+          "phaseId": "wallet-pool",
+          "title": "Currency Accumulates in Player Wallets",
+          "body": "Minted gold pools inside player inventories and guild vaults, raising aggregate purchasing power across the server."
+        },
+        {
+          "phaseId": "p2p-velocity",
+          "title": "P2P Markets Drive Velocity (Not Burn)",
+          "body": "Player trading redistributes rare items efficiently without deleting gold—only percentage listing and sales taxes act as drains."
+        },
+        {
+          "phaseId": "sink-burn",
+          "title": "Permanent Sinks Drain Excess & Stabilize Prices",
+          "body": "Repair fees, marketplace taxes, high-end crafting costs, and prestige sinks erase surplus currency to keep prices healthy."
+        }
+      ],
+      "useCases": [
+        "《魔兽世界》高达数百万金币的雷龙拍卖行坐骑与 5% 拍卖行成交税，专门定向吸干老玩家囤积多年的天量通胀金币",
+        "《EVE Online》雇佣专职宏观经济学家发布月度经济报告（MER），借助舰船在战争中真实爆毁实现全游戏最彻底的物资大回收",
+        "《流放之路》（Path of Exile）将通货本身直接做成改造装备的消耗品（通货即制作材料），把货币与回收天然合二为一"
+      ],
+      "useCasesEn": [
+        "World of Warcraft's multi-million-gold prestige mounts and 5% auction taxes deliberately draining veteran wealth hoards.",
+        "EVE Online employing full-time economists to publish Monthly Economic Reports where permanent spaceship destruction serves as the ultimate sink.",
+        "Path of Exile merging currency and crafting materials into one item class so every orb spent rolling gear permanently burns supply."
+      ],
+      "pitfalls": [
+        "把回收重担全压在烦人的低级惩罚成本（如高昂基础修装备费）上，结果吓跑休闲新手却对腰缠万贯的头部富豪毫无影响",
+        "把玩家间自由交易误算作“货币消耗”，直到外挂工作室刷爆金币把物价推高十倍才惊觉缺乏真正永久销毁漏斗"
+      ],
+      "pitfallsEn": [
+        "Relying only on annoying flat taxes like steep newbie repair bills drives away casual players while barely denting billionaire veterans.",
+        "Mistaking player-to-player trade volume for currency removal leaves economies defenseless against bot-driven hyperinflation."
+      ],
+      "relatedIds": [
+        "fn-order-book",
+        "be-backpressure",
+        "gm-mda-framework"
+      ],
+      "references": [
+        {
+          "title": "Virtual Economy Design: Faucets, Sinks & Inflation — Game Developer",
+          "source": "Game Developer",
+          "url": "https://www.gamedeveloper.com/design/in-game-economies-faucets-and-sinks",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Virtual Economy & Currency Sinks",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Virtual_economy",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "经济产出与回收漏斗",
+          "titleEn": "ECONOMY FAUCETS & SINKS",
+          "stages": [
+            {
+              "zh": "任务掉落",
+              "en": "Faucets",
+              "subZh": "货币增发",
+              "subEn": "Gold Mint"
+            },
+            {
+              "zh": "玩家钱包",
+              "en": "Wallets",
+              "subZh": "流通存量",
+              "subEn": "Supply Pool"
+            },
+            {
+              "zh": "自由市场",
+              "en": "P2P Trade",
+              "subZh": "仅转移不销毁",
+              "subEn": "Redistribute"
+            },
+            {
+              "zh": "修理税收",
+              "en": "Sinks",
+              "subZh": "永久销毁",
+              "subEn": "Gold Burn"
+            }
+          ],
+          "flowLabelZh": "平衡货币增发注入与系统永久销毁速率",
+          "flowLabelEn": "BALANCE CURRENCY INFLOW AGAINST SYSTEM SINKS",
+          "feedbackZh": "通胀预警反馈：调节交易税与高阶消耗",
+          "feedbackEn": "INFLATION FEEDBACK: TUNE FEES & PRESTIGE SINKS"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "faucet-mint",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "水龙头增发注入",
+            "labelEn": "Faucet Minting"
+          },
+          {
+            "id": "wallet-pool",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "全服钱包蓄积",
+            "labelEn": "Wallet Stock"
+          },
+          {
+            "id": "p2p-velocity",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "玩家交易流转",
+            "labelEn": "Market Velocity"
+          },
+          {
+            "id": "sink-burn",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "漏斗销毁抑通胀",
+            "labelEn": "Sink Destruction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gm-mda-framework",
+      "domainId": "game",
+      "subDomainId": "gm-systems",
+      "topicId": "gm-mda",
+      "titleZh": "机制动态美学框架",
+      "titleEn": "MDA Design Framework",
+      "intuition": "设计师从机制规则出发推导运行动态与情绪美学，玩家却沿着相反方向先感受体验",
+      "intuitionEn": "Designers craft Mechanics to spark Dynamics and Aesthetics, while players experience the exact chain in reverse.",
+      "difficulty": "beginner",
+      "tags": [
+        "MDA 框架",
+        "系统涌现",
+        "玩家体验",
+        "游戏设计理论"
+      ],
+      "tagsEn": [
+        "MDA Framework",
+        "Emergent Dynamics",
+        "Player Aesthetics",
+        "Game Design Theory"
+      ],
+      "definition": "MDA 框架由罗宾·胡尼克、马克·勒布朗与罗伯特·祖贝克在 2004 年提出，是游戏设计领域最具影响力的系统分析模型，将任意游戏拆解为三个递进层级：机制（Mechanics）指底层规则、数据结构与操作动词；动态（Dynamics）指规则在玩家实时交互中涌现出的策略博弈与行为模式（例如围剿、放风筝或资源紧缺博弈）；美学（Aesthetics）并非单指美术画风，而是玩家最终获得的情绪体验（如探索、挑战、社交、叙事与宣泄）。该框架最深刻的洞见在于视角对称反转：设计师只能直接编写机制并间接催化美学，而玩家最先感受到的是美学情绪，随后才在反复游玩中逆向总结动态与底层规则。",
+      "definitionEn": "Proposed by Robin Hunicke, Marc LeBlanc, and Robert Zubek in 2004, the MDA framework decomposes games into three linked lenses: Mechanics (underlying rules, algorithms, and data), Dynamics (run-time behaviors emerging when players interact with those rules, such as kiting, bluffing, or time pressure), and Aesthetics (desired emotional responses—not merely art style—like challenge, discovery, fellowship, or fantasy). Its core insight is dual polarity: designers author Mechanics to coax out Aesthetics, whereas players perceive Aesthetics first and reverse-engineer Mechanics last.",
+      "naming": "MDA 取自 Mechanics（机制）、Dynamics（动态）与 Aesthetics（美学体验）三词首字母缩写。",
+      "namingEn": "MDA is an acronym for Mechanics, Dynamics, and Aesthetics.",
+      "analogy": {
+        "audience": "软件架构与产品设计视角",
+        "content": "像在哪里：它就像从数据库表与算法（机制）、到真实高并发用户交互涌现出的社区风气（动态）、再到用户打开应用时心底涌起的情感信任或爽感（美学）的三层因果链——产品经理不能直接用代码写出一句 `player.feelExcited = true`，必须通过修改机制参数间接引导涌现动态。不像在哪里：工具型软件追求消除意外涌现、让用户行为高度可预测，而游戏设计往往专门拥抱机制碰撞出来的意料之外的精妙动态（例如玩家发明火箭跳）。"
+      },
+      "analogyEn": {
+        "audience": "Product & Systems Architect",
+        "content": "Where it fits: MDA maps cleanly onto backend data rules (Mechanics), emergent user community behaviors at runtime (Dynamics), and felt customer emotion (Aesthetics)—you cannot code `user.feelDelight = true` directly, only shape rules that nurture it. Where it breaks down: Utility software tries to suppress unintended emergent usage, whereas great games actively celebrate surprising player-invented dynamics like rocket jumping."
+      },
+      "steps": [
+        {
+          "phaseId": "mechanics-layer",
+          "title": "设计师编写规则与数值（机制层）",
+          "body": "明确生命值、弹药上限、视野遮挡与手牌抽放等原子规则，构筑游戏世界可被程序精确执行的数学地基。"
+        },
+        {
+          "phaseId": "dynamics-layer",
+          "title": "规则交互在运行时涌现策略（动态层）",
+          "body": "当玩家在有限弹药与计时压力下博弈时，自发涌现出“省弹偷袭”“假动作诈唬”或“经济运营”等高层行为。"
+        },
+        {
+          "phaseId": "aesthetics-layer",
+          "title": "玩家收获情绪共鸣并逆向反推（美学层）",
+          "body": "玩家首先感受到紧张求生、兄弟情谊或探索狂喜，随后以此为锚点反向推演机制边界，反哺设计师迭代改规则。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "mechanics-layer",
+          "title": "Author Atomic Rules (Mechanics)",
+          "body": "Define concrete primitives—health pools, ammo scarcity, turn orders, and cooldowns—that the engine executes deterministically."
+        },
+        {
+          "phaseId": "dynamics-layer",
+          "title": "Observe Run-Time Emergence (Dynamics)",
+          "body": "Rules collide with player intent to generate emergent strategies like bluffing, resource rationing, or flanking coordination."
+        },
+        {
+          "phaseId": "aesthetics-layer",
+          "title": "Evaluate Felt Emotion & Iterate (Aesthetics)",
+          "body": "Players experience dread, fellowship, or mastery first and trace backward; designers compare target emotion against real playtests to tweak rules."
+        }
+      ],
+      "useCases": [
+        "《大富翁》为了强化“背叛与戏剧化破产”体验而设计的随机机会卡与高额地租，反过来解释了为何玩家常常因前期顺风滚雪球而在尾声感到乏味",
+        "《塞尔达传说：旷野之息》用极简化学引擎（火、风、电、金属导电）作为机制，让全球玩家涌现出成千上万种探索美学惊喜",
+        "独立游戏立项原型阶段先锁定核心美学目标（如“孤独探索”而非面面俱到），据此果断砍掉破坏氛围的多余机制"
+      ],
+      "useCasesEn": [
+        "Diagnosing why Monopoly drags in late game: its snowballing rent Mechanics create a runaway-leader Dynamic that undermines competitive tension Aesthetics.",
+        "Breath of the Wild pairing simple chemistry Mechanics (fire, wind, metal conductivity) to trigger boundless player-driven discovery Dynamics.",
+        "Indie teams locking two target Aesthetics early in pre-production so they can ruthlessly cut bloated Mechanics that dilute the core feeling."
+      ],
+      "pitfalls": [
+        "把“Aesthetics（美学）”误解成“画面精不精美、贴图够不够 4K”，结果堆砌华丽美术却缺失核心情绪循环",
+        "立项时直接从堆砌炫酷机制清单出发，从未反问“这套机制运行时会让玩家涌现什么行为、感受到何种情绪”，导致玩法拼盘割裂"
+      ],
+      "pitfallsEn": [
+        "Misreading Aesthetics as graphical polish or 4K shaders instead of emotional player experience leads to gorgeous yet hollow games.",
+        "Designing mechanics-first feature lists without asking what runtime dynamics and feelings they actually produce yields disconnected mechanics soup."
+      ],
+      "relatedIds": [
+        "gm-tension-pacing",
+        "gm-faucet-sink",
+        "ps-flow-channel"
+      ],
+      "references": [
+        {
+          "title": "MDA: A Formal Approach to Game Design and Game Research — Hunicke, LeBlanc, Zubek (2004)",
+          "source": "Northwestern / AAAI",
+          "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "MDA Framework in Game Studies",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/MDA_framework",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "机制动态美学框架",
+          "titleEn": "MDA DESIGN FRAMEWORK",
+          "stages": [
+            {
+              "zh": "底层机制",
+              "en": "Mechanics",
+              "subZh": "规则与数值",
+              "subEn": "Rules & Code"
+            },
+            {
+              "zh": "运行动态",
+              "en": "Dynamics",
+              "subZh": "涌现策略",
+              "subEn": "Emergent Play"
+            },
+            {
+              "zh": "情感美学",
+              "en": "Aesthetics",
+              "subZh": "心流体验",
+              "subEn": "Felt Emotion"
+            }
+          ],
+          "flowLabelZh": "设计师视角：编写规则 → 涌现动态 → 塑造体验",
+          "flowLabelEn": "DESIGNER LENS: RULES TO DYNAMICS TO EMOTION",
+          "feedbackZh": "玩家反向视角：先体验情绪，再摸索规则边界",
+          "feedbackEn": "PLAYER LENS: FEEL FIRST, UNPACK RULES LAST"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "mechanics-layer",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "机制层：规则原子",
+            "labelEn": "Mechanics: Rules"
+          },
+          {
+            "id": "dynamics-layer",
+            "start": 0.33,
+            "end": 0.67,
+            "labelZh": "动态层：运行涌现",
+            "labelEn": "Dynamics: Play"
+          },
+          {
+            "id": "aesthetics-layer",
+            "start": 0.67,
+            "end": 1,
+            "labelZh": "美学层：情感体验",
+            "labelEn": "Aesthetics: Feel"
+          }
+        ]
+      }
+    }
+  ]
+}

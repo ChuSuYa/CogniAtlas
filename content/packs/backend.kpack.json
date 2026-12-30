@@ -1,0 +1,1119 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-backend",
+  "name": "后端与分布式系统",
+  "nameEn": "Backend & Distributed Systems",
+  "description": "知域官方首批知识包：覆盖流式分区、背压流控、内核零拷贝、Raft 共识、一致性哈希与 LSM-Tree",
+  "descriptionEn": "Official CogniAtlas launch pack covering streaming partitions, backpressure control, kernel zero-copy I/O, Raft consensus, consistent hashing, and LSM-Trees.",
+  "cards": [
+    {
+      "id": "be-kafka-partition",
+      "domainId": "backend",
+      "subDomainId": "be-streaming",
+      "topicId": "be-mq-stream",
+      "titleZh": "Kafka 分区与消费者组",
+      "titleEn": "Kafka Partitions & Consumer Groups",
+      "intuition": "把主题拆成多条有序日志车道，同组消费者分工认领互不重复消费",
+      "intuitionEn": "Split a topic into parallel ordered log lanes so consumers in a group divide ownership with zero duplicate processing.",
+      "difficulty": "intermediate",
+      "tags": [
+        "Apache Kafka",
+        "分区并行",
+        "消费者组",
+        "重平衡"
+      ],
+      "tagsEn": [
+        "Apache Kafka",
+        "Partitioning",
+        "Consumer Group",
+        "Rebalancing"
+      ],
+      "definition": "Apache Kafka 通过将同一个主题（Topic）切分为多个只追加写入的有序分区（Partition）实现横向吞吐扩展：单个分区内消息严格按偏移量（Offset）保序，不同分区则分散在多台 Broker 上并行读写。在消费端，属于同一消费者组（Consumer Group）的多个实例通过协调器平分这些分区——同一时刻每个分区只能被组内至多一个消费者独占，不同消费者组则互不影响地各自独立订阅全量流。",
+      "definitionEn": "Apache Kafka achieves horizontal throughput scaling by sharding each topic into multiple append-only, strictly ordered partitions distributed across brokers. Messages within any single partition follow a strict offset sequence, while distinct partitions read and write in parallel. On the consumption side, instances sharing a consumer group coordinate to split partition ownership so each partition is assigned to at most one consumer in that group at a time, while independent consumer groups freely subscribe to the full event stream without interfering with one another.",
+      "naming": "Partition 指主题水平切分出的独立有序日志分片；Consumer Group 是实现高可用水平扩展与发布/订阅隔离的逻辑集合。",
+      "namingEn": "'Partition' denotes an independent, ordered log shard split horizontally from a topic; 'Consumer Group' is the logical unit providing elastic scaling and isolated pub/sub fan-out.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：很像高速收费站并排的 4 条 ETC 车道（4 个分区）和当班收费员班组（消费者组）——每条车道内车辆严格按先后通过，4 名收费员每人盯 1 条道效率翻四倍；若 1 人临时离岗，班长（协调器）立刻重分车道让剩下 3 人接管。不像在哪里：如果班组里硬塞进 6 名收费员却只有 4 条车道，多出的 2 人只能完全闲置站岗，因为同一条分区车道绝不能被同组两个人同时分流。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like four parallel highway toll lanes (partitions) staffed by a shift crew of attendants (a consumer group)—cars stay strictly ordered within each lane, four attendants quadruple throughput by covering one lane each, and if one leaves, the supervisor (coordinator) redistributes lanes among the remaining three. Where it differs: Adding six attendants to four lanes leaves two standing completely idle, because no single partition lane can ever be split concurrently between two consumers in the same group."
+      },
+      "steps": [
+        {
+          "phaseId": "key-hash",
+          "title": "按业务 Key 哈希路由至固定分区",
+          "body": "生产者计算消息 Key 的哈希值并映射到固定分区，保证同一订单或用户的事件严格落入同一条有序日志。"
+        },
+        {
+          "phaseId": "group-assign",
+          "title": "消费者组均分分区并行拉取",
+          "body": "协调器将分区均匀分配给组内各消费者实例，每实例各自记录并提交所属分区的消费偏移量（Offset）。"
+        },
+        {
+          "phaseId": "rebalance",
+          "title": "成员上下线触发增量重平衡",
+          "body": "当新消费者加入或旧节点宕机，现代协作者协议（KIP-848）仅对受影响的局部少数分区执行增量交接，不全局停顿。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "key-hash",
+          "title": "Hash Business Keys to Deterministic Partitions",
+          "body": "Producers hash each record's key to route all events for the same order or user consistently into a single ordered partition log."
+        },
+        {
+          "phaseId": "group-assign",
+          "title": "Assign Partitions Exclusively Within the Group",
+          "body": "The group coordinator distributes partitions evenly across active members, with each consumer tracking and committing its own partition offsets."
+        },
+        {
+          "phaseId": "rebalance",
+          "title": "Trigger Incremental Rebalancing on Membership Change",
+          "body": "When consumers join or crash, modern protocols (such as KIP-848) smoothly reassign only affected partitions without halting the entire group."
+        }
+      ],
+      "useCases": [
+        "电商订单状态流转按 orderId 作为 Key 分区，兼顾高并发横向扩容与单笔订单严格有序",
+        "同一份用户行为流同时被“实时风控组”与“离线数仓落盘组”两个独立消费者组互不干扰地消费"
+      ],
+      "useCasesEn": [
+        "Partitioning e-commerce order lifecycle events by orderId to combine massive horizontal scale with strict per-order sequencing.",
+        "Letting a real-time fraud-detection group and an offline warehouse-ingestion group consume the exact same clickstream independently."
+      ],
+      "pitfalls": [
+        "盲目把消费者实例数扩得超过分区总数，多余实例不仅拿不到任何数据，还会增加重平衡协商负担"
+      ],
+      "pitfallsEn": [
+        "Scaling consumer instances beyond the topic's partition count—extra instances sit completely idle with zero data while adding rebalancing coordination overhead."
+      ],
+      "relatedIds": [
+        "be-backpressure",
+        "be-zero-copy",
+        "be-consistent-hashing"
+      ],
+      "references": [
+        {
+          "title": "Apache Kafka Documentation — Consumer Groups & Rebalance",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#consumerapi",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Apache Kafka Design — Persistence & Distribution",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#design",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "KAFKA 分区与消费者组并行分配",
+          "titleEn": "KAFKA PARTITIONS & GROUP",
+          "nodes": [
+            {
+              "id": "prod",
+              "x": 0.14,
+              "y": 0.52,
+              "w": 0.16,
+              "h": 0.22,
+              "zh": "生产者",
+              "en": "Producer",
+              "subZh": "hash(key)",
+              "subEn": "PRODUCE",
+              "highlightPhase": [
+                0,
+                0.32
+              ]
+            },
+            {
+              "id": "p0",
+              "x": 0.46,
+              "y": 0.28,
+              "w": 0.2,
+              "h": 0.16,
+              "zh": "分区 P0",
+              "en": "Partition 0",
+              "subZh": "有序日志",
+              "subEn": "OFFSET 0..9",
+              "highlightPhase": [
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "id": "p1",
+              "x": 0.46,
+              "y": 0.52,
+              "w": 0.2,
+              "h": 0.16,
+              "zh": "分区 P1",
+              "en": "Partition 1",
+              "subZh": "有序日志",
+              "subEn": "OFFSET 0..7",
+              "highlightPhase": [
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "id": "p2",
+              "x": 0.46,
+              "y": 0.76,
+              "w": 0.2,
+              "h": 0.16,
+              "zh": "分区 P2",
+              "en": "Partition 2",
+              "subZh": "有序日志",
+              "subEn": "OFFSET 0..5",
+              "highlightPhase": [
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "id": "c1",
+              "x": 0.82,
+              "y": 0.36,
+              "w": 0.18,
+              "h": 0.2,
+              "zh": "消费者 C1",
+              "en": "Consumer 1",
+              "subZh": "认领 P0, P1",
+              "subEn": "GROUP A",
+              "highlightPhase": [
+                0.6,
+                1
+              ]
+            },
+            {
+              "id": "c2",
+              "x": 0.82,
+              "y": 0.72,
+              "w": 0.18,
+              "h": 0.2,
+              "zh": "消费者 C2",
+              "en": "Consumer 2",
+              "subZh": "认领 P2",
+              "subEn": "GROUP A",
+              "highlightPhase": [
+                0.6,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "prod",
+              "to": "p0",
+              "start": 0.06,
+              "end": 0.38,
+              "accent": true
+            },
+            {
+              "from": "prod",
+              "to": "p1",
+              "start": 0.12,
+              "end": 0.44,
+              "accent": true
+            },
+            {
+              "from": "prod",
+              "to": "p2",
+              "start": 0.18,
+              "end": 0.5,
+              "accent": true
+            },
+            {
+              "from": "p0",
+              "to": "c1",
+              "start": 0.52,
+              "end": 0.88,
+              "accent": true
+            },
+            {
+              "from": "p1",
+              "to": "c1",
+              "start": 0.58,
+              "end": 0.92,
+              "accent": true
+            },
+            {
+              "from": "p2",
+              "to": "c2",
+              "start": 0.6,
+              "end": 0.94,
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "key-hash",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "按 Key 哈希路由",
+            "labelEn": "Key Routing"
+          },
+          {
+            "id": "group-assign",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "组内分区独占",
+            "labelEn": "Partition Assign"
+          },
+          {
+            "id": "rebalance",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "并行拉取提交",
+            "labelEn": "Parallel Consume"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-backpressure",
+      "domainId": "backend",
+      "subDomainId": "be-streaming",
+      "topicId": "be-mq-stream",
+      "titleZh": "背压",
+      "titleEn": "Backpressure",
+      "intuition": "下游处理不过来时反向通知上游降速，防止无界堆积把内存直接撑爆",
+      "intuitionEn": "Signal upstream producers to slow down whenever downstream consumers saturate, preventing unbounded queues from causing OOM crashes.",
+      "difficulty": "intermediate",
+      "tags": [
+        "流量控制",
+        "流处理",
+        "Flink",
+        "稳定性"
+      ],
+      "tagsEn": [
+        "Flow Control",
+        "Stream Processing",
+        "Apache Flink",
+        "Resilience"
+      ],
+      "definition": "背压（又称反压）是异步数据流系统与网络协议中保护慢速消费者的核心反馈机制。当上游生产速率持续高于下游消费能力时，若缓冲区无限增长，进程很快会触发内存溢出（OOM）雪崩。引入背压后，下游有界队列一旦逼近水位线，就通过信用额停发（如 Apache Flink 信用流控）、TCP 零窗口通告或响应式拉取信号逐级向源头反传阻力，迫使最上游数据源自动匹配整个链路的瓶颈吞吐。",
+      "definitionEn": "Backpressure is a feedback-driven flow-control mechanism that protects slow consumers in asynchronous pipelines and network protocols. Whenever upstream production persistently outpaces downstream processing, unbounded buffers grow until processes crash with out-of-memory (OOM) failures. With backpressure enabled, bounded downstream queues approaching capacity withhold credits (as in Apache Flink's credit-based flow control), advertise a TCP zero window, or stop issuing reactive pull requests—propagating resistance hop-by-hop back to the source so intake matches the pipeline's true bottleneck.",
+      "naming": "Backpressure 借用流体力学“管道背压”术语——当管道出口阀门变窄，反向压力会沿水流一路回传至泵站。",
+      "namingEn": "Borrowed from fluid dynamics, where restricting a pipe's outlet builds opposing pressure backward up the line toward the pump.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像餐厅后厨传菜窗口（有界缓冲区）只能放 5 盘菜，一旦前厅上菜太慢把窗台摆满，传菜员就喊停厨师别再出锅，厨师停火后再让备菜员缓切，整条链路自动降速绝不会把菜堆满地板。不像在哪里：实时业务链路里并非所有上游都能无限暂停（如股票行情或直播推流），遇到不可暂停的实时源时，系统必须在降速之外配合降采样、丢弃旧帧或弹性扩容。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a restaurant pass counter (bounded buffer) that fits only five plates—when servers fall behind and fill the counter, the expeditor tells line cooks to hold fire, who in turn pause prep cooks, pacing the entire kitchen smoothly instead of dumping food on the floor. Where it differs: Some real-time sources such as market ticks or live video streams cannot simply pause indefinitely; for unstoppable feeds, systems must pair backpressure with load shedding, downsampling, or elastic autoscaling."
+      },
+      "steps": [
+        {
+          "phaseId": "normal-flow",
+          "title": "上下游速率匹配平稳流转",
+          "body": "下游有界缓冲保持低水位，源源不断向上游发放信用额度（Credits），数据顺畅通过管道。"
+        },
+        {
+          "phaseId": "buffer-saturate",
+          "title": "下游慢 I/O 导致队列水位飙升",
+          "body": "下游写入数据库受阻或发生数据倾斜，输入缓冲区迅速填满并停止向前端补发可用缓冲信用。"
+        },
+        {
+          "phaseId": "pressure-propagate",
+          "title": "反压阻力逐级回传至源头降速",
+          "body": "上游发送队列受阻进而通知数据源暂缓拉取，系统以延迟上升换取零 OOM 崩溃的稳态运行。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "normal-flow",
+          "title": "Stream Smoothly Under Matched Rates",
+          "body": "Downstream bounded buffers remain near low watermark and continuously issue flow credits upstream, allowing records to traverse unhindered."
+        },
+        {
+          "phaseId": "buffer-saturate",
+          "title": "Fill Downstream Queues on Slow I/O",
+          "body": "Database stalls or data skew slow the sink, rapidly saturating its input buffer and halting further credit grants to the upstream operator."
+        },
+        {
+          "phaseId": "pressure-propagate",
+          "title": "Propagate Resistance Back to Throttle Source",
+          "body": "Blocked upstream output buffers signal the source connector to pause polling, trading elevated latency for rock-solid zero-OOM stability."
+        }
+      ],
+      "useCases": [
+        "Apache Flink 通过信用机制（Credit-based Flow Control）在分布式网络栈间自动平衡实时流吞吐",
+        "TCP 滑动窗口流控与 Reactive Streams（Project Reactor / RxJava）防止高并发突发流量打垮内存"
+      ],
+      "useCasesEn": [
+        "Apache Flink's credit-based network flow control balancing distributed streaming throughput automatically across tasks.",
+        "TCP sliding-window flow control and Reactive Streams (Project Reactor / RxJava) shielding high-concurrency services from traffic spikes."
+      ],
+      "pitfalls": [
+        "在微服务异步线程池中使用无界队列（如 LinkedBlockingQueue 默认无限容量），表面上消除了背压报错，实则默默把内存撑爆引发连环宕机"
+      ],
+      "pitfallsEn": [
+        "Using unbounded queues (like Java's default LinkedBlockingQueue) in async worker pools—masking backpressure symptoms until memory exhausts and triggers cascading crashes."
+      ],
+      "relatedIds": [
+        "be-kafka-partition",
+        "fe-debounce-throttle",
+        "fe-event-loop"
+      ],
+      "references": [
+        {
+          "title": "Monitoring Back Pressure — Apache Flink Documentation",
+          "source": "Apache Flink Docs",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/monitoring/back_pressure/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Reactive Streams Specification",
+          "source": "Reactive Streams",
+          "url": "https://www.reactive-streams.org/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "backpressure",
+          "titleZh": "有界队列与反压降速信号",
+          "titleEn": "BOUNDED QUEUE BACKPRESSURE",
+          "stages": [
+            {
+              "zh": "高速数据源",
+              "en": "Fast Source",
+              "subZh": "10k msg/s",
+              "subEn": "UPSTREAM"
+            },
+            {
+              "zh": "有界缓冲队列",
+              "en": "Bounded Buf",
+              "subZh": "水位监控",
+              "subEn": "CREDITS"
+            },
+            {
+              "zh": "慢速落盘算子",
+              "en": "Slow Sink",
+              "subZh": "2k msg/s",
+              "subEn": "BOTTLENECK"
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "normal-flow",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "正常流转",
+            "labelEn": "Steady Flow"
+          },
+          {
+            "id": "buffer-saturate",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "缓冲区饱和",
+            "labelEn": "Buffer Full"
+          },
+          {
+            "id": "pressure-propagate",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "反压源头降速",
+            "labelEn": "Backpressure Signal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-zero-copy",
+      "domainId": "backend",
+      "subDomainId": "be-streaming",
+      "topicId": "be-kernel-io",
+      "titleZh": "零拷贝",
+      "titleEn": "Zero-Copy",
+      "intuition": "借 sendfile 与 DMA 让文件数据在内核直奔网卡，绕开无意义的用户态搬运",
+      "intuitionEn": "Use sendfile and DMA to stream file bytes straight from kernel cache to NIC, eliminating wasteful user-space copies.",
+      "difficulty": "advanced",
+      "tags": [
+        "Linux 内核",
+        "sendfile",
+        "DMA",
+        "高吞吐 I/O"
+      ],
+      "tagsEn": [
+        "Linux Kernel",
+        "sendfile",
+        "DMA",
+        "High-Throughput I/O"
+      ],
+      "definition": "零拷贝是指在将磁盘文件直接转发给网络套接字（如静态文件服务器或 Kafka Broker 投递消息）时，避免 CPU 把原始字节在内核页缓存与用户态应用内存之间来回多余复制。传统 read()+write() 路径需要 4 次数据拷贝和 4 次上下文切换；而借助 Linux 的 sendfile()（Java NIO 的 FileChannel.transferTo）配合网卡 DMA 聚合分散（Scatter-Gather），内核只把页缓存地址与长度描述符交给网卡直读发送，将 CPU 参与的字节拷贝彻底降为零。",
+      "definitionEn": "Zero-copy eliminates redundant CPU byte copying between kernel page cache and user-space application buffers when forwarding disk files directly over network sockets—as in static web servers or Apache Kafka brokers. A traditional read()+write() path incurs four data copies and four context switches; using Linux's sendfile() (or Java NIO's FileChannel.transferTo) alongside scatter-gather DMA lets the kernel pass only page-cache memory descriptors and lengths straight to the network card, cutting CPU-driven payload copies to zero.",
+      "naming": "Zero-Copy 并非物理层面一次搬运都不发生，而是从 CPU 与用户空间视角看实现了“零次用户态内存拷贝”。",
+      "namingEn": "'Zero-copy' does not mean zero hardware transfers occur; rather, from the CPU and user-space perspective, zero redundant payload copies cross into user memory.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：传统转发像快递中转站把整箱货拆开搬进办公室登记再重新打包扛回货车；零拷贝则像直接从仓库货架（页缓存）凭一张提货单号（描述符）让叉车（DMA）直接装上出站货车（网卡），办公室文员（CPU）连箱子都不碰。不像在哪里：正因为应用层完全没触碰原始载荷字节，如果你需要在发出去前对内容做加密、压缩或改写字段，就无法直接套用纯 sendfile 路径。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Traditional forwarding is like a logistics hub unpacking crates into a front office to log every item before repacking them onto an outbound truck; zero-copy hands a forklift (DMA) a shelf ticket (descriptor) to load directly from warehouse racks (page cache) onto the truck (NIC) without the clerk (CPU) touching a single box. Where it differs: Because user space never inspects the raw payload, you cannot apply application-layer encryption, compression, or mutation along a pure sendfile path."
+      },
+      "steps": [
+        {
+          "phaseId": "disk-pagecache",
+          "title": "DMA 从磁盘直读至内核页缓存",
+          "body": "硬件 DMA 控制器异步将文件区块载入操作系统内核 Page Cache，全程不占用 CPU 拷贝周期。"
+        },
+        {
+          "phaseId": "skip-userspace",
+          "title": "sendfile 跳过用户态缓冲区与切换",
+          "body": "应用只发起一次 sendfile 系统调用，免去内核到用户内存再拷回套接字缓冲区的两次冗余 CPU 搬运。"
+        },
+        {
+          "phaseId": "dma-nic",
+          "title": "网卡 DMA 聚合分散直读发送",
+          "body": "内核仅传递内存指针与偏移长度，网卡直接从页缓存拉取字节流发往网络，把吞吐推向线速极限。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "disk-pagecache",
+          "title": "Load Disk Blocks into Page Cache via DMA",
+          "body": "The hardware DMA engine transfers file chunks directly from disk into the OS kernel's page cache asynchronously without burning CPU copy cycles."
+        },
+        {
+          "phaseId": "skip-userspace",
+          "title": "Bypass User-Space Buffers with sendfile",
+          "body": "The application issues a single sendfile syscall, eliminating the two redundant CPU copies and context switches into and back out of user memory."
+        },
+        {
+          "phaseId": "dma-nic",
+          "title": "Stream Directly to NIC via Scatter-Gather DMA",
+          "body": "The kernel hands only memory pointers and offsets to the network interface card, which reads page-cache bytes straight onto the wire at line rate."
+        }
+      ],
+      "useCases": [
+        "Apache Kafka 利用 FileChannel.transferTo 实现单机每秒 GB 级消息投递且几乎不触发 JVM 垃圾回收",
+        "Nginx 开启 sendfile on 高速分发大体积静态视频、安装包与图片文件"
+      ],
+      "useCasesEn": [
+        "Apache Kafka using FileChannel.transferTo to serve gigabytes per second per broker with minimal CPU overhead and zero JVM GC pressure.",
+        "Nginx enabling 'sendfile on' to deliver large static videos, software artifacts, and media assets at maximum wire efficiency."
+      ],
+      "pitfalls": [
+        "在开启应用层 TLS 加密或 Gzip 实时压缩的通道上误以为 sendfile 依然零拷贝——必须借助内核 kTLS 或预压缩文件才能保留内核直传优势"
+      ],
+      "pitfallsEn": [
+        "Assuming sendfile stays zero-copy when applying user-space TLS encryption or on-the-fly Gzip compression—kernel kTLS or pre-compressed assets are required to preserve the kernel fast path."
+      ],
+      "relatedIds": [
+        "be-kafka-partition",
+        "be-lsm-tree",
+        "fe-cors-preflight"
+      ],
+      "references": [
+        {
+          "title": "sendfile(2) — Linux Manual Page",
+          "source": "man7.org / Linux",
+          "url": "https://man7.org/linux/man-pages/man2/sendfile.2.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Apache Kafka Efficiency — Zero-Copy Data Transfer",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#maximizingefficiency",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "zero-copy",
+          "titleZh": "SENDFILE 内核 DMA 零拷贝直通",
+          "titleEn": "ZERO-COPY SENDFILE + DMA",
+          "stages": [
+            {
+              "zh": "内核页缓存",
+              "en": "Page Cache",
+              "subZh": "DMA 读取磁盘",
+              "subEn": "KERNEL"
+            },
+            {
+              "zh": "用户态内存",
+              "en": "User Buffer",
+              "subZh": "彻底绕过",
+              "subEn": "BYPASSED"
+            },
+            {
+              "zh": "网卡 NIC",
+              "en": "NIC Socket",
+              "subZh": "DMA 聚合直发",
+              "subEn": "SCATTER-GATHER"
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "disk-pagecache",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "页缓存就绪",
+            "labelEn": "Page Cache"
+          },
+          {
+            "id": "skip-userspace",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "跳过用户态",
+            "labelEn": "Bypass User Space"
+          },
+          {
+            "id": "dma-nic",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "DMA 直传网卡",
+            "labelEn": "DMA to NIC"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-raft-consensus",
+      "domainId": "backend",
+      "subDomainId": "be-distributed",
+      "topicId": "be-consensus",
+      "titleZh": "Raft 共识",
+      "titleEn": "Raft Consensus",
+      "intuition": "通过任期选举出唯一主节点，再由主节点把日志复制到过半节点才算提交",
+      "intuitionEn": "Elect a single leader per term, then commit writes only once the leader replicates log entries to a cluster majority.",
+      "difficulty": "advanced",
+      "tags": [
+        "分布式共识",
+        "强一致性",
+        "领导选举",
+        "状态机复制"
+      ],
+      "tagsEn": [
+        "Distributed Consensus",
+        "Strong Consistency",
+        "Leader Election",
+        "State Machine Replication"
+      ],
+      "definition": "Raft 是由斯坦福学者 Diego Ongaro 与 John Ousterhout 提出的易于理解的分布式共识算法，用于让存在节点宕机与网络延迟的多机集群对外表现为一台永不失忆的强一致状态机。它将复杂共识拆解为领导者选举、日志复制与安全性约束三部分：每个任期至多选出一位获得过半投票的 Leader，所有写请求统一经 Leader 追加并同步给 Followers，只要过半节点落盘确认即正式提交并应用。",
+      "definitionEn": "Raft is an understandable distributed consensus algorithm designed by Diego Ongaro and John Ousterhout at Stanford to let a cluster of fallible machines operate as a single fault-tolerant, strongly consistent state machine. It decomposes consensus into leader election, log replication, and strict safety invariants: at most one leader wins majority votes in any numbered term, handles all client mutations by appending entries locally and broadcasting them to followers, and commits each entry as soon as a strict quorum has persisted it to disk.",
+      "naming": "Raft 原意为“木筏”，既寓意它是搭建可靠分布式系统的稳固基座，也暗喻比晦涩难懂的 Paxos 更易驾驭。",
+      "namingEn": "Named 'Raft' both as a sturdy foundation for building reliable distributed systems and as a metaphor for being far easier to navigate than Paxos.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：很像一场 5 人议会会议——所有人先选出 1 位主持议长（获得至少 3 票过半同意），之后每项决议都必须由议长统一宣读、至少 3 人记在自己会议纪要本上才正式生效，哪怕中途有 2 人缺席，剩下 3 人的账本里也必然留有全部已生效决议。不像在哪里：如果网络断成 2 人与 3 人两拨，少数派那 2 人永远凑不够过半票数，只能拒绝写入以宁可不可用也绝不产生脑裂假账。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a five-member council that elects one chair by majority vote (at least 3 votes); every resolution must be read out by the chair and written into at least 3 members' minutes before taking effect, guaranteeing that even if 2 members vanish, the remaining 3 retain every ratified decision. Where it differs: If a network split isolates 2 members from 3, the minority pair can never form a quorum and must refuse writes—choosing unavailability over split-brain divergence."
+      },
+      "steps": [
+        {
+          "phaseId": "election-timeout",
+          "title": "随机选举超时打破僵局",
+          "body": "Follower 若在随机化超时窗口内未收到 Leader 心跳，便自增任期号转为 Candidate 发起竞选。"
+        },
+        {
+          "phaseId": "quorum-vote",
+          "title": "并行拉票并验证日志新旧",
+          "body": "其他节点只投票给日志不落后于自己的候选人；率先凑齐过半（N/2+1）选票者立刻加冕为唯一 Leader。"
+        },
+        {
+          "phaseId": "append-replicate",
+          "title": "Leader 广播 AppendEntries 复制日志",
+          "body": "客户端写操作由 Leader 先记本地日志，再并行发送 AppendEntries RPC 同步至所有 Follower。"
+        },
+        {
+          "phaseId": "majority-commit",
+          "title": "过半落盘后推进 CommitIndex",
+          "body": "收到多数派确认后 Leader 提交条目并回复客户端，随后在心跳中通知所有节点应用至各自状态机。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "election-timeout",
+          "title": "Break Ties with Randomized Election Timeouts",
+          "body": "When a follower misses leader heartbeats past its randomized timeout window, it increments the term number and turns candidate to request votes."
+        },
+        {
+          "phaseId": "quorum-vote",
+          "title": "Win Majority Votes with Up-to-Date Logs",
+          "body": "Peers grant votes only to candidates whose log is at least as current as their own; the first candidate gathering a majority (N/2 + 1) becomes sole leader."
+        },
+        {
+          "phaseId": "append-replicate",
+          "title": "Replicate Log Entries via AppendEntries",
+          "body": "The leader writes each client command to its local log first, then fans out AppendEntries RPCs in parallel to synchronize all followers."
+        },
+        {
+          "phaseId": "majority-commit",
+          "title": "Advance CommitIndex Upon Majority Persistence",
+          "body": "Once a quorum confirms disk persistence, the leader commits the entry, responds to the client, and notifies followers via heartbeats to apply it."
+        }
+      ],
+      "useCases": [
+        "etcd（Kubernetes 集群大脑）、Consul、TiKV 与 CockroachDB 的元数据与分片强一致复制",
+        "构建容忍 (N−1)/2 台机器故障而零数据丢失的分布式协调与锁服务"
+      ],
+      "useCasesEn": [
+        "Powering strongly consistent metadata and shard replication in etcd (Kubernetes' control plane), Consul, TiKV, and CockroachDB.",
+        "Building distributed coordination and locking services that survive (N - 1) / 2 machine failures with zero committed data loss."
+      ],
+      "pitfalls": [
+        "部署偶数个节点（如 4 台或 2 台）并不能提升容错上限——4 节点与 3 节点同样只能容忍 1 台宕机，且更易出现 2:2 选票平局"
+      ],
+      "pitfallsEn": [
+        "Deploying an even cluster size such as 4 nodes—it tolerates the exact same single-node failure as a 3-node cluster while inviting 2-to-2 split-vote ties."
+      ],
+      "relatedIds": [
+        "be-consistent-hashing",
+        "be-lsm-tree",
+        "be-kafka-partition"
+      ],
+      "references": [
+        {
+          "title": "The Raft Consensus Algorithm — Official Site",
+          "source": "raft.github.io",
+          "url": "https://raft.github.io/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "In Search of an Understandable Consensus Algorithm (Extended Version)",
+          "source": "Stanford / USENIX ATC",
+          "url": "https://raft.github.io/raft.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "raft-consensus",
+        "durationSec": 6.5,
+        "phases": [
+          {
+            "id": "election-timeout",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "随机超时竞选",
+            "labelEn": "Timeout"
+          },
+          {
+            "id": "quorum-vote",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "多数派投票",
+            "labelEn": "Quorum Vote"
+          },
+          {
+            "id": "append-replicate",
+            "start": 0.5,
+            "end": 0.78,
+            "labelZh": "复制日志条目",
+            "labelEn": "AppendEntries"
+          },
+          {
+            "id": "majority-commit",
+            "start": 0.78,
+            "end": 1,
+            "labelZh": "过半确认提交",
+            "labelEn": "Commit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-consistent-hashing",
+      "domainId": "backend",
+      "subDomainId": "be-distributed",
+      "topicId": "be-sharding",
+      "titleZh": "一致性哈希",
+      "titleEn": "Consistent Hashing",
+      "intuition": "把服务器与数据键映射到首尾相接的圆环，扩缩容只需迁移极少相邻键",
+      "intuitionEn": "Map both servers and keys onto a wraparound hash ring so scaling nodes remaps only a tiny slice of neighboring keys.",
+      "difficulty": "intermediate",
+      "tags": [
+        "分片路由",
+        "虚拟节点",
+        "分布式缓存",
+        "Dynamo"
+      ],
+      "tagsEn": [
+        "Sharding",
+        "Virtual Nodes",
+        "Distributed Cache",
+        "Dynamo"
+      ],
+      "definition": "传统取模路由 hash(key)%N 在集群增删一台机器时，会导致几乎全部缓存键同时错位失效并引发雪崩。一致性哈希将整个哈希值域 [0, 2³²−1] 首尾弯成闭合圆环，把物理节点和数据 Key 一并哈希落到环上，规定每个 Key 沿顺时针归属碰到的第一个节点。如此增删一台节点时，平均仅影响 1/N 的局部相邻区间数据；再辅以 Amazon Dynamo 推广的“虚拟节点（vnodes）”把每台机器打散成上百个环点，即可彻底消除数据倾斜并按算力分配权重。",
+      "definitionEn": "Naive modulo routing hash(key) % N invalidates nearly every key's owner whenever a cluster adds or removes a server, triggering cache stampedes. Consistent hashing bends the hash space [0, 2^32 - 1] into a closed ring, mapping both nodes and keys onto the same circle and assigning each key to the first node encountered moving clockwise. Adding or removing a node disrupts only roughly 1/N of adjacent keys. Pairing the ring with virtual nodes (vnodes), popularized by Amazon Dynamo, scatters each physical server across hundreds of ring positions to eliminate skew and weight heterogeneous hardware.",
+      "naming": "Consistent Hashing 意为“一致性哈希”，强调集群拓扑变化时绝大多数键的归属映射依然保持一致不变。",
+      "namingEn": "Called 'consistent hashing' because key-to-node ownership stays largely consistent and unaltered even as the underlying cluster topology changes.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：把 12 个月围成一个钟表圆环，3 名值班员分别站在 12 点、4 点和 8 点位置各自负责逆时针相邻 4 个月的工单——若在 2 点位置新来 1 位同事，只有 12 点到 2 点这小段工单要转交给他，其余 10 个月完全不受打扰。不像在哪里：如果物理值班员只站 3 个点，随机站位很容易导致有人管 8 个月有人只管 1 个月，必须给每人发 150 个分身（虚拟节点）均匀插满表盘才能真正公平。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Picture 12 calendar months arranged on a clock face with three on-call engineers stationed at 12, 4, and 8 o'clock, each handling the four preceding months—if a fourth teammate joins at 2 o'clock, only the small slice between 12 and 2 transfers over, leaving the other 10 months untouched. Where it differs: With just three physical positions, unlucky random placement could saddle one engineer with 8 months and another with 1; issuing 150 virtual badges (vnodes) per engineer spreads load evenly around the dial."
+      },
+      "steps": [
+        {
+          "phaseId": "ring-route",
+          "title": "节点与键共落圆环顺时针寻址",
+          "body": "使用统一哈希函数把服务器和数据键映射至 [0, 2³²−1] 环面，键顺时针走到的第一个节点即为其宿主。"
+        },
+        {
+          "phaseId": "minimal-remap",
+          "title": "新节点加入仅接管前驱一小段",
+          "body": "插入新节点 N4 后，只有落在其逆时针相邻弧段上的键被重路由至 N4，全环其余分片零抖动。"
+        },
+        {
+          "phaseId": "vnode-balance",
+          "title": "虚拟节点消除倾斜并支持异构扩容",
+          "body": "为每台物理机生成数百个虚拟副本散布全环，不仅使分布近乎绝对均匀，还能给高配机器多配虚拟点。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "ring-route",
+          "title": "Hash Nodes and Keys Clockwise on the Ring",
+          "body": "Project both servers and data keys onto the [0, 2^32 - 1] ring with one hash function, routing every key clockwise to the nearest successor node."
+        },
+        {
+          "phaseId": "minimal-remap",
+          "title": "Reassign Only One Adjacent Arc on Scaling",
+          "body": "When a new node N4 joins the ring, only keys lying in the counterclockwise arc right before N4 migrate to it while all other partitions stay untouched."
+        },
+        {
+          "phaseId": "vnode-balance",
+          "title": "Smooth Skew and Weight Capacity with Vnodes",
+          "body": "Assign hundreds of virtual points per physical host across the ring to achieve near-uniform distribution and allocate extra vnodes to beefier machines."
+        }
+      ],
+      "useCases": [
+        "Memcached / Redis 分布式缓存与 CDN 边缘节点内容路由，避免节点上下线引发回源缓存雪崩",
+        "Amazon DynamoDB、Apache Cassandra 等无主分布式存储的数据自动分片与副本安置"
+      ],
+      "useCasesEn": [
+        "Routing distributed caches (Memcached, Redis clusters) and CDN edge nodes without triggering origin-crushing cache stampedes during rollouts.",
+        "Automatic data partitioning and replica placement in leaderless distributed stores such as Amazon DynamoDB and Apache Cassandra."
+      ],
+      "pitfalls": [
+        "节点数很少（如仅 3–5 台）却未启用虚拟节点，极易因哈希落点偶然聚集导致某单机承受 60% 以上热点流量"
+      ],
+      "pitfallsEn": [
+        "Running a small cluster of 3–5 nodes without virtual nodes, where random hash clustering can easily overload one unlucky host with over 60% of traffic."
+      ],
+      "relatedIds": [
+        "be-raft-consensus",
+        "be-kafka-partition",
+        "be-lsm-tree"
+      ],
+      "references": [
+        {
+          "title": "Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007)",
+          "source": "All Things Distributed",
+          "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "A Fast, Minimal Memory, Consistent Hash Algorithm (arXiv:1406.2294)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1406.2294",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "一致性哈希环与局部扩容迁移",
+          "titleEn": "CONSISTENT HASH RING"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "ring-route",
+            "start": 0,
+            "end": 0.38,
+            "labelZh": "顺时针寻址",
+            "labelEn": "Clockwise Route"
+          },
+          {
+            "id": "minimal-remap",
+            "start": 0.38,
+            "end": 0.84,
+            "labelZh": "扩容局部迁移",
+            "labelEn": "Minimal Remap"
+          },
+          {
+            "id": "vnode-balance",
+            "start": 0.84,
+            "end": 1,
+            "labelZh": "环面稳态分布",
+            "labelEn": "Balanced Ring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-lsm-tree",
+      "domainId": "backend",
+      "subDomainId": "be-distributed",
+      "topicId": "be-storage-engine",
+      "titleZh": "LSM-Tree 与合并",
+      "titleEn": "LSM-Tree & Compaction",
+      "intuition": "把随机写全变成内存加磁盘顺序追加，再靠后台归并排序整理旧版本",
+      "intuitionEn": "Turn random writes into fast sequential memory and disk appends, then merge-sort stale versions asynchronously in the background.",
+      "difficulty": "advanced",
+      "tags": [
+        "存储引擎",
+        "RocksDB",
+        "SSTable",
+        "Compaction"
+      ],
+      "tagsEn": [
+        "Storage Engine",
+        "RocksDB",
+        "SSTable",
+        "Compaction"
+      ],
+      "definition": "日志结构合并树（LSM-Tree）是 RocksDB、LevelDB、Cassandra 与 TiKV 底层为高并发写入打造的存储引擎架构。与 B+Tree 原地随机修改磁盘页不同，LSM-Tree 每次写入或删除都只顺序追加预写日志（WAL）并插入内存有序跳表（MemTable）；满后整体冻结并顺序刷盘成不可变有序文件（SSTable）。后台线程通过分级合并（Compaction）持续把小文件归并去重、清理删除墓碑，并配合布隆过滤器加速点查。",
+      "definitionEn": "The Log-Structured Merge-Tree (LSM-Tree) is the write-optimized storage architecture powering RocksDB, LevelDB, Apache Cassandra, and TiKV. Instead of updating disk pages in place via random I/O like a B+Tree, an LSM-Tree sequentially appends every write or tombstone delete to a write-ahead log (WAL) and inserts it into an in-memory sorted MemTable. Once full, the MemTable freezes and flushes sequentially to disk as an immutable Sorted String Table (SSTable). Background compaction threads continuously merge-sort overlapping SSTables across levels, discarding overwritten values and tombstones while Bloom filters accelerate point lookups.",
+      "naming": "Log-Structured Merge-Tree 简称 LSM-Tree，直指“像日志一样顺序写 + 树状分层归并整理”的两大特性。",
+      "namingEn": "Stands for 'Log-Structured Merge-Tree', capturing its twin pillars: append-only log writes paired with tiered tree-like merge-sorting.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把每天收到的新发票不费劲插回沉重档案柜（B+Tree 原地随机修改），而是先按顺序快速记在桌面便签本（MemTable）上，写满一页就整页封存贴上日期放进归档箱（SSTable），每隔几天趁闲暇把零散档案统一重新按字母排序装订并撕掉作废旧单（Compaction）。不像在哪里：因为同一张单据的更新和作废记录可能散落在多个档案箱里，找最新记录时不得不翻好几箱，必须靠目录索引和布隆过滤器免去白翻。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Instead of wrestling every incoming invoice into its exact alphabetical folder inside a heavy filing cabinet (B+Tree random updates), you jot entries onto a neat desk notepad (MemTable), seal each full sheet into a dated archive box (SSTable), and periodically merge boxes into clean alphabetized binders while shredding voided receipts (Compaction). Where it differs: Because updates and deletions for one record may span several boxes, lookups must consult multiple layers unless indexes and Bloom filters rule out empty boxes fast."
+      },
+      "steps": [
+        {
+          "phaseId": "wal-memtable",
+          "title": "顺序写 WAL 并插入内存 MemTable",
+          "body": "写请求追加落盘预写日志保障崩溃不丢，同时写入内存有序跳表即可极速返回成功。"
+        },
+        {
+          "phaseId": "flush-sstable",
+          "title": "冻结刷盘生成不可变 SSTable",
+          "body": "MemTable 写满后转为只读，后台线程将其一次性顺序刷成磁盘 Level 0 的有序 SSTable 并附带布隆过滤器。"
+        },
+        {
+          "phaseId": "level-compact",
+          "title": "后台分级 Compaction 归并去重",
+          "body": "合并线程多路归并重叠区间文件，淘汰过期旧值与删除墓碑，写入下层互不重叠的紧实有序文件。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "wal-memtable",
+          "title": "Append WAL and Insert into MemTable",
+          "body": "Write incoming mutations sequentially to the crash-safe write-ahead log and insert them into an in-memory sorted skip list for ultra-low write latency."
+        },
+        {
+          "phaseId": "flush-sstable",
+          "title": "Freeze and Flush Immutable L0 SSTables",
+          "body": "Once the MemTable hits capacity, freeze it as read-only and flush it sequentially to disk as a Level 0 SSTable bundled with a Bloom filter."
+        },
+        {
+          "phaseId": "level-compact",
+          "title": "Run Background Leveled Compaction",
+          "body": "Compaction workers k-way merge overlapping files, purge stale versions and delete tombstones, and emit dense, non-overlapping sorted files into deeper levels."
+        }
+      ],
+      "useCases": [
+        "高频时序监控、消息持久化与写密集键值数据库（RocksDB、ScyllaDB、Apache Cassandra）",
+        "对磁盘高压缩比和 SSD 顺序写入友好有严苛要求的现代分布式存储底座"
+      ],
+      "useCasesEn": [
+        "Write-intensive time-series telemetry, message persistence, and key-value stores such as RocksDB, ScyllaDB, and Apache Cassandra.",
+        "Modern distributed storage backends demanding high on-disk compression ratios and SSD-friendly sequential write amplification."
+      ],
+      "pitfalls": [
+        "写入峰值持续超过后台 Compaction 吞吐会导致 Level 0 文件失控堆积，触发写停顿（Write Stall）令延迟骤增"
+      ],
+      "pitfallsEn": [
+        "Sustaining write bursts faster than background compaction can drain Level 0, causing file pileups that trigger write stalls and sudden tail-latency spikes."
+      ],
+      "relatedIds": [
+        "be-zero-copy",
+        "be-consistent-hashing",
+        "be-raft-consensus"
+      ],
+      "references": [
+        {
+          "title": "RocksDB: A Persistent Key-Value Store for Fast Storage",
+          "source": "RocksDB / Meta",
+          "url": "https://rocksdb.org/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "LSM-based Storage Techniques: A Survey (arXiv:1812.07527)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1812.07527",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "LSM-TREE 顺序写入与分级合并",
+          "titleEn": "LSM-TREE & COMPACTION",
+          "nodes": [
+            {
+              "id": "wal",
+              "x": 0.14,
+              "y": 0.34,
+              "w": 0.16,
+              "h": 0.17,
+              "zh": "WAL 日志",
+              "en": "Append WAL",
+              "subZh": "顺序防丢",
+              "subEn": "DISK",
+              "highlightPhase": [
+                0,
+                0.34
+              ]
+            },
+            {
+              "id": "mem",
+              "x": 0.14,
+              "y": 0.68,
+              "w": 0.16,
+              "h": 0.18,
+              "zh": "MemTable",
+              "en": "SkipList",
+              "subZh": "内存有序",
+              "subEn": "RAM",
+              "highlightPhase": [
+                0,
+                0.38
+              ]
+            },
+            {
+              "id": "l0",
+              "x": 0.48,
+              "y": 0.52,
+              "w": 0.2,
+              "h": 0.24,
+              "zh": "L0 SSTable",
+              "en": "Level 0",
+              "subZh": "不可变+布隆过滤",
+              "subEn": "FLUSH",
+              "highlightPhase": [
+                0.34,
+                0.68
+              ]
+            },
+            {
+              "id": "l1",
+              "x": 0.82,
+              "y": 0.52,
+              "w": 0.2,
+              "h": 0.28,
+              "zh": "L1/L2 有序层",
+              "en": "Compacted L1",
+              "subZh": "多路归并清墓碑",
+              "subEn": "COMPACT",
+              "highlightPhase": [
+                0.66,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "wal",
+              "to": "mem",
+              "start": 0.05,
+              "end": 0.32,
+              "dashed": true
+            },
+            {
+              "from": "mem",
+              "to": "l0",
+              "start": 0.34,
+              "end": 0.64,
+              "labelZh": "顺序刷盘",
+              "labelEn": "FLUSH",
+              "accent": true
+            },
+            {
+              "from": "l0",
+              "to": "l1",
+              "start": 0.66,
+              "end": 0.96,
+              "labelZh": "归并清理",
+              "labelEn": "COMPACT",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "wal-memtable",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "WAL 与 MemTable",
+            "labelEn": "WAL + MemTable"
+          },
+          {
+            "id": "flush-sstable",
+            "start": 0.34,
+            "end": 0.66,
+            "labelZh": "刷盘 L0 SSTable",
+            "labelEn": "Flush SSTable"
+          },
+          {
+            "id": "level-compact",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "后台归并整理",
+            "labelEn": "Compaction"
+          }
+        ]
+      }
+    }
+  ]
+}

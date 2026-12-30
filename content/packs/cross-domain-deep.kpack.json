@@ -1,0 +1,1379 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-cross-domain-deep",
+  "name": "跨学科深度原理精选",
+  "nameEn": "Cross-Disciplinary Deep Principles",
+  "description": "纵深拓展影视 ACES/视线匹配、声学均衡掩蔽、光学衍射 MTF、延迟渲染/SDF、设计令牌、隔震阻尼、玻尔兹曼熵、mRNA 疫苗、表观遗传、锂电嵌入、期权希腊字母、PID 控制与贝叶斯更新",
+  "descriptionEn": "Cross-disciplinary deep-dive cards spanning ACES color, eyeline matching, EQ masking, optical diffraction MTF, deferred shading, SDF raymarching, design tokens, seismic damping, Boltzmann entropy, mRNA-LNP, epigenetics, Li-ion intercalation, Black-Scholes Greeks, PID control, and Bayesian updating.",
+  "cards": [
+    {
+      "id": "film-eyeline-match",
+      "nodeId": "film-axis-movement",
+      "titleZh": "视线匹配与空间调度",
+      "titleEn": "Eyeline Match & Spatial Continuity",
+      "intuition": "先拍人物望向画外某处，下一镜立刻切到他所看之物，大脑就会自动把两段零散画面拼成真实空间",
+      "intuitionEn": "Cut from a character gazing off-screen straight to the observed object so viewers seamlessly stitch separate shots into one believable space.",
+      "difficulty": "beginner",
+      "tags": ["影视剪辑", "视线匹配", "连续性语法", "空间地理"],
+      "tagsEn": ["Film Editing", "Eyeline Match", "Continuity", "Screen Geography"],
+      "definition": "视线匹配（Eyeline Match）是好莱坞经典连续性剪辑的基石之一：镜头 A 呈现角色朝画外特定方向与仰俯角凝视，镜头 B 紧接着呈现被凝视的对象（或与角色目光精准对视的另一位角色）。只要两镜头的视线高度、左右朝向与 180 度轴线严密吻合，观众就会毫不费力地在脑中建构出统一的三维现场地理关系，即便两个镜头实际上在不同日期、不同摄影棚分别拍摄。",
+      "definitionEn": "Eyeline Match is a pillar of classical continuity editing: Shot A shows a character looking off-frame at a distinct angle and height, and Shot B reveals what—or whom—they are looking at. When gaze direction, vertical eyeline elevation, and the 180-degree axis align accurately, viewers effortlessly fuse completely separate camera setups—even filmed days apart on different stages—into a single coherent 3D geography.",
+      "naming": "Eyeline 指角色瞳孔投向画外焦点的隐形射线，剪辑师以它作为引导观众目光穿越镜头切口的无形丝线。",
+      "namingEn": "The eyeline acts as an invisible vector carrying audience attention smoothly across the edit boundary.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像你在街头看见朋友突然抬头盯着左上方惊讶张嘴，你的视线会本能地顺着他目光方向抬向左上角去寻找那只停在路灯上的猫头鹰——电影剪辑只是替你的脖子完成了那次转头动作。不像在哪里：如果镜头 A 角色明明平视右侧，镜头 B 里的对话对手却也朝右侧看（同向越轴），观众会立刻出戏觉得两人都在看墙外第三个人。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like spotting a friend suddenly staring upward in surprise and reflexively following their gaze to the roof—editing performs that head turn for the viewer. Where it differs: If both speakers face the same side of the frame, viewers immediately feel they are staring at an unseen third person instead of each other."
+      },
+      "steps": [
+        { "phaseId": "gaze", "title": "建立角色朝画外的明确视线矢量", "body": "镜头 A 通过眼珠朝向与头部微倾，清晰标定画外目标所在的水平方位与高低仰俯角度。" },
+        { "phaseId": "cut", "title": "在目光落定瞬间精准切入目标镜", "body": "剪辑点卡在角色视线定格或眨眼微动处切至镜头 B，借人类视觉追踪惯性隐藏剪辑缝隙。" },
+        { "phaseId": "reverse", "title": "反向对切锁定双方三维空间关系", "body": "若为双人对话，镜头 B 的反打视线与镜头 A 构成左右镜像互补，稳固建立面对面空间感。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "gaze", "title": "Establish Clear Off-Screen Gaze Vector", "body": "Shot A anchors the direction and vertical elevation of the character's look toward an unseen off-frame target." },
+        { "phaseId": "cut", "title": "Cut on Visual Momentum to the Target", "body": "Cutting right as the gaze settles rides human attentional inertia, hiding the edit seam naturally." },
+        { "phaseId": "reverse", "title": "Mirror Eyelines to Lock 3D Geography", "body": "In dialogue shot/reverse-shot, complementary opposing eyelines lock both performers into face-to-face space." }
+      ],
+      "useCases": [
+        "悬疑片先给主角惊恐仰视画外，延迟半秒切入空荡楼梯制造强烈心理预期张力",
+        "绿幕特效拍摄中在摄影机旁架设网球或灯光标记点（Eyeline Marker）确保演员与虚拟巨兽精准对视"
+      ],
+      "useCasesEn": [
+        "Building suspense by holding on a character's alarmed off-screen gaze before revealing the threat.",
+        "Using physical eyeline markers on VFX stages so live actors lock eyes accurately with CGI creatures."
+      ],
+      "pitfalls": [
+        "身高差异极大的两位演员对戏时摄影机与视线参照点高度未校准，剪在一起会显得一人在看对方胸口或头顶"
+      ],
+      "pitfallsEn": [
+        "Failing to calibrate vertical eyeline markers between tall and short actors makes them appear to stare past each other's heads."
+      ],
+      "relatedIds": ["film-180-rule", "film-kuleshov-effect", "film-match-cut"],
+      "references": [
+        {
+          "title": "Film Art: An Introduction — Continuity Editing & Eyeline Match (Bordwell & Thompson)",
+          "source": "McGraw-Hill Textbook",
+          "url": "https://www.davidbordwell.net/books/film-art/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "StudioBinder — What is an Eyeline Match in Film",
+          "source": "StudioBinder Guide",
+          "url": "https://www.studiobinder.com/blog/what-is-an-eyeline-match/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "画外视线投射与双机位空间拼合",
+          "titleEn": "OFF-SCREEN GAZE TO TARGET CUT",
+          "nodes": [
+            { "id": "a", "x": 0.18, "y": 0.44, "zh": "镜头 A 角色", "en": "Shot A Actor", "subZh": "目光朝右上方", "subEn": "Gaze Upper-R", "highlightPhase": [0, 0.36] },
+            { "id": "vec", "x": 0.5, "y": 0.3, "zh": "视线矢量", "en": "Gaze Vector", "subZh": "保持同侧轴线", "subEn": "Axis Locked", "highlightPhase": [0.28, 0.7] },
+            { "id": "b", "x": 0.82, "y": 0.44, "zh": "镜头 B 目标", "en": "Shot B Target", "subZh": "目光反打回望", "subEn": "Look Lower-L", "highlightPhase": [0.64, 1] },
+            { "id": "mind", "x": 0.5, "y": 0.76, "zh": "脑内 3D 空间", "en": "Mental 3D Map", "subZh": "无缝拼接现场", "subEn": "Unified Scene", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "a", "to": "vec", "start": 0.04, "end": 0.34, "labelZh": "目光牵引", "labelEn": "Look", "accent": true },
+            { "from": "vec", "to": "b", "start": 0.36, "end": 0.68, "labelZh": "剪辑切口", "labelEn": "Cut", "accent": true },
+            { "from": "a", "to": "mind", "start": 0.58, "end": 0.88, "dashed": true },
+            { "from": "b", "to": "mind", "start": 0.66, "end": 0.96, "labelZh": "地理统一", "labelEn": "Coherent", "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "gaze", "start": 0, "end": 0.34, "labelZh": "建立画外目光", "labelEn": "Establish Gaze" },
+          { "id": "cut", "start": 0.34, "end": 0.68, "labelZh": "顺视线无缝切镜", "labelEn": "Cut on Vector" },
+          { "id": "reverse", "start": 0.68, "end": 1, "labelZh": "拼合三维空间", "labelEn": "Lock Geography" }
+        ]
+      }
+    },
+    {
+      "id": "film-color-grading-aces",
+      "nodeId": "film-montage-syntax",
+      "titleZh": "ACES 电影色彩管理管线",
+      "titleEn": "ACES Cinema Color Pipeline",
+      "intuition": "把不同品牌摄影机和特效软件的杂乱色彩统一翻译进同一个超宽线性中间空间，最后再精准适配影院与 HDR 电视",
+      "intuitionEn": "Translate diverse cameras and CGI renders into one wide linear working space (ACEScg) before rendering cleanly to cinema, HDR, and sRGB displays.",
+      "difficulty": "advanced",
+      "tags": ["电影调色", "ACES 管线", "场景线性", "HDR 输出"],
+      "tagsEn": ["Color Grading", "ACES", "Scene-Linear", "HDR Output"],
+      "definition": "由美国电影艺术与科学学院（奥斯卡主办方）主导制定的 ACES（Academy Color Encoding System）是全球影视与 3A 游戏工业的开源色彩交换标准。它用三段式架构消除多机位与跨部门色差：输入变换（IDT）将 ARRI LogC、RED、Sony S-Log3 与 3D 渲染素材全部转入超大色域、物理线性的核心工作空间（ACEScg / ACEScct）执行合成与调色；最终经参考渲染与输出设备变换（RRT + ODT）一键派生影院 DCI-P3、杜比视界 HDR 与网页 Rec.709 多个版本，确保母版数十年不过时。",
+      "definitionEn": "Developed under the Academy of Motion Picture Arts and Sciences, ACES (Academy Color Encoding System) standardizes color across film, VFX, and AAA games. Input Transforms (IDT) convert heterogeneous camera logs (ARRI LogC, Sony S-Log3, RED) and CGI textures into a shared wide-gamut scene-referred working space (ACEScg / ACEScct) for physically accurate lighting and grading. Output Transforms (RRT + ODT) then map the same master cleanly to theatrical P3, Dolby Vision HDR, and Rec.709 web screens without re-grading from scratch.",
+      "naming": "Scene-Referred（场景参考）记录的是真实世界物理光强比值，不受任何具体显示器亮度上限的阉割。",
+      "namingEn": "Scene-referred encoding preserves physical scene radiance ratios rather than clipping prematurely to one display's limits.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像联合国同声传译——现场有法语（ARRI 摄影机）、日语（Sony 摄影机）和西班牙语（Blender 渲染）三种素材，不必两两互译搞出几十套翻译表，而是先统一译成高保真通用中间语（ACEScg）开会讨论修色，散会后再由专属译员（ODT）分别准确输出给影院、手机和 HDR 电视。不像在哪里：高饱和蓝紫霓虹灯在 ACES 1.x 中偶发色相偏移，需启用色域压缩（Reference Gamut Compression）柔和收拢。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a universal diplomatic hub language—instead of translating directly between every camera and VFX tool, every source converts once into ACEScg for unified grading, then translates cleanly out to cinema, HDR TV, and web displays. Where it differs: Extreme neon LEDs can skew in ACES 1.x unless Reference Gamut Compression is applied."
+      },
+      "steps": [
+        { "phaseId": "idt", "title": "IDT 输入变换统一异构素材", "body": "为每台摄影机 Log 曲线与贴图指定精确 IDT，将其全部解算对齐至同一物理线性场景空间。" },
+        { "phaseId": "work", "title": "在 ACEScg/cct 宽色域内合成调色", "body": "特效合成在线性 ACEScg 做真实光强叠加，调色师在 ACEScct 对数空间细腻调整影调与对比度。" },
+        { "phaseId": "odt", "title": "RRT+ODT 多终端无损派生交付", "body": "同一份母版工程只需切换输出变换，即可同步生成影院 P3、HDR10 与标准 Rec.709 成片。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "idt", "title": "Normalize Sources via Input Transforms", "body": "Assign exact IDTs to ARRI, Sony, RED logs and textures to align every source into one unified scene-linear space." },
+        { "phaseId": "work", "title": "Composite in ACEScg & Grade in ACEScct", "body": "Perform physically accurate VFX lighting in linear ACEScg and responsive filmic color grading in ACEScct." },
+        { "phaseId": "odt", "title": "Deliver Multi-Target Masters via ODT", "body": "Switch Output Transforms cleanly to render theatrical P3, HDR10, and sRGB deliverables from one archival master." }
+      ],
+      "useCases": [
+        "跨国多摄影机剧组与数家视效公司协作时保证实拍素材与 3D 特效严丝合缝零色差",
+        "现代实时游戏引擎（Unreal Engine / Blender AgX & ACES）呈现具有胶片高光滚落感的 HDR 画面"
+      ],
+      "useCasesEn": [
+        "Maintaining seamless color continuity between multi-camera principal photography and global VFX vendors.",
+        "Achieving filmic highlight rolloff and HDR-ready output inside Unreal Engine and DaVinci Resolve."
+      ],
+      "pitfalls": [
+        "给 sRGB UI 贴图或普通素材选错 IDT，或者在 ACES 管线内盲目套用专为 Rec.709 制作的网红 LUT 会导致严重色彩崩坏"
+      ],
+      "pitfallsEn": [
+        "Dropping Rec.709 creative LUTs directly into an ACEScg timeline without proper color-space transforms crushes shadows and clips colors."
+      ],
+      "relatedIds": ["pt-log-3d-lut", "pt-highlight-rolloff", "cg-pbr"],
+      "references": [
+        {
+          "title": "ACES Official Documentation & Technical Specification",
+          "source": "Academy of Motion Picture Arts and Sciences",
+          "url": "https://docs.acescentral.com/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "CG Cinematography — Understanding ACES Color Management",
+          "source": "Chris Brejon Guide",
+          "url": "https://chrisbrejon.com/cg-cinematography/chapter-1-5-academy-color-encoding-system-aces/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "多机位输入统一至宽色域与多屏交付",
+          "titleEn": "IDT -> ACESCG HUB -> MULTI-ODT",
+          "stages": [
+            { "zh": "多源素材", "en": "Logs / CGI", "subZh": "ARRI/Sony", "subEn": "Raw Inputs" },
+            { "zh": "输入变换", "en": "IDT", "subZh": "对齐色域", "subEn": "Normalize" },
+            { "zh": "宽线性域", "en": "ACEScg", "subZh": "合成/调色", "subEn": "Grade Hub" },
+            { "zh": "输出变换", "en": "RRT + ODT", "subZh": "P3 / HDR", "subEn": "Displays" }
+          ],
+          "flowLabelZh": "异构源统一转换 → 场景线性母版 → 多终端交付",
+          "flowLabelEn": "NORMALIZE -> SCENE LINEAR MASTER -> DELIVER"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "idt", "start": 0, "end": 0.34, "labelZh": "IDT 统一源色域", "labelEn": "IDT Normalize" },
+          { "id": "work", "start": 0.34, "end": 0.68, "labelZh": "场景线性合成调色", "labelEn": "Scene-Linear Grade" },
+          { "id": "odt", "start": 0.68, "end": 1, "labelZh": "ODT 多屏精准输出", "labelEn": "Multi-Display ODT" }
+        ]
+      }
+    },
+    {
+      "id": "audio-eq-masking",
+      "nodeId": "au-dynamics",
+      "titleZh": "频谱掩蔽与参数均衡",
+      "titleEn": "Spectral Masking & Parametric EQ",
+      "intuition": "两种乐器挤在同一频段会互相盖住变糊，用均衡器给配角精准挖出空槽比盲目推大主角音量清透十倍",
+      "intuitionEn": "When instruments crowd the same frequency band they blur together; carving gentle EQ pockets out of competing tracks brings instant clarity.",
+      "difficulty": "intermediate",
+      "tags": ["音频混音", "频率掩蔽", "参数均衡器", "减法混音"],
+      "tagsEn": ["Audio Mixing", "Frequency Masking", "Parametric EQ", "Subtractive EQ"],
+      "definition": "频谱掩蔽（Frequency Masking）是人耳听觉心理学的核心现象：当两件发声体（如人声与饱满吉他，或底鼓与贝斯）在同一频段能量重叠时，较响的信号会彻底遮蔽较弱信号的细节，令整首混音听起来浑浊发闷。混音师通过参数均衡器（Parametric EQ，可独立调控中心频率 Freq、增益 Gain 与带宽 Q 值）践行“减法均衡”与互补挖槽——先用高通滤波切除无用次低频泥浆，再把伴奏在人声核心清晰度频段（2~4 kHz）温和衰减 2~3 dB，立刻腾出层次分明的立体声场。",
+      "definitionEn": "Frequency Masking is a psychoacoustic effect where louder energy in a frequency band hides quieter details from overlapping instruments—making mixes sound muddy. Mixing engineers resolve masking with Parametric Equalizers (tuning center Frequency, Gain, and Q bandwidth) using subtractive complementary carving: high-passing rumble off non-bass tracks and gently dipping 2–3 dB in guitars around 2–4 kHz opens crisp presence for lead vocals without pushing overall volume into clipping.",
+      "naming": "Q 值（品质因数）控制均衡钟形曲线的胖瘦：窄 Q 像手术刀切除尖锐共振啸叫，宽 Q 像大刷子柔和塑形整体音色。",
+      "namingEn": "Q factor controls filter sharpness: narrow high-Q cuts remove harsh resonances cleanly; wide low-Q curves shape musical warmth.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像客厅狭小的门廊里同时挤着两个穿着蓬松羽绒服的人（频谱重叠），想让主角看得清，不是拼命把他垫高（狂拉增益导致爆音），而是请旁边那位稍微侧身收一收外套（减法挖槽），空间瞬间敞亮通透。不像在哪里：独奏听起来“单薄”的伴奏轨放进全乐队合奏里往往恰到好处，绝不能只开 Solo 独听着调 EQ。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like two people in bulky coats crowding one doorway—instead of putting one on stilts (boosting into distortion), asking the companion to step aside slightly (subtractive EQ cut) makes both clearly visible. Where it differs: Tracks EQ'd purely in Solo often sound bloated once combined back into the full mix."
+      },
+      "steps": [
+        { "phaseId": "clash", "title": "频谱分析定位能量打架重灾区", "body": "比对人声、贝斯与铺底乐器的实时频谱，揪出 150–400 Hz 低中频闷浊堆积与 2–4 kHz 清晰度冲突带。" },
+        { "phaseId": "carve", "title": "高通清淤与参数减法互补挖槽", "body": "对非低音乐器施加高通滤波，并用适中 Q 值在次要乐器冲突频点温和衰减 2–4 dB 让出频谱通道。" },
+        { "phaseId": "balance", "title": "动态 EQ 仅在人声发声时让位", "body": "进阶场景使用侧链动态 EQ，只有当人声唱出时伴奏对应频段才自动下潜，空拍时恢复饱满质感。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "clash", "title": "Spot Overlapping Masking Zones", "body": "Inspect spectral overlap to locate 150–400 Hz mud build-up and 2–4 kHz presence clashes between vocals and chords." },
+        { "phaseId": "carve", "title": "High-Pass Rumble & Carve Pockets", "body": "Roll off sub-bass rumble on non-bass instruments and dip competing tracks by 2–4 dB at the lead's core band." },
+        { "phaseId": "balance", "title": "Apply Sidechain Dynamic EQ", "body": "Use dynamic EQ triggered by the lead vocal so backing guitars duck only during sung phrases and bloom during pauses." }
+      ],
+      "useCases": [
+        "播客与影视对白混音中给背景音乐在 1.5–3 kHz 温和挖槽，低音量也能听清每一句人声",
+        "电子与摇滚混音中切分底鼓（60 Hz）与贝斯（100 Hz）低频地盘，让低音扎实有力不浑浊"
+      ],
+      "useCasesEn": [
+        "Carving a gentle 2 kHz pocket in podcast/film background scores so dialogue stays intelligible at low volume.",
+        "Separating kick punch (60 Hz) from bass sustain (100 Hz) for tight, clean club low-end."
+      ],
+      "pitfalls": [
+        "所有轨道都只加不减地疯狂提升高频与低频，不仅让总轨迅速削波失真，还会越加越刺耳混浊"
+      ],
+      "pitfallsEn": [
+        "Boosting highs and lows on every channel eats headroom rapidly and creates harsh, fatigued mixes—cut conflicts first."
+      ],
+      "relatedIds": ["au-dynamic-compression", "au-harmonic-series", "ph-fourier-transform"],
+      "references": [
+        {
+          "title": "Sound On Sound — Parametric EQ & Subtractive Mixing Guide",
+          "source": "Sound On Sound",
+          "url": "https://www.soundonsound.com/techniques/eq-masterclass",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Mixing Secrets for the Small Studio (Mike Senior)",
+          "source": "Focal Press Book",
+          "url": "https://www.cambridge-mt.com/ms/main/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "伴奏减法挖槽与人声清晰度互补",
+          "titleEn": "COMPLEMENTARY SUBTRACTIVE EQ POCKET",
+          "xAxisZh": "频率 (20Hz → 20kHz)",
+          "xAxisEn": "FREQUENCY (LOG HZ)",
+          "yAxisZh": "幅值增益 (dB)",
+          "yAxisEn": "GAIN (DB)",
+          "calloutZh": "2.5kHz 伴奏挖槽让位",
+          "calloutEn": "2.5kHz Carve Pocket",
+          "secondaryZh": "人声核心清晰度包络",
+          "secondaryEn": "Lead Vocal Presence",
+          "curvePoints": [[0, 0.12], [0.15, 0.56], [0.42, 0.58], [0.6, 0.3], [0.76, 0.56], [1, 0.5]],
+          "baselinePoints": [[0, 0.1], [0.22, 0.36], [0.46, 0.5], [0.6, 0.8], [0.8, 0.52], [1, 0.32]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "clash", "start": 0, "end": 0.34, "labelZh": "定位频段能量重叠", "labelEn": "Locate Overlap" },
+          { "id": "carve", "start": 0.34, "end": 0.68, "labelZh": "高通清淤与减法挖槽", "labelEn": "Subtractive Cut" },
+          { "id": "balance", "start": 0.68, "end": 1, "labelZh": "动态让位声场通透", "labelEn": "Clear Separation" }
+        ]
+      }
+    },
+    {
+      "id": "photo-diffraction-mtf",
+      "nodeId": "pt-zone",
+      "titleZh": "光学衍射极限与 MTF 曲线",
+      "titleEn": "Optical Diffraction Limit & MTF Curve",
+      "intuition": "光圈缩得太小并非越清晰——光线穿过极细针孔会发生波动衍射散开，镜头最锐利的黄金光圈常在中间档",
+      "intuitionEn": "Stopping down a lens too far softens images as light waves diffract through narrow apertures, placing peak sharpness near mid-apertures.",
+      "difficulty": "advanced",
+      "tags": ["光学摄影", "衍射极限", "艾里斑", "MTF 解析力"],
+      "tagsEn": ["Photography", "Diffraction Limit", "Airy Disk", "MTF Chart"],
+      "definition": "许多摄影新手以为光圈越小（如 f/22）画质越锐利，但光的波动本质决定了光线穿过狭小光圈叶片边缘时会发生衍射，把理想点光源扩散成带同心光环的“艾里斑（Airy Disk）”。当艾里斑直径超过传感器单个像素间距时，画面微反差与细节开始肉眼可见地变软；镜头厂商则用调制传递函数（MTF 曲线）横跨画面中心到边缘量化镜头在不同空间频率（10 lp/mm 测反差、30 lp/mm 测锐度）上的解析力衰减。因此镜头存在平衡光学像差与物理衍射的“最佳光圈甜点（常为 f/5.6–f/8）”。",
+      "definitionEn": "Contrary to the myth that the smallest aperture is always sharpest, light's wave nature causes Diffraction around tight iris blades, spreading point light into an Airy Disk. Once the Airy Disk exceeds the camera sensor's pixel pitch, fine contrast and resolution noticeably soften. Lens makers quantify this optical transfer from center to corner via Modulation Transfer Function (MTF) charts (comparing coarse 10 lp/mm contrast and fine 30 lp/mm sharpness), revealing each lens's sweet spot (typically f/5.6–f/8) between wide-open aberrations and narrow-aperture diffraction.",
+      "naming": "MTF（Modulation Transfer Function）数值越靠近 1.0 代表镜头越忠实还原黑白细密线条的明暗反差。",
+      "namingEn": "An MTF value closer to 1.0 indicates faithful preservation of contrast across fine line pairs per millimeter.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：大光圈（f/1.4）像全速狂奔容易边缘跑偏（球差、色散软化），收小到 f/5.6 就像稳健巡航最精准清晰；但硬缩到 f/22 就像逼水流挤过细针眼，反而炸开一片水雾（衍射艾里斑）把精细纹理全糊在一起。不像在哪里：像素密度越高的高像素传感器（如 6000 万像素或手机小底）对衍射越敏感，更早就会跨过衍射软化临界光圈。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Shooting wide open (f/1.4) suffers edge lens imperfections, mid apertures (f/5.6–f/8) hit peak crispness, and pinching down to f/22 forces light waves through a pinhole that sprays soft mist (Airy Disks) over fine texture. Where it differs: High-megapixel and tiny smartphone sensors have smaller pixel pitches, hitting diffraction softening at much wider f-stops."
+      },
+      "steps": [
+        { "phaseId": "open", "title": "全开光圈受球差彗差限制边缘锐度", "body": "大光圈利用镜片最外缘玻璃折射，容易引入球差与彗差导致边缘 MTF 曲线走低。" },
+        { "phaseId": "sweet", "title": "收至黄金中档光圈达到峰值解析力", "body": "收小 2–3 档（约 f/5.6–f/8）挡去边缘像差同时孔径仍够宽，镜片反差与分辨率冲至最高峰。" },
+        { "phaseId": "diff", "title": "极小光圈艾里斑超越像素间距软化", "body": "继续缩小至 f/16–f/22，波动衍射主导成像使细密线条反差急剧下跌，风光摄影常改用景深合成替代。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "open", "title": "Wide-Open Aberrations Soften Corners", "body": "Wide apertures pass light through outer glass curvatures, introducing spherical and coma aberrations that lower corner MTF." },
+        { "phaseId": "sweet", "title": "Peak Sharpness at Mid-Aperture Sweet Spot", "body": "Stopping down 2–3 stops (f/5.6–f/8) suppresses aberrations while staying comfortably wider than the diffraction threshold." },
+        { "phaseId": "diff", "title": "Airy Disk Exceeds Pixel Pitch at f/22", "body": "At tiny apertures, wave diffraction enlarges Airy Disks beyond pixel pitch, softening detail; focus stacking solves deep landscapes cleanly." }
+      ],
+      "useCases": [
+        "风光建筑摄影师在 f/8 黄金光圈拍摄多张不同焦点照片进行“景深合成（Focus Stacking）”，兼得前后通透与极致锐度",
+        "选购专业镜头时通过对比 30 lp/mm 径向与切向 MTF 曲线，客观判断边缘解析力与焦外散景平滑度"
+      ],
+      "useCasesEn": [
+        "Using Focus Stacking at f/8 instead of shooting f/22 to combine edge-to-edge focus with maximum optical sharpness.",
+        "Reading manufacturer 10 & 30 lp/mm MTF charts to evaluate corner resolution and astigmatic bokeh smoothness."
+      ],
+      "pitfalls": [
+        "风光片为了景深无脑拧到 f/22，结果整张 6000 万像素照片的微细节被衍射糊成普通 1200 万像素观感"
+      ],
+      "pitfallsEn": [
+        "Dialing f/22 reflexively for landscape depth blurs a 60 MP sensor's crisp fine textures via physical diffraction."
+      ],
+      "relatedIds": ["pt-exposure-triangle", "pt-zone-system", "ph-double-slit"],
+      "references": [
+        {
+          "title": "Cambridge in Colour — Diffraction & Photography Sharpness",
+          "source": "Cambridge in Colour",
+          "url": "https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "ZEISS Camera Lens News — How to Read MTF Curves",
+          "source": "ZEISS Optical Whitepaper",
+          "url": "https://lenspire.zeiss.com/photo/en/article/how-to-read-mtf-curves",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "光圈档位与 MTF 锐度倒 U 甜点曲线",
+          "titleEn": "APERTURE F-STOP VS MTF SHARPNESS",
+          "xAxisZh": "光圈收缩 (f/1.4 → f/8 → f/22)",
+          "xAxisEn": "F-STOP (WIDE -> NARROW)",
+          "yAxisZh": "MTF 解析力",
+          "yAxisEn": "MTF SHARPNESS",
+          "calloutZh": "f/5.6-f/8 黄金甜点峰值",
+          "calloutEn": "f/5.6-f/8 Sweet Spot",
+          "secondaryZh": "艾里斑衍射半径增长",
+          "secondaryEn": "Airy Disk Growth",
+          "curvePoints": [[0, 0.48], [0.22, 0.78], [0.46, 0.93], [0.72, 0.72], [1, 0.36]],
+          "baselinePoints": [[0, 0.1], [0.45, 0.28], [0.75, 0.62], [1, 0.92]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "open", "start": 0, "end": 0.32, "labelZh": "全开受像差制约", "labelEn": "Wide Aberrations" },
+          { "id": "sweet", "start": 0.32, "end": 0.66, "labelZh": "中档光圈达锐度峰", "labelEn": "Sweet-Spot Peak" },
+          { "id": "diff", "start": 0.66, "end": 1, "labelZh": "小光圈衍射软化", "labelEn": "Diffraction Falloff" }
+        ]
+      }
+    },
+    {
+      "id": "cg-deferred-shading",
+      "nodeId": "cg-raytracing-gi",
+      "titleZh": "延迟渲染与 G-Buffer 管线",
+      "titleEn": "Deferred Shading & G-Buffer Pipeline",
+      "intuition": "先一口气把屏幕上可见像素的几何法线与材质存进多张底片，再统一逐盏光源上色，把百盏动态灯开销降维打平",
+      "intuitionEn": "Rasterize visible geometry once into screen-space G-Buffer textures, then evaluate hundreds of dynamic lights strictly on visible pixels.",
+      "difficulty": "advanced",
+      "tags": ["图形学", "延迟渲染", "G-Buffer", "实时多光源"],
+      "tagsEn": ["Computer Graphics", "Deferred Shading", "G-Buffer", "Multi-Light"],
+      "definition": "传统前向渲染（Forward Rendering）对场景中每个物体的每个片元都要遍历全部光源，复杂城市场景下开销高达 O(物体数 × 光源数) 且被遮挡像素白算无数次光照。延迟渲染将管线劈成两阶段：几何通道（Geometry Pass）先不计算任何光照，只把屏幕最终可见像素的世界坐标、法线、基础色（Albedo）与粗糙度/金属度打包写入一组屏幕尺寸纹理（G-Buffer）；随后的光照通道（Lighting Pass）仅对屏幕可见像素按光源影响球体累加 PBR 光照，将复杂度解耦降至 O(物体数 + 光源覆盖像素)，轻松驱动数百盏赛博霓虹动态光源。",
+      "definitionEn": "Classic Forward Rendering evaluates every light for every fragment of every mesh—scaling as O(objects x lights) and wasting heavy shading on occluded pixels. Deferred Shading splits the pipeline into two passes: the Geometry Pass rasterizes visible surfaces once without lighting, writing screen-space Position, Normal, Albedo, and Roughness/Metallic attributes into a G-Buffer; the Lighting Pass then shades only the visible pixels covered by each light volume, decoupling cost to O(objects + lights) and enabling hundreds of real-time dynamic lights.",
+      "naming": "G-Buffer 全称 Geometry Buffer（几何缓冲），常见布局占用 3~4 张多渲染目标（MRT）贴图。",
+      "namingEn": "G-Buffer (Geometry Buffer) stores per-pixel surface attributes across Multiple Render Targets (MRT) for deferred screen-space lighting.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：前向渲染像盖摩天大楼时每贴一块砖（哪怕被外墙挡住）都把 200 盏灯开一遍试色；延迟渲染像先给最终能看见的外立面拍出 4 张透明底片（深度、朝向、底色、反光度），然后拿到暗房里直接照着底片一盏盏叠加霓虹灯光，彻底不给藏在墙后的砖浪费一丝电费。不像在哪里：每像素只存最靠前那一层表面数据，因此半透明玻璃与传统硬件 MSAA 抗锯齿无法直接走标准延迟管线，必须额外补一道半透明前向通道与 TAA 抗锯齿。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Forward rendering tests 200 spotlights on every brick even behind walls; deferred rendering photographs only the final visible facade into four attribute sheets (depth, normal, color, roughness) and lights those sheets once. Where it differs: Because each G-Buffer pixel holds only the frontmost opaque surface, translucent glass still requires a separate forward pass."
+      },
+      "steps": [
+        { "phaseId": "gpass", "title": "几何通道写入屏幕空间 G-Buffer", "body": "光栅化不透明场景网格，经深度测试剔除遮挡后将位置、法线、基础色与材质参数一次写入多张 MRT 纹理。" },
+        { "phaseId": "lpass", "title": "光照通道按光源包围球累加着色", "body": "仅对屏幕可见像素采样 G-Buffer 通道数据，并行累加数百盏点光源与聚光灯的 PBR 物理着色。" },
+        { "phaseId": "trans", "title": "补充前向半透明通道与后处理", "body": "在共享同一深度缓冲的基础上，用前向通道按由远及近顺序叠加玻璃、烟雾等半透明物体并送入泛光色调映射。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "gpass", "title": "Rasterize Surfaces into G-Buffer", "body": "Depth-tested opaque geometry writes per-pixel normals, albedo, roughness, and depth into Multiple Render Targets without lighting." },
+        { "phaseId": "lpass", "title": "Evaluate Lights Across Screen Space", "body": "Light volumes sample the G-Buffer strictly on visible pixels, shading hundreds of dynamic lights without overdraw waste." },
+        { "phaseId": "trans", "title": "Composite Forward Translucency & PostFX", "body": "Glass and particles render in a sorted forward pass reusing the depth buffer before bloom and tone mapping." }
+      ],
+      "useCases": [
+        "赛博朋克都市夜景、3A 开放世界游戏引擎（Unreal Engine / Godot / Unity）中同时渲染上百盏动态霓虹与车灯",
+        "利用 G-Buffer 中现成的屏幕空间法线与深度，零额外几何代价直接计算 SSAO 与屏幕空间反射（SSR）"
+      ],
+      "useCasesEn": [
+        "Rendering neon-soaked AAA cityscapes with hundreds of active point and spot lights at 60 FPS.",
+        "Reusing G-Buffer depth and normals cleanly for SSAO, contact shadows, and Screen-Space Reflections."
+      ],
+      "pitfalls": [
+        "移动端瓦片渲染 GPU（TBDR）带宽极为昂贵，过胖的 G-Buffer 读写易耗尽显存带宽，移动端常改用 Forward+ 或分块子通道优化"
+      ],
+      "pitfallsEn": [
+        "Fat G-Buffers consume heavy memory bandwidth on mobile tile-based GPUs; mobile renderers often prefer Forward+ or Vulkan subpasses."
+      ],
+      "relatedIds": ["cg-raytracing-gi", "cg-pbr", "cg-ambient-occlusion"],
+      "references": [
+        {
+          "title": "LearnOpenGL — Deferred Shading & G-Buffer",
+          "source": "LearnOpenGL",
+          "url": "https://learnopengl.com/Advanced-Lighting/Deferred-Shading",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Real-Time Rendering (4th Ed.) — Deferred & Clustered Shading",
+          "source": "Akenine-Möller et al.",
+          "url": "https://www.realtimerendering.com/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "两阶段几何底片与屏幕空间多光叠加",
+          "titleEn": "GEOMETRY G-BUFFER TO SCREEN LIGHTING",
+          "nodes": [
+            { "id": "mesh", "x": 0.14, "y": 0.5, "zh": "3D 场景网格", "en": "3D Meshes", "subZh": "几何通道", "subEn": "Geo Pass", "highlightPhase": [0, 0.34] },
+            { "id": "nrm", "x": 0.44, "y": 0.24, "zh": "法线/深度", "en": "Normal+Z", "subZh": "G-Buf #1", "subEn": "RT0", "highlightPhase": [0.24, 0.68] },
+            { "id": "alb", "x": 0.44, "y": 0.5, "zh": "反照基础色", "en": "Albedo", "subZh": "G-Buf #2", "subEn": "RT1", "highlightPhase": [0.28, 0.7] },
+            { "id": "mat", "x": 0.44, "y": 0.76, "zh": "粗糙/金属", "en": "Rough/Met", "subZh": "G-Buf #3", "subEn": "RT2", "highlightPhase": [0.32, 0.72] },
+            { "id": "lit", "x": 0.84, "y": 0.5, "zh": "百盏动态光", "en": "Light Pass", "subZh": "按屏累加", "subEn": "N Lights", "highlightPhase": [0.64, 1] }
+          ],
+          "edges": [
+            { "from": "mesh", "to": "nrm", "start": 0.04, "end": 0.34, "accent": true },
+            { "from": "mesh", "to": "alb", "start": 0.08, "end": 0.36, "accent": true },
+            { "from": "mesh", "to": "mat", "start": 0.12, "end": 0.38, "accent": true },
+            { "from": "nrm", "to": "lit", "start": 0.56, "end": 0.92, "accent": true },
+            { "from": "alb", "to": "lit", "start": 0.6, "end": 0.94, "accent": true },
+            { "from": "mat", "to": "lit", "start": 0.64, "end": 0.96, "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "gpass", "start": 0, "end": 0.36, "labelZh": "写入 G-Buffer 通道", "labelEn": "Write G-Buffer" },
+          { "id": "lpass", "start": 0.36, "end": 0.72, "labelZh": "屏幕空间多光计算", "labelEn": "Screen Lighting" },
+          { "id": "trans", "start": 0.72, "end": 1, "labelZh": "叠加半透明与后效", "labelEn": "Translucency & Post" }
+        ]
+      }
+    },
+    {
+      "id": "cg-sdf-raymarching",
+      "nodeId": "cg-raytracing-gi",
+      "titleZh": "有向距离场 SDF 与光线步进",
+      "titleEn": "Signed Distance Fields & Raymarching",
+      "intuition": "不用一个三角形网格，而是用数学公式回答“离最近表面还有多远”，让光线按安全半径大步跃进撞击曲面",
+      "intuitionEn": "Represent shapes purely by a math function returning distance to the nearest surface so rays leap safely forward via sphere tracing.",
+      "difficulty": "advanced",
+      "tags": ["图形学", "有向距离场", "光线步进", "Shadertoy"],
+      "tagsEn": ["Computer Graphics", "SDF", "Raymarching", "Procedural Shaders"],
+      "definition": "有向距离场（Signed Distance Field, SDF）是一个定义在三维空间的函数 f(p)：返回点 p 到物体最近表面的欧氏距离，物体外部为正、表面为零、内部为负。球体追踪光线步进（Sphere Tracing Raymarching）从相机沿视线发射光线，在当前点 p 查询安全半径 d = f(p)——由于半径 d 的球体内绝不存在任何物体表面，光线便可放心一次性向前大跃进距离 d，反复迭代直到 d < 0.001 命中表面。借助平滑最小函数 smin，SDF 能用极简数学公式免费获得无限细节分形、液态有机融合（Metaballs）与零开销软阴影。",
+      "definitionEn": "A Signed Distance Field (SDF) is an implicit function f(p) returning the shortest distance from any 3D point p to the nearest surface (positive outside, zero on the boundary, negative inside). Sphere Tracing Raymarching steps a camera ray forward by the guaranteed empty-sphere radius d = f(p) at each iteration until d < epsilon hits a surface. Because geometry is purely mathematical, SDFs unlock infinite-resolution fractals, smooth organic liquid blending (smin), domain repetition, and cheap soft shadows without a single triangle mesh.",
+      "naming": "Signed（有符号）正负区分内外；Inigo Quilez 将解析 SDF 与光线步进在 Shadertoy 推向实时数字艺术巅峰。",
+      "namingEn": "The sign distinguishes outside from inside; Inigo Quilez popularized analytic SDFs for real-time procedural graphics.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像蒙眼走过空旷广场但手里握着一台 360 度超声波测距仪——测距仪报“离最近障碍物还有 10 米”，你就敢放心迈出一大步 10 米；再测报“还剩 2 米”，就迈 2 米；直到报“0.001 米”便精准摸到雕像表面，全程从不撞穿也无需小碎步挪动。不像在哪里：遇到极薄平面或以极浅掠射角擦过边缘时，步长会变得极小导致步进迭代次数激增拖慢帧率。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like crossing a dark plaza with an omnidirectional sonar—if it reads 10 meters to the nearest obstacle, you stride 10 meters boldly, then 2 meters, then 0.2 meters until touching the sculpture cleanly. Where it differs: Grazing rays skimming tight silhouettes shrink step sizes dramatically and burn extra GPU iterations."
+      },
+      "steps": [
+        { "phaseId": "query", "title": "采样当前点到最近表面的安全距离", "body": "沿像素视线起点调用组合距离函数 d = map(p)，一次性返回当前空旷安全球的最大半径。" },
+        { "phaseId": "march", "title": "按安全半径自适应大步跃进迭代", "body": "推进 p = p + rd * d；在开阔天空迈出巨大步幅，靠近精细雕塑表面时自动收细逼近精度。" },
+        { "phaseId": "shade", "title": "命中表面求数值梯度法线与软影", "body": "当 d < ε 时用中心差分求表面法线，再沿光源方向再步进一次顺手采样最小距离比得出柔美软阴影。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "query", "title": "Evaluate Safe Distance Radius f(p)", "body": "Query the composite SDF at current ray position p to find the guaranteed collision-free sphere radius d." },
+        { "phaseId": "march", "title": "Leap Forward Adaptively (Sphere Trace)", "body": "Advance p += rayDir * d, taking huge strides across empty space and tiny precise steps near intricate boundaries." },
+        { "phaseId": "shade", "title": "Compute Gradient Normal & Soft Shadows", "body": "Once d < epsilon, estimate surface normals via finite differences and march a shadow ray for smooth penumbras." }
+      ],
+      "useCases": [
+        "创意 WebGL 流体融合雕塑（如 Lusion 风格液态界面）、无损矢量字体渲染（MSDF）与分形艺术",
+        "Unreal Engine Lumen 与 Distance Field Shadows 利用体素 SDF 实时加速全局光照与远景软阴影"
+      ],
+      "useCasesEn": [
+        "Sculpting liquid organic WebGL blobs, ultra-crisp MSDF vector fonts, and Shadertoy procedural worlds.",
+        "Accelerating real-time global illumination and soft shadows in Unreal Engine Lumen via mesh distance fields."
+      ],
+      "pitfalls": [
+        "扭曲或非等比缩放空间若未除以缩放因子会导致距离场高估（Overstepping），使光线一脚跨穿薄壁产生撕裂噪点"
+      ],
+      "pitfallsEn": [
+        "Non-uniform scaling or distorted domains inflate distance estimates, causing rays to overstep through thin surfaces."
+      ],
+      "relatedIds": ["cg-raytracing-gi", "cg-boolean-operations", "cg-deferred-shading"],
+      "references": [
+        {
+          "title": "3D Signed Distance Functions Reference (Inigo Quilez)",
+          "source": "iquilezles.org",
+          "url": "https://iquilezles.org/articles/distfunctions/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Sphere Tracing: A Geometric Method for the Antialiased Ray Tracing of Implicit Surfaces (John C. Hart)",
+          "source": "The Visual Computer Paper",
+          "url": "https://graphics.stanford.edu/courses/cs348b-20-spring-content/uploads/hart.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "光线安全步幅自适应收敛逼近曲面",
+          "titleEn": "SPHERE TRACING STEP CONVERGENCE",
+          "xAxisZh": "步进迭代轮次 (Step 1 → 8)",
+          "xAxisEn": "MARCHING STEPS",
+          "yAxisZh": "距表面安全半径 d=f(p)",
+          "yAxisEn": "SAFE RADIUS F(P)",
+          "calloutZh": "d < ε 精准命中曲面",
+          "calloutEn": "Hit Surface (d < eps)",
+          "secondaryZh": "固定微小步长耗尽预算",
+          "secondaryEn": "Naive Tiny Steps",
+          "curvePoints": [[0, 0.92], [0.18, 0.56], [0.36, 0.3], [0.56, 0.16], [0.76, 0.09], [1, 0.07]],
+          "baselinePoints": [[0, 0.92], [0.33, 0.72], [0.66, 0.52], [1, 0.34]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "query", "start": 0, "end": 0.34, "labelZh": "开阔区大步跃进", "labelEn": "Wide Safe Stride" },
+          { "id": "march", "start": 0.34, "end": 0.7, "labelZh": "近表自适应收敛", "labelEn": "Adaptive Narrowing" },
+          { "id": "shade", "start": 0.7, "end": 1, "labelZh": "命中求法线软影", "labelEn": "Hit & Gradient Shade" }
+        ]
+      }
+    },
+    {
+      "id": "ds-design-tokens",
+      "nodeId": "ds-color-system",
+      "titleZh": "多层级设计令牌架构",
+      "titleEn": "Multi-Tier Design Token Architecture",
+      "intuition": "把色值、字号和圆角拆成“基础调色板 → 语义角色 → 组件令牌”三层映射，换肤与跨端同步改一处全盘生效",
+      "intuitionEn": "Separate raw palette primitives from semantic intent and component tokens so dark mode, rebranding, and multi-platform UI update cleanly from one source.",
+      "difficulty": "beginner",
+      "tags": ["设计系统", "设计令牌", "语义主题", "W3C DTCG"],
+      "tagsEn": ["Design Systems", "Design Tokens", "Semantic Themes", "W3C DTCG"],
+      "definition": "设计令牌（Design Tokens，由 W3C DTCG 推进标准化）是将颜色、间距、字阶、圆角与动效时长抽象为平台无关的命名变量键值对，成为设计与前端代码之间的单一事实来源（Single Source of Truth）。成熟体系通常分三层架构：第一层原始令牌（Primitives，如 emerald-400 = #3DDC97）只定义视觉原料；第二层语义令牌（Semantic，如 surface-bg、text-primary、accent-action）表达界面意图并随深浅主题切换重新指向；第三层组件令牌（Component，如 button-bg-hover）精准解耦局部微调。",
+      "definitionEn": "Design Tokens (standardized by the W3C Design Tokens Community Group) encode visual decisions—colors, spacing, typography, radii, and motion—as platform-agnostic named key-value pairs shared between design tools and code. Mature architectures layer three tiers: Primitive tokens hold raw swatches (emerald-400), Semantic tokens map intent per theme (surface-bg, text-primary), and Component tokens isolate specific widget overrides without polluting global themes.",
+      "naming": "语义层（Semantic Alias）是核心桥梁：组件绝不写死 #FFFFFF，而是绑定“主文字色”，深浅主题与高对比模式一键无痛切换。",
+      "namingEn": "Semantic aliases form the crucial bridge: UI binds to intent ('text-primary') instead of raw hex, enabling effortless theme swaps.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像给手机通讯录存号码——原始号码是 138-xxxx（原始色值），语义别名是“紧急联系人”（语义令牌），拨号快捷键绑的是“紧急联系人”（组件令牌）；换了联系人只需改一次别名指向，全屋所有快捷键瞬间自动更新。不像在哪里：如果过度拆出上千个细碎组件令牌而失去语义约束，设计师和工程师反而会被命名迷宫拖慢节奏。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like saving 'Emergency Contact' (semantic token) pointing to a phone number (primitive) and wiring speed-dial buttons (component) to the alias—changing the number once updates every button automatically. Where it differs: Creating thousands of redundant component tokens without clear governance turns maintenance into a naming maze."
+      },
+      "steps": [
+        { "phaseId": "prim", "title": "建立中立无语义的原始调色与刻度盘", "body": "沉淀经过感知亮度校准（如 OKLCH）的色阶、间距步进与字重原始集合，绝不直接暴露给业务组件。" },
+        { "phaseId": "sem", "title": "映射明暗主题与无障碍语义角色", "body": "在暗色星海与浅色宣纸两套主题下，将 text-1、surface、accent 分别指向满足 WCAG 4.5:1 对比度的原料值。" },
+        { "phaseId": "sync", "title": "自动化编译分发至 Web/iOS/Android", "body": "通过统一 JSON 令牌源自动生成 CSS 变量、Swift 与 Kotlin 常量，彻底消灭设计与研发色号漂移。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "prim", "title": "Define Raw Perceptual Primitives", "body": "Curate neutral color ramps, spacing steps, and type scales without binding them directly to specific widgets." },
+        { "phaseId": "sem", "title": "Alias Semantic Roles Per Theme", "body": "Map text-1, surface, and accent independently for dark, light, and high-contrast modes meeting WCAG 4.5:1." },
+        { "phaseId": "sync", "title": "Compile Across Platforms Automatically", "body": "Transform one DTCG JSON source into CSS custom properties, Swift, and Android XML tokens with zero drift." }
+      ],
+      "useCases": [
+        "一键切换深色影院主题、浅色宣纸主题与企业多品牌白标皮肤而零修改组件样式代码",
+        "跨桌面端、Web 端与原生移动 App 保持像素级一致的视觉语言与对比度标准"
+      ],
+      "useCasesEn": [
+        "Delivering instant dark/light/high-contrast themes and multi-brand white-labeling without editing component CSS.",
+        "Keeping Web, Desktop, iOS, and Android interfaces synchronized from one audited token repository."
+      ],
+      "pitfalls": [
+        "把语义令牌命名为 white-background 或 dark-gray-text，一旦切到相反主题名称就会变得自相矛盾"
+      ],
+      "pitfallsEn": [
+        "Naming semantic tokens after literal colors like 'white-bg' breaks down completely the moment dark mode activates."
+      ],
+      "relatedIds": ["ds-oklch-color", "ds-kerning-leading", "fe-flexbox-grid"],
+      "references": [
+        {
+          "title": "W3C Design Tokens Format Module Specification",
+          "source": "W3C DTCG",
+          "url": "https://tr.designtokens.org/format/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Material Design 3 — Design Tokens Architecture",
+          "source": "Google Material Design",
+          "url": "https://m3.material.io/foundations/design-tokens/overview",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "原始色阶 → 语义意图 → 组件多端编译",
+          "titleEn": "PRIMITIVE -> SEMANTIC -> COMPONENT",
+          "nodes": [
+            { "id": "p1", "x": 0.16, "y": 0.3, "zh": "原料 #3DDC97", "en": "Mint-400", "subZh": "原始色盘", "subEn": "Primitive", "highlightPhase": [0, 0.34] },
+            { "id": "p2", "x": 0.16, "y": 0.72, "zh": "原料 #0E7C52", "en": "Mint-700", "subZh": "浅色高对比", "subEn": "High-Contrast", "highlightPhase": [0.1, 0.4] },
+            { "id": "sem", "x": 0.5, "y": 0.5, "zh": "语义 --accent", "en": "--accent", "subZh": "明暗动态指向", "subEn": "Theme Alias", "highlightPhase": [0.3, 0.72] },
+            { "id": "btn", "x": 0.84, "y": 0.3, "zh": "按钮与边框", "en": "Buttons/UI", "subZh": "自动换肤", "subEn": "Auto Sync", "highlightPhase": [0.66, 1] },
+            { "id": "cvs", "x": 0.84, "y": 0.72, "zh": "动图与图标", "en": "Charts/SVG", "subZh": "一致对比", "subEn": "WCAG >=4.5", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "p1", "to": "sem", "start": 0.04, "end": 0.34, "labelZh": "暗色映射", "labelEn": "Dark", "accent": true },
+            { "from": "p2", "to": "sem", "start": 0.14, "end": 0.42, "labelZh": "浅色映射", "labelEn": "Light", "dashed": true },
+            { "from": "sem", "to": "btn", "start": 0.6, "end": 0.92, "accent": true },
+            { "from": "sem", "to": "cvs", "start": 0.66, "end": 0.96, "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "prim", "start": 0, "end": 0.34, "labelZh": "原始视觉原料层", "labelEn": "Raw Primitives" },
+          { "id": "sem", "start": 0.34, "end": 0.68, "labelZh": "语义别名主题切换", "labelEn": "Semantic Alias" },
+          { "id": "sync", "start": 0.68, "end": 1, "labelZh": "组件全端自动同步", "labelEn": "Multi-Platform Sync" }
+        ]
+      }
+    },
+    {
+      "id": "ar-seismic-damping",
+      "nodeId": "ar-cantilever",
+      "titleZh": "基础隔震与调谐质量阻尼",
+      "titleEn": "Base Isolation & Tuned Mass Dampers",
+      "intuition": "不是用更粗混凝土硬扛地震波，而是在楼底垫弹性滑动支座隔断震动、在楼顶悬巨型重锤反向抵消摇摆",
+      "intuitionEn": "Instead of brute-forcing earthquakes with rigid walls, decouple buildings on flexible base isolators or counter-swing roof pendulums to absorb sway energy.",
+      "difficulty": "intermediate",
+      "tags": ["建筑结构", "抗震隔震", "阻尼器", "固有周期"],
+      "tagsEn": ["Architecture", "Base Isolation", "Tuned Mass Damper", "Resonance"],
+      "definition": "传统刚性抗震靠加粗梁柱硬碰硬吸收地震能量，强震下仍易导致结构开裂与内部设备瘫痪。现代建筑减隔震采用“以柔克刚”两大利器：基础隔震（Base Isolation）在建筑与地基之间安装叠层铅芯橡胶支座，延长建筑自振周期使其彻底避开地震波高频共振峰，把地面剧烈摇晃化为缓慢平动；高层摩天楼则常在顶部悬吊数百吨调谐质量阻尼器（TMD，如台北 101 标志性 660 吨金球），利用反相惯性摆动与液压阻尼把风振和地震动能高效耗散为热能。",
+      "definitionEn": "Rather than brute-forcing seismic energy with rigid concrete alone, modern earthquake engineering deflects and dissipates motion. Base Isolation decouples a building from the ground atop laminated lead-rubber bearings, lengthening its natural period far away from destructive seismic resonance frequencies. Supertall skyscrapers complement this with roof-mounted Tuned Mass Dampers (such as Taipei 101's 660-ton pendulum) tuned to swing out of phase with building sway, turning wind and seismic kinetic energy harmlessly into heat via hydraulic dampers.",
+      "naming": "Tuned（调谐）指将重锤自身摆动频率精准匹配到摩天楼第一阶固有频率，从而实现最大效率反向抵消。",
+      "namingEn": "Tuned means matching the pendulum's natural frequency precisely to the skyscraper's fundamental sway mode for anti-phase cancellation.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：基础隔震就像你站在滑板上脚底晃动时，滑板在脚下左右滑动吸收冲击，上半身却稳如泰山；调谐质量阻尼器就像高空走钢丝演员手里扛着的长平衡杆，身体往左偏时重锤滞后反相往右拉，顺势把晃动能量泄掉。不像在哪里：隔震楼四周必须留出宽达半米的隔震沟与柔性管线接口，如果装修时不小心拿水泥砖把隔震沟填死了，整套隔震系统就会瞬间失效。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Base isolation acts like gliding on roller skates while the floor shakes beneath you; a Tuned Mass Damper acts like a tightrope walker's heavy balancing pole pulling opposite to every lean. Where it differs: Isolated buildings need a wide perimeter moat and flexible utility joints—bridging that gap with rigid concrete short-circuits the entire system."
+      },
+      "steps": [
+        { "phaseId": "quake", "title": "地震波高频冲击避开共振区", "body": "未隔震刚性楼固有周期贴近地震卓越周期引发共振剧晃；隔震橡胶支座主动拉长周期避开共振峰。" },
+        { "phaseId": "counter", "title": "屋顶巨型阻尼重锤反相惯性摆动", "body": "大楼受强风或余震向一侧倾斜时，调谐重锤凭借惯性滞后反相摆动，施加反向恢复力抑制峰值振幅。" },
+        { "phaseId": "heat", "title": "铅芯屈服与液压缸将动能耗散", "body": "橡胶支座铅芯塑性变形与 TMD 液压阻尼缸持续把机械振动能量转化为温和热能，迅速收敛归稳。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "quake", "title": "Shift Natural Period Off Resonance", "body": "Lead-rubber base bearings lengthen the building's fundamental period away from energetic high-frequency ground waves." },
+        { "phaseId": "counter", "title": "Counter-Swing Roof Mass Out of Phase", "body": "As wind or tremors push the tower one way, the tuned roof pendulum lags out of phase to apply opposing inertial force." },
+        { "phaseId": "heat", "title": "Dissipate Kinetic Energy as Heat", "body": "Yielding lead cores and hydraulic pistons convert destructive oscillatory motion rapidly into benign thermal dissipation." }
+      ],
+      "useCases": [
+        "地震带核心医院、芯片晶圆厂与数据中心采用基础隔震，保障 8 级强震下手术室与光刻机照常运转",
+        "台北 101、上海中心大厦等超高层建筑安装巨型 TMD 降低台风天高层摇晃晕眩感达 40%"
+      ],
+      "useCasesEn": [
+        "Protecting hospitals, semiconductor fabs, and datacenters on active fault lines so operations continue right through major quakes.",
+        "Cutting wind-induced sway acceleration by ~40% in supertall towers like Taipei 101 and Shanghai Tower."
+      ],
+      "pitfalls": [
+        "软土场地遇超长周期远震波时，基础隔震若阻尼不足反而可能产生过大水平位移，需精准联合场地频谱模拟"
+      ],
+      "pitfallsEn": [
+        "On deep soft soils prone to long-period distant quakes, under-damped isolators risk excessive lateral drift without site-specific tuning."
+      ],
+      "relatedIds": ["ar-cantilever-moment", "ar-arch-truss-load", "me-pid-control"],
+      "references": [
+        {
+          "title": "FEMA P-751 — NEHRP Recommended Seismic Provisions (Base Isolation & Damping)",
+          "source": "FEMA Official Docs",
+          "url": "https://www.fema.gov/emergency-managers/risk-management/earthquake",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Dynamics of Structures (Anil K. Chopra) — Seismic Isolation & TMD",
+          "source": "Pearson Textbook",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/dynamics-of-structures/P200000003344",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "阻尼隔震大幅压低楼顶共振摇晃幅值",
+          "titleEn": "SEISMIC SWAY: RIGID VS DAMPED",
+          "xAxisZh": "震动持续时间",
+          "xAxisEn": "TIME AFTER IMPULSE",
+          "yAxisZh": "楼顶横向摆幅",
+          "yAxisEn": "ROOF ACCELERATION",
+          "calloutZh": "阻尼反相耗散速稳",
+          "calloutEn": "Damped Rapid Decay",
+          "secondaryZh": "无隔震刚性楼剧烈共振",
+          "secondaryEn": "Unisolated Resonance",
+          "curvePoints": [[0, 0.5], [0.16, 0.68], [0.34, 0.38], [0.54, 0.56], [0.74, 0.47], [1, 0.5]],
+          "baselinePoints": [[0, 0.5], [0.14, 0.92], [0.3, 0.1], [0.48, 0.86], [0.66, 0.18], [0.84, 0.74], [1, 0.34]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "quake", "start": 0, "end": 0.32, "labelZh": "隔震支座避共振", "labelEn": "Shift Off Resonance" },
+          { "id": "counter", "start": 0.32, "end": 0.68, "labelZh": "重锤反相抑摆幅", "labelEn": "Anti-Phase Counter" },
+          { "id": "heat", "start": 0.68, "end": 1, "labelZh": "阻尼耗能迅速回稳", "labelEn": "Dissipate & Settle" }
+        ]
+      }
+    },
+    {
+      "id": "ph-entropy-boltzmann",
+      "nodeId": "ph-harmonic",
+      "titleZh": "玻尔兹曼统计熵与微观态",
+      "titleEn": "Boltzmann Statistical Entropy & Microstates",
+      "intuition": "系统自发变乱不是有神秘力量在搞破坏，仅仅是因为“凌乱混匀的排列方式比整齐排列多出亿万倍”",
+      "intuitionEn": "Disorder rises naturally not from a destructive force, but because mixed microstate arrangements vastly outnumber tidy ones.",
+      "difficulty": "intermediate",
+      "tags": ["统计物理", "热力学第二定律", "玻尔兹曼公式", "时间之箭"],
+      "tagsEn": ["Statistical Physics", "Second Law", "Boltzmann Formula", "Arrow of Time"],
+      "definition": "镌刻在维也纳玻尔兹曼墓碑上的公式 S = k_B ln Ω 揭示了热力学第二定律（孤立系统熵永不自发减少）最深邃的概率本质：宏观状态（如气体均匀充满房间）对应着海量等价的分子位置与速度微观组合数 Ω；而低熵有序状态（如所有空气分子挤在房间左半角）对应的微观态数量微乎其微。随着分子随机碰撞演化，系统压倒性地滑向微观态数量最大的宏观平衡态，从而在完全时间对称的微观力学法则之上涌现出不可逆的“时间之箭”。",
+      "definitionEn": "Carved onto Ludwig Boltzmann's tombstone, S = k_B ln Omega uncovers the probabilistic heart of the Second Law of Thermodynamics: macroscopic disorder reflects sheer combinatorics. A macrostate where gas molecules spread evenly across a room admits astronomically more microscopic arrangements (Omega) than one where all molecules huddle in a single corner. Random collisions overwhelmingly carry isolated systems toward maximum-multiplicity equilibrium, birthing an irreversible thermodynamic arrow of time from time-symmetric microscopic laws.",
+      "naming": "k_B 为玻尔兹曼常数，对数 ln 保证两个独立子系统合体时微观态相乘（Ω1×Ω2）而总熵恰好相加（S1+S2）。",
+      "namingEn": "The logarithm ensures that when two independent systems combine, multiplicities multiply (Omega1 * Omega2) while entropies add (S1 + S2).",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把一副全新按花色排齐的 52 张扑克牌扔进滚筒洗牌——完美有序的排法只有 1 种，而杂乱无章的排列有 8×10⁶⁷ 种，每多摇一次，牌面几乎 100% 变得更乱而不是自动恢复整齐。不像在哪里：局部开放系统完全可以降低自身熵（比如冰箱制冰或生命体成长），代价只是向外环境排放了更多废热使宇宙总熵净增加。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like tossing a factory-ordered 52-card deck into a tumbler—only 1 arrangement is perfectly sorted, whereas 8x10^67 are shuffled, so random mixing overwhelmingly moves toward disorder. Where it differs: Open local systems like refrigerators or living cells decrease local entropy legally by exporting even more entropy as waste heat."
+      },
+      "steps": [
+        { "phaseId": "low", "title": "初始约束态仅对应极少微观排列", "body": "隔板将全部气体分子禁锢在容器左侧，微观组合数 Ω 极小，系统处于低熵高可用功状态。" },
+        { "phaseId": "diffuse", "title": "抽走隔板随机碰撞遍历相空间", "body": "分子无目的弹性碰撞扩散，迅速探索数量呈天文指数级暴涨的跨腔混合微观态集合。" },
+        { "phaseId": "eq", "title": "收敛至最大微观态数热平衡态", "body": "两侧密度与温度彻底均匀，熵 S = k_B ln Ω 抵达极大值，自发退回左侧的概率在宇宙年龄内近乎为零。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "low", "title": "Low-Entropy Constrained Initial State", "body": "A partition confines every gas molecule to the left half, yielding a tiny microstate multiplicity Omega." },
+        { "phaseId": "diffuse", "title": "Expand Across Exponentially Larger Phase Space", "body": "Removing the wall lets random collisions explore vastly more numerous mixed configurations." },
+        { "phaseId": "eq", "title": "Settle at Maximum-Multiplicity Equilibrium", "body": "Uniform density maximizes S = k_B ln Omega; spontaneous return to one side is astronomically improbable." }
+      ],
+      "useCases": [
+        "指导热机卡诺效率极限计算、半导体散热工程与化学反应吉布斯自由能自发方向判定",
+        "直接启发香农信息熵（H = -Σ p log p）与现代机器学习交叉熵损失函数及扩散模型热力学框架"
+      ],
+      "useCasesEn": [
+        "Bounding Carnot heat-engine efficiency, thermal engineering, and spontaneous Gibbs free-energy chemical reactions.",
+        "Directly inspiring Shannon information entropy, cross-entropy ML loss functions, and diffusion generative models."
+      ],
+      "pitfalls": [
+        "误把生物演化当成违背热力学第二定律——地球是不断吸收低熵太阳光子、向外辐射高熵红外废热的开放系统"
+      ],
+      "pitfallsEn": [
+        "Claiming biological evolution violates the Second Law overlooks that Earth is an open system powered by low-entropy sunlight."
+      ],
+      "relatedIds": ["lg-shannon-entropy", "ai-diffusion-denoising", "ch-le-chatelier"],
+      "references": [
+        {
+          "title": "The Feynman Lectures on Physics — Vol. I Ch. 44 & 46: Entropy & Ratchet",
+          "source": "Caltech Feynman Lectures",
+          "url": "https://www.feynmanlectures.caltech.edu/I_44.html",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Stanford Encyclopedia of Philosophy — Boltzmann's Work in Statistical Physics",
+          "source": "Stanford Encyclopedia",
+          "url": "https://plato.stanford.edu/entries/statphys-Boltzmann/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "微观态组合数对数增长趋向热平衡",
+          "titleEn": "STATISTICAL ENTROPY S = K LN OMEGA",
+          "xAxisZh": "粒子扩散演化时间",
+          "xAxisEn": "DIFFUSION TIME",
+          "yAxisZh": "系统统计熵 S",
+          "yAxisEn": "ENTROPY S",
+          "calloutZh": "最大微观态热平衡平台",
+          "calloutEn": "Max Multiplicity Eq.",
+          "secondaryZh": "可用自由能单调衰减",
+          "secondaryEn": "Usable Free Energy",
+          "curvePoints": [[0, 0.14], [0.18, 0.48], [0.4, 0.74], [0.68, 0.88], [1, 0.92]],
+          "baselinePoints": [[0, 0.9], [0.22, 0.56], [0.5, 0.3], [0.8, 0.16], [1, 0.12]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "low", "start": 0, "end": 0.32, "labelZh": "初始低熵有序态", "labelEn": "Low-Entropy Start" },
+          { "id": "diffuse", "start": 0.32, "end": 0.68, "labelZh": "碰撞扩散熵增", "labelEn": "Diffusion Growth" },
+          { "id": "eq", "start": 0.68, "end": 1, "labelZh": "最大微观态平衡", "labelEn": "Equilibrium Plateau" }
+        ]
+      }
+    },
+    {
+      "id": "md-mrna-vaccine",
+      "nodeId": "md-adaptive",
+      "titleZh": "mRNA 脂质纳米递送免疫",
+      "titleEn": "mRNA-LNP Delivery & Antigen Presentation",
+      "intuition": "把病原体特征蛋白的“临时施工蓝图”裹进微型脂质球送入细胞，让身体自制靶标提前演练免疫军团",
+      "intuitionEn": "Wrap a temporary genetic blueprint for a viral surface protein inside lipid nanoparticles so host cells safely rehearse adaptive immunity.",
+      "difficulty": "intermediate",
+      "tags": ["现代医学", "mRNA 疫苗", "脂质纳米颗粒", "核苷修饰"],
+      "tagsEn": ["Medicine", "mRNA Vaccine", "Lipid Nanoparticle", "Nucleoside Mod"],
+      "definition": "mRNA 疫苗不注射完整灭活病毒，而是直接递送一段编码病原体特征抗原（如刺突蛋白）的信使 RNA 指令。其两大诺贝尔奖级突破缺一不可：一是由 Katalin Karikó 与 Drew Weissman 发现的假尿苷（N1-甲基假尿苷）核苷修饰，能避开细胞内 Toll 样受体过度拉响先天炎症警报并大幅提升翻译产量；二是由可电离阳离子脂质构成的脂质纳米颗粒（LNP）保护脆弱 mRNA 穿过细胞膜并在酸性内体中逃逸释放，随后核糖体照图合成无害抗原片段呈递给 T/B 细胞，建立持久免疫记忆，而 mRNA 本身数日内自然降解且绝不进入细胞核改写 DNA。",
+      "definitionEn": "Rather than injecting whole pathogens, mRNA vaccines deliver a temporary messenger RNA blueprint instructing host cells to synthesize a harmless surface antigen. Two Nobel-winning breakthroughs enable it: nucleoside modification (N1-methylpseudouridine, discovered by Karikó and Weissman) prevents Toll-like receptors from destroying the RNA while boosting translation, and Lipid Nanoparticles (LNPs) shield fragile strands, carry them through cell membranes, and trigger endosomal escape in the cytoplasm. Ribosomes translate the antigen to train T and B memory cells before the mRNA naturally degrades—never entering the nucleus or altering DNA.",
+      "naming": "LNP（Lipid Nanoparticle）既是防酶降解装甲，也是 pH 敏感的内体逃逸“特洛伊微囊”。",
+      "namingEn": "LNPs act both as enzyme-proof armor and pH-triggered endosomal escape capsules.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：传统疫苗像把缴械的真匪徒押进警局让警员认脸；mRNA 疫苗像用防雨信封（LNP 脂质囊泡）寄去一张通缉犯头盔 3D 打印图纸（修饰 mRNA），警局车间（核糖体）照图打印出几个无害塑料头盔模型供全员实弹演练记牢特征，演练完图纸自动碎纸机销毁（自然降解），从头到尾不碰档案馆总蓝图（细胞核 DNA）。不像在哪里：天然未修饰的裸露 mRNA 在体外极易被随处可见的 RNase 酶秒速切碎，必须依赖超低温冷链与精密脂质配方护航。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Instead of hauling a disarmed intruder into headquarters, an mRNA vaccine mails a weatherproof blueprint (LNP + modified mRNA) so the cell's workshop prints harmless helmet replicas for immune drills before shredding the blueprint—never touching the central archive (nuclear DNA). Where it differs: Unmodified naked mRNA degrades instantly under ubiquitous RNases, requiring engineered lipids and cold-chain care."
+      },
+      "steps": [
+        { "phaseId": "entry", "title": "LNP 脂质纳米球包裹护航入胞", "body": "纳米脂质体保护核苷修饰 mRNA 经胞吞进入细胞，在内体酸化瞬间带正电融合膜壁释放至胞质。" },
+        { "phaseId": "trans", "title": "核糖体照蓝图安全翻译抗原蛋白", "body": "胞质核糖体高效读取 mRNA 合成目标特征蛋白并修饰展示于细胞膜表面，mRNA 随后被酶自然降解。" },
+        { "phaseId": "memory", "title": "呈递激活 T 细胞与记忆 B 细胞", "body": "树突状细胞经 MHC 呈递抗原，唤醒特异性中和抗体与持久记忆淋巴细胞应对真实感染。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "entry", "title": "LNP Endocytosis & Endosomal Escape", "body": "Ionizable lipids protect modified mRNA into the cell and release it into the cytoplasm as endosomes acidify." },
+        { "phaseId": "trans", "title": "Ribosomal Translation & Natural Decay", "body": "Cytoplasmic ribosomes translate the benign antigen without touching nuclear DNA, after which enzymes degrade the mRNA." },
+        { "phaseId": "memory", "title": "MHC Presentation & Immune Memory", "body": "Antigen-presenting cells train helper/killer T cells and antibody-producing memory B cells for rapid future defense." }
+      ],
+      "useCases": [
+        "面对突发传染病新毒株时，仅需在计算机上更新核苷酸序列即可在数周内快速迭代设计新候选疫苗",
+        "个性化肿瘤新生抗原 mRNA 疫苗正在临床试验中用于精准训练免疫系统清除术后微小残留癌细胞"
+      ],
+      "useCasesEn": [
+        "Rapidly updating vaccine sequences within weeks whenever emerging viral variants shift surface epitopes.",
+        "Advancing personalized cancer neoantigen mRNA therapies in clinical trials to clear residual tumor cells."
+      ],
+      "pitfalls": [
+        "误以为 mRNA 会逆转录改写人体基因组——mRNA 全程在细胞质翻译降解，细胞核核膜隔离且缺乏病毒逆转录整合酶"
+      ],
+      "pitfallsEn": [
+        "Fearing mRNA alters human DNA overlooks that it operates strictly in the cytoplasm, degrades rapidly, and lacks nuclear integration machinery."
+      ],
+      "relatedIds": ["md-adaptive-immunity", "bi-central-dogma", "md-rct-double-blind"],
+      "references": [
+        {
+          "title": "Suppression of RNA Recognition by Toll-like Receptors: Impact of Nucleoside Modification (Karikó et al., Immunity 2005)",
+          "source": "PubMed / Immunity",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16111635/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "The Nobel Prize in Physiology or Medicine 2023 — Scientific Background (mRNA Modifications)",
+          "source": "Nobel Prize Committee",
+          "url": "https://www.nobelprize.org/prizes/medicine/2023/advanced-information/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "脂质纳米囊泡递送与胞质免疫呈递",
+          "titleEn": "LNP DELIVERY TO ADAPTIVE MEMORY",
+          "stages": [
+            { "zh": "脂质微囊", "en": "LNP Coat", "subZh": "胞吞入胞", "subEn": "Endocytose" },
+            { "zh": "胞质核糖体", "en": "Ribosome", "subZh": "翻译抗原", "subEn": "Translate" },
+            { "zh": "MHC 呈递", "en": "MHC Show", "subZh": "激活哨兵", "subEn": "Present" },
+            { "zh": "免疫记忆", "en": "Memory B/T", "subZh": "抗体布防", "subEn": "Antibody" }
+          ],
+          "flowLabelZh": "胞质翻译不入细胞核 → 蓝图自然降解",
+          "flowLabelEn": "CYTOPLASM ONLY (NO NUCLEUS) -> DECAY"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "entry", "start": 0, "end": 0.32, "labelZh": "LNP 入胞逃逸释放", "labelEn": "LNP Cell Entry" },
+          { "id": "trans", "start": 0.32, "end": 0.66, "labelZh": "胞质翻译与降解", "labelEn": "Translate & Decay" },
+          { "id": "memory", "start": 0.66, "end": 1, "labelZh": "呈递激活免疫记忆", "labelEn": "Train Immune Memory" }
+        ]
+      }
+    },
+    {
+      "id": "bi-epigenetics",
+      "nodeId": "bi-central-dogma",
+      "titleZh": "表观遗传甲基化与染色质",
+      "titleEn": "Epigenetic Methylation & Chromatin Access",
+      "intuition": "不改写 DNA 一个字母，只靠给基因贴上化学“静音封条”或松紧卷绕染色质，就让同一套基因组变出神经元与心肌细胞",
+      "intuitionEn": "Toggle genes on or off via reversible chemical tags and chromatin packing—turning one identical DNA sequence into neurons, skin, or heart cells.",
+      "difficulty": "intermediate",
+      "tags": ["分子生物", "表观遗传", "DNA 甲基化", "组蛋白修饰"],
+      "tagsEn": ["Molecular Biology", "Epigenetics", "DNA Methylation", "Chromatin"],
+      "definition": "人体大脑神经元、肝脏细胞与皮肤细胞携带着几乎完全一致的 DNA 序列，却形态功能截然不同，其幕后总开关正是表观遗传调控（Epigenetics）。在绝不改变碱基排列的前提下，细胞通过两大可逆化学标记决定哪些基因可读、哪些基因沉默：一是在 DNA 启动子 CpG 岛挂上甲基团（DNA 甲基化）像门锁一样阻挡转录因子结合；二是通过乙酰化/甲基化修饰缠绕 DNA 的组蛋白尾链，调控染色质在松散可转录的常染色质（Euchromatin）与紧锁沉默的异染色质（Heterochromatin）之间切换。",
+      "definitionEn": "Neurons, liver hepatocytes, and muscle fibers carry virtually the same DNA sequence yet perform vastly different jobs thanks to Epigenetics—heritable gene-expression control without altering the underlying nucleotide code. Cells rely on two reversible chemical switches: DNA Methylation adds methyl tags onto CpG promoter islands to silence transcription, while histone tail modifications (acetylation vs methylation) loosen DNA into open, accessible Euchromatin or tighten it into silent Heterochromatin.",
+      "naming": "前缀 Epi- 源自希腊语“在……之上”，意指叠加在基因组硬件之上的动态软件权限配置表。",
+      "namingEn": "The Greek prefix epi- ('upon/above') captures how chemical marks sit atop the DNA hardware like dynamic software permissions.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：DNA 序列是一本所有细胞都人手一册的《人体百科全书》（同一套硬件代码），表观遗传则是书上的荧光高亮笔（组蛋白乙酰化，展开常染色质方便随时翻阅）和透明胶带封页（DNA 甲基化，把与本岗位无关的章节严密封死）——心肌细胞只留“收缩章节”可翻，神经元只打开“突触章节”。不像在哪里：表观标记虽可随有丝分裂稳定传给子细胞，但在受精卵发育早期会经历大规模“重编程擦除”，因此后天饮食锻炼引起的表观变化极少跨越代际直接稳定遗传。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Every cell holds the exact same cookbook (DNA); epigenetics uses highlighter tabs (histone acetylation opening chromatin) and taped-shut pages (DNA methylation silencing chapters) so heart cells read only heart recipes. Where it differs: Most epigenetic marks are erased and reprogrammed in early embryos rather than passed intact across generations."
+      },
+      "steps": [
+        { "phaseId": "open", "title": "组蛋白乙酰化松开常染色质", "body": "乙酰基中和组蛋白正电荷减弱其对带负电 DNA 的吸附，染色质舒展暴露启动子，RNA 聚合酶顺利转录。" },
+        { "phaseId": "methyl", "title": "CpG 岛甲基化贴上沉默封条", "body": "DNA 甲基转移酶（DNMT）在特定胞嘧啶上添加甲基标记，招募抑制蛋白令目标基因安静休眠。" },
+        { "phaseId": "inherit", "title": "细胞分裂复制标记维持组织身份", "body": "细胞有丝分裂时维持性甲基转移酶对照母链复刻表观图案，确保肝细胞分裂后依然是肝细胞。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "open", "title": "Acetylate Histones to Open Euchromatin", "body": "Histone acetylation neutralizes positive tail charges, loosening DNA spools so RNA polymerase transcribes freely." },
+        { "phaseId": "methyl", "title": "Methylate CpG Promoters to Silence", "body": "Methyltransferases add methyl tags to cytosine bases, recruiting repressor complexes that compact chromatin shut." },
+        { "phaseId": "inherit", "title": "Propagate Cell Identity Across Division", "body": "Maintenance enzymes copy methylation patterns onto newly synthesized strands so daughter cells keep their tissue identity." }
+      ],
+      "useCases": [
+        "肿瘤早筛液体活检通过检测血液游离 DNA（cfDNA）异常甲基化指纹精准定位早期癌变组织来源",
+        "发育生物学与诱导多能干细胞（iPSC）利用山中因子擦除成年体细胞表观记忆，将其重编程回多能干态"
+      ],
+      "useCasesEn": [
+        "Detecting early cancer tissue-of-origin non-invasively via aberrant cfDNA methylation signatures in liquid biopsies.",
+        "Reprogramming adult skin cells back into induced pluripotent stem cells (iPSCs) by resetting epigenetic locks."
+      ],
+      "pitfalls": [
+        "把商业保健品宣传的“表观遗传逆龄”与严谨的细胞分化、肿瘤异常高甲基化机制混为一谈"
+      ],
+      "pitfallsEn": [
+        "Conflating marketing claims of instant epigenetic rejuvenation with rigorously established chromatin and oncology mechanisms."
+      ],
+      "relatedIds": ["bi-central-dogma", "bi-crispr-cas9", "bi-cell-cycle-checkpoints"],
+      "references": [
+        {
+          "title": "Molecular Biology of the Cell — Chromatin Structure & Epigenetic Inheritance",
+          "source": "NCBI Bookshelf (Alberts et al.)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK26834/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "ENCODE Project — Whole Genome Bisulfite Sequencing & Epigenomics",
+          "source": "ENCODE Consortium",
+          "url": "https://www.encodeproject.org/data-standards/wgbs/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "染色质松紧开关与 DNA 甲基化沉默",
+          "titleEn": "CHROMATIN ACCESS & METHYLATION SWITCH",
+          "nodes": [
+            { "id": "dna", "x": 0.16, "y": 0.5, "zh": "同一份 DNA", "en": "Same DNA", "subZh": "序列不变", "subEn": "Fixed Code", "highlightPhase": [0, 0.32] },
+            { "id": "ac", "x": 0.5, "y": 0.26, "zh": "乙酰化舒展", "en": "Acetylated", "subZh": "常染色质开启", "subEn": "Open Access", "highlightPhase": [0.24, 0.68] },
+            { "id": "me", "x": 0.5, "y": 0.74, "zh": "甲基化封锁", "en": "Methylated", "subZh": "异染色质紧卷", "subEn": "Compacted", "dimmed": true },
+            { "id": "on", "x": 0.84, "y": 0.26, "zh": "基因活跃", "en": "Gene ON", "subZh": "合成蛋白", "subEn": "Transcribe", "highlightPhase": [0.64, 1] },
+            { "id": "off", "x": 0.84, "y": 0.74, "zh": "静默休眠", "en": "Gene OFF", "subZh": "阻断读取", "subEn": "Silenced", "dimmed": true }
+          ],
+          "edges": [
+            { "from": "dna", "to": "ac", "start": 0.04, "end": 0.34, "labelZh": "松开卷绕", "labelEn": "Loosen", "accent": true },
+            { "from": "dna", "to": "me", "start": 0.14, "end": 0.42, "labelZh": "贴甲基封条", "labelEn": "Tag CH3", "dashed": true },
+            { "from": "ac", "to": "on", "start": 0.58, "end": 0.94, "labelZh": "聚合酶读取", "labelEn": "Express", "accent": true },
+            { "from": "me", "to": "off", "start": 0.62, "end": 0.94, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "open", "start": 0, "end": 0.34, "labelZh": "乙酰化舒展开启", "labelEn": "Open Euchromatin" },
+          { "id": "methyl", "start": 0.34, "end": 0.68, "labelZh": "甲基化贴标沉默", "labelEn": "Methylate Silence" },
+          { "id": "inherit", "start": 0.68, "end": 1, "labelZh": "分化表型稳定传代", "labelEn": "Stable Identity" }
+        ]
+      }
+    },
+    {
+      "id": "ch-lithium-intercalation",
+      "nodeId": "ch-semiconductor",
+      "titleZh": "锂离子晶格嵌入与 SEI 膜",
+      "titleEn": "Lithium-Ion Intercalation & SEI Layer",
+      "intuition": "充放电不是消耗毁坏电极，而是让锂离子像摇椅一样在正负极晶格夹层间来回轻盈嵌入脱嵌",
+      "intuitionEn": "Rechargeable lithium cells shuttle Li+ ions reversibly between layered electrode lattices like a rocking chair, guarded by a nanoscale SEI film.",
+      "difficulty": "intermediate",
+      "tags": ["电化学", "锂离子电池", "晶格嵌入", "SEI 钝化膜"],
+      "tagsEn": ["Electrochemistry", "Li-Ion Battery", "Intercalation", "SEI Layer"],
+      "definition": "赢得 2019 年诺贝尔化学奖的现代锂离子电池核心在于可逆晶格嵌入（Intercalation，俗称“摇椅电池”）：充电时，外接电源驱使电子经外电路流向石墨负极，同时带正电的锂离子（Li⁺）从正极过渡金属氧化物（如磷酸铁锂或三元层状材料）晶格中脱嵌，穿过有机电解液与多孔隔膜嵌入石墨碳层间隙；放电时反向迁回释放电能，全程宿主晶体骨架几乎不坍塌。首次充电时在石墨表面生成的纳米级固体电解质界面膜（SEI）充当关键护盾：允许锂离子自由穿透，却阻挡电子继续分解电解液，决定着电池循环寿命与热失控边界。",
+      "definitionEn": "Honored with the 2019 Nobel Prize in Chemistry, lithium-ion batteries operate via reversible Intercalation ('rocking-chair' shuttling): during charging, Li+ ions extract from layered transition-metal oxide cathodes, swim through electrolyte and separator, and slide gently between graphite anode layers without collapsing either host crystal; discharging reverses the flow to power external loads. On the first charge, a nanoscale Solid Electrolyte Interphase (SEI) forms on the anode—conducting Li+ freely while blocking electrons from continuously decomposing electrolyte, governing cycle life and safety.",
+      "naming": "Intercalation 原指“在书页间插入活页”，形象描绘锂离子无损滑入二维石墨层状间隙的物理过程。",
+      "namingEn": "Intercalation literally means inserting sheets between pages—capturing how Li+ slides reversibly between graphene layers.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两座多层立体停车楼（正极与负极层状晶格）之间来回穿梭的车队（锂离子）——充电把车全停进负极车库，放电再开回正极车库做功，停车楼钢筋骨架纹丝不动可循环上千次；车库入口刷了一层只放小车进、挡住雨水腐蚀钢筋的防水漆（SEI 膜）。不像在哪里：零下低温大电流快充时，锂离子来不及钻进石墨层，会直接堆在门口析出尖锐金属锂枝晶，刺穿隔膜引发内短路热失控。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like cars (Li+ ions) shuttling back and forth between two multi-story parking garages (layered cathode and anode) for thousands of trips without knocking down the walls, protected by a selective entry coating (SEI). Where it differs: Fast-charging in freezing cold jams ions at the garage entrance, plating sharp lithium dendrites that can puncture the separator."
+      },
+      "steps": [
+        { "phaseId": "charge", "title": "充电驱使锂离子脱嵌并嵌入石墨层", "body": "外电压拉动电子经外电路流向负极，Li⁺ 同步穿过隔膜滑入石墨碳层间隙储存化学势能。" },
+        { "phaseId": "sei", "title": "SEI 钝化膜导离子绝缘电子护寿命", "body": "石墨界面形成稳定纳米 SEI 膜，阻止电解液持续副反应消耗活性锂，支撑数千次充放循环。" },
+        { "phaseId": "discharge", "title": "放电锂离子回迁正极对外供电", "body": "接通负载后 Li⁺ 自发从高势能石墨脱嵌回流正极晶格，电子绕外电路驱动手机或电动汽车电机。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "charge", "title": "Charge: Intercalate Li+ into Graphite", "body": "External voltage drives electrons around the circuit while Li+ extracts from the cathode and inserts between graphite layers." },
+        { "phaseId": "sei", "title": "Protect Anode with Ion-Conducting SEI", "body": "The nanoscale SEI film lets Li+ pass while blocking electrons from decomposing electrolyte over thousands of cycles." },
+        { "phaseId": "discharge", "title": "Discharge: Shuttle Back to Power Load", "body": "Under load, Li+ returns spontaneously to the cathode lattice as electrons flow through the external device." }
+      ],
+      "useCases": [
+        "电动汽车电池管理系统（BMS）在严寒冬季先给电池包预热至 15°C 再开放大功率快充，杜绝析锂枝晶",
+        "日常保持 20%–80% 浅充浅放可减缓电极体积膨胀与 SEI 膜反复破裂再生，大幅延长数码设备电池健康度"
+      ],
+      "useCasesEn": [
+        "Pre-conditioning EV battery packs in winter before DC fast charging to prevent metallic lithium dendrite plating.",
+        "Keeping daily charge cycles within 20–80% to reduce electrode strain and slow SEI thickening."
+      ],
+      "pitfalls": [
+        "长期满电 100% 高温暴晒或过度深放至 0% 会加速正极晶格相变与 SEI 增厚，造成不可逆容量衰减"
+      ],
+      "pitfallsEn": [
+        "Storing lithium cells at 100% charge in high heat or deep-discharging to 0% accelerates irreversible SEI growth and capacity fade."
+      ],
+      "relatedIds": ["ch-pn-junction", "ch-le-chatelier", "ch-catalysis-activation"],
+      "references": [
+        {
+          "title": "The Nobel Prize in Chemistry 2019 — Scientific Background: Lithium-Ion Batteries",
+          "source": "Nobel Prize Committee",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2019/advanced-information/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Challenges for Rechargeable Li Batteries (Goodenough & Kim, Chemistry of Materials)",
+          "source": "ACS Review Paper",
+          "url": "https://pubs.acs.org/doi/10.1021/cm901452z",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "摇椅式锂离子充放嵌入循环",
+          "titleEn": "ROCKING-CHAIR LI+ SHUTTLE CYCLE",
+          "metaZh": "可逆电化学",
+          "metaEn": "REVERSIBLE",
+          "centerZh": "晶格骨架守恒",
+          "centerEn": "HOST LATTICE",
+          "cycleNodes": [
+            { "labelZh": "1. 正极脱嵌", "labelEn": "1. Extract" },
+            { "labelZh": "2. 穿隔膜 SEI", "labelEn": "2. Via SEI" },
+            { "labelZh": "3. 嵌入石墨", "labelEn": "3. Store C6" },
+            { "labelZh": "4. 放电回迁", "labelEn": "4. Discharge" }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "charge", "start": 0, "end": 0.34, "labelZh": "充电脱嵌渡膜", "labelEn": "Charge Extract" },
+          { "id": "sei", "start": 0.34, "end": 0.68, "labelZh": "穿过 SEI 嵌入负极", "labelEn": "SEI & Anode Store" },
+          { "id": "discharge", "start": 0.68, "end": 1, "labelZh": "放电回迁对外做功", "labelEn": "Discharge Return" }
+        ]
+      }
+    },
+    {
+      "id": "fn-black-scholes-greeks",
+      "nodeId": "fn-orderbook",
+      "titleZh": "期权定价与希腊字母对冲",
+      "titleEn": "Black-Scholes Pricing & Option Greeks",
+      "intuition": "通过持续买卖标的股票动态复制期权盈亏，把未来涨跌方向风险剥离掉，只剩下波动率与时间流逝的精确标价",
+      "intuitionEn": "Replicate option payoffs dynamically with the underlying asset so directional risk cancels out, pricing options strictly by volatility and time.",
+      "difficulty": "advanced",
+      "tags": ["量化金融", "期权定价", "Delta 对冲", "隐含波动率"],
+      "tagsEn": ["Quantitative Finance", "Black-Scholes", "Delta Hedging", "Implied Volatility"],
+      "definition": "1973 年 Fischer Black、Myron Scholes 与 Robert Merton 提出的期权定价模型奠定了现代衍生品市场基石。其核心洞察并非预测股价涨跌方向，而是无套利动态复制（Delta Hedging）：只需按期权价格对标的的一阶导数 Delta 实时调整标的持股比例，即可构造出局部无风险组合，从而推导出著名的 Black-Scholes 偏微分方程。交易员通过一组“希腊字母”拆解风险维度：Delta 衡量方向敏感度、Gamma 衡量 Delta 曲率变化率、Theta 衡量时间价值每日衰减、Vega 衡量对隐含波动率跳动的敏感度。",
+      "definitionEn": "The 1973 Black-Scholes-Merton framework transformed finance by pricing options without forecasting market direction. Using continuous no-arbitrage dynamic replication (Delta Hedging), holding Delta shares of the underlying cancels directional price moves locally, yielding a closed-form PDE governed by volatility, strike, rate, and maturity. Traders manage portfolios through the Greeks: Delta (directional exposure), Gamma (curvature of Delta), Theta (daily time decay), and Vega (sensitivity to implied volatility).",
+      "naming": "隐含波动率（IV）是将市场真实成交期权价反代入公式解出的未来预期波动率，被称为市场“恐慌温度计”。",
+      "namingEn": "Implied Volatility (IV) inverts market option prices through the formula to reveal the market's forward-looking uncertainty gauge.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：期权就像一张“有权按固定价格买房的定金券”——距离截止日越久、周边房价上下波动越剧烈（Vega 越高），这张选择权越值钱；而做市商卖给你定金券后，按房价变化斜率动态调整手头现货仓位（Delta 对冲），无论楼市大涨大跌都锁住风险，靠买卖价差和精细管理波动率盈利。不像在哪里：经典公式假设波动率恒定且价格连续不跳空，但现实金融危机中价格会断崖跳空（肥尾风险），导致真实市场呈现“波动率微笑”曲线。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: An option is a paid reservation ticket to buy a house at a fixed price—more time and higher neighborhood price swings make the ticket pricier, while market makers dynamically balance underlying inventory (Delta hedging) to stay direction-neutral. Where it differs: Real crashes jump discontinuously with fat tails, producing the empirical Volatility Smile."
+      },
+      "steps": [
+        { "phaseId": "payoff", "title": "非对称凸性收益赋予时间与波动价值", "body": "看涨期权下跌亏损封顶于权利金、上涨收益无上限，距离到期越远其曲线高于折线内在价值越多。" },
+        { "phaseId": "delta", "title": "按斜率 Delta 实时动态对冲剥离方向", "body": "做市商根据曲线切线斜率 Delta 反向持有标的资产，随价格移动不断微调仓位保持局部 Delta 中性。" },
+        { "phaseId": "greeks", "title": "Gamma 曲率与 Theta 时间衰减博弈", "body": "价格大幅波动时正 Gamma 带来再平衡盈利，而安静横盘时负 Theta 每日平稳蚕食期权时间价值。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "payoff", "title": "Convex Payoff Creates Time Value", "body": "Capped downside and uncapped upside lift an option's live curve smoothly above its kinked expiration intrinsic payoff." },
+        { "phaseId": "delta", "title": "Strip Directional Risk via Delta Hedging", "body": "Holding opposite underlying shares proportional to slope Delta neutralizes small directional moves dynamically." },
+        { "phaseId": "greeks", "title": "Trade Gamma Curvature Against Theta Decay", "body": "Realized volatility rewards positive Gamma rebalancing, whereas calm markets erode time value steadily via Theta." }
+      ],
+      "useCases": [
+        "航空公司与跨国企业购买燃油和外汇期权锁定成本上限，保留价格下跌时的受益弹性",
+        "衍生品做市商实时监控全组合 Delta/Gamma/Vega 敞口，通过芝加哥期权交易所 VIX 指数衡量市场恐慌度"
+      ],
+      "useCasesEn": [
+        "Hedging airline fuel or FX downside exposure while preserving upside flexibility.",
+        "Managing institutional market-making books via live Delta/Gamma/Vega dashboards and the VIX volatility index."
+      ],
+      "pitfalls": [
+        "把深度虚值期权卖方当成“稳赚不赔捡钢镚”：平时靠 Theta 赚微利，一旦遇黑天鹅跳空高 Gamma 会瞬间引发爆仓"
+      ],
+      "pitfallsEn": [
+        "Selling naked out-of-the-money options collects steady Theta pennies until a sudden gap shock triggers catastrophic Gamma blowup."
+      ],
+      "relatedIds": ["fn-order-book", "fn-amm", "ps-bayesian-updating"],
+      "references": [
+        {
+          "title": "The Pricing of Options and Corporate Liabilities (Black & Scholes, JPE 1973)",
+          "source": "Journal of Political Economy",
+          "url": "https://www.jstor.org/stable/1831029",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Options, Futures, and Other Derivatives (John C. Hull)",
+          "source": "Pearson Finance Textbook",
+          "url": "https://www-2.rotman.utoronto.ca/~hull/ofod/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "看涨期权现值凸曲线与到期内在折线",
+          "titleEn": "CALL OPTION CURVE VS INTRINSIC PAYOFF",
+          "xAxisZh": "标的价格 S (行权价 K 居中)",
+          "xAxisEn": "UNDERLYING PRICE S",
+          "yAxisZh": "期权价格 V",
+          "yAxisEn": "OPTION VALUE",
+          "calloutZh": "切线斜率=Delta · 凸度=Gamma",
+          "calloutEn": "Slope=Delta, Curve=Gamma",
+          "secondaryZh": "到期内在价值折线 max(S-K,0)",
+          "secondaryEn": "Expiry Intrinsic Payoff",
+          "curvePoints": [[0, 0.1], [0.25, 0.15], [0.5, 0.3], [0.75, 0.58], [1, 0.92]],
+          "baselinePoints": [[0, 0.08], [0.5, 0.08], [1, 0.9]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "payoff", "start": 0, "end": 0.34, "labelZh": "凸性溢价时间价值", "labelEn": "Convex Time Value" },
+          { "id": "delta", "start": 0.34, "end": 0.68, "labelZh": "切线斜率动态对冲", "labelEn": "Delta Slope Hedge" },
+          { "id": "greeks", "start": 0.68, "end": 1, "labelZh": "Gamma 与 Theta 权衡", "labelEn": "Gamma vs Theta" }
+        ]
+      }
+    },
+    {
+      "id": "me-pid-control",
+      "nodeId": "me-linkage",
+      "titleZh": "PID 闭环比例积分微分控制",
+      "titleEn": "PID Closed-Loop Feedback Control",
+      "intuition": "同时看“现在偏多远（P）、过去累计欠多少（I）、正冲得多快（D）”，把无人机、恒温箱和巡航车稳稳钉在目标值上",
+      "intuitionEn": "Combine present error (P), accumulated past offset (I), and predicted rate of change (D) to hold drones, thermostats, and cruise systems rock-steady.",
+      "difficulty": "beginner",
+      "tags": ["控制工程", "PID 算法", "负反馈闭环", "超调阻尼"],
+      "tagsEn": ["Control Systems", "PID", "Feedback Loop", "Overshoot Damping"],
+      "definition": "比例-积分-微分（PID）控制器是现代工业自动化与机器人领域应用超过 90% 的经典负反馈控制算法。系统持续测量目标设定值（Setpoint）与传感器实际值之间的误差 e(t)，将三路互补纠正力叠加输出给执行器：比例项 P 按当前误差成比例强力拉回；积分项 I 累加历史残余误差彻底消除风阻、重力等带来的稳态静差；微分项 D 监测误差变化速率提前“点刹”阻尼，防止惯性冲过头产生剧烈超调振荡。",
+      "definitionEn": "Proportional-Integral-Derivative (PID) control governs over 90% of industrial automation and robotics feedback loops. Continuously measuring error e(t) between a desired setpoint and live sensor reading, PID sums three complementary corrections: Proportional (P) pushes strongly against present error, Integral (I) sums persistent past error to eliminate steady-state drift from gravity or drag, and Derivative (D) reacts to the rate of change like predictive braking to damp overshoot and oscillation.",
+      "naming": "三个字母分别对应时间维度：P 管“当下偏差”、I 算“历史旧账”、D 预判“未来趋势”。",
+      "namingEn": "Each term addresses time: P reacts to the present, I accounts for past drift, and D anticipates future momentum.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像在高速上开定速巡航盯准 100 km/h——离 100 越远油门踩得越深（P 比例）；遇到长上坡发现车速总差 2 码上不去，就持续多补一点底油（I 积分消静差）；眼看指针飞快冲向 100 赶紧提前松油防超速来回画龙（D 微分阻尼）。不像在哪里：如果执行器已经踩到底满载（饱和）而积分项还在疯狂累加，就会产生“积分饱和（Integral Windup）”，撤障后反而失控剧烈超调，必须加上抗饱和限幅。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like holding 100 km/h smoothly—press throttle harder the farther below target (P), add steady extra gas climbing a long hill to eliminate lag (I), and ease off early as the needle rushes toward 100 so you don't overshoot (D). Where it differs: Letting the integral term accumulate while an actuator is maxed out causes Integral Windup; real controllers clamp integral growth."
+      },
+      "steps": [
+        { "phaseId": "p", "title": "比例项 P 快速拉近目标距离", "body": "误差出现时 P 项立即输出成比例推力驱动系统急速响应，但单靠 P 会留下无法归零的稳态误差。" },
+        { "phaseId": "i", "title": "积分项 I 持续补足彻底消除静差", "body": "I 项把微小残留误差随时间累加放大，克服恒定负载或风阻把输出精准顶到设定值线上。" },
+        { "phaseId": "d", "title": "微分项 D 预判趋势抑制超调振荡", "body": "D 项感知逼近斜率施加反向阻尼，大幅削减过冲峰值并让系统平滑无抖动锁定目标。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "p", "title": "Drive Fast Response via Proportional P", "body": "P outputs force proportional to live error for brisk rise time, though alone it leaves residual steady-state offset." },
+        { "phaseId": "i", "title": "Eliminate Steady-State Drift via Integral I", "body": "I integrates small lingering errors over time to overcome constant gravity or drag until exact convergence." },
+        { "phaseId": "d", "title": "Brake Overshoot via Derivative D", "body": "D opposes rapid approach velocity like a shock absorber, quenching oscillations cleanly at the setpoint." }
+      ],
+      "useCases": [
+        "四旋翼无人机姿态悬停、工业机械臂关节精准定位与汽车自适应巡航速度控制",
+        "3D 打印机喷头恒温加热、半导体光刻温控腔与分布式系统自动限流自适应并发控制"
+      ],
+      "useCasesEn": [
+        "Stabilizing quadcopter attitude, robotic arm joints, and automotive cruise control.",
+        "Holding precision thermal chambers, 3D printer hotends, and adaptive server concurrency limits steady."
+      ],
+      "pitfalls": [
+        "传感器存在高频噪声时微分增益 Kd 调得过大，会把随机毛刺放大成剧烈抖动烧毁执行电机，需先做低通滤波"
+      ],
+      "pitfallsEn": [
+        "High derivative gain Kd amplifies high-frequency sensor noise into violent actuator chatter unless low-pass filtered."
+      ],
+      "relatedIds": ["k8s-reconcile-loop", "ar-seismic-damping", "me-four-bar-linkage"],
+      "references": [
+        {
+          "title": "University of Michigan Control Tutorials — Introduction to PID Control",
+          "source": "UMich CTMS",
+          "url": "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Feedback Control of Dynamic Systems (Franklin, Powell & Emami-Naeini)",
+          "source": "Pearson Textbook",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/feedback-control-of-dynamic-systems/P200000003283",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "阶跃目标响应：调优 PID 收敛 VS 欠阻尼震荡",
+          "titleEn": "STEP RESPONSE: TUNED PID VS OVERSHOOT",
+          "xAxisZh": "闭环采样时间",
+          "xAxisEn": "CONTROL TIME",
+          "yAxisZh": "系统实际输出",
+          "yAxisEn": "MEASURED OUTPUT",
+          "calloutZh": "精确锁定设定目标",
+          "calloutEn": "Locked on Setpoint",
+          "secondaryZh": "目标设定值 (Setpoint)",
+          "secondaryEn": "Target Setpoint",
+          "curvePoints": [[0, 0.12], [0.18, 0.72], [0.3, 0.8], [0.46, 0.71], [0.66, 0.73], [1, 0.73]],
+          "baselinePoints": [[0, 0.73], [1, 0.73]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "p", "start": 0, "end": 0.3, "labelZh": "比例 P 急速爬升", "labelEn": "P Rapid Rise" },
+          { "id": "i", "start": 0.3, "end": 0.66, "labelZh": "微分 D 刹车消超调", "labelEn": "D Brake Overshoot" },
+          { "id": "d", "start": 0.66, "end": 1, "labelZh": "积分 I 零静差锁定", "labelEn": "I Zero-Error Lock" }
+        ]
+      }
+    },
+    {
+      "id": "ps-bayesian-updating",
+      "nodeId": "ps-heuristics",
+      "titleZh": "贝叶斯先验与信念更新",
+      "titleEn": "Bayesian Prior & Belief Updating",
+      "intuition": "先看事件本身有多罕见（先验基础概率），再把新证据的区分力乘上去，绝不被单次刺眼阳性结果牵着鼻子走",
+      "intuitionEn": "Anchor judgment on the base-rate prior first, then multiply by the evidence likelihood ratio so vivid single clues never distort rational probability.",
+      "difficulty": "intermediate",
+      "tags": ["认知科学", "贝叶斯定理", "基础概率", "理性决策"],
+      "tagsEn": ["Cognitive Science", "Bayes Theorem", "Base Rate", "Rational Updating"],
+      "definition": "贝叶斯更新以公式 P(H|E) = P(E|H)·P(H) / P(E) 为不确定世界中的理性判断提供了数学罗盘：面对新证据 E，不应抛弃背景常识孤立下结论，而应将初始信念（先验概率 Prior，即基础概率）与新证据在假设成立 vs 不成立下的相对似然比相乘，迭代产出修正后的后验概率（Posterior）。认知心理学研究表明，人类直觉极易陷入“基础概率谬误（Base-Rate Neglect）”——例如在发病率仅 0.1% 的罕见病普筛中，即便试纸准确率高达 99%，单次阳性真正患病的后验概率其实还不到 10%。",
+      "definitionEn": "Bayesian updating—P(H|E) = P(E|H)P(H)/P(E)—provides a normative compass for reasoning under uncertainty. Instead of judging new evidence E in isolation, rational minds start from the base-rate Prior P(H) and scale odds by how much more likely E is under the hypothesis than under alternatives to reach a Posterior belief. Cognitive research shows human intuition routinely commits Base-Rate Neglect: in a 0.1% rare-disease screening with a 99% accurate test, false positives outnumber true positives by roughly 10 to 1.",
+      "naming": "昨日的后验（Posterior）自然成为明日迎接下一条新证据时的先验（Prior），形成持续演进的理性认知闭环。",
+      "namingEn": "Today's posterior becomes tomorrow's prior, forming a continuous recursive engine for updating beliefs with evidence.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：你在城市深夜听到窗外传来马蹄声，医生常说“听到蹄声先想马，别先想斑马”（基础先验概率），哪怕你瞥见一道黑白条纹影子（新证据），也要综合“这附近有没有动物园”再更新信念；只有连续拿到第二、第三份独立确凿证据（多次后验叠乘），斑马概率才会飙升逼近 99%。不像在哪里：如果先验设成极端武断的 0% 或 100%（克伦威尔法则警告），后面哪怕出现如山铁证，乘完依然纹丝不动，彻底丧失纠错能力。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Hearing hoofbeats at night, doctors assume horses before zebras (base rate)—one blurry striped glimpse nudges the odds upward, and only independent confirming clues push certainty near 99%. Where it differs: Setting a dogmatic 0% or 100% prior locks probability forever, making minds immune to any amount of evidence."
+      },
+      "steps": [
+        { "phaseId": "prior", "title": "先锚定客观基础先验概率", "body": "在查看新线索前，首先查清目标事件在人群或历史数据中的基础发生率，防止基础概率谬误。" },
+        { "phaseId": "like", "title": "评估新证据真阳性与假阳性似然比", "body": "不只看“若为真出现此证据的概率”，更要对比“若为假也误报此证据的概率”，算清真正区分力。" },
+        { "phaseId": "post", "title": "合成后验并在独立复测中滚动更新", "body": "将先验与似然比结合得到新后验概率，并作为下一轮独立复检的先验，逐步收敛逼近真相。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "prior", "title": "Anchor on the Base-Rate Prior", "body": "Establish how common the hypothesis is across the baseline population before weighing vivid new clues." },
+        { "phaseId": "like", "title": "Compute the Evidence Likelihood Ratio", "body": "Compare true-positive probability against false-positive probability to quantify genuine diagnostic power." },
+        { "phaseId": "post", "title": "Update Posterior Iteratively on New Data", "body": "Combine prior odds with likelihood ratio to form the posterior, feeding it forward as the next round's prior." }
+      ],
+      "useCases": [
+        "临床医学筛查与二次确诊复检解读，避免把罕见病初筛假阳性误判成 99% 确诊引发恐慌",
+        "垃圾邮件过滤、自动驾驶传感器融合（卡尔曼/粒子滤波）与 A/B 实验样本效率评估"
+      ],
+      "useCasesEn": [
+        "Interpreting medical screening tests accurately so clinicians follow up low-base-rate positives with confirmatory diagnostics.",
+        "Powering spam classifiers, autonomous sensor fusion (Kalman/particle filters), and Bayesian A/B testing."
+      ],
+      "pitfalls": [
+        "把同一条相关证据反复算作多次“独立证据”重复更新，或只搜集支持己方先验的确认偏差证据"
+      ],
+      "pitfallsEn": [
+        "Double-counting correlated news as independent clues or cherry-picking confirming evidence inflates confidence spuriously."
+      ],
+      "relatedIds": ["ps-anchoring-effect", "ps-dunning-kruger", "pl-deduction-abduction"],
+      "references": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy — Bayes' Theorem & Epistemology",
+          "source": "Stanford Encyclopedia",
+          "url": "https://plato.stanford.edu/entries/bayes-theorem/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Thinking, Fast and Slow — Base Rates & Bayes' Rule (Daniel Kahneman)",
+          "source": "Farrar, Straus and Giroux",
+          "url": "https://us.macmillan.com/books/9780374533557/thinkingfastandslow/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "先验 → 似然证据 → 后验滚动迭代环",
+          "titleEn": "PRIOR -> LIKELIHOOD -> POSTERIOR LOOP",
+          "metaZh": "概率推理",
+          "metaEn": "PROBABILITY",
+          "centerZh": "持续逼近真相",
+          "centerEn": "CALIBRATE",
+          "cycleNodes": [
+            { "labelZh": "1. 基础先验", "labelEn": "1. Prior" },
+            { "labelZh": "2. 采集证据", "labelEn": "2. Evidence" },
+            { "labelZh": "3. 似然比值", "labelEn": "3. Likelihood" },
+            { "labelZh": "4. 更新后验", "labelEn": "4. Posterior" }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "prior", "start": 0, "end": 0.34, "labelZh": "确立基础先验", "labelEn": "Set Base Prior" },
+          { "id": "like", "start": 0.34, "end": 0.68, "labelZh": "计算证据似然比", "labelEn": "Weigh Likelihood" },
+          { "id": "post", "start": 0.68, "end": 1, "labelZh": "产出后验并续滚", "labelEn": "Update Posterior" }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1340 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-language",
+  "name": "语言结构、符号修辞与信息传播",
+  "nameEn": "Linguistics, Semiotics & Information Media",
+  "description": "知域官方语言与传播知识包：覆盖生成语法与句法树、合作原则与会话含义、能指与所指符号结构、叙事框架与议程设置、香农信道与信息熵以及信息茧房与极化扩散",
+  "descriptionEn": "Official CogniAtlas pack for language and communication: generative syntax trees, Gricean maxims and implicature, signifier and signified semiotics, narrative framing and agenda setting, Shannon channel entropy, and echo chambers.",
+  "cards": [
+    {
+      "id": "lg-syntax-tree",
+      "domainId": "language",
+      "subDomainId": "lg-linguistics",
+      "topicId": "lg-syntax",
+      "titleZh": "生成语法与句法树",
+      "titleEn": "Generative Syntax Trees",
+      "intuition": "线性句子背后藏着递归嵌套的树形层级结构，有限规则由此生成无限新句子",
+      "intuitionEn": "Linear sentences hide recursive hierarchical trees, letting finite grammar rules generate infinite novel expressions.",
+      "difficulty": "intermediate",
+      "tags": [
+        "诺姆·乔姆斯基",
+        "短语结构树",
+        "递归语法",
+        "结构歧义"
+      ],
+      "tagsEn": [
+        "Noam Chomsky",
+        "Phrase Structure",
+        "Recursion",
+        "Structural Ambiguity"
+      ],
+      "definition": "生成语法（Generative Grammar）由语言学家诺姆·乔姆斯基在 20 世纪 50 年代开创，核心主张人类语言并非单词首尾相接的扁平马尔可夫链条，而是遵循递归短语结构规则（如 S → NP + VP、VP → V + NP）生长出的层次化“句法树（Syntax Tree）”。正是这种树状嵌套与递归能力，使人类仅凭有限词汇和数十条规则就能听懂并造出从未听过的新句子。同一串表面词序往往对应两棵截然不同的底层句法树——例如“I saw the man with the telescope”中，“with the telescope”挂载在动词短语还是名词短语下，直接决定究竟是谁拿着望远镜。",
+      "definitionEn": "Pioneered by Noam Chomsky in the 1950s, generative grammar argues that human language is not a flat bead-string of words, but a nested hierarchy built by recursive phrase-structure rules (such as S -> NP + VP and VP -> V + NP). This tree-like recursion explains how finite minds comprehend and generate infinite novel sentences. Crucially, one surface string can map to two different underlying trees—in 'I saw the man with the telescope,' attaching the prepositional phrase under VP versus NP completely changes who holds the telescope.",
+      "naming": "Generative（生成）源自数学中用有限公理递归生成合法集合的概念；Syntax Tree 即展示短语支配与包含关系的树形图。",
+      "namingEn": "Generative borrows from formal mathematics for finite rule sets generating infinite valid strings; Syntax Tree visualizes hierarchical constituent dominance.",
+      "analogy": {
+        "audience": "编译器与前端工程师视角",
+        "content": "像在哪里：自然语言句法树跟编程语言编译器里的抽象语法树（AST）几乎是同源孪生兄弟——事实上乔姆斯基层级体系直接奠定了上下文无关文法（CFG）与现代解析器的理论基础，源码字符串同样必须先拆解成嵌套节点树才能区分运算符优先级与歧义。不像在哪里：编程语言规范刻意消除一切语法二义性，而人类自然语言充满结构歧义、长距离移位与省略，必须结合语义与语境共同消歧。"
+      },
+      "analogyEn": {
+        "audience": "Compiler & Frontend Engineer",
+        "content": "Where it fits: Natural-language syntax trees are close cousins of compiler Abstract Syntax Trees (ASTs)—Chomsky's hierarchy directly underpins context-free grammars and modern parsers, turning flat token streams into nested trees that settle scope and precedence. Where it breaks down: Programming languages forbid ambiguous grammars by design, whereas human sentences embrace structural ambiguity, ellipsis, and long-distance movement resolved via real-world context."
+      },
+      "steps": [
+        {
+          "phaseId": "root-split",
+          "title": "顶层句子节点拆分为主谓二元分支",
+          "body": "根节点 S 按照短语结构规则分裂为左侧名词短语（NP 主语）与右侧动词短语（VP 谓语），确立句子骨架。"
+        },
+        {
+          "phaseId": "phrase-expand",
+          "title": "短语节点递归展开修饰与宾语结构",
+          "body": "NP 展开为限定词与核心名词，VP 展开为及物动词及其支配的宾语短语或介词附着分支，决定语义归属。"
+        },
+        {
+          "phaseId": "lexical-leaves",
+          "title": "叶节点填入具体词项并线性化输出",
+          "body": "底层叶节点绑定真实词汇（如 The / scholar / parses / clauses），经中序遍历输出为最终说出口的线性词串。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "root-split",
+          "title": "Split Sentence Root into NP and VP",
+          "body": "The root clause node S branches into a subject Noun Phrase (NP) and a predicate Verb Phrase (VP), establishing grammatical hierarchy."
+        },
+        {
+          "phaseId": "phrase-expand",
+          "title": "Expand Recursive Phrase Constituents",
+          "body": "Each phrase recursively expands into determiners, heads, verbs, and embedded clauses whose attachment height resolves structural scope."
+        },
+        {
+          "phaseId": "lexical-leaves",
+          "title": "Populate Lexical Leaves & Linearize",
+          "body": "Terminal leaves bind concrete words (The / scholar / parses / clauses), which flatten left-to-right into spoken or written order."
+        }
+      ],
+      "useCases": [
+        "编译器词法与句法分析器（LLVM、TypeScript AST、Babel），直接继承乔姆斯基上下文无关文法与递归下降树构建",
+        "自然语言处理（NLP）依存句法分析与大语言模型可解释性研究，探测注意力头如何隐式重建主谓长距离句法树",
+        "法律合同条款与技术专利权利要求书起草，画句法树排查修饰语挂靠歧义避免巨额诉讼纠纷"
+      ],
+      "useCasesEn": [
+        "Programming-language parsers and AST toolchains (LLVM, TypeScript, Babel) directly implementing Chomsky's context-free grammar hierarchy.",
+        "NLP dependency parsing and interpretability research probing how Transformer attention heads recover latent syntactic trees.",
+        "Legal contract and patent drafting eliminating costly modifier-attachment ambiguities before disputes reach court."
+      ],
+      "pitfalls": [
+        "只盯着相邻词的线性距离判断语法一致性（如“The key to the cabinets are...”误把复数 cabinets 当主语），忽略句法树中真正支配动词的是高层单数主语 key",
+        "误以为乔姆斯基句法树完全等同于语义真值——著名例句“Colorless green ideas sleep furiously”句法树完美无瑕却毫无现实意义"
+      ],
+      "pitfallsEn": [
+        "Judging subject-verb agreement by linear word proximity ('The key to the cabinets are...') misses that the hierarchical tree head is singular 'key.'",
+        "Equating well-formed syntax with sensible meaning—Chomsky's famous 'Colorless green ideas sleep furiously' parses cleanly while remaining nonsensical."
+      ],
+      "relatedIds": [
+        "ai-self-attention",
+        "lg-grice-maxims",
+        "lg-signifier-signified"
+      ],
+      "references": [
+        {
+          "title": "Chomsky Hierarchy & Phrase Structure Grammars — MIT Linguistics",
+          "source": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/24-900-introduction-to-linguistics-spring-2022/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Generative Grammar & Parse Trees",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Generative_grammar",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "生成语法与句法树",
+          "titleEn": "GENERATIVE SYNTAX TREES",
+          "nodes": [
+            {
+              "id": "s",
+              "x": 0.5,
+              "y": 0.22,
+              "w": 0.19,
+              "h": 0.14,
+              "zh": "句子 S",
+              "en": "Sentence S",
+              "subZh": "顶层根节点",
+              "subEn": "Root Clause",
+              "highlightPhase": [0, 0.34]
+            },
+            {
+              "id": "np",
+              "x": 0.27,
+              "y": 0.5,
+              "w": 0.19,
+              "h": 0.15,
+              "zh": "名词短语 NP",
+              "en": "Noun Phrase",
+              "subZh": "主语分支",
+              "subEn": "Subject NP",
+              "highlightPhase": [0.28, 0.64]
+            },
+            {
+              "id": "vp",
+              "x": 0.73,
+              "y": 0.5,
+              "w": 0.19,
+              "h": 0.15,
+              "zh": "动词短语 VP",
+              "en": "Verb Phrase",
+              "subZh": "谓宾分支",
+              "subEn": "Predicate VP",
+              "highlightPhase": [0.28, 0.64]
+            },
+            {
+              "id": "det",
+              "x": 0.15,
+              "y": 0.79,
+              "w": 0.16,
+              "h": 0.15,
+              "zh": "限定词 Det",
+              "en": "Det",
+              "subZh": "The / 这位",
+              "subEn": "The",
+              "highlightPhase": [0.6, 1]
+            },
+            {
+              "id": "n",
+              "x": 0.38,
+              "y": 0.79,
+              "w": 0.16,
+              "h": 0.15,
+              "zh": "核心名词 N",
+              "en": "Noun N",
+              "subZh": "学者",
+              "subEn": "scholar",
+              "highlightPhase": [0.6, 1]
+            },
+            {
+              "id": "v",
+              "x": 0.62,
+              "y": 0.79,
+              "w": 0.16,
+              "h": 0.15,
+              "zh": "及物动词 V",
+              "en": "Verb V",
+              "subZh": "解析",
+              "subEn": "parses",
+              "highlightPhase": [0.6, 1]
+            },
+            {
+              "id": "obj",
+              "x": 0.85,
+              "y": 0.79,
+              "w": 0.16,
+              "h": 0.15,
+              "zh": "宾语 NP",
+              "en": "Object NP",
+              "subZh": "短语树",
+              "subEn": "clauses",
+              "highlightPhase": [0.6, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "s",
+              "to": "np",
+              "start": 0.04,
+              "end": 0.34,
+              "labelZh": "主语",
+              "labelEn": "Subj",
+              "accent": true
+            },
+            {
+              "from": "s",
+              "to": "vp",
+              "start": 0.04,
+              "end": 0.34,
+              "labelZh": "谓语",
+              "labelEn": "Pred",
+              "accent": true
+            },
+            {
+              "from": "np",
+              "to": "det",
+              "start": 0.36,
+              "end": 0.68,
+              "accent": true
+            },
+            {
+              "from": "np",
+              "to": "n",
+              "start": 0.36,
+              "end": 0.68,
+              "accent": true
+            },
+            {
+              "from": "vp",
+              "to": "v",
+              "start": 0.62,
+              "end": 0.96,
+              "accent": true
+            },
+            {
+              "from": "vp",
+              "to": "obj",
+              "start": 0.62,
+              "end": 0.96,
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "root-split",
+            "start": 0,
+            "end": 0.32,
+            "labelZh": "顶层主谓分裂",
+            "labelEn": "Root S -> NP VP"
+          },
+          {
+            "id": "phrase-expand",
+            "start": 0.32,
+            "end": 0.64,
+            "labelZh": "递归短语展开",
+            "labelEn": "Phrase Expansion"
+          },
+          {
+            "id": "lexical-leaves",
+            "start": 0.64,
+            "end": 1,
+            "labelZh": "叶节点词项线性化",
+            "labelEn": "Lexical Leaves"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lg-grice-maxims",
+      "domainId": "language",
+      "subDomainId": "lg-linguistics",
+      "topicId": "lg-pragmatics",
+      "titleZh": "合作原则与会话含义",
+      "titleEn": "Gricean Maxims & Implicature",
+      "intuition": "说话人刻意打破数量、质量、关联或方式准则时，听者会凭合作假设推出弦外之音",
+      "intuitionEn": "When speakers blatantly flout maxims of quantity, quality, relevance, or manner, listeners infer rich unspoken meaning.",
+      "difficulty": "intermediate",
+      "tags": [
+        "格赖斯语用学",
+        "会话含义",
+        "弦外之音",
+        "四项准则"
+      ],
+      "tagsEn": [
+        "Gricean Pragmatics",
+        "Implicature",
+        "Cooperative Principle",
+        "Subtext"
+      ],
+      "definition": "英国哲学家保罗·格赖斯提出“合作原则”来解释人类为何总能听懂字面以外的弦外之音：日常交谈双方默认遵守四条会话准则——数量准则（信息不多不少）、质量准则（不说假话和无据之词）、关联准则（言辞切题）以及方式准则（清晰简明无歧义）。奇妙之处在于，当说话人公然且明显地“违背（Flout）”某条准则时——例如在哲学教职推荐信里通篇只夸候选人“字迹非常工整且从不迟到”（蓄意违背数量与关联准则）——听话人依然坚信对方在合作，于是主动结合语境补全隐藏前提，瞬间推导出了“此人不适合做学术研究”的深刻会话含义（Implicature）。",
+      "definitionEn": "Philosopher Paul Grice explained how humans routinely communicate far more than literal words through the Cooperative Principle, resting on four conversational maxims: Quantity (give enough, not too much), Quality (be truthful), Relation (be relevant), and Manner (be clear). The magic happens when a speaker blatantly flouts a maxim—for instance, writing a philosophy job recommendation that praises only 'neat handwriting and punctuality.' Assuming the writer remains cooperative, the reader bridges the surface gap using shared context to deduce the biting conversational implicature: 'this candidate lacks scholarly ability.'",
+      "naming": "Gricean Maxims 以保罗·格赖斯（H. P. Grice）命名；Implicature 是他专门造出的语用学术语，区别于严格逻辑蕴含（Implication）。",
+      "namingEn": "Gricean Maxims honor H. P. Grice (1975); he coined Implicature to distinguish pragmatic inference from strict logical entailment.",
+      "analogy": {
+        "audience": "分布式通信与协议压缩工程师视角",
+        "content": "像在哪里：合作原则就像通信双方预先协商好的共享语义词典与默认压缩协议——因为双方默认一切报文都力求简短切题，一旦对方故意发来一个明显不合常规字段的数据包（违背准则），接收端不会直接报错丢弃，而是触发异常解码分支，还原出高密度的隐含控制信号（讽刺、委婉拒绝或幽默）。不像在哪里：网络协议对歧义零容忍，而会话含义具有“可取消性”——说话人随时可以补一句“我不是那个意思”体面抽身，这也是人类外交礼貌与幽默的缓冲垫。"
+      },
+      "analogyEn": {
+        "audience": "Protocol & Systems Engineer",
+        "content": "Where it fits: Shared maxims work like a pre-negotiated compression protocol between two peers—when a message blatantly breaks expected schema (flouting), the receiver doesn't throw a syntax error; it runs a contextual inference handler to unpack dense subtext like irony or polite refusal. Where it breaks down: Network packets allow no plausible deniability, whereas pragmatic implicatures are deliberately cancelable, giving humans a graceful diplomatic cushion."
+      },
+      "steps": [
+        {
+          "phaseId": "literal-surface",
+          "title": "输出表面平淡或离题的字面话语",
+          "body": "说话人说出一句字面真假无误、却显得信息过少、夸张反讽或答非所问的句子（如推荐信只夸写字漂亮）。"
+        },
+        {
+          "phaseId": "flout-maxim",
+          "title": "听者识别出对会话准则的蓄意违背",
+          "body": "听话人察觉该表述明显偏离数量、质量、关联或方式四准则，且对方绝非无心口误，而是故意亮出破绽。"
+        },
+        {
+          "phaseId": "context-bridge",
+          "title": "坚守合作假设并调取共享语境推演",
+          "body": "大脑假设对方在深层依然有意传递有效信息，于是调取社交礼仪、双方背景与当下场景填补逻辑缺口。"
+        },
+        {
+          "phaseId": "implied-meaning",
+          "title": "精准捕获高语境言外之意与潜台词",
+          "body": "推理落定为明确的会话含义——理解了委婉否定、双关讽刺或隐晦请求，完成远超字面带宽的高效交流。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "literal-surface",
+          "title": "Deliver a Surface-Level Utterance",
+          "body": "The speaker says something literally true yet oddly sparse, exaggerated, or off-topic (such as praising only neat penmanship)."
+        },
+        {
+          "phaseId": "flout-maxim",
+          "title": "Detect a Blatant Maxim Flout",
+          "body": "The listener spots an unmistakable violation of Quantity, Quality, Relation, or Manner that is clearly intentional rather than accidental."
+        },
+        {
+          "phaseId": "context-bridge",
+          "title": "Invoke Context Under Cooperative Assumption",
+          "body": "Trusting the speaker still aims to communicate meaningfully, the mind searches shared social norms and situational context to explain the odd phrasing."
+        },
+        {
+          "phaseId": "implied-meaning",
+          "title": "Decode the Unspoken Implicature",
+          "body": "Inference clicks into place—unlocking sarcasm, polite refusal, or subtle warning far richer than the literal words."
+        }
+      ],
+      "useCases": [
+        "影视剧本台词潜台词（Subtext）写作：高明编剧绝不让角色直白喊出“我很愤怒”，而是借违背关联准则的冷淡回应释放巨大戏剧张力",
+        "跨文化职场沟通与外交辞令解码：识别高语境文化中“我们后续再综合评估一下”（违背数量准则）背后的礼貌婉拒",
+        "大语言模型指令对齐与对话评测，检验 AI 能否听懂反讽、委婉语与隐含前提而非刻板按字面回答"
+      ],
+      "useCasesEn": [
+        "Screenwriting subtext—great dialogue avoids spelling out emotions literally, letting relevant-maxim flouts convey quiet fury or heartbreak.",
+        "Cross-cultural workplace diplomacy recognizing polite hedging ('we will revisit this next quarter') as a graceful refusal.",
+        "Evaluating conversational AI systems on sarcasm, indirect requests, and pragmatic nuance rather than rigid literal parsing."
+      ],
+      "pitfalls": [
+        "在缺乏共同语境或面对跨文化、神经多样性同事时过度依赖隐晦反讽和潜台词，导致对方按字面执行引发严重误解",
+        "把“隐蔽撒谎欺骗”（悄悄违反质量准则，希望对方不要发现）误当成“格赖斯式蓄意违背”（故意让对方看出反讽）"
+      ],
+      "pitfallsEn": [
+        "Over-relying on subtle sarcasm or unspoken hints across cultural boundaries or with literal-minded collaborators breeds costly misunderstandings.",
+        "Confusing covert lying (secretly violating Quality so nobody notices) with overt flouting (wanting the listener to notice and infer irony)."
+      ],
+      "relatedIds": [
+        "lg-syntax-tree",
+        "lg-signifier-signified",
+        "lg-framing-effect"
+      ],
+      "references": [
+        {
+          "title": "Implicature & Paul Grice — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/implicature/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Cooperative Principle & Gricean Maxims",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cooperative_principle",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "合作原则与会话含义",
+          "titleEn": "GRICEAN MAXIMS & IMPLICATURE",
+          "nodes": [
+            {
+              "id": "utt",
+              "x": 0.15,
+              "y": 0.28,
+              "w": 0.19,
+              "zh": "字面话语",
+              "en": "Literal Words",
+              "subZh": "仅夸字迹工整",
+              "subEn": "Neat Writing",
+              "highlightPhase": [0, 0.28]
+            },
+            {
+              "id": "flout",
+              "x": 0.4,
+              "y": 0.72,
+              "w": 0.2,
+              "zh": "蓄意违背准则",
+              "en": "Flout Maxim",
+              "subZh": "偏离量/关联度",
+              "subEn": "Breaks Qty/Rel",
+              "highlightPhase": [0.24, 0.56]
+            },
+            {
+              "id": "ctx",
+              "x": 0.65,
+              "y": 0.28,
+              "w": 0.2,
+              "zh": "语境合作推演",
+              "en": "Context Infer",
+              "subZh": "补全隐含前提",
+              "subEn": "Assume Coop",
+              "highlightPhase": [0.52, 0.82]
+            },
+            {
+              "id": "imp",
+              "x": 0.86,
+              "y": 0.72,
+              "w": 0.19,
+              "zh": "言外深意",
+              "en": "Implied Sense",
+              "subZh": "委婉否定潜台词",
+              "subEn": "Hidden Subtext",
+              "highlightPhase": [0.76, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "utt",
+              "to": "flout",
+              "start": 0.04,
+              "end": 0.3,
+              "labelZh": "表面缺口",
+              "labelEn": "Surface Gap",
+              "accent": true
+            },
+            {
+              "from": "flout",
+              "to": "ctx",
+              "start": 0.3,
+              "end": 0.58,
+              "labelZh": "触发警觉",
+              "labelEn": "Signal Cue",
+              "accent": true
+            },
+            {
+              "from": "ctx",
+              "to": "imp",
+              "start": 0.58,
+              "end": 0.9,
+              "labelZh": "推导潜台词",
+              "labelEn": "Infer Meaning",
+              "accent": true
+            },
+            {
+              "from": "utt",
+              "to": "ctx",
+              "start": 0.16,
+              "end": 0.78,
+              "labelZh": "共享背景常识",
+              "labelEn": "Shared World",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "literal-surface",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "接收字面话语",
+            "labelEn": "Literal Utterance"
+          },
+          {
+            "id": "flout-maxim",
+            "start": 0.25,
+            "end": 0.52,
+            "labelZh": "识别蓄意违背",
+            "labelEn": "Flout Maxim"
+          },
+          {
+            "id": "context-bridge",
+            "start": 0.52,
+            "end": 0.78,
+            "labelZh": "语境推理桥接",
+            "labelEn": "Context Bridge"
+          },
+          {
+            "id": "implied-meaning",
+            "start": 0.78,
+            "end": 1,
+            "labelZh": "解码言外深意",
+            "labelEn": "Implied Meaning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lg-signifier-signified",
+      "domainId": "language",
+      "subDomainId": "lg-semiotics",
+      "topicId": "lg-signifier",
+      "titleZh": "能指与所指符号结构",
+      "titleEn": "Signifier & Signified",
+      "intuition": "符号是声像外壳与大脑概念的二元合一，两者毫无天然联系全凭文化约定绑定",
+      "intuitionEn": "A sign fuses a physical form with a mental concept purely through arbitrary cultural convention rather than natural law.",
+      "difficulty": "beginner",
+      "tags": [
+        "索绪尔符号学",
+        "能指所指",
+        "文化代码",
+        "罗兰·巴特"
+      ],
+      "tagsEn": [
+        "Saussure Semiotics",
+        "Signifier & Signified",
+        "Cultural Code",
+        "Connotation"
+      ],
+      "definition": "现代语言学与符号学之父费尔迪南·德·索绪尔指出，任何传播符号（Sign）都宛如一张纸密不可分的正反两面：一面是可被感官察觉的物理形式“能指（Signifier）”（如语音 /tri:/、汉字“树”、十字路口红灯或软盘图标），另一面是它在脑海中唤起的抽象心理概念“所指（Signified）”（如枝叶树干的意象、“立即停车”或“保存文档”）。索绪尔最颠覆性的原则在于“能指与所指的联结具有任意性”——同一概念在不同语言里可叫 tree、arbre 或树，全凭社群文化代码约定俗成；罗兰·巴特进一步揭示，整个初级符号还会作为新能指叠加二阶文化隐喻（如红玫瑰叠加“浪漫爱情”神话）。",
+      "definitionEn": "Ferdinand de Saussure, founder of modern linguistics and semiotics, modeled every sign as two inseparable sides of a sheet of paper: the Signifier (a perceptible form such as spoken sound /tri:/, a red traffic light, or a floppy-disk icon) and the Signified (the mental concept it triggers—a woody plant, 'stop,' or 'save file'). Crucially, their link is arbitrary rather than natural, bound together purely by shared cultural convention. Roland Barthes later showed how a complete primary sign becomes a new signifier for second-order cultural myths—turning a simple red rose into an emblem of romantic passion.",
+      "naming": "索绪尔原用法语 signifiant（能指，发出指涉的形式）与 signifié（所指，被指涉的心理意象），两者合成 signe（符号）。",
+      "namingEn": "From Saussure's French terms signifiant (the signifying form) and signifié (the signified concept), united inside the signe (sign).",
+      "analogy": {
+        "audience": "软件工程与 UI 图标设计视角",
+        "content": "像在哪里：能指与所指极像编程语言里的变量标识符与内存对象之间的指针映射表——变量名本身叫 `saveBtn` 还是 `x9` 与底层逻辑毫无物理必然联系，全靠团队命名约定（文化代码）让所有人一看就懂；UI 里的软盘图标甚至早已脱离物理实体，纯粹靠几代用户习得的约定指代“保存”。不像在哪里：计算机哈希表键值对严格一一静态绑定，而人类文化的符号映射会随时代漂移增殖——例如“破防”“内卷”等旧能指短短数年间便被重新绑定了全新的社会所指。"
+      },
+      "analogyEn": {
+        "audience": "Software & UI Design Perspective",
+        "content": "Where it fits: Signifier and signified parallel a symbol table binding arbitrary variable names or UI icons to underlying concepts—a floppy-disk glyph has no physical link to cloud storage, yet decades of cultural code map it instantly to 'save.' Where it breaks down: Hash-table bindings remain fixed until edited, whereas human signifiers continuously drift and acquire layered connotations across generations and subcultures."
+      },
+      "steps": [
+        {
+          "phaseId": "perceptual-form",
+          "title": "感官捕捉可感知的物理形式（能指）",
+          "body": "眼睛或耳朵接收到具体物质载体：一串声音波形、一个印刷图形、路口红灯或软件工具栏图标。"
+        },
+        {
+          "phaseId": "mental-concept",
+          "title": "意识唤起对应的抽象心理意象（所指）",
+          "body": "符号指向的并非街边某一棵具体实物，而是大脑认知库中抽象凝练的概念范畴或行动指令。"
+        },
+        {
+          "phaseId": "cultural-code",
+          "title": "凭借任意性文化代码建立稳定绑定",
+          "body": "因为语音外形与意义之间并无天生因果，社群依靠语言习得与制度契约将两者牢牢锚定并区分差异。"
+        },
+        {
+          "phaseId": "shared-sign",
+          "title": "合成共享符号并延展二阶文化隐喻",
+          "body": "完整符号在传播中达成共识，甚至继续作为高阶载体承载品牌情绪、审美风尚与集体文化符号。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "perceptual-form",
+          "title": "Perceive the Physical Form (Signifier)",
+          "body": "Senses register a material carrier—an acoustic word, written glyph, traffic signal color, or interface icon."
+        },
+        {
+          "phaseId": "mental-concept",
+          "title": "Activate the Mental Concept (Signified)",
+          "body": "The sign evokes an abstract conceptual category or command in the mind rather than merely one physical object."
+        },
+        {
+          "phaseId": "cultural-code",
+          "title": "Bind Arbitrarily via Cultural Code",
+          "body": "With no natural link between sound and meaning, shared social convention locks form and concept together inside a system of differences."
+        },
+        {
+          "phaseId": "shared-sign",
+          "title": "Operate as Shared Sign & Layer Myths",
+          "body": "The unified sign enables communication and can stack second-order cultural connotations such as luxury, rebellion, or nostalgia."
+        }
+      ],
+      "useCases": [
+        "UI/UX 图标体系与品牌视觉识别设计：校验全新自创图标（能指）是否已具备跨文化共识代码，防止用户完全看不懂其所指功能",
+        "广告策划与电影视觉母题（如《教父》中的橘子符号），利用二阶隐喻不动声色地把特定物件与危险、权力或浪漫深度绑定",
+        "产品国际化本地化（L10n），排查颜色、手势与动物图腾在不同文化代码下截然相反的吉祥或禁忌所指"
+      ],
+      "useCasesEn": [
+        "UI/UX icon design auditing whether novel minimal glyphs actually share a cultural code with users before stripping away text labels.",
+        "Cinema motifs and brand storytelling (such as oranges foreboding danger in The Godfather) layering second-order connotations onto everyday objects.",
+        "Product localization catching color, gesture, and symbol codes whose signified meanings flip sharply across cultures."
+      ],
+      "pitfalls": [
+        "陷入“符号自然化错觉”——误把特定文化长期习得的约定（如粉色代表女性、某种极简无字图标）当成全人类天生本能",
+        "设计师在界面里发明极其晦涩的抽象几何图标充当唯一能指而不配文字标签，结果把所有新用户挡在猜测迷宫之外"
+      ],
+      "pitfallsEn": [
+        "Naturalizing cultural conventions—mistaking learned codes (like color gender norms or minimalist glyphs) for universal biological instincts.",
+        "Shipping cryptic abstract UI icons without text labels assumes users already share the designer's private signifier-signified dictionary."
+      ],
+      "relatedIds": [
+        "lg-framing-effect",
+        "lg-grice-maxims",
+        "film-kuleshov-effect"
+      ],
+      "references": [
+        {
+          "title": "Semiotics & Saussure's Model of the Sign — Encyclopaedia Britannica",
+          "source": "Britannica",
+          "url": "https://www.britannica.com/science/semiotics",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Signified and Signifier — Semiotics",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Signified_and_signifier",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "能指与所指符号结构",
+          "titleEn": "SIGNIFIER & SIGNIFIED",
+          "nodes": [
+            {
+              "id": "form",
+              "x": 0.2,
+              "y": 0.3,
+              "w": 0.21,
+              "zh": "声像物理形式",
+              "en": "Sound / Image",
+              "subZh": "文字·红灯·图标",
+              "subEn": "Material Form",
+              "highlightPhase": [0, 0.34]
+            },
+            {
+              "id": "concept",
+              "x": 0.2,
+              "y": 0.74,
+              "w": 0.21,
+              "zh": "大脑心理概念",
+              "en": "Mental Concept",
+              "subZh": "意象与行动指令",
+              "subEn": "Abstract Idea",
+              "highlightPhase": [0.24, 0.56]
+            },
+            {
+              "id": "code",
+              "x": 0.55,
+              "y": 0.52,
+              "w": 0.2,
+              "zh": "文化约定代码",
+              "en": "Cultural Code",
+              "subZh": "任意社会契约",
+              "subEn": "Arbitrary Link",
+              "highlightPhase": [0.48, 0.8]
+            },
+            {
+              "id": "sign",
+              "x": 0.85,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "共享完整符号",
+              "en": "Shared Sign",
+              "subZh": "共识与隐喻延展",
+              "subEn": "Unified Meaning",
+              "highlightPhase": [0.74, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "form",
+              "to": "code",
+              "start": 0.04,
+              "end": 0.38,
+              "labelZh": "感官载体",
+              "labelEn": "Form Input",
+              "accent": true
+            },
+            {
+              "from": "concept",
+              "to": "code",
+              "start": 0.24,
+              "end": 0.58,
+              "labelZh": "概念指涉",
+              "labelEn": "Idea Link",
+              "accent": true
+            },
+            {
+              "from": "form",
+              "to": "concept",
+              "start": 0.12,
+              "end": 0.46,
+              "labelZh": "无天然必然",
+              "labelEn": "Arbitrary",
+              "dashed": true
+            },
+            {
+              "from": "code",
+              "to": "sign",
+              "start": 0.6,
+              "end": 0.96,
+              "labelZh": "文化绑定",
+              "labelEn": "Signify",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "perceptual-form",
+            "start": 0,
+            "end": 0.28,
+            "labelZh": "捕捉物理外壳",
+            "labelEn": "Physical Form"
+          },
+          {
+            "id": "mental-concept",
+            "start": 0.28,
+            "end": 0.54,
+            "labelZh": "唤起心理概念",
+            "labelEn": "Mental Concept"
+          },
+          {
+            "id": "cultural-code",
+            "start": 0.54,
+            "end": 0.78,
+            "labelZh": "文化代码约定",
+            "labelEn": "Cultural Code"
+          },
+          {
+            "id": "shared-sign",
+            "start": 0.78,
+            "end": 1,
+            "labelZh": "凝结共享符号",
+            "labelEn": "Shared Sign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lg-framing-effect",
+      "domainId": "language",
+      "subDomainId": "lg-semiotics",
+      "topicId": "lg-framing",
+      "titleZh": "叙事框架与议程设置",
+      "titleEn": "Narrative Framing & Agenda Setting",
+      "intuition": "媒介未必决定你怎么想，但通过挑选凸显哪些事实切片深刻左右你想什么与怎么判断",
+      "intuitionEn": "Media may not tell you what to think, yet choosing which facts to spotlight and how to frame them powerfully steers judgment.",
+      "difficulty": "beginner",
+      "tags": [
+        "框架效应",
+        "议程设置",
+        "传播学",
+        "损失厌恶"
+      ],
+      "tagsEn": [
+        "Framing Effect",
+        "Agenda Setting",
+        "Media Theory",
+        "Loss Aversion"
+      ],
+      "definition": "叙事框架（Framing）与议程设置（Agenda Setting）是传播学与行为经济学交汇处的两把认知手术刀。麦库姆斯与肖提出的议程设置理论揭示：大众媒介通过头条版面、热搜排序和报道频次，将特定议题的显著性移交给公众——它未必能直接灌输立场，却极擅长成功告诉公众“今天应该优先关心什么”。而戈夫曼与特沃斯基、卡尼曼研究的框架效应更进一步指出，即便底层数学事实分毫不差，仅改变叙述切片（例如把同一项手术表述为“90% 存活率”对比“10% 死亡率”，或把商品标为“90% 瘦肉”对比“10% 肥肉”），就会触发人类截然相反的风险偏好与道德判断。",
+      "definitionEn": "Agenda setting and narrative framing explain how communication shapes public reality without even fabricating facts. McCombs and Shaw's agenda-setting theory showed that news prominence—headlines, airtime, and trending slots—transfers issue salience to the public, telling people not what to think, but what to think about. Framing (studied by Goffman as well as Tversky and Kahneman) goes deeper: presenting mathematically identical facts under different lenses—such as a '90% survival rate' versus a '10% mortality rate'—systematically flips human risk tolerance and policy preferences.",
+      "naming": "Framing 喻指相框或取景框：框进画内的局部成为全部焦点，框外的语境则淡出视野；Agenda Setting 即“设定公共讨论议事日程”。",
+      "namingEn": "Framing evokes a camera viewfinder or picture frame—highlighting what sits inside the border while cropping out the rest; Agenda Setting denotes curating the public docket.",
+      "analogy": {
+        "audience": "摄影导演与数据可视化视角",
+        "content": "像在哪里：叙事框架简直就像摄影师选定景别与裁剪取景框，或数据分析师把折线图 Y 轴从 95% 截断起画——镜头里的每一个像素都是真实客观的，但只给特写不给全景、只标获益不标损失，就足以让观众得出天壤之别的情绪结论；议程设置则像首页推荐流把哪个标签顶到榜一。不像在哪里：相机取景框的边界肉眼清晰可见，而语言框架往往隐藏在看似中立的动词与形容词里，极易在毫无防备时左右受众判断。"
+      },
+      "analogyEn": {
+        "audience": "Cinematographer & Data Visualization",
+        "content": "Where it fits: Narrative framing resembles choosing a tight camera crop or truncating a chart's Y-axis at 95%—every pixel or number remains factually true, yet spotlighting one slice dramatically alters emotional takeaway; agenda setting acts like pinning a topic to the front-page banner. Where it breaks down: A photo's frame edge is visibly obvious, whereas linguistic frames hide inside seemingly neutral nouns and verbs that steer perception invisibly."
+      },
+      "steps": [
+        {
+          "phaseId": "raw-event",
+          "title": "面对多维复杂的原始客观事实",
+          "body": "一项新医疗方案或经济政策同时包含获益与代价，例如 600 人中预计救活 200 人、损失 400 人的统计分布。"
+        },
+        {
+          "phaseId": "frame-select",
+          "title": "选取特定叙事框架裁剪事实角度",
+          "body": "讲述者择一框架：收益框架强调“稳妥挽救 200 人”，损失框架则聚焦“必然失去 400 人”，隐去另一侧对照表述。"
+        },
+        {
+          "phaseId": "salience-filter",
+          "title": "通过媒介版面与显著性过滤放大议题",
+          "body": "头条标题、情绪化配图与高频推送反复强化该特定框架，使其在公众工作记忆中占据压倒性易得性优势。"
+        },
+        {
+          "phaseId": "audience-shift",
+          "title": "触发受众偏好反转与集体共识塑形",
+          "body": "面对完全等价的底层事实，收益框架下的受众倾向保守稳妥，损失框架下的受众却更愿豪赌高风险方案。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "raw-event",
+          "title": "Begin with Multi-Faceted Raw Reality",
+          "body": "A policy or medical trial holds identical objective numbers, such as saving 200 of 600 patients while losing 400."
+        },
+        {
+          "phaseId": "frame-select",
+          "title": "Select a Gain or Loss Narrative Frame",
+          "body": "Communicators emphasize either '200 lives saved' (gain frame) or '400 lives lost' (loss frame), shifting the psychological reference point."
+        },
+        {
+          "phaseId": "salience-filter",
+          "title": "Amplify Salience via Agenda Setting",
+          "body": "Front-page headlines, vivid thumbnails, and repeated coverage lift the framed dimension to the top of public attention."
+        },
+        {
+          "phaseId": "audience-shift",
+          "title": "Flip Audience Preference on Same Data",
+          "body": "On mathematically equivalent options, gain-framed audiences become risk-averse while loss-framed audiences embrace risky gambles."
+        }
+      ],
+      "useCases": [
+        "医疗医患沟通同时用绝对风险、自然频数与正反双框架告知手术利弊（“100 人中 90 人康复、10 人出现并发症”），避免误导知情同意",
+        "产品定价与订阅文案（如“每天仅需一杯咖啡钱”对比“年费 3650 元”，或“保留您的会员权益”损失框架），科学测试转化心理",
+        "批判性新闻阅读训练：遇到情绪强烈的热搜标题时，刻意用相反框架改写一遍再看同一组原始数据，剥离修辞光环"
+      ],
+      "useCasesEn": [
+        "Ethical medical risk communication stating both survival and complication rates in natural frequencies so patients give informed consent.",
+        "Product UX copywriting testing gain versus loss framing ('keep your benefits' vs 'avoid losing access') transparently.",
+        "Critical news literacy: mentally rewriting sensational headlines in the opposite frame to evaluate raw numbers calmly."
+      ],
+      "pitfalls": [
+        "以为自己足够理性就能免疫框架效应——实证研究表明，连经验丰富的资深医生在面对“存活率 vs 死亡率”框架切换时依然会出现显著决策偏移",
+        "误以为存在绝对“零框架”的纯真空表述——任何人类语言都在选取视角，真正理性的做法是主动并置多个互补框架进行交叉检验"
+      ],
+      "pitfallsEn": [
+        "Assuming domain expertise immunizes you—classic experiments showed seasoned physicians still shifted treatment choices when survival vs mortality wording flipped.",
+        "Believing a totally 'frame-free' sentence exists; all language selects a lens, so real objectivity comes from deliberately pairing complementary frames."
+      ],
+      "relatedIds": [
+        "ps-anchoring-effect",
+        "lg-echo-chamber",
+        "pl-strawman-fallacy"
+      ],
+      "references": [
+        {
+          "title": "The Framing of Decisions and the Psychology of Choice — Tversky & Kahneman (Science, 1981)",
+          "source": "Science / AAAS",
+          "url": "https://www.science.org/doi/10.1126/science.7455683",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Agenda-Setting Theory & Framing in Communication",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Agenda-setting_theory",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "叙事框架与议程设置",
+          "titleEn": "NARRATIVE FRAMING & AGENDA SETTING",
+          "stages": [
+            {
+              "zh": "原始事实",
+              "en": "Raw Fact",
+              "subZh": "同一统计数据",
+              "subEn": "Same Data"
+            },
+            {
+              "zh": "框架选角",
+              "en": "Frame Pick",
+              "subZh": "收益 vs 损失",
+              "subEn": "Gain vs Loss"
+            },
+            {
+              "zh": "显著过滤",
+              "en": "Salience",
+              "subZh": "头条议程聚焦",
+              "subEn": "Top Agenda"
+            },
+            {
+              "zh": "受众认知",
+              "en": "Perception",
+              "subZh": "判断偏好反转",
+              "subEn": "Choice Shift"
+            }
+          ],
+          "flowLabelZh": "筛选并高亮事实切片，左右公众关注点与判断",
+          "flowLabelEn": "SPOTLIGHTING FACT SLICES STEERS ATTENTION & CHOICE",
+          "feedbackZh": "受众点击热度反哺媒体议程再放大",
+          "feedbackEn": "AUDIENCE ENGAGEMENT REINFORCES MEDIA AGENDA"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "raw-event",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "原始等价事实",
+            "labelEn": "Raw Reality"
+          },
+          {
+            "id": "frame-select",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "裁剪收益/损失框",
+            "labelEn": "Frame Selection"
+          },
+          {
+            "id": "salience-filter",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "议程显著性放大",
+            "labelEn": "Salience Filter"
+          },
+          {
+            "id": "audience-shift",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "重塑受众决策",
+            "labelEn": "Perception Shift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lg-shannon-entropy",
+      "domainId": "language",
+      "subDomainId": "lg-media",
+      "topicId": "lg-shannon",
+      "titleZh": "香农信道与信息熵",
+      "titleEn": "Shannon Channel & Entropy",
+      "intuition": "信息量就是消除的不确定度，在噪声信道中只要速率低于容量上限就能靠编码纠错逼近零误码",
+      "intuitionEn": "Information measures reduced uncertainty; smart error-correcting codes transmit reliably across noisy channels below capacity C.",
+      "difficulty": "advanced",
+      "tags": [
+        "克劳德·香农",
+        "信息论",
+        "香农熵",
+        "信道容量"
+      ],
+      "tagsEn": [
+        "Claude Shannon",
+        "Information Theory",
+        "Shannon Entropy",
+        "Channel Capacity"
+      ],
+      "definition": "1948 年克劳德·香农在划时代论文《通信的数学理论》中剥离消息的具体语义情感，奠定了全部现代数字通信与互联网的数学底座。他将通信系统抽象为“信源 → 编码器 → 噪声信道 → 解码器 → 信宿”五段模型，并用“信息熵 H = -Σ p(x) log₂ p(x)”精确度量信源平均每符号携带的惊喜度（单位为比特 bit）——越不可预测的信号信息熵越高，这也划定了无损数据压缩的绝对极限。香农第二定理更惊人地证明：哪怕物理信道充满随机噪声，只要传输速率低于香农-哈特利信道容量上限 C = B·log₂(1 + SNR)，就必然存在纠错编码方案将误码率压低至任意接近零。",
+      "definitionEn": "In his landmark 1948 paper 'A Mathematical Theory of Communication,' Claude Shannon abstracted away semantic meaning to build the mathematical foundation of all digital communication. Modeling transmission as Source -> Encoder -> Noisy Channel -> Decoder -> Receiver, he defined Shannon Entropy H = -sum p(x) log2 p(x) (in bits) to quantify average uncertainty and set the absolute limit of lossless data compression. His noisy-channel coding theorem proved a stunning triumph: even over a noisy link, error-correcting codes can drive bit errors arbitrarily close to zero whenever transmission rate stays below channel capacity C = B log2(1 + SNR).",
+      "naming": "Entropy（熵）借鉴热力学无序度概念（据传由冯·诺依曼建议香农借用），量化概率分布的不确定程度；bit 是 binary digit 的缩写。",
+      "namingEn": "Entropy borrows from thermodynamics (reportedly at John von Neumann's suggestion) to measure probabilistic uncertainty; bit contracts binary digit.",
+      "analogy": {
+        "audience": "压缩算法与语言通信视角",
+        "content": "像在哪里：信息熵就像玩“20 个是非题猜词”至少需要问几个问题——如果一枚硬币两面都是正面，猜之前答案早已确定，信息熵为 0 bit；若是均匀硬币，每次抛掷恰好消除 1 bit 不确定度。人类自然语言自带极高冗余度（例如缺掉元音字母仍能读懂英文），恰恰充当了天然的纠错编码，让我们在嘈杂酒吧里依然听清朋友的话。不像在哪里：香农信息量完全不关心一句话“值不值钱、动不动人”——一串纯粹的加密随机乱码的香农熵甚至远高于莎士比亚十四行诗。"
+      },
+      "analogyEn": {
+        "audience": "Compression & Communication Engineer",
+        "content": "Where it fits: Entropy measures the minimum yes-or-no questions needed to identify an outcome—a two-headed coin carries 0 bits of surprise while a fair coin delivers 1 bit; human speech's built-in redundancy acts like natural error correction letting you understand a friend in a loud cafe. Where it breaks down: Shannon entropy deliberately ignores human meaning or wisdom—pure encrypted random noise has higher bit entropy than a Shakespeare sonnet."
+      },
+      "steps": [
+        {
+          "phaseId": "source-entropy",
+          "title": "信源按概率分布产生携带熵 H 的消息",
+          "body": "事件发生概率越悬殊，冗余越高、平均熵越低；等概率随机符号拥有最高单符号信息量。"
+        },
+        {
+          "phaseId": "encode-redundancy",
+          "title": "信源压缩去冗余并叠加信道纠错码",
+          "body": "先用霍夫曼或算术编码剔除无用重复压缩至逼近熵极限 H，再主动添加结构化校验位（如 LDPC / Reed-Solomon）对抗噪声。"
+        },
+        {
+          "phaseId": "noisy-channel",
+          "title": "信号穿越受带宽与信噪比限制的噪声信道",
+          "body": "电磁干扰、热噪声与衰落随机翻转部分比特，信道带宽 B 与信噪比 SNR 共同决定物理吞吐上限 C。"
+        },
+        {
+          "phaseId": "decode-recover",
+          "title": "解码器利用校验约束无损复原送达信宿",
+          "body": "只要码率低于容量 C，接收端解码器即可准确定位并修复被噪声污染的比特，将无差错消息交付信宿。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "source-entropy",
+          "title": "Source Emits Symbols with Entropy H",
+          "body": "Skewed symbol probabilities mean lower surprise and high compressibility; uniform randomness maximizes per-symbol bits."
+        },
+        {
+          "phaseId": "encode-redundancy",
+          "title": "Source Compression & Channel Error Coding",
+          "body": "Lossless encoders strip redundancy down toward entropy H, then structured error codes (LDPC, Reed-Solomon) inject smart protection."
+        },
+        {
+          "phaseId": "noisy-channel",
+          "title": "Traverse Band-Limited Noisy Channel",
+          "body": "Thermal hiss and interference corrupt transmitted symbols; bandwidth B and SNR fix the hard physical speed ceiling C."
+        },
+        {
+          "phaseId": "decode-recover",
+          "title": "Decode & Recover Clean Message",
+          "body": "Operating below capacity C lets the decoder detect and repair bit flips, handing a near-error-free message to the receiver."
+        }
+      ],
+      "useCases": [
+        "5G 移动通信（Polar / LDPC 码）、Wi-Fi 与深空探测器（旅行者号从百亿公里外传回清晰照片）逼近香农极限的纠错通信",
+        "ZIP / Zstandard / H.265 压缩引擎与二维码（QR Code Reed-Solomon 容错，遮挡 30% 依然秒扫还原）",
+        "大语言模型训练的交叉熵损失函数（Cross-Entropy Loss）——本质就是在最小化模型预测分布与真实人类文本熵之间的多余比特差"
+      ],
+      "useCasesEn": [
+        "5G cellular (LDPC & Polar codes), Wi-Fi, and deep-space Voyager probes transmitting crisp images across billions of kilometers near the Shannon limit.",
+        "ZIP/Zstd compression engines and QR codes using Reed-Solomon error correction to scan cleanly even when 30% obscured.",
+        "Large language model cross-entropy training loss, directly minimizing extra bits needed to encode real text under the model's predicted distribution."
+      ],
+      "pitfalls": [
+        "把香农信息熵混同于语义价值或知识深度——试图用信息熵高低评价文学杰作或新闻质量，忽略了香农明确将语义排除在公式之外",
+        "宣称某种神秘算法能把任意已压缩随机文件无限次“再无损压缩一半”——这直接违背香农信源编码极限（鸽巢原理），纯属工程骗局"
+      ],
+      "pitfallsEn": [
+        "Conflating Shannon entropy with semantic importance or wisdom—Shannon explicitly separated mathematical uncertainty from human meaning.",
+        "Falling for claims of magic 'infinite recursive lossless compression'—compressing arbitrary high-entropy data below H violates Shannon's source limit and the pigeonhole principle."
+      ],
+      "relatedIds": [
+        "ph-fourier-transform",
+        "pt-dynamic-range-snr",
+        "be-kafka-partition"
+      ],
+      "references": [
+        {
+          "title": "A Mathematical Theory of Communication — Claude E. Shannon (1948)",
+          "source": "Bell System Technical Journal / IEEE",
+          "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Shannon-Hartley Theorem & Information Entropy",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Information_theory",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "香农信道与信息熵",
+          "titleEn": "SHANNON CHANNEL & ENTROPY",
+          "stages": [
+            {
+              "zh": "信源",
+              "en": "Source",
+              "subZh": "熵 H(X)",
+              "subEn": "Entropy H"
+            },
+            {
+              "zh": "编码器",
+              "en": "Encoder",
+              "subZh": "压缩+纠错",
+              "subEn": "Zip + ECC"
+            },
+            {
+              "zh": "噪声信道",
+              "en": "Channel",
+              "subZh": "上限 C",
+              "subEn": "Noise / C"
+            },
+            {
+              "zh": "解码器",
+              "en": "Decoder",
+              "subZh": "纠错还原",
+              "subEn": "Repair"
+            },
+            {
+              "zh": "信宿",
+              "en": "Receiver",
+              "subZh": "零误码交付",
+              "subEn": "Clean Out"
+            }
+          ],
+          "flowLabelZh": "传输速率低于容量上限 C 时纠错编码可逼近零误码",
+          "flowLabelEn": "RELIABLE RECOVERY WHENEVER RATE < CAPACITY C",
+          "feedbackZh": "ACK 确认重传与自适应码率控制",
+          "feedbackEn": "ACK RETRANSMIT & ADAPTIVE RATE CONTROL"
+        },
+        "durationSec": 6.5,
+        "phases": [
+          {
+            "id": "source-entropy",
+            "start": 0,
+            "end": 0.24,
+            "labelZh": "信源产生熵 H",
+            "labelEn": "Source Entropy H"
+          },
+          {
+            "id": "encode-redundancy",
+            "start": 0.24,
+            "end": 0.5,
+            "labelZh": "信源压缩与纠错编码",
+            "labelEn": "Compress & ECC"
+          },
+          {
+            "id": "noisy-channel",
+            "start": 0.5,
+            "end": 0.76,
+            "labelZh": "穿越噪声信道 C",
+            "labelEn": "Noisy Channel C"
+          },
+          {
+            "id": "decode-recover",
+            "start": 0.76,
+            "end": 1,
+            "labelZh": "解码纠错送达信宿",
+            "labelEn": "Decode & Recover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lg-echo-chamber",
+      "domainId": "language",
+      "subDomainId": "lg-media",
+      "topicId": "lg-echo",
+      "titleZh": "信息茧房与极化扩散",
+      "titleEn": "Echo Chambers & Polarization",
+      "intuition": "个人偏好与推荐算法互相放大形成闭合回音壁，同温层自我强化同时妖魔化异质声音",
+      "intuitionEn": "Selective exposure and engagement algorithms interlock in a closed loop, amplifying shared beliefs while discrediting outsiders.",
+      "difficulty": "beginner",
+      "tags": [
+        "信息茧房",
+        "回音室效应",
+        "群体极化",
+        "推荐算法"
+      ],
+      "tagsEn": [
+        "Echo Chamber",
+        "Filter Bubble",
+        "Group Polarization",
+        "Recommendation Loop"
+      ],
+      "definition": "信息茧房与回音室效应（Echo Chamber）描述了媒介生态中“人找信息”与“算法喂人”彼此耦合而成的正反馈闭环。法学家凯斯·桑斯坦提出的“信息茧房”强调受众出于确认偏误与舒适区偏好，主动只接触迎合自己既有立场的内容；而以停留时长、愤怒互动率为优化目标的协同过滤推荐算法，会迅速捕捉这种倾向并持续喂送更同质、更激烈的情绪化信息。哲学家阮氏（C. Thi Nguyen）进一步区分了“过滤气泡”与“回音室”：气泡只是把外部信息隔绝在外，而成熟的回音室更会主动教导成员贬低、不信任一切外部信源，导致群体观点在内部回声中滑向极端极化且极难靠单一事实证伪打破。",
+      "definitionEn": "Echo chambers and filter bubbles arise from a tight positive feedback loop between human selective exposure and engagement-driven recommendation algorithms. Coined by Cass Sunstein, information cocoons occur when users gravitate toward reassuring views that confirm prior beliefs; recommender models optimizing watch time and outrage comments amplify that bias by feeding ever narrower, hotter takes. Philosopher C. Thi Nguyen sharpens the distinction: a filter bubble merely hides outside voices, whereas a true echo chamber actively discredits external sources, locking members into escalating group polarization resistant to outside evidence.",
+      "naming": "信息茧房（Information Cocoon）由凯斯·桑斯坦在《信息乌托邦》中提出，喻指人像蚕吐丝一样用自身偏好把自己层层包裹；Echo Chamber 直指封闭石室里不断反射放大的回声。",
+      "namingEn": "Information Cocoon (Cass Sunstein) evokes spinning a silk shell out of personal preferences; Echo Chamber refers to an enclosed room where one's own voice reverberates louder.",
+      "analogy": {
+        "audience": "声学与机器学习工程师视角",
+        "content": "像在哪里：信息茧房就像把麦克风凑近音箱引发的声学正反馈啸叫（Larsen Effect）——哪怕最初只是一丝微弱的立场偏好，经过“点击 → 算法加权推荐 → 再次确认点赞”的闭环放大十几轮后，就会迅速收敛成刺耳单调的极端共振；也像推荐系统里缺少探索率（Epsilon=0）的纯利用多臂老虎机，永远死锁在局部最优窄坑里。不像在哪里：声学啸叫刺耳难忍会逼人立刻拉开话筒，而回音室的认同感能释放多巴胺让人感到无比温暖正确，因此身处茧房的人极少主动察觉自己已被封闭。"
+      },
+      "analogyEn": {
+        "audience": "Acoustics & ML Systems Engineer",
+        "content": "Where it fits: An echo chamber mirrors acoustic microphone-speaker feedback screech—even a faint initial preference loops through clicks and engagement weighting until it locks into an extreme resonance; in RL terms, it is a bandit algorithm with zero exploration trapped in a local pit. Where it breaks down: Acoustic feedback hurts your ears immediately, whereas ideological validation drips comforting dopamine, making inhabitants feel enlightened precisely as their view narrows."
+      },
+      "steps": [
+        {
+          "phaseId": "selective-exposure",
+          "title": "受众出于确认偏误选择性接触同温层",
+          "body": "人脑天然回避引发认知失调的反驳观点，优先点赞、关注并转发与自身世界观契合的博主与社群。"
+        },
+        {
+          "phaseId": "algo-feed",
+          "title": "推荐引擎基于互动率加权投喂同质内容",
+          "body": "以停留、评论与转发为北极星指标的排序模型捕捉到情绪激怒最能引爆互动，遂持续收窄信息食谱。"
+        },
+        {
+          "phaseId": "belief-reinforce",
+          "title": "内部回声引发群体极化与立场升级",
+          "body": "成员在清一色的附和与点赞中获得虚假共识错觉，原本温和的倾向在同伴压力与极端论据推动下愈演愈烈。"
+        },
+        {
+          "phaseId": "outgroup-filter",
+          "title": "预先贴标签免疫外部反证完成闭环锁死",
+          "body": "回音室成员将不同意见整体污名化为偏见或敌对势力，使得外部客观事实刚一触碰边界就被自动拒斥，进一步巩固循环。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "selective-exposure",
+          "title": "Selective Exposure Driven by Confirmation Bias",
+          "body": "To avoid cognitive dissonance, users naturally follow, like, and share creators whose narratives mirror existing beliefs."
+        },
+        {
+          "phaseId": "algo-feed",
+          "title": "Engagement Algorithms Narrow the Feed",
+          "body": "Ranking models chasing clicks, dwell time, and outraged replies discover homogeneous partisan takes win and serve more of them."
+        },
+        {
+          "phaseId": "belief-reinforce",
+          "title": "Group Echoes Escalate Polarization",
+          "body": "Surrounded by unanimous applause, moderate opinions drift steadily toward sharper extremes via false-consensus validation."
+        },
+        {
+          "phaseId": "outgroup-filter",
+          "title": "Pre-Discredit Outsiders to Seal the Loop",
+          "body": "Outside sources are dismissed preemptively as biased or hostile, immunizing the chamber against contradicting facts and restarting the cycle."
+        }
+      ],
+      "useCases": [
+        "社交平台推荐架构引入“探索多样性配额（Diversity / Bridging Ranking）”与社区共治附注（如跨阵营共识才展示的 Community Notes），抑制极端内容独占流量",
+        "投资与企业战略决策推行“红队演练（Red Teaming）”与魔鬼代言人制度，强制向高层决策室注入异质反驳声音",
+        "个人数字信息食谱主动维护：订阅观点审慎且立场互补的优质长文源、善用 RSS 与时间线浏览，打破纯算法喂养"
+      ],
+      "useCasesEn": [
+        "Social platforms deploying bridging-based ranking and cross-partisan consensus notes (like Community Notes) that reward content respected across divides.",
+        "Corporate strategy and investing teams running formal Red Teams and devil's-advocate reviews to break executive groupthink.",
+        "Personal information hygiene curating thoughtful opposing viewpoints via RSS and chronological feeds rather than purely algorithmic streams."
+      ],
+      "pitfalls": [
+        "把全部责任一股脑甩给“坏算法”——多项大型实证研究表明，用户自主的社交选择性关注对形成回音室的贡献往往与算法推荐旗鼓相当",
+        "以为只需把对立阵营最刺耳的极端言论硬塞进用户首页就能打破茧房——实验发现生硬的反向刺激反而常触发防御性逆火效应，需借助跨阵营温和桥梁信源才能有效破壁"
+      ],
+      "pitfallsEn": [
+        "Blaming algorithms exclusively—large empirical studies show voluntary user self-selection contributes at least as strongly to polarization as feed ranking.",
+        "Thinking forced exposure to hostile opposing extremes cures polarization; blunt counter-attacks often trigger defensive backfire unless delivered through trusted bridging voices."
+      ],
+      "relatedIds": [
+        "lg-framing-effect",
+        "ps-anchoring-effect",
+        "pl-strawman-fallacy"
+      ],
+      "references": [
+        {
+          "title": "Echo Chambers and Epistemic Bubbles — C. Thi Nguyen (Episteme, 2020)",
+          "source": "Cambridge University Press",
+          "url": "https://www.cambridge.org/core/journals/episteme/article/echo-chambers-and-epistemic-bubbles/5D4AC3A808C538E17C50A7C09EC706F0",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Echo Chamber (Media) & Group Polarization",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Echo_chamber_(media)",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "信息茧房与极化扩散",
+          "titleEn": "ECHO CHAMBERS & POLARIZATION",
+          "metaZh": "正反馈闭环",
+          "metaEn": "FEEDBACK LOOP",
+          "centerZh": "同质回音",
+          "centerEn": "SELF-AMPLIFY",
+          "cycleNodes": [
+            {
+              "labelZh": "选择性接触",
+              "labelEn": "Select Exposure"
+            },
+            {
+              "labelZh": "算法同质喂送",
+              "labelEn": "Algo Feed"
+            },
+            {
+              "labelZh": "立场极化强化",
+              "labelEn": "Belief Reinforce"
+            },
+            {
+              "labelZh": "排斥外部信源",
+              "labelEn": "Outgroup Filter"
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "selective-exposure",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "选择性接触偏好",
+            "labelEn": "Selective Exposure"
+          },
+          {
+            "id": "algo-feed",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "算法加权同质喂送",
+            "labelEn": "Algorithmic Feed"
+          },
+          {
+            "id": "belief-reinforce",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "同温层立场极化",
+            "labelEn": "Belief Polarization"
+          },
+          {
+            "id": "outgroup-filter",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "排斥异质免疫证伪",
+            "labelEn": "Outgroup Filtering"
+          }
+        ]
+      }
+    }
+  ]
+}

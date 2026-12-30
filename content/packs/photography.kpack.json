@@ -1,0 +1,1152 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-photography",
+  "name": "摄影光学、传感器与色彩科学",
+  "nameEn": "Photography Optics, Sensors & Color Science",
+  "description": "知域官方摄影与图像知识包：覆盖曝光三角平衡、区域曝光法与直方图、拜耳阵列去马赛克、动态范围与信噪比、对数灰片与 3D LUT 以及色调映射与高光滚落",
+  "descriptionEn": "Official CogniAtlas pack for photography and digital imaging: the exposure triangle, Zone System and histograms, Bayer demosaicing, dynamic range and SNR, Log profiles with 3D LUTs, and filmic highlight rolloff.",
+  "cards": [
+    {
+      "id": "pt-exposure-triangle",
+      "domainId": "photography",
+      "subDomainId": "pt-exposure",
+      "topicId": "pt-triangle",
+      "titleZh": "曝光三角平衡",
+      "titleEn": "The Exposure Triangle",
+      "intuition": "光圈、快门与感光度按挡位互易控光，但各自绑定景深、动感与噪点代价",
+      "intuitionEn": "Aperture, shutter speed, and ISO trade stops reciprocally for brightness while each governs depth of field, motion, or noise.",
+      "difficulty": "beginner",
+      "tags": [
+        "光圈景深",
+        "快门速度",
+        "ISO 增益",
+        "互易律"
+      ],
+      "tagsEn": [
+        "Aperture",
+        "Shutter Speed",
+        "ISO Gain",
+        "Reciprocity"
+      ],
+      "definition": "曝光三角描述摄影中决定画面亮度的三个核心控制维度：镜头光圈（f 值）调节通光孔径面积并直接控制景深虚化程度；快门速度决定传感器接收光子的时间窗口并控制运动凝固或动态拖影；感光度（ISO）则在后端放大微弱模拟电信号以换取提亮，代价是同步抬高暗部噪点并压缩动态范围。三者遵循严格的“挡位互易律”——每增减一挡（1 EV）进光量即翻倍或减半，因此摄影师在保持目标亮度恒定时，本质是在景深、防抖与画质纯净度之间做创作权衡。",
+      "definitionEn": "The exposure triangle models the three primary levers that govern image brightness: lens aperture (f-stop) scales opening area while controlling depth of field; shutter speed sets the photon integration window while deciding whether motion freezes crisp or streaks smoothly; and ISO amplifies the sensor's electrical signal at the cost of higher noise and reduced highlight headroom. Because all three operate in reciprocal stops (1 EV doubles or halves light), dialing exposure is really a creative tradeoff between focus falloff, motion rendering, and signal cleanliness.",
+      "naming": "Exposure Triangle 因光圈、快门、ISO 三要素互相牵制构成等量曝光三角关系而得名；EV 为 Exposure Value（曝光值）。",
+      "namingEn": "Named the Exposure Triangle for the three-way reciprocal balance among aperture, shutter speed, and ISO, measured in EV (Exposure Value) stops.",
+      "analogy": {
+        "audience": "系统性能调优工程师视角",
+        "content": "像在哪里：给传感器注满目标光子量就像用固定预算装满一只水桶：开大光圈是换更粗的水管，拉长快门是延长接水时间，而拉高 ISO 更像是往半桶水里强行加压充气让刻度升到顶——虽然读数达标，却引入大量气泡噪声；每把一个参数放宽一挡，就必须收紧另一参数一挡维持水位恒定。不像在哪里：光圈和快门改变的是真实物理进光量，而数字时代的高 ISO 并不会多捕获一颗光子，仅是在放大已有信号与本底干扰。"
+      },
+      "analogyEn": {
+        "audience": "Performance & Systems Engineer",
+        "content": "Where it fits: Reaching target exposure resembles filling a bucket to a fixed mark—widening aperture installs a wider pipe, slowing the shutter runs the tap longer, and raising ISO scales up the gauge reading on whatever water already arrived; opening one lever by a stop requires tightening another to keep the target steady. Where it breaks down: Aperture and shutter physically change how many photons strike silicon, whereas digital ISO never gathers extra light—it only multiplies existing signal and noise."
+      },
+      "steps": [
+        {
+          "phaseId": "aperture-dof",
+          "title": "调节光圈设定景深与通光量",
+          "body": "放大光圈（如 f/2.8 扩至 f/2.0）使进光量翻倍且背景虚化更强，缩小光圈则换取前后景全锐利。"
+        },
+        {
+          "phaseId": "shutter-motion",
+          "title": "选择快门决定凝固或动态模糊",
+          "body": "高速快门（1/1000s）定格飞溅水花，慢门（1/4s）把车灯与流水拉丝，同步按倍增关系增减总光量。"
+        },
+        {
+          "phaseId": "iso-gain",
+          "title": "借助 ISO 增益补足暗光亮度",
+          "body": "在光圈与快门均达创作底线时提升 ISO，把微弱电荷放大到合适影调，同时留意原生双基准 ISO 节点。"
+        },
+        {
+          "phaseId": "reciprocity-trade",
+          "title": "依据互易律锁定创意视觉平衡",
+          "body": "若需提速快门两挡防手抖，则开大光圈两挡或提升 ISO 两挡，保持总曝光值恒定并达成预期画面语言。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "aperture-dof",
+          "title": "Set Aperture for Depth & Light Area",
+          "body": "Opening up by one stop (e.g., f/2.8 to f/2.0) doubles light gathering and narrows focus plane; stopping down extends front-to-back sharpness."
+        },
+        {
+          "phaseId": "shutter-motion",
+          "title": "Pick Shutter Speed for Motion Rendition",
+          "body": "Fast shutters (1/1000s) freeze athletic action crisp, while slow shutters smear waterfalls or light trails while scaling exposure duration."
+        },
+        {
+          "phaseId": "iso-gain",
+          "title": "Apply ISO Gain When Light Falls Short",
+          "body": "Once aperture and shutter hit creative limits, increase ISO amplification to lift brightness while minding dual-native ISO floors."
+        },
+        {
+          "phaseId": "reciprocity-trade",
+          "title": "Lock Creative Look via Reciprocity",
+          "body": "Balancing equal-and-opposite stop shifts holds overall brightness constant while shifting the image toward shallow focus, crisp motion, or low noise."
+        }
+      ],
+      "useCases": [
+        "体育与野生动物摄影优先锁死 1/2000s 高速快门与大光圈，让自动 ISO 浮动补偿光线变化",
+        "风光三脚架慢门拍摄用 f/8 最佳锐度光圈与最低原生 ISO，拉长快门至数秒雾化海面波浪",
+        "电影摄影严守 180° 快门角（24fps 配 1/48s）保证自然运动模糊，主要依靠 ND 减光镜和光圈控光"
+      ],
+      "useCasesEn": [
+        "Sports and wildlife photography locking 1/2000s shutter and wide aperture while letting Auto ISO absorb changing clouds.",
+        "Tripod landscape photography shooting at f/8 peak sharpness and base ISO, stretching shutter duration to turn ocean waves silky.",
+        "Cinema production enforcing a 180-degree shutter angle (1/48s at 24 fps) for natural motion blur and controlling brightness with ND filters."
+      ],
+      "pitfalls": [
+        "把高 ISO 误认为暗部噪点的唯一元凶——真正导致噪点的是欠曝导致捕获光子过少，在固定光圈快门下刻意降 ISO 后期拉亮反而可能噪点更差",
+        "为了追求全画幅极限景深把光圈缩到 f/22，结果引发镜头小孔衍射导致整张画面解析力明显发软"
+      ],
+      "pitfallsEn": [
+        "Blaming ISO alone for grain when insufficient total light is the root cause; underexposing at low ISO and pushing heavily in post can look worse than proper amplification.",
+        "Stopping lenses down to f/22 chasing endless depth of field triggers optical diffraction that softens sharpness across the entire frame."
+      ],
+      "relatedIds": [
+        "film-dof-bokeh",
+        "pt-zone-system",
+        "pt-dynamic-range-snr"
+      ],
+      "references": [
+        {
+          "title": "Camera Exposure: Aperture, ISO & Shutter Speed — Cambridge in Colour",
+          "source": "Cambridge in Colour",
+          "url": "https://www.cambridgeincolour.com/tutorials/camera-exposure.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Exposure (Photography) & Reciprocity Law",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Exposure_(photography)",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "曝光三角平衡",
+          "titleEn": "THE EXPOSURE TRIANGLE",
+          "nodes": [
+            {
+              "id": "aperture",
+              "x": 0.17,
+              "y": 0.24,
+              "w": 0.19,
+              "zh": "光圈 f/值",
+              "en": "Aperture",
+              "subZh": "景深与孔径",
+              "subEn": "DoF & Area",
+              "highlightPhase": [0, 0.3]
+            },
+            {
+              "id": "shutter",
+              "x": 0.17,
+              "y": 0.52,
+              "w": 0.19,
+              "zh": "快门速度",
+              "en": "Shutter",
+              "subZh": "动态凝固",
+              "subEn": "Motion Time",
+              "highlightPhase": [0.26, 0.58]
+            },
+            {
+              "id": "iso",
+              "x": 0.17,
+              "y": 0.8,
+              "w": 0.19,
+              "zh": "感光度 ISO",
+              "en": "ISO Gain",
+              "subZh": "电信号增益",
+              "subEn": "Signal Boost",
+              "highlightPhase": [0.54, 0.8]
+            },
+            {
+              "id": "sensor",
+              "x": 0.52,
+              "y": 0.52,
+              "w": 0.19,
+              "zh": "等量曝光 EV",
+              "en": "Target EV",
+              "subZh": "挡位互易律",
+              "subEn": "Reciprocity",
+              "highlightPhase": [0.28, 0.84]
+            },
+            {
+              "id": "look",
+              "x": 0.84,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "视觉权衡",
+              "en": "Creative Look",
+              "subZh": "虚化/动感/纯净",
+              "subEn": "Final Tradeoff",
+              "highlightPhase": [0.76, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "aperture",
+              "to": "sensor",
+              "start": 0.04,
+              "end": 0.3,
+              "labelZh": "±1 挡通光",
+              "labelEn": "+/- Stop",
+              "accent": true
+            },
+            {
+              "from": "shutter",
+              "to": "sensor",
+              "start": 0.28,
+              "end": 0.56,
+              "labelZh": "积分时长",
+              "labelEn": "Duration",
+              "accent": true
+            },
+            {
+              "from": "iso",
+              "to": "sensor",
+              "start": 0.54,
+              "end": 0.78,
+              "labelZh": "增益放大",
+              "labelEn": "Amp Gain",
+              "dashed": true
+            },
+            {
+              "from": "sensor",
+              "to": "look",
+              "start": 0.72,
+              "end": 0.98,
+              "labelZh": "平衡输出",
+              "labelEn": "EV Lock",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "aperture-dof",
+            "start": 0,
+            "end": 0.28,
+            "labelZh": "光圈控景深",
+            "labelEn": "Aperture & DoF"
+          },
+          {
+            "id": "shutter-motion",
+            "start": 0.28,
+            "end": 0.56,
+            "labelZh": "快门控动态",
+            "labelEn": "Shutter & Motion"
+          },
+          {
+            "id": "iso-gain",
+            "start": 0.56,
+            "end": 0.78,
+            "labelZh": "ISO 信号增益",
+            "labelEn": "ISO Amplification"
+          },
+          {
+            "id": "reciprocity-trade",
+            "start": 0.78,
+            "end": 1,
+            "labelZh": "互易律权衡",
+            "labelEn": "Reciprocity Balance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-zone-system",
+      "domainId": "photography",
+      "subDomainId": "pt-exposure",
+      "topicId": "pt-zone",
+      "titleZh": "区域曝光法与直方图",
+      "titleEn": "Zone System & Histogram",
+      "intuition": "把黑到白切分为十一个影调区，以 18% 中灰为锚点并用直方图防止两端溢出",
+      "intuitionEn": "Divides tones from pure black to white into eleven stops anchored at 18% gray, using histograms to prevent clipping.",
+      "difficulty": "intermediate",
+      "tags": [
+        "亚当斯区域法",
+        "18% 中灰",
+        "亮度直方图",
+        "向右曝光"
+      ],
+      "tagsEn": [
+        "Ansel Adams Zones",
+        "18% Middle Gray",
+        "Histogram",
+        "ETTR"
+      ],
+      "definition": "区域曝光法（Zone System）由风光大师安塞尔·亚当斯与弗雷德·阿彻创立，它将画面从无细节纯黑（Zone 0）到无细节纯白（Zone X）等距划分为 11 个相差 1 EV 的影调阶梯，其中 Zone V 对应相机反射测光表默认校准的 18% 中性灰，Zone III 与 Zone VIII 分别代表保留纹理的暗部与亮部边界。在数字时代，这一套预可视化思维无缝演进为机内亮度直方图分析：摄影师通过观察像素分布是否紧贴左右壁（死黑或高光过曝削波），并结合向右曝光（ETTR）策略，在保住高光细节的前提下最大化暗部信息密度。",
+      "definitionEn": "Created by Ansel Adams and Fred Archer, the Zone System maps scene brightness onto eleven one-stop steps from featureless black (Zone 0) to paper white (Zone X), anchoring standard camera reflected meters at 18% middle gray (Zone V) while preserving rich texture between Zone III and Zone VIII. In digital photography, this pre-visualization discipline translates directly to reading the luminance histogram: checking left and right walls against shadow crush or highlight clipping, and applying Expose to the Right (ETTR) to maximize bit allocation and shadow cleanliness without blowing highlights.",
+      "naming": "Zone System 直译为影调区域系统；直方图（Histogram）源自统计学柱状分布图，横轴为亮度阶调，纵轴为该亮度上的像素数量。",
+      "namingEn": "Zone System designates the eleven stepped tonal zones; Histogram is the statistical bar graph plotting pixel frequency across tonal brightness levels.",
+      "analogy": {
+        "audience": "音频工程师与量化分析视角",
+        "content": "像在哪里：相机的默认测光表就像无脑把任何输入声音都归一化到 -18 dBFS 的自动增益，拍雪地时把白雪压成灰雪、拍煤堆时把黑煤提成灰煤；区域曝光法则像人手掌控电平表头（直方图），主动把雪地精准放进 Zone VIII、把黑岩放进 Zone III，既不顶破 0 dB 红灯削波，又不淹没在底噪里。不像在哪里：音频剪辑器里超出 0 dB 的浮点轨道有时还能拉回，而相机传感器像素阱一旦越过 Zone X 溢满，高光信息就会永久蒸发成一片死白。"
+      },
+      "analogyEn": {
+        "audience": "Audio Mastering Engineer",
+        "content": "Where it fits: A standard camera meter blindly normalizes whatever fills the frame to 18% gray—turning bright snow dull and dark coal muddy—just like naive auto-leveling; the Zone System and histogram act like a calibrated loudness meter where you deliberately place snow near Zone VIII and shadows at Zone III, maximizing headroom without clipping the ceiling. Where it breaks down: Floating-point DAW tracks can often recover peaks above 0 dBFS, whereas once a digital photosite clips past Zone X, highlight texture is irreversibly erased."
+      },
+      "steps": [
+        {
+          "phaseId": "shadow-zones",
+          "title": "界定 Zone III 暗部纹理下限",
+          "body": "对画面中最重要的阴影区域点测光，确认它高于 Zone II—III 以保留岩石或织物细节而非死黑贴墙。"
+        },
+        {
+          "phaseId": "midtone-anchor",
+          "title": "以 18% 中灰锚定测光偏差补偿",
+          "body": "理解相机测光表默认把测光点还原为 Zone V 中灰：拍雪景应加曝光补偿（白加），拍黑丝绒应减补偿（黑减）。"
+        },
+        {
+          "phaseId": "highlight-ettr",
+          "title": "借助直方图实施向右曝光护高光",
+          "body": "将直方图整体尽量右移贴近 Zone IX 但绝不触碰右侧红线截断，利用线性传感器高半区海量色阶换取纯净暗部。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "shadow-zones",
+          "title": "Protect Texture Floor at Zone III",
+          "body": "Spot-meter key dark textures and place them near Zone III so shadow detail stays intact instead of crushing against the left histogram wall."
+        },
+        {
+          "phaseId": "midtone-anchor",
+          "title": "Compensate Around 18% Gray (Zone V)",
+          "body": "Because reflected meters assume Zone V gray, dial positive exposure compensation for bright snow scenes and negative compensation for dark subjects."
+        },
+        {
+          "phaseId": "highlight-ettr",
+          "title": "Apply ETTR Without Highlight Clipping",
+          "body": "Push the histogram rightward just shy of the right wall to harvest dense upper-stop quantization levels, then pull brightness cleanly in RAW post."
+        }
+      ],
+      "useCases": [
+        "户外强日光雪景人像或白色婚纱摄影，用 +1.5 EV 曝光补偿和直方图高光警告防止礼服死白又避免雪地发灰",
+        "建筑室内外大光比风光拍摄，结合直方图判断单张宽容度是否超限并决定是否启用包围曝光（HDR）",
+        "电影监视器开启伪色图（False Color），把演员亚洲或浅色皮肤精准锁定在 55%—70% IRE（对应 Zone VI）"
+      ],
+      "useCasesEn": [
+        "Snow landscapes and white bridal gown portraits using positive exposure compensation and highlight zebras so whites sparkle without clipping.",
+        "High-contrast architectural interiors checking both histogram walls to decide whether a single RAW captures the scene or bracketed HDR is needed.",
+        "Cinema on-set false-color overlays placing skin tones reliably at Zone VI (roughly 55-70% IRE) across changing lighting setups."
+      ],
+      "pitfalls": [
+        "在户外烈日下凭相机背面 LCD 屏幕肉眼明暗判断曝光，屏幕亮度误导导致整批照片严重欠曝或过曝",
+        "只看单一复合亮度直方图而忽略 RGB 分通道直方图，导致夕阳或霓虹场景中红色通道早已单独过曝断层"
+      ],
+      "pitfallsEn": [
+        "Judging exposure by eyeing the rear LCD in bright sunlight—screen brightness tricks you into severe under- or over-exposure.",
+        "Checking only the combined luminance histogram while ignoring individual RGB channels lets saturated reds in sunsets or stage lights clip silently."
+      ],
+      "relatedIds": [
+        "pt-exposure-triangle",
+        "pt-dynamic-range-snr",
+        "pt-highlight-rolloff"
+      ],
+      "references": [
+        {
+          "title": "Understanding Histograms & Tones — Cambridge in Colour",
+          "source": "Cambridge in Colour",
+          "url": "https://www.cambridgeincolour.com/tutorials/histograms1.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Zone System — Ansel Adams Photographic Method",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zone_System",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "区域曝光法与直方图",
+          "titleEn": "ZONE SYSTEM & HISTOGRAM",
+          "xAxisZh": "影调区间 Zone 0 → X",
+          "xAxisEn": "TONAL ZONES 0 TO X",
+          "yAxisZh": "像素分布密度",
+          "yAxisEn": "PIXEL DENSITY",
+          "calloutZh": "Zone V 18% 中灰锚点",
+          "calloutEn": "Zone V 18% Gray",
+          "secondaryZh": "右偏曝光 (ETTR)",
+          "secondaryEn": "ETTR Shifted",
+          "curvePoints": [
+            [0, 0.08],
+            [0.12, 0.16],
+            [0.24, 0.38],
+            [0.36, 0.64],
+            [0.5, 0.88],
+            [0.65, 0.66],
+            [0.79, 0.34],
+            [0.91, 0.14],
+            [1, 0.08]
+          ],
+          "baselinePoints": [
+            [0, 0.06],
+            [0.18, 0.1],
+            [0.34, 0.24],
+            [0.52, 0.48],
+            [0.69, 0.8],
+            [0.83, 0.56],
+            [0.94, 0.2],
+            [1, 0.08]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "shadow-zones",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "暗部纹理区 I-III",
+            "labelEn": "Shadow Zones I-III"
+          },
+          {
+            "id": "midtone-anchor",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "18% 中灰锚点 V",
+            "labelEn": "18% Middle Gray V"
+          },
+          {
+            "id": "highlight-ettr",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "高光护壁与 ETTR",
+            "labelEn": "Highlight Guard & ETTR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-bayer-demosaicing",
+      "domainId": "photography",
+      "subDomainId": "pt-sensor",
+      "topicId": "pt-bayer",
+      "titleZh": "拜耳阵列与去马赛克",
+      "titleEn": "Bayer Array Demosaicing",
+      "intuition": "每个像素其实只测红绿蓝之一，靠棋盘绿双倍滤镜与邻域插值猜出完整彩色画面",
+      "intuitionEn": "Each photosite reads only one color through an RGGB checkerboard; edge-aware interpolation reconstructs full RGB pixels.",
+      "difficulty": "intermediate",
+      "tags": [
+        "拜耳滤镜",
+        "去马赛克",
+        "CMOS 传感器",
+        "RAW 解码"
+      ],
+      "tagsEn": [
+        "Bayer CFA",
+        "Demosaicing",
+        "CMOS Sensor",
+        "RAW Processing"
+      ],
+      "definition": "数码相机的硅光电二极管本身只对光强敏感、无法分辨波长颜色。1976 年柯达工程师布莱斯·拜耳提出在传感器像素阵列上方覆盖按 2×2 棋盘周期排列的红、绿、蓝滤色片阵列（RGGB 拜耳滤镜）：由于人眼视网膜对绿色波段的亮度解析力最敏感，阵列中绿色像素占比高达 50%，红蓝各占 25%。RAW 文件保存的正是这种单通道灰度马赛克数据，随后图像信号处理器（ISP）或解包软件通过“去马赛克”算法结合四周邻域梯度与边缘方向插值，为每个像素补全缺失的两个颜色通道，还原出全彩 RGB 图像。",
+      "definitionEn": "Silicon photodiodes count incoming photons without distinguishing color wavelength. Invented by Kodak engineer Bryce Bayer in 1976, the Bayer Color Filter Array lays a repeating 2x2 mosaic of red, green, and blue micro-filters over sensor pixels—allocating 50% green, 25% red, and 25% blue to match human luminance sensitivity. A camera RAW file stores this single-channel grayscale mosaic; the ISP or RAW converter then performs demosaicing, using directional edge-aware interpolation across neighboring photosites to reconstruct the two missing color channels for every full RGB pixel.",
+      "naming": "拜耳阵列（Bayer Filter）以发明人 Bryce Bayer 命名；去马赛克（Demosaicing）意为将棋盘格马赛克单色采样还原为连续全彩像素。",
+      "namingEn": "Bayer Array honors Kodak inventor Bryce Bayer (1976); Demosaicing denotes removing the checkerboard mosaic structure to produce full-color pixels.",
+      "analogy": {
+        "audience": "前端渲染与压缩算法视角",
+        "content": "像在哪里：它非常像视频编码里的色度子采样（4:2:0）结合空间超分重建——硬件先只采集三分之一的完整色度信息（但把人眼最敏感的绿色亮度网格铺满一半像素），再把补全另两个通道的苦活交给后端智能插值算法，省下三倍传感器面积和成本。不像在哪里：像素网格存在严格的奈奎斯特空间采样上限，当细密条纹西装频率超过拜耳周期时，插值算法会猜错颜色方向，凭空生成彩虹状伪色和摩尔纹。"
+      },
+      "analogyEn": {
+        "audience": "Video & Graphics Engineer",
+        "content": "Where it fits: Bayer sensing works like hardware-level chroma subsampling paired with spatial super-resolution—capturing only one color per site while devoting half the grid to green luminance, then letting smart interpolation reconstruct missing channels at one-third the silicon cost. Where it breaks down: Fine repeating patterns like pinstriped fabric beat the spatial Nyquist limit of the mosaic, tricking the interpolator into inventing rainbow false color and moire."
+      },
+      "steps": [
+        {
+          "phaseId": "photon-capture",
+          "title": "微透镜汇聚场景入射光子",
+          "body": "片上微透镜把斜射光线聚焦到每个像素开口，提高量子效率并降低相邻感光单元之间的光学串扰。"
+        },
+        {
+          "phaseId": "rggb-filter",
+          "title": "RGGB 滤色片完成单色马赛克采样",
+          "body": "红绿蓝滤光片只放行对应波长，每个光电二极管读出单个亮度值并打包写入原始 RAW 马赛克矩阵。"
+        },
+        {
+          "phaseId": "neighbor-interp",
+          "title": "方向敏感算法执行邻域去马赛克",
+          "body": "算法先沿高频绿色通道检测水平与垂直边缘走向，再沿边缘方向插值红蓝分量以防跨边界色渗。"
+        },
+        {
+          "phaseId": "full-rgb",
+          "title": "输出三通道全彩图像并抑制伪色",
+          "body": "结合白平衡矩阵、色彩校正与摩尔纹抑噪滤波，最终合成平滑锐利的全分辨率 RGB 像素阵列。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "photon-capture",
+          "title": "Microlenses Funnel Incoming Photons",
+          "body": "On-chip microlenses concentrate angled rays into each photodiode well, boosting light efficiency and minimizing optical crosstalk."
+        },
+        {
+          "phaseId": "rggb-filter",
+          "title": "RGGB Mosaic Captures Single-Channel RAW",
+          "body": "Color micro-filters admit only red, green, or blue wavelengths per site, outputting a raw single-channel checkerboard intensity grid."
+        },
+        {
+          "phaseId": "neighbor-interp",
+          "title": "Edge-Aware Neighbor Demosaicing",
+          "body": "Algorithms first detect edge orientation from the denser green grid, then interpolate missing red and blue values along edges rather than across them."
+        },
+        {
+          "phaseId": "full-rgb",
+          "title": "Synthesize Full RGB & Suppress Artifacts",
+          "body": "White balance, color matrices, and false-color suppression turn the interpolated channels into a crisp full-color image."
+        }
+      ],
+      "useCases": [
+        "数码单反、无反与智能手机主摄 CMOS 成像管线（包括 Quad-Bayer 四合一像素融合高感夜拍模式）",
+        "商业棚拍与博物馆文物数字化采用像素位移多张合成（Pixel Shift），让每个位置真实采样完整 RGB 彻底消除去马赛克损耗",
+        "AI 神经网络联合去马赛克与降噪（如 Adobe Enhance Raw），在高感极限 RAW 中显著压制拉链伪影与伪色"
+      ],
+      "useCasesEn": [
+        "Nearly all mirrorless, DSLR, and smartphone CMOS pipelines, including Quad-Bayer pixel-binning modes for low-light photography.",
+        "Multi-shot Pixel Shift scanning in museum archiving and studio product shoots, moving the sensor to measure true R, G, and B at every pixel.",
+        "Deep-learning joint demosaicing and denoising models that eliminate zipper artifacts and maze noise in high-ISO RAW files."
+      ],
+      "pitfalls": [
+        "误以为 2400 万像素拜耳传感器等同于 2400 万个完整 RGB 采样点，实则红蓝空间分辨力仅为绿色通道的一半",
+        "在去除了光学低通滤镜（OLPF）的高解析相机上拍摄细密网格织物或百叶窗时，极易产生难以靠后期完全清除的彩色摩尔纹"
+      ],
+      "pitfallsEn": [
+        "Assuming a 24-megapixel Bayer sensor captures 24 million full-RGB measurements when red and blue spatial sampling is half that of green.",
+        "Shooting fine woven fabrics or window blinds on sensors lacking an optical low-pass filter (OLPF) creates stubborn color moire."
+      ],
+      "relatedIds": [
+        "pt-dynamic-range-snr",
+        "ds-oklch-color",
+        "ph-fourier-transform"
+      ],
+      "references": [
+        {
+          "title": "Digital Camera Sensors & Bayer Arrays — Cambridge in Colour",
+          "source": "Cambridge in Colour",
+          "url": "https://www.cambridgeincolour.com/tutorials/camera-sensors.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Bayer Filter & Demosaicing Algorithms",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bayer_filter",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "拜耳阵列与去马赛克",
+          "titleEn": "BAYER ARRAY DEMOSAICING",
+          "stages": [
+            {
+              "zh": "微透镜聚光",
+              "en": "Photons",
+              "subZh": "光子入射",
+              "subEn": "Microlens"
+            },
+            {
+              "zh": "RGGB 马赛克",
+              "en": "RGGB CFA",
+              "subZh": "2绿:1红:1蓝",
+              "subEn": "2G : 1R : 1B"
+            },
+            {
+              "zh": "边缘插值",
+              "en": "Interpolate",
+              "subZh": "邻域重建",
+              "subEn": "Edge-Aware"
+            },
+            {
+              "zh": "全彩像素",
+              "en": "Full RGB",
+              "subZh": "三通道输出",
+              "subEn": "3-Ch Pixel"
+            }
+          ],
+          "flowLabelZh": "单通道马赛克经方向插值重建全彩 RGB",
+          "flowLabelEn": "RECONSTRUCT 3-CH RGB FROM SINGLE-CH MOSAIC",
+          "feedbackZh": "伪色与摩尔纹低通抑制校正",
+          "feedbackEn": "FALSE COLOR & MOIRE CORRECTION"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "photon-capture",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "微透镜聚光",
+            "labelEn": "Photon Funnel"
+          },
+          {
+            "id": "rggb-filter",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "RGGB 单色采样",
+            "labelEn": "RGGB Mosaic"
+          },
+          {
+            "id": "neighbor-interp",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "方向邻域插值",
+            "labelEn": "Directional Interp"
+          },
+          {
+            "id": "full-rgb",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "合成全彩 RGB",
+            "labelEn": "Full RGB Output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-dynamic-range-snr",
+      "domainId": "photography",
+      "subDomainId": "pt-sensor",
+      "topicId": "pt-dr",
+      "titleZh": "动态范围与信噪比",
+      "titleEn": "Dynamic Range & SNR",
+      "intuition": "满阱容量决定高光天花板、读出噪声决定暗部地板，两者跨度即是相机宽容度",
+      "intuitionEn": "Full-well capacity caps highlights while read noise sets the shadow floor; the span between them is usable dynamic range.",
+      "difficulty": "advanced",
+      "tags": [
+        "动态范围",
+        "信噪比 SNR",
+        "光子散粒噪声",
+        "满阱容量"
+      ],
+      "tagsEn": [
+        "Dynamic Range",
+        "Signal-to-Noise",
+        "Photon Shot Noise",
+        "Full-Well Capacity"
+      ],
+      "definition": "图像传感器的动态范围（Dynamic Range，常以挡位 Stops 或分贝 dB 度量）定义为单个像素势阱能够容纳的最大电子数（满阱容量，高光上限）与暗场下电路本底读出噪声（暗部下限）的比值。信噪比（SNR）则衡量真实光子信号强度相对于总噪声的清晰度：由于光子抵达遵循泊松量子统计，即使拥有零读出噪声的理想传感器，信号仍自带与光子数平方根成正比的“光子散粒噪声”。因此每提升一挡有效曝光，散粒信噪比提升约 3 dB，暗部拉亮之所以爆噪本质是光子信号过于稀薄。",
+      "definitionEn": "A sensor's dynamic range—measured in EV stops or decibels—is the ratio between its maximum charge before saturation (full-well capacity) and its baseline electronic read noise floor in darkness. Signal-to-noise ratio (SNR) quantifies image purity relative to combined noise: because photon arrival follows Poisson quantum statistics, even a noiseless circuit faces photon shot noise proportional to the square root of signal. Consequently, each extra stop of real light raises shot-noise SNR by roughly 3 dB, explaining why heavy shadow lifting degrades cleanly captured frames.",
+      "naming": "Dynamic Range 借用声学动态范围概念表示最亮不溢出与最暗不淹没之比；SNR 为 Signal-to-Noise Ratio（信噪比）。",
+      "namingEn": "Dynamic Range borrows from acoustics for the span between saturation ceiling and noise floor; SNR stands for Signal-to-Noise Ratio.",
+      "analogy": {
+        "audience": "音频制作与通信工程师视角",
+        "content": "像在哪里：传感器的动态范围就像高规格录音棚的话放净空——麦克风过载削波前能承受的最大声压就是满阱容量，机房空调和电路嘶嘶底噪就是读出噪声；把极轻耳语录音后期猛拉 +30 dB 必然带出一片刺耳电流声，正如把欠曝四挡的阴影硬拉亮会炸出彩噪。不像在哪里：光本身由离散光子组成，信号越强伴随的量子散粒噪声绝对值也会变大（只是增长速度比信号慢，相对更干净），这与恒定不变的音频电路热底噪有本质区别。"
+      },
+      "analogyEn": {
+        "audience": "Audio & Communications Engineer",
+        "content": "Where it fits: Sensor dynamic range parallels studio microphone headroom—maximum acoustic level before clipping corresponds to full-well capacity, while preamp hiss matches electronic read noise; boosting a whispered track by 30 dB exposes loud hiss just like pushing underexposed shadows explodes into color noise. Where it breaks down: Light arrives in discrete quanta, so photon shot noise itself grows with brightness (only slower than the signal), unlike a fixed analog thermal floor."
+      },
+      "steps": [
+        {
+          "phaseId": "read-noise-floor",
+          "title": "暗部受限于电路读出噪声地板",
+          "body": "极暗环境下像素仅捕获数颗光子，模数转换器与放大电路引入的读出噪声吞没微弱细节，划定可用暗部下界。"
+        },
+        {
+          "phaseId": "shot-noise-climb",
+          "title": "中灰至亮部由光子散粒噪声主导",
+          "body": "随着曝光量倍增，信号按线性增长而散粒噪声按平方根增长，信噪比沿平滑曲线稳步攀升，画面愈发细腻。"
+        },
+        {
+          "phaseId": "full-well-limit",
+          "title": "触及满阱饱和封顶动态跨度",
+          "body": "当像素势阱被光电子彻底填满后继续进光不再增高读数，从读出噪声地板到饱和上限的挡位差即传感器宽容度。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "read-noise-floor",
+          "title": "Shadow Floor Bounded by Read Noise",
+          "body": "At minimal photon counts, amplifier and ADC read noise swamps subtle dark tones, establishing the lower boundary of usable range."
+        },
+        {
+          "phaseId": "shot-noise-climb",
+          "title": "Midtones Climb Under Photon Shot Noise",
+          "body": "As light doubles each stop, signal rises linearly while Poisson shot noise grows only by square root, steadily elevating image SNR."
+        },
+        {
+          "phaseId": "full-well-limit",
+          "title": "Full-Well Saturation Caps Headroom",
+          "body": "Once pixel wells overflow with electrons, brightness clips flat; the stop span from noise floor to saturation equals total dynamic range."
+        }
+      ],
+      "useCases": [
+        "大画幅全画幅相机与电影摄影机（14—16 挡宽容度）在大逆光人像中同时保住窗外云层与室内暗部层次",
+        "智能手机多帧 HDR 合成（如 Apple Smart HDR / Google HDR+），靠快速连拍叠加多张短曝光等效放大满阱容量与信噪比",
+        "天文深空摄影通过制冷相机压低热暗电流并长时间堆栈数百帧，将微弱星云信号从噪声地板下打捞出来"
+      ],
+      "useCasesEn": [
+        "Full-frame stills and cinema cameras achieving 14-16 stops of range to hold sunlit clouds and shaded interiors in one frame.",
+        "Computational multi-frame HDR on smartphones, stacking rapid short exposures to virtually expand full-well capacity and boost shadow SNR.",
+        "Cooled astrophotography cameras stacking hundreds of sub-exposures to suppress thermal noise and lift faint nebulae above the floor."
+      ],
+      "pitfalls": [
+        "盲目把“高像素数”等同于“差动态范围”——只要同画幅总感光面积与量子效率相近，缩图至相同输出尺寸后两者整体信噪比其实十分接近",
+        "误把厂商宣传的 16 挡“工程极端动态范围”（SNR=1）当作可用画面宽容度，实际人眼可接受的摄影画质通常需要更高信噪比门槛"
+      ],
+      "pitfallsEn": [
+        "Equating higher megapixel counts with worse dynamic range—at equal sensor area and quantum efficiency, downsampled print-level SNR stays nearly identical.",
+        "Confusing engineering dynamic range specs measured at SNR=1 with clean photographic latitude, which requires noticeably higher visual SNR."
+      ],
+      "relatedIds": [
+        "pt-exposure-triangle",
+        "pt-zone-system",
+        "au-dynamic-compression"
+      ],
+      "references": [
+        {
+          "title": "Dynamic Range in Digital Photography — Cambridge in Colour",
+          "source": "Cambridge in Colour",
+          "url": "https://www.cambridgeincolour.com/tutorials/dynamic-range.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Photons to Photos — Sensor Dynamic Range & Read Noise Measurements",
+          "source": "Photons to Photos",
+          "url": "https://www.photonstophotos.net/Charts/PDR.htm",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "动态范围与信噪比",
+          "titleEn": "DYNAMIC RANGE & SNR",
+          "xAxisZh": "曝光挡位 (EV Stops)",
+          "xAxisEn": "EXPOSURE (EV STOPS)",
+          "yAxisZh": "信噪比 SNR (dB)",
+          "yAxisEn": "SNR (dB)",
+          "calloutZh": "满阱饱和天花板",
+          "calloutEn": "Full-Well Ceiling",
+          "secondaryZh": "本底读出噪声线",
+          "secondaryEn": "Read Noise Floor",
+          "curvePoints": [
+            [0, 0.14],
+            [0.16, 0.28],
+            [0.34, 0.47],
+            [0.54, 0.65],
+            [0.75, 0.81],
+            [0.9, 0.91],
+            [1, 0.92]
+          ],
+          "baselinePoints": [
+            [0, 0.22],
+            [0.35, 0.22],
+            [0.7, 0.22],
+            [1, 0.22]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "read-noise-floor",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "读出噪声下界",
+            "labelEn": "Read Noise Floor"
+          },
+          {
+            "id": "shot-noise-climb",
+            "start": 0.33,
+            "end": 0.67,
+            "labelZh": "散粒信噪比攀升",
+            "labelEn": "Shot Noise Climb"
+          },
+          {
+            "id": "full-well-limit",
+            "start": 0.67,
+            "end": 1,
+            "labelZh": "满阱饱和上限",
+            "labelEn": "Full-Well Cap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-log-3d-lut",
+      "domainId": "photography",
+      "subDomainId": "pt-color",
+      "topicId": "pt-lut",
+      "titleZh": "对数灰片与色彩查找表",
+      "titleEn": "Log Profiles & 3D LUTs",
+      "intuition": "对数曲线把十几挡线性光均匀压进有限比特，再借三维色彩立方无损还原与风格化",
+      "intuitionEn": "Log encoding spreads wide linear stops evenly across limited bits, while 3D LUT cubes map flat footage back to rich display color.",
+      "difficulty": "intermediate",
+      "tags": [
+        "Log 灰片",
+        "3D LUT",
+        "色彩管理",
+        "影视调色"
+      ],
+      "tagsEn": [
+        "Log Gamma",
+        "3D LUT",
+        "Color Management",
+        "Color Grading"
+      ],
+      "definition": "图像传感器以线性方式记录光子数量，最亮一挡就独占全部编码数值的一半，若直接以线性写入 10-bit 视频会导致暗部色带严重断层。对数伽马编码（如 ARRI LogC、Sony S-Log3、Apple Log）模仿人眼对亮度的对数感知，为从暗部到高光的每一挡曝光分配近乎相等的码值，拍出看似灰蒙低反差的“灰片”以塞入 14 挡以上宽容度。后期或片场监看时，再通过 3D LUT（三维色彩查找表，例如 33×33×33 晶格立方体结合四面体插值）将 RGB 坐标非线性映射到 Rec.709 或胶片风格色域，实现高效率的色彩还原与跨通道联动调色。",
+      "definitionEn": "Sensors count light linearly—meaning the brightest single stop consumes half of all numeric code values, starving shadows into ugly banding in 10-bit video. Logarithmic encoding (such as ARRI LogC, Sony S-Log3, or Apple Log) allocates roughly equal code steps per stop to mirror human vision, recording flat, low-contrast footage that preserves 14+ stops of scene latitude. During monitoring or grading, a 3D LUT (a 33x33x33 RGB color lattice with tetrahedral interpolation) maps those flat coordinates cleanly into Rec.709 display space or complex cross-channel film emulations.",
+      "naming": "Log 指对数函数（Logarithmic）传输曲线；3D LUT 为 Three-Dimensional Look-Up Table（三维色彩查找表）。",
+      "namingEn": "Log refers to the Logarithmic transfer curve; 3D LUT stands for Three-Dimensional Look-Up Table spanning red, green, and blue axes.",
+      "analogy": {
+        "audience": "软件与图形渲染工程师视角",
+        "content": "像在哪里：Log 灰片就像带浮点指数尾数编码的无损中间数据格式，牺牲了肉眼直看的顺眼程度，却把从地窖到烈日的所有精度都压缩保存进同一条 10-bit 管道；3D LUT 则像一张预烘焙好的三维着色器纹理查表，输入任意 (R, G, B) 三元组就能一步查出“青色暗部配暖金高光”的非线性映射结果，快到实时 60fps 零卡顿。不像在哪里：3D LUT 只是一张固定边界的离散查表，若输入源越过定义域（如欠曝过暗或错配不同厂家 Log 曲线），查表会直接硬截断或导致肤色严重偏绿发紫。"
+      },
+      "analogyEn": {
+        "audience": "Graphics & Shader Engineer",
+        "content": "Where it fits: Log footage resembles a compact floating-point intermediate format—visually dull on its own, yet packing fourteen stops of precision into a 10-bit stream; a 3D LUT acts like a pre-baked 3D GPU lookup texture that transforms any (R, G, B) triplet into rich cross-channel grading at 60 fps. Where it breaks down: A LUT is a bounded static map; feeding it mismatched camera Log math or clipped exposure produces garish skin shifts and hard color banding."
+      },
+      "steps": [
+        {
+          "phaseId": "linear-light",
+          "title": "传感器捕获高宽容度线性光信号",
+          "body": "光电二极管以与场景物理光强成正比的线性数据记录宽广亮度范围，高光与暗部差值可达上万倍。"
+        },
+        {
+          "phaseId": "log-compress",
+          "title": "对数曲线重分配每挡码值生成灰片",
+          "body": "机内处理器套用对数传递函数，将暗部细腻拉升、高光平缓压缩，令每挡曝光均匀分摊有限 10-bit 阶调。"
+        },
+        {
+          "phaseId": "cube-lookup",
+          "title": "通过 3D LUT 三维晶格映射色相与反差",
+          "body": "输入 RGB 坐标落入 33³ 色彩立方体网格，经四面体插值同时联动调整亮度反差、色相偏移与高光饱和度。"
+        },
+        {
+          "phaseId": "display-rec709",
+          "title": "输出适配目标显示器的标准色域",
+          "body": "技术还原 LUT 与创意风格节点衔接，最终交付符合 Rec.709 或 DCI-P3 标准的饱满层次成片。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "linear-light",
+          "title": "Capture Wide Scene-Linear Light",
+          "body": "Photosites record scene luminance linearly across ratios exceeding ten thousand to one between shadows and bright speculars."
+        },
+        {
+          "phaseId": "log-compress",
+          "title": "Encode Logarithmic Flat Profile",
+          "body": "A log transfer curve lifts shadows and compresses highlights so every exposure stop claims balanced code steps inside 10-bit video."
+        },
+        {
+          "phaseId": "cube-lookup",
+          "title": "Transform via 3D Color Lattice",
+          "body": "Each RGB pixel indexes into a 33x33x33 lookup cube with tetrahedral interpolation, executing intricate cross-channel hue and contrast curves."
+        },
+        {
+          "phaseId": "display-rec709",
+          "title": "Deliver Calibrated Display Output",
+          "body": "Technical conversion and creative grading output vibrant, contrast-balanced footage tailored to Rec.709 or HDR display gamuts."
+        }
+      ],
+      "useCases": [
+        "电影与商业广告片场监看——机身录制原始 Log 灰片，同时在导演监视器挂载还原 LUT 实时确认最终影调与布光比",
+        "DaVinci Resolve 与 ACES 色彩管线结合技术转换节点与胶片打印仿真 3D LUT（如 Kodak 2383 风格），统一多品牌机位色彩",
+        "实时游戏引擎（Unreal / Unity）后期处理管线用单张 3D LUT 纹理低开销完成全屏色调风格化"
+      ],
+      "useCasesEn": [
+        "On-set cinema monitoring that records raw Log files internally while feeding a viewing LUT to the director's monitor for accurate lighting checks.",
+        "DaVinci Resolve and ACES color pipelines pairing camera-specific transforms with Kodak 2383 film-print 3D LUTs to match multi-camera shoots.",
+        "Real-time game engine post-processing applying whole-screen color grading in a single GPU 3D texture fetch."
+      ],
+      "pitfalls": [
+        "在低码率 8-bit 相机里强行录制激进 Log 曲线，因为仅 256 级灰阶被压榨到更窄范围，后期拉回对比度时天空和肤色极易出现严重色块断层",
+        "把针对 Sony S-Log3 制作的风格 LUT 直接套在未匹配的普通 Rec.709 视频上，导致反差爆表、肤色蜡黄且高光死白"
+      ],
+      "pitfallsEn": [
+        "Shooting steep Log curves in compressed 8-bit codecs squeezes only 256 levels too thinly, causing blotchy sky and skin banding once contrast is restored.",
+        "Dropping an S-Log3 creative LUT straight onto standard Rec.709 footage crushes shadows, clips highlights, and skews skin tones badly."
+      ],
+      "relatedIds": [
+        "pt-highlight-rolloff",
+        "ds-oklch-color",
+        "film-three-point-lighting"
+      ],
+      "references": [
+        {
+          "title": "ARRI LogC4 Specification & Color Science Whitepaper",
+          "source": "ARRI",
+          "url": "https://www.arri.com/en/learn-help/learn-help-camera-system/image-science/logc",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "3D Lookup Table in Color Grading & Imaging",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/3D_lookup_table",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "对数灰片与色彩查找表",
+          "titleEn": "LOG PROFILES & 3D LUTS",
+          "stages": [
+            {
+              "zh": "线性光信号",
+              "en": "Linear RAW",
+              "subZh": "原始光子",
+              "subEn": "Scene Linear"
+            },
+            {
+              "zh": "对数曲线",
+              "en": "Log Curve",
+              "subZh": "均分挡位",
+              "subEn": "Bits/Stop"
+            },
+            {
+              "zh": "三维立方体",
+              "en": "3D Cube",
+              "subZh": "33³ 插值",
+              "subEn": "33^3 Lattice"
+            },
+            {
+              "zh": "标准色域",
+              "en": "Rec.709",
+              "subZh": "显示还原",
+              "subEn": "Display Out"
+            }
+          ],
+          "flowLabelZh": "线性宽容度压缩存储并经三维晶格映射还原",
+          "flowLabelEn": "COMPRESS LINEAR STOPS THEN TRANSFORM VIA 3D LATTICE",
+          "feedbackZh": "片场非破坏性实时监看预览",
+          "feedbackEn": "NON-DESTRUCTIVE ON-SET PREVIEW"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "linear-light",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "线性传感器信号",
+            "labelEn": "Scene Linear"
+          },
+          {
+            "id": "log-compress",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "对数曲线均分比特",
+            "labelEn": "Log Bit Allocation"
+          },
+          {
+            "id": "cube-lookup",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "33³ 三维晶格映射",
+            "labelEn": "3D Lattice Map"
+          },
+          {
+            "id": "display-rec709",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "显示色域交付",
+            "labelEn": "Display Delivery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pt-highlight-rolloff",
+      "domainId": "photography",
+      "subDomainId": "pt-color",
+      "topicId": "pt-tone",
+      "titleZh": "色调映射与高光滚落",
+      "titleEn": "Tone Mapping & Highlight Rolloff",
+      "intuition": "用 S 形柔化肩部渐进压缩超亮光线并同步退饱和，让高光如胶片般丝滑而非硬白断层",
+      "intuitionEn": "A filmic S-curve shoulder gently compresses bright highlights while desaturating toward white, avoiding harsh digital clipping.",
+      "difficulty": "intermediate",
+      "tags": [
+        "色调映射",
+        "高光滚落",
+        "ACES / AgX",
+        "胶片感"
+      ],
+      "tagsEn": [
+        "Tone Mapping",
+        "Highlight Rolloff",
+        "ACES / AgX",
+        "Filmic S-Curve"
+      ],
+      "definition": "色调映射（Tone Mapping）负责把现实世界或 HDR 渲染器中动辄跨越上万倍亮度的高动态场景值，优雅地压缩进普通显示器有限的 [0, 1] 亮度区间。传统线性截断会让高光在触及 1.0 瞬间撞墙削波，产生生硬的死白边缘与刺眼青黄偏色；现代电影级色调映射（如 ACES、ARRI Reveal 与 Blender AgX）则仿照化学负片的特征密度曲线，构造带有平滑“暗部趾部（Toe）”和宽缓“高光肩部（Shoulder）”的 S 形响应曲线，并在极亮处自然引入色度向纯白收敛的“路径去饱和”，赋予皮肤高光、烛火与阳光以有机柔和的“胶片高光滚落”质感。",
+      "definitionEn": "Tone mapping compresses vast high-dynamic-range scene intensities from cameras or 3D renderers into a display's bounded [0, 1] output range. Naive linear clamping slams highlights into a hard flat wall, leaving harsh white edges and garish neon hue skews. Filmic tone mappers—such as ACES, ARRI Reveal, and Blender's AgX—emulate photochemical negative density curves using a gentle shadow toe and a smooth asymptotic highlight shoulder while gracefully desaturating extreme brightness toward pure white, giving skin speculars, sunsets, and practical lamps organic highlight rolloff.",
+      "naming": "Highlight Rolloff 形象描绘高光输出曲线在接近纯白顶部时并非折角硬撞，而是像顺滑山肩般逐渐平缓“滚落”趋近上限。",
+      "namingEn": "Highlight Rolloff describes how the output tone curve bends gradually like a rounded shoulder approaching peak white instead of hitting a sharp clipping corner.",
+      "analogy": {
+        "audience": "音频母带与交互动效视角",
+        "content": "像在哪里：高光硬截断就像把过载电吉他直接砸进数字硬削波（Hard Clipping），瞬间产生刺耳方波毛刺；而电影级高光滚落就像模拟电子管饱和器或软拐点压缩器（Soft-Knee Limiter），越接近上限压缩比越平缓，把狂暴能量温柔揉进丝滑泛音里。不像在哪里：画面高光不仅是单一维度的亮度压缩，还涉及红绿蓝三通道不同步触顶引发的色相歪斜——若只对三通道各自做 S 曲线而不做色彩衰减，橙色火焰会扭曲成廉价塑料黄。"
+      },
+      "analogyEn": {
+        "audience": "Audio Mastering Engineer",
+        "content": "Where it fits: Hard digital clipping acts like slamming a hot guitar into a digital brickwall clipper with harsh square edges, whereas filmic highlight rolloff behaves like a warm analog tape saturator or soft-knee limiter that compresses peaks smoothly as they approach ceiling. Where it breaks down: Visual highlights span three color channels, so applying per-channel S-curves without graceful desaturation twists fiery orange flames into garish neon yellow."
+      },
+      "steps": [
+        {
+          "phaseId": "shadow-toe",
+          "title": "暗部趾部沉稳托底保留层次",
+          "body": "曲线左下端温和收拢压实黑位，压制暗部散粒噪点同时避免阴影生硬截断为单调死黑块。"
+        },
+        {
+          "phaseId": "midtone-contrast",
+          "title": "中灰核心区维持清晰立体反差",
+          "body": "在人脸肤色与主体所在的中段维持接近线性的高斜率，保证画面通透有骨架而不显发灰寡淡。"
+        },
+        {
+          "phaseId": "filmic-shoulder",
+          "title": "宽缓肩部压缩高光并自然退饱和",
+          "body": "越过亮部拐点后斜率逐渐趋平，把超出显示器极限数挡的阳光与灯光柔和压进 90%—100% 区间并顺滑过渡为纯白。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "shadow-toe",
+          "title": "Subtle Shadow Toe Anchors Blacks",
+          "body": "The lower curve bends softly toward black, grounding shadow contrast and masking dark noise without crushing near-black gradations."
+        },
+        {
+          "phaseId": "midtone-contrast",
+          "title": "Crisp Midtone Slope Drives Presence",
+          "body": "A steady mid-range slope gives skin tones and primary subjects natural micro-contrast and three-dimensional separation."
+        },
+        {
+          "phaseId": "filmic-shoulder",
+          "title": "Asymptotic Shoulder Rolls Off Speculars",
+          "body": "Above the highlight knee, slope flattens smoothly while chroma gently desaturates to white, absorbing multiple stops of bright light cleanly."
+        }
+      ],
+      "useCases": [
+        "三维物理渲染引擎（Blender AgX、Unreal Engine ACES Filmic）将高强度自发光霓虹灯与太阳反射转化为电影感自然光晕",
+        "电影摄影机与风光 RAW 后期使用高光柔和曲线，让演员额头油光与逆光发丝平顺融入背景而不显生硬白斑",
+        "HDR10 / Dolby Vision 向普通 SDR 电视的向下动态色调映射，逐镜头保住烈日爆炸场面的空间细节"
+      ],
+      "useCasesEn": [
+        "3D physically based renderers (Blender AgX, Unreal ACES Filmic) turning intense emissive neon and sunlight reflections into believable filmic glow.",
+        "Cinema grading and portrait RAW editing softening forehead speculars and backlit hair edges without abrupt chalky patches.",
+        "HDR10 and Dolby Vision trim passes dynamically tone-mapping bright explosions cleanly onto standard SDR displays."
+      ],
+      "pitfalls": [
+        "在 3D 渲染器里把色彩视图留在默认的 Standard（直接 sRGB 截断），导致金属高光与彩色灯源全呈刺眼塑料感且亮部断层",
+        "强行拉低 Lightroom 高光滑块却忽略局部亮度反差，把原本应该透亮的高光云彩压成发脏发灰的“泥浆感 HDR”"
+      ],
+      "pitfallsEn": [
+        "Leaving a 3D renderer on naive Standard sRGB clamping makes colored lights and metallic speculars look harsh, plastic, and clipped.",
+        "Dragging highlight recovery sliders aggressively to -100 flattens bright skies into muddy gray 'over-baked HDR' halos."
+      ],
+      "relatedIds": [
+        "pt-log-3d-lut",
+        "cg-pbr",
+        "film-three-point-lighting"
+      ],
+      "references": [
+        {
+          "title": "Tone Mapping & High Dynamic Range Imaging — LearnOpenGL",
+          "source": "LearnOpenGL",
+          "url": "https://learnopengl.com/Advanced-Lighting/HDR",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Blender Color Management & AgX Filmic View Transform",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/color_management.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "色调映射与高光滚落",
+          "titleEn": "TONE MAPPING & HIGHLIGHT ROLLOFF",
+          "xAxisZh": "场景亮度 (Scene EV)",
+          "xAxisEn": "SCENE LUMINANCE",
+          "yAxisZh": "显示输出 (Display)",
+          "yAxisEn": "DISPLAY OUTPUT",
+          "calloutZh": "电影级肩部柔化压缩",
+          "calloutEn": "Filmic Shoulder",
+          "secondaryZh": "线性数字硬削波",
+          "secondaryEn": "Hard Digital Clip",
+          "curvePoints": [
+            [0, 0.08],
+            [0.14, 0.15],
+            [0.3, 0.34],
+            [0.48, 0.57],
+            [0.65, 0.75],
+            [0.8, 0.86],
+            [0.92, 0.91],
+            [1, 0.93]
+          ],
+          "baselinePoints": [
+            [0, 0.08],
+            [0.2, 0.36],
+            [0.4, 0.64],
+            [0.62, 0.92],
+            [0.82, 0.92],
+            [1, 0.92]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "shadow-toe",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "暗部趾部沉稳过渡",
+            "labelEn": "Shadow Toe"
+          },
+          {
+            "id": "midtone-contrast",
+            "start": 0.33,
+            "end": 0.67,
+            "labelZh": "中灰核心立体反差",
+            "labelEn": "Midtone Slope"
+          },
+          {
+            "id": "filmic-shoulder",
+            "start": 0.67,
+            "end": 1,
+            "labelZh": "高光肩部丝滑压缩",
+            "labelEn": "Filmic Shoulder"
+          }
+        ]
+      }
+    }
+  ]
+}

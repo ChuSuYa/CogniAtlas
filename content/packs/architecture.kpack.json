@@ -1,0 +1,968 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-architecture",
+  "name": "建筑与空间设计",
+  "nameEn": "Architecture & Space",
+  "description": "知域官方知识包：涵盖拱券与桁架传力、悬挑弯矩与剪力墙、剖面通高与视线渗透、烟囱效应被动通风、公交导向开发与街道宽高比",
+  "descriptionEn": "Official CogniAtlas pack covering arch and truss load paths, cantilever bending moments, sectional voids and sightlines, passive stack ventilation, transit-oriented development, and street enclosure scale",
+  "cards": [
+    {
+      "id": "ar-arch-truss-load",
+      "domainId": "architecture",
+      "subDomainId": "ar-structure",
+      "topicId": "ar-truss-arch",
+      "titleZh": "拱券与桁架传力",
+      "titleEn": "Arch & Truss Load Path",
+      "intuition": "拱将竖向重力化作沿曲线挤压传递的轴压力，桁架借几何不变三角形把弯矩拆解为纯拉压杆件",
+      "intuitionEn": "Arches channel gravity into curved axial compression, while triangulated trusses decompose bending into pure tension and compression chords.",
+      "difficulty": "beginner",
+      "tags": [
+        "结构力学",
+        "轴向受压",
+        "桁架三角形",
+        "水平推力"
+      ],
+      "tagsEn": [
+        "Structural Mechanics",
+        "Axial Compression",
+        "Triangulated Truss",
+        "Horizontal Thrust"
+      ],
+      "definition": "跨越宽广空间时，普通水平直梁会在自重与活荷载下向下弯曲，内部同时承受拉、压与剪力，跨度稍大便迅速因受拉断裂而失效。拱券与桁架是人类突破大跨度极限的两大结构原型：拱券顺应“倒悬链线”轨迹把垂直重力转化为沿拱肋逐块挤压传递的纯粹轴向压力，完美扬长石材与混凝土“极耐压、不耐拉”的材料天性，但必须在拱脚以厚重墩台或水平拉杆抵消外推的水平推力；桁架则以几何不可变三角形拼装细长杆件，将整体弯矩精准分解为上弦纯压、下弦纯拉的轴力系统，以极轻自重撑起百米大厅与钢桥。",
+      "definitionEn": "Horizontal beams span poorly over long distances because bending generates severe internal tension and compression simultaneously. Arches and trusses overcome bending by channeling forces purely along structural axes. A masonry or steel arch follows an inverted catenary curve so vertical loads travel as pure axial compression—exploiting stone and concrete's high compressive strength—provided abutments or tension ties resist outward horizontal thrust at its base. A truss arranges slender members into rigid triangles that split global bending into pure compression in the top chord and pure tension in the bottom chord, achieving vast spans with minimal material weight.",
+      "naming": "Arch 源自拉丁语 arcus（弓弧），Truss 源自古法语 trosse（捆扎框架），二者均直指以几何形态驾驭内力走向的结构智慧。",
+      "namingEn": "Arch stems from Latin arcus (bow curve) and truss from Old French trosse (bound frame), highlighting form-active load routing.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：拱券就像两个人面对面双手撑在头顶互相顶住——两人越用力向前挤（竖向荷载），手掌咬合越紧（纯压力），但脚底会同时产生向外打滑的力（水平推力），必须踩在防滑墙墩上或系根绳子拉住双脚（拉杆拱）；桁架则像把松散的四根吸管拼成四边形一推就歪，而斜加一根撑杆拆成两个三角形后立刻坚如磐石。不像在哪里：现代桥梁的活荷载（卡车、列车）会动态移动，纯抛物线拱在偏心荷载下仍会产生次生弯矩，因此现代大跨钢拱常与劲性加劲桁架复合协作。"
+      },
+      "analogyEn": {
+        "audience": "Everyday physical analogy",
+        "content": "Where it fits: An arch behaves like two people leaning palm-to-palm overhead—downward push locks their hands tighter in compression, while their feet push outward unless braced by blocks or linked by a tension rope; a truss acts like adding a diagonal straw across a wobbly rectangle to lock two rigid triangles. Where it breaks down: Moving live traffic creates asymmetric eccentric loads, so modern long-span bridges often stiffen arches with composite trusses."
+      },
+      "steps": [
+        {
+          "phaseId": "roof-load",
+          "title": "屋面自重与雪风荷载汇入顶部节点",
+          "body": "竖向重力荷载作用于跨中与屋面节点，若由普通平梁承担将引发急剧增长的跨中弯矩与挠度。"
+        },
+        {
+          "phaseId": "axial-split",
+          "title": "拱肋轴压与拉杆平衡合力分流内力",
+          "body": "结构依弧线与三角网格将弯矩解耦：上弦与拱肋承担纯压，底部水平拉杆锁住外推力形成自平衡。"
+        },
+        {
+          "phaseId": "ground-thrust",
+          "title": "荷载沿墩台稳健导入地基完成传力闭环",
+          "body": "竖向反力与残余推力经宽厚墩台及桩基础散入岩土层，实现轻盈、无柱的大跨度室内空间。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "roof-load",
+          "title": "Gravity roof and live loads gather at upper joints",
+          "body": "Vertical dead and live loads enter across the span, where a plain flat beam would suffer rapidly escalating mid-span bending."
+        },
+        {
+          "phaseId": "axial-split",
+          "title": "Curved arches and truss triangles convert bending to axial force",
+          "body": "Geometry decomposes bending into pure axial compression along ribs and top chords balanced by horizontal tension ties."
+        },
+        {
+          "phaseId": "ground-thrust",
+          "title": "Abutments transfer vertical reaction and thrust into earth",
+          "body": "Mass piers or tied foundations absorb downward weight and lateral kick cleanly into bedrock, freeing wide column-free interiors."
+        }
+      ],
+      "useCases": [
+        "古罗马万神殿与赵州桥借助石拱纯压机制矗立千年不倒，悉尼海港大桥与高铁大跨钢桁架桥实现数百米跨越",
+        "机场航站楼与体育场屋盖广泛采用空间网架桁架，以每平方米极低用钢量覆盖无柱巨型公共空间"
+      ],
+      "useCasesEn": [
+        "Ancient masonry icons like the Pantheon and Zhaozhou Bridge enduring millennia through pure compression, alongside modern long-span steel truss bridges",
+        "Airport terminals and stadium roofs employing lightweight space-frame trusses to enclose vast column-free civic halls"
+      ],
+      "pitfalls": [
+        "设计砌体或混凝土拱券时忽略“拱脚水平推力”——只要两侧墙体或墩台缺少足够侧向支挡（如哥特教堂的飞扶壁）或底端拉杆，拱券会从两侧向外劈裂坍塌"
+      ],
+      "pitfallsEn": [
+        "Forgetting outward horizontal thrust at arch springings—without heavy buttresses, flying buttresses, or a tension tie rod, an arch pushes its supporting walls outward and collapses."
+      ],
+      "relatedIds": [
+        "ar-cantilever-moment",
+        "ar-sectional-void",
+        "cg-topology-edge-loops"
+      ],
+      "references": [
+        {
+          "title": "Why Buildings Stand Up — Mario Salvadori (Structural Principles Overview, MIT OCW)",
+          "source": "MIT OCW",
+          "url": "https://ocw.mit.edu/courses/4-440-introduction-to-structural-design-spring-2009/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Arch and Truss Structural Mechanics — Encyclopaedia Britannica",
+          "source": "Britannica",
+          "url": "https://www.britannica.com/technology/arch-architecture",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "屋面重力分流至纯压拱与拉杆地基",
+          "titleEn": "GRAVITY LOAD TO COMPRESSION ARCH & TIE",
+          "nodes": [
+            { "id": "roof", "x": 0.5, "y": 0.24, "w": 0.22, "zh": "屋面竖向荷载", "en": "Roof Load", "subZh": "跨中重力", "subEn": "Gravity Down", "highlightPhase": [0, 0.34] },
+            { "id": "archL", "x": 0.2, "y": 0.54, "w": 0.2, "zh": "左拱肋受压", "en": "Left Arch", "subZh": "纯轴压力", "subEn": "Axial Comp.", "highlightPhase": [0.26, 0.68] },
+            { "id": "tie", "x": 0.5, "y": 0.54, "w": 0.2, "zh": "下弦拉杆平衡", "en": "Tension Tie", "subZh": "锁住推力", "subEn": "Holds Thrust", "highlightPhase": [0.32, 0.72] },
+            { "id": "archR", "x": 0.8, "y": 0.54, "w": 0.2, "zh": "右桁架受压", "en": "Right Strut", "subZh": "三角分力", "subEn": "Truss Comp.", "highlightPhase": [0.26, 0.68] },
+            { "id": "baseL", "x": 0.2, "y": 0.82, "w": 0.2, "zh": "左墩台地基", "en": "Left Footing", "subZh": "入土传力", "subEn": "Earth React", "highlightPhase": [0.66, 1] },
+            { "id": "baseR", "x": 0.8, "y": 0.82, "w": 0.2, "zh": "右墩台地基", "en": "Right Footing", "subZh": "稳固锚地", "subEn": "Earth React", "highlightPhase": [0.66, 1] }
+          ],
+          "edges": [
+            { "from": "roof", "to": "archL", "start": 0.04, "end": 0.36, "labelZh": "轴压", "labelEn": "Comp.", "accent": true },
+            { "from": "roof", "to": "archR", "start": 0.04, "end": 0.36, "labelZh": "轴压", "labelEn": "Comp.", "accent": true },
+            { "from": "archL", "to": "tie", "start": 0.34, "end": 0.68, "labelZh": "拉力", "labelEn": "Tie", "dashed": true },
+            { "from": "archR", "to": "tie", "start": 0.34, "end": 0.68, "labelZh": "拉力", "labelEn": "Tie", "dashed": true },
+            { "from": "archL", "to": "baseL", "start": 0.64, "end": 0.96, "labelZh": "落地", "labelEn": "Ground", "accent": true },
+            { "from": "archR", "to": "baseR", "start": 0.64, "end": 0.96, "labelZh": "落地", "labelEn": "Ground", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "roof-load",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "顶部荷载导入",
+            "labelEn": "Roof Load Entry"
+          },
+          {
+            "id": "axial-split",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "轴压与拉杆平衡",
+            "labelEn": "Axial & Tie Balance"
+          },
+          {
+            "id": "ground-thrust",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "墩台传力入地",
+            "labelEn": "Foundation Grounding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-cantilever-moment",
+      "domainId": "architecture",
+      "subDomainId": "ar-structure",
+      "topicId": "ar-cantilever",
+      "titleZh": "悬挑弯矩与剪力墙",
+      "titleEn": "Cantilever Bending Moment",
+      "intuition": "悬挑梁一端悬空、一端死锚，弯矩随挑出长度呈平方暴涨至根部，顶部受拉而底部受压",
+      "intuitionEn": "Anchored at only one end, a cantilever's bending moment surges quadratically toward its fixed root with tension on top and compression underneath.",
+      "difficulty": "intermediate",
+      "tags": [
+        "悬臂结构",
+        "负弯矩",
+        "剪力墙锚固",
+        "力臂平方律"
+      ],
+      "tagsEn": [
+        "Cantilever Beam",
+        "Negative Moment",
+        "Shear Wall Anchor",
+        "Quadratic Scaling"
+      ],
+      "definition": "悬挑结构（悬臂梁或悬挑楼板）仅在一端与剪力墙或核心筒刚性固结、另一端完全凌空伸出，凭借反重力的漂浮戏剧感成为现代建筑的标志性语言（如赖特的流水别墅）。其力学奥秘与两端简支梁截然相反：悬挑均布荷载产生的弯矩按悬挑长度的平方增长（M = wL²/2），自由端弯矩为零，而越逼近墙体固结根部弯矩越呈抛物线骤增；同时梁体呈“向下弯曲外凸”形态，导致**上表面承受巨大拉力、下表面承受压力**——因此钢筋混凝土悬挑阳台的主受拉钢筋必须配在板顶而非板底，并需足够向内延伸的平衡压重或刚性剪力墙锚固抗倾覆。",
+      "definitionEn": "A cantilever projects freely into space while anchored rigidly at just one end into a shear wall, core, or counterweighted back-span—creating iconic floating architecture such as Frank Lloyd Wright's Fallingwater. Under uniform load w across overhang L, bending moment starts at zero at the free tip yet climbs quadratically (M = wL^2 / 2) to a dramatic peak at the fixed root. Crucially, unlike a simply supported beam, a cantilever hog-bends with tension along its top face and compression along its underside—requiring primary steel reinforcement near the top surface and deep back-span anchorage against overturning.",
+      "naming": "Cantilever 词源与建筑托架（cant + lever 杠杆）相关，直观揭示它本质是一根靠后端刚性配重死死压住的巨型结构杠杆。",
+      "namingEn": "Cantilever evokes a braced lever projecting from a rigid support, capturing its essential overturning-balance mechanics.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像你单臂伸直手里提一桶水——越靠近手掌（自由端），手腕受力不大，但力臂一路累乘到肩膀关节（固结根部）瞬间酸痛剧增；你明显感到肩膀上侧肌肉被狠狠拉紧（顶部受拉）、腋下受到挤压（底部受压），而且手臂每多伸长一倍，肩部负担翻到四倍，还必须靠身体躯干向后倾作为反配重才不至于往前栽倒。不像在哪里：人体关节靠柔韧肌腱动态发力，而混凝土抗拉强度仅及抗压十分之一，悬挑板一旦顶部钢筋在施工时被踩塌移位到下方，根部就会从上往下突然脆断。"
+      },
+      "analogyEn": {
+        "audience": "Everyday outstretched-arm analogy",
+        "content": "Where it fits: Like holding a water bucket at arm's length—strain escalates dramatically from wrist to shoulder root, pulling tight across the top of the shoulder (top tension), squeezing beneath the armpit (bottom compression), and forcing your torso to lean back as a counterweight. Where it breaks down: Concrete has minimal tensile strength, so if top reinforcing bars get stepped down during pouring, a cantilevered balcony can snap abruptly from the top face downward."
+      },
+      "steps": [
+        {
+          "phaseId": "free-tip",
+          "title": "自由悬挑端零弯矩但开始累积下弯挠度",
+          "body": "挑出末端不设柱支撑，截面弯矩从零起算，但端部是全梁竖向位移（挠度）与振动最显著的位置。"
+        },
+        {
+          "phaseId": "quad-surge",
+          "title": "弯矩随力臂向根部呈抛物线平方级飙升",
+          "body": "均布自重随距端点距离平方递增（w·x²/2），建筑师常顺应弯矩包络线将悬臂截面做成“尖端薄、根部厚”的变截面。"
+        },
+        {
+          "phaseId": "root-anchor",
+          "title": "剪力墙刚性根部承受峰值负弯矩与倾覆力",
+          "body": "顶部受拉主筋深深锚入混凝土剪力墙或向内延续的平衡后跨，将巨大倾覆力矩安全导入核心筒地基。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "free-tip",
+          "title": "Free overhang tip holds zero moment yet maximum deflection",
+          "body": "With no column beneath the outer edge, internal moment begins at zero while vertical deflection and vibration peak at the tip."
+        },
+        {
+          "phaseId": "quad-surge",
+          "title": "Bending moment climbs quadratically along the overhang",
+          "body": "Because uniform load moment scales with distance squared (w*x^2/2), efficient cantilevers taper thin at the tip and deepen toward the wall."
+        },
+        {
+          "phaseId": "root-anchor",
+          "title": "Fixed shear wall resists peak root tension and overturning",
+          "body": "Heavy top-face tension steel anchors deep into shear walls or interior back-spans so overturning torque transfers safely to the foundation."
+        }
+      ],
+      "useCases": [
+        "赖特“流水别墅”、大型体育场无柱悬挑看台罩棚与超高层空中观景悬臂玻璃廊道",
+        "高层建筑中钢筋混凝土剪力墙核心筒如同竖立在地基上的巨型竖向悬臂梁，专门抵抗台风与地震水平侧推力"
+      ],
+      "useCasesEn": [
+        "Iconic architectural overhangs such as Fallingwater, column-free stadium canopies, and cantilevered skybridge observation decks",
+        "High-rise concrete shear-wall cores behaving as giant vertical cantilevers anchored in bedrock to resist wind and seismic lateral forces"
+      ],
+      "pitfalls": [
+        "按简支梁惯性思维把悬挑阳台主钢筋错误铺在板底，或无视室内后跨配重盲目外挑——阳台施工踩塌负弯矩顶筋是建筑工程史上最惨痛的倒塌诱因之一"
+      ],
+      "pitfallsEn": [
+        "Placing primary rebar at the bottom of a cantilevered slab out of habit from simply supported beams—neglecting top negative-moment steel is a classic cause of catastrophic balcony collapse."
+      ],
+      "relatedIds": [
+        "ar-arch-truss-load",
+        "ch-glass-transition",
+        "fn-compound-rule-72"
+      ],
+      "references": [
+        {
+          "title": "Cantilever — Encyclopaedia Britannica",
+          "source": "Britannica",
+          "url": "https://www.britannica.com/technology/cantilever",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Beam Bending & Shear-Moment Diagrams — MIT OpenCourseWare",
+          "source": "MIT OCW",
+          "url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "自由端至锚固根部弯矩平方飙升",
+          "titleEn": "QUADRATIC MOMENT RISE TO FIXED ROOT",
+          "xAxisZh": "自由端 -> 锚固根部",
+          "xAxisEn": "TIP -> ANCHOR ROOT",
+          "yAxisZh": "负弯矩 |M(x)|",
+          "yAxisEn": "MOMENT |M(X)|",
+          "calloutZh": "根部峰值负弯矩",
+          "calloutEn": "ROOT PEAK MOMENT",
+          "secondaryZh": "线性剪力 V(x)",
+          "secondaryEn": "LINEAR SHEAR V(X)",
+          "curvePoints": [
+            [0.0, 0.08],
+            [0.12, 0.09],
+            [0.25, 0.13],
+            [0.38, 0.2],
+            [0.5, 0.29],
+            [0.62, 0.41],
+            [0.74, 0.56],
+            [0.85, 0.72],
+            [0.94, 0.85],
+            [1.0, 0.94]
+          ],
+          "baselinePoints": [
+            [0.0, 0.08],
+            [0.5, 0.44],
+            [1.0, 0.8]
+          ]
+        },
+        "durationSec": 5.6,
+        "phases": [
+          {
+            "id": "free-tip",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "悬空自由端起算",
+            "labelEn": "Free Tip Origin"
+          },
+          {
+            "id": "quad-surge",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "弯矩随力臂平方升",
+            "labelEn": "Quadratic Rise"
+          },
+          {
+            "id": "root-anchor",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "剪力墙根部锚固",
+            "labelEn": "Shear Wall Anchor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-sectional-void",
+      "domainId": "architecture",
+      "subDomainId": "ar-spatial",
+      "topicId": "ar-section",
+      "titleZh": "剖面通高与视线渗透",
+      "titleEn": "Sectional Void & Sightlines",
+      "intuition": "打破千篇一律的“三明治”平层堆叠，借通高中庭与错层夹层把天光和跨楼层视线织成三维舞台",
+      "intuitionEn": "Carving multi-story voids and split mezzanines breaks pancake floor slabs, weaving daylight and diagonal sightlines across levels.",
+      "difficulty": "beginner",
+      "tags": [
+        "建筑剖面",
+        "通高中庭",
+        "空间序列",
+        "对角视线"
+      ],
+      "tagsEn": [
+        "Architectural Section",
+        "Atrium Void",
+        "Spatial Sequence",
+        "Diagonal Sightlines"
+      ],
+      "definition": "如果说建筑平面图决定了人在水平面上的流线，建筑剖面（Section）则主宰着空间最震撼人心的垂直体验。当建筑师主动“挖掉”部分标准楼板，在建筑内部雕刻出贯通多层的中庭通高（Void）并搭配退台、连桥与错层夹层（Mezzanine）时，原本像封闭抽屉般彼此隔绝的楼层瞬间打通：屋顶高窗的天光直泻进深腹地，二层读者可俯瞰首层展厅人流，斜向上下的对角视线渗透让人无需路牌就能直觉感知整栋建筑的方位与公共活力，形成阿道夫·路斯“空间规划（Raumplan）”与柯布西耶“建筑漫步”的立体诗学。",
+      "definitionEn": "While floor plans organize horizontal circulation, the architectural section sculpts vertical spatial drama. By deliberately carving multi-story voids and pairing them with cantilevered mezzanines, bridges, and split levels, architects dissolve monotonous stacked 'pancake' floors. Zenithal daylight pours deep into the building's core, while diagonal sightlines allow occupants on upper terraces and ground plazas to visually engage—creating intuitive wayfinding, acoustic vibrancy, and the three-dimensional choreography championed in Adolf Loos's Raumplan and Le Corbusier's architectural promenade.",
+      "naming": "Sectional Void 直译“剖面虚空”，凸显建筑艺术不仅是堆砌实体墙柱，更是在实体中精准“雕刻虚空”以容纳光与人。",
+      "namingEn": "Sectional void underscores that architecture crafts hollow volume as deliberately as solid walls—shaping empty space for light and human sight.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：把普通高层办公楼比作一摞紧扣的封闭饭盒，你待在第三层永远不知道二层和四层在发生什么；而剖面通高与错层夹层就像一座剧场包厢或立体山谷——你站在半山腰的挑台，抬头看见天窗倾泻的光柱，低头一览谷底广场的人群与楼梯走势，整座建筑像一本摊开的立体书一眼读懂。不像在哪里：挖出大片通高中庭并非毫无代价——它不仅牺牲了可出租的楼板面积，还会让首层喧嚣声直冲楼上安静阅览区，并必须在消防设计上加设严密的机械排烟与防火卷帘分区。"
+      },
+      "analogyEn": {
+        "audience": "Everyday theater analogy",
+        "content": "Where it fits: Standard stacked floors resemble sealed lunchboxes where each level feels blind to the others, whereas a carved sectional atrium works like a tiered amphitheater—standing on a mezzanine balcony, you catch skylight above and trace stairs and gatherings below at a glance. Where it breaks down: Sacrificing floor plate carries real costs in net usable area, vertical noise reverberation, and strict atrium smoke-exhaust fire-safety engineering."
+      },
+      "steps": [
+        {
+          "phaseId": "zenith-light",
+          "title": "屋顶采光天窗将自然天光导入建筑深处",
+          "body": "通高竖井打破水平采光进深限制，把柔和漫射天光垂直倾泻至建筑中心无外窗区域。"
+        },
+        {
+          "phaseId": "mezz-layer",
+          "title": "错层夹层与挑台交织出立体对角视线",
+          "body": "不同标高的挑台与连廊相互退让错落，令上下层人群产生丰富的水平与斜向视觉对话。"
+        },
+        {
+          "phaseId": "forum-link",
+          "title": "首层公共大厅凝聚社交活力与直觉导视",
+          "body": "垂直虚空将入口、楼梯与各层功能串联为连续“建筑漫步”，访客凭视线渗透即可自然认路。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "zenith-light",
+          "title": "Roof clerestories pull natural daylight into the deep core",
+          "body": "A vertical shaft overcomes side-window depth limits, washing interior floors with calm overhead sky illumination."
+        },
+        {
+          "phaseId": "mezz-layer",
+          "title": "Split mezzanines and galleries weave diagonal sightlines",
+          "body": "Staggered balconies and open bridges foster visual cross-talk across heights without closing off rooms behind opaque walls."
+        },
+        {
+          "phaseId": "forum-link",
+          "title": "Ground atrium anchors civic energy and intuitive wayfinding",
+          "body": "Connecting lobby, stairs, and upper tiers around one legible void turns movement into an effortless spatial promenade."
+        }
+      ],
+      "useCases": [
+        "纽约古根海姆博物馆螺旋坡道中庭、西雅图中央图书馆与北京城市图书馆以剖面通高重塑公共阅读与观展体验",
+        "小户型住宅（Loft / 错层公寓）借局部挑高客厅与半透明夹层书房，在有限占地面积下释放豁达的视觉尺度感"
+      ],
+      "useCasesEn": [
+        "Iconic civic spaces like New York's Guggenheim rotunda and the Seattle Central Library orchestrating public life around dramatic voids",
+        "Compact urban loft apartments borrowing partial double-height living rooms to feel dramatically more spacious on a small footprint"
+      ],
+      "pitfalls": [
+        "为了炫技而盲目挖空巨型中庭却忽略声学吸音与冬季热分层——缺乏吸声处理的高大硬质中庭会产生严重混响噪声，且暖气全飘到顶棚导致底楼冰冷"
+      ],
+      "pitfallsEn": [
+        "Carving oversized glass atria without acoustic absorption or thermal control—hard surfaces turn tall voids into echo chambers while winter heat stratifies uselessly near the roof."
+      ],
+      "relatedIds": [
+        "ar-stack-ventilation",
+        "ar-arch-truss-load",
+        "film-three-point-lighting"
+      ],
+      "references": [
+        {
+          "title": "Form, Space, and Order: Spatial Relationships — Francis D.K. Ching / ArchDaily",
+          "source": "ArchDaily",
+          "url": "https://www.archdaily.com/926626/how-architectural-sections-reveal-spatial-relationships",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Daylighting & Atrium Design — Whole Building Design Guide (NIBS)",
+          "source": "WBDG / NIBS",
+          "url": "https://www.wbdg.org/resources/daylighting",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "通高采光竖井与错层对角视线网",
+          "titleEn": "ATRIUM LIGHT WELL & DIAGONAL SIGHTLINES",
+          "nodes": [
+            { "id": "sky", "x": 0.5, "y": 0.23, "w": 0.22, "zh": "屋顶高窗天光", "en": "Clerestory Sky", "subZh": "顶光引入", "subEn": "Zenith Light", "highlightPhase": [0, 0.34] },
+            { "id": "mezz", "x": 0.19, "y": 0.52, "w": 0.2, "zh": "上层挑台夹层", "en": "Upper Mezz.", "subZh": "俯瞰视野", "subEn": "Overlook", "highlightPhase": [0.28, 0.68] },
+            { "id": "void", "x": 0.5, "y": 0.52, "w": 0.2, "zh": "共享通高中庭", "en": "Central Void", "subZh": "垂直贯通", "subEn": "Vertical Core", "highlightPhase": [0.22, 0.72] },
+            { "id": "gall", "x": 0.81, "y": 0.52, "w": 0.2, "zh": "错层观景连廊", "en": "Split Gallery", "subZh": "斜向渗透", "subEn": "Cross View", "highlightPhase": [0.28, 0.68] },
+            { "id": "plaza", "x": 0.5, "y": 0.82, "w": 0.24, "zh": "首层公共大厅", "en": "Ground Forum", "subZh": "社交枢纽", "subEn": "Civic Plaza", "highlightPhase": [0.64, 1] }
+          ],
+          "edges": [
+            { "from": "sky", "to": "void", "start": 0.04, "end": 0.34, "labelZh": "天光", "labelEn": "Daylight", "accent": true },
+            { "from": "void", "to": "plaza", "start": 0.3, "end": 0.64, "labelZh": "直泻", "labelEn": "Drop In", "accent": true },
+            { "from": "mezz", "to": "gall", "start": 0.36, "end": 0.68, "labelZh": "跨庭视线", "labelEn": "Across", "dashed": true },
+            { "from": "mezz", "to": "plaza", "start": 0.56, "end": 0.94, "labelZh": "俯瞰", "labelEn": "Sightline", "dashed": true },
+            { "from": "gall", "to": "plaza", "start": 0.56, "end": 0.94, "labelZh": "视觉联结", "labelEn": "Visual Link", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "zenith-light",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "顶窗引入自然天光",
+            "labelEn": "Zenithal Daylight"
+          },
+          {
+            "id": "mezz-layer",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "夹层错落视线渗透",
+            "labelEn": "Mezzanine Sightlines"
+          },
+          {
+            "id": "forum-link",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "贯通首层公共活力",
+            "labelEn": "Ground Forum Link"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-stack-ventilation",
+      "domainId": "architecture",
+      "subDomainId": "ar-spatial",
+      "topicId": "ar-daylight",
+      "titleZh": "烟囱效应被动通风",
+      "titleEn": "Passive Stack Ventilation",
+      "intuition": "借热空气密度小自然上浮的热压拔风，在零耗电前提下让低位新风涌入、高位热浊气流顺竖井排出",
+      "intuitionEn": "Warm, less-dense indoor air rises out high vents, creating a gentle negative draw that pulls fresh cool air through low intakes without fans.",
+      "difficulty": "beginner",
+      "tags": [
+        "绿色建筑",
+        "热压拔风",
+        "热浮力循环",
+        "零能耗降温"
+      ],
+      "tagsEn": [
+        "Green Architecture",
+        "Buoyancy Airflow",
+        "Thermal Chimney",
+        "Zero-Energy Cooling"
+      ],
+      "definition": "烟囱效应（热压通风）是被动式绿色建筑最经典的自然换气机制：室内人体散热、日照辐射与设备余热使空气升温膨胀、密度降低而获得向上浮力；当建筑剖面设计出垂直通高中庭或太阳能烟囱（Solar Chimney）并在顶部开设高窗排风口时，轻盈的热浊空气持续向上奔涌排出，在建筑底部形成微弱负压区，无需消耗一度风扇电力，便自动把室外阴凉低位窗或地下凉风管的新鲜空气源源不断抽吸进室内。其拔风压差 ΔP 与竖井有效高度 H 及内外温差 ΔT 的乘积成正比。",
+      "definitionEn": "Passive stack ventilation exploits thermal buoyancy to circulate fresh air through a building without mechanical fans. Indoor heat from occupants, lighting, and solar gain warms air, lowering its density so it rises naturally up a tall atrium or solar chimney and exits through high exhaust louvers. That upward discharge creates mild negative pressure near the ground floor, continuously drawing cooler outdoor air through low shaded intakes or earth tubes. The driving pressure scales directly with both stack height (H) and the indoor-outdoor temperature difference (delta T).",
+      "naming": "Stack 原指工业高耸烟囱，借用其高差越大抽力越强的流体力学原理，转化为零碳建筑的被动气候调节策略。",
+      "namingEn": "Named after tall chimneys (stacks), adapting height-driven buoyancy draft into zero-carbon architectural climate control.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像寒冬点燃壁炉时烟雾会自动呼呼窜出屋顶烟囱，或把一只轻盈的热气球放进竖直通风管里向上飘——热空气天生想往高处走，只要你既在山脚（低窗）留好进气门、又在山顶（高窗）敞开天窗，热气球排成队往上浮的同时就会在背后拉出一股凉爽清风穿堂而过。不像在哪里：当盛夏室外气温反而高于室内（ΔT 反转）或无风闷热高湿时，单纯靠温差的拔风效应会大幅减弱甚至倒灌，此时往往需要配合太阳能集热烟囱主动加热顶部排风段或夜间蓄冷通风。"
+      },
+      "analogyEn": {
+        "audience": "Everyday hot-air-balloon analogy",
+        "content": "Where it fits: Like lighting a fireplace or releasing warm balloons up a shaft—buoyant warm air climbs out roof louvers on its own, and as long as low shaded windows stay open below, cool replacement air glides gently across the room behind it. Where it breaks down: When outdoor summer air is hotter than indoor air, buoyancy reverses or stalls, requiring a sun-heated solar chimney top or night-flush thermal mass cooling."
+      },
+      "steps": [
+        {
+          "phaseId": "cool-intake",
+          "title": "低位背阴进风口吸入凉爽洁净新风",
+          "body": "在建筑背阴面或结合植被水景的底层设低窗，引入温度较低、湿度舒适的室外基础新风。"
+        },
+        {
+          "phaseId": "thermal-gain",
+          "title": "室内人员与日照加热气流降低空气密度",
+          "body": "凉风流经活动空间吸收人体、照明与围护结构热量后温度升高、体积膨胀，密度低于室外冷空气。"
+        },
+        {
+          "phaseId": "buoyant-rise",
+          "title": "热浮力沿通高中庭或太阳能烟囱加速拔升",
+          "body": "足够高的垂直竖井放大热压差 ΔP ∝ H·ΔT，驱动暖湿污浊气流稳定向上攀升并汇聚顶部。"
+        },
+        {
+          "phaseId": "high-exhaust",
+          "title": "顶部高窗百叶排风并在底部形成负压自循环",
+          "body": "热气流经背风面高窗顺利排出，在建筑下部维持微负压持续抽引新风，完成零风机能耗闭环。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "cool-intake",
+          "title": "Shaded low-level intakes pull in cool outdoor air",
+          "body": "Low openings positioned along shaded facades or vegetated courtyards supply cooler fresh air to occupied lower floors."
+        },
+        {
+          "phaseId": "thermal-gain",
+          "title": "Internal heat loads warm air and lower its density",
+          "body": "Passing through rooms, incoming air absorbs heat from people, devices, and sun-lit surfaces, becoming lighter and buoyant."
+        },
+        {
+          "phaseId": "buoyant-rise",
+          "title": "Stack height amplifies upward thermal buoyancy draft",
+          "body": "A tall vertical shaft or solar chimney multiplies driving pressure proportional to height times temperature difference."
+        },
+        {
+          "phaseId": "high-exhaust",
+          "title": "High roof louvers exhaust heat and sustain suction loop",
+          "body": "Warm stale air escapes through elevated leeward vents, maintaining gentle lower-level suction that keeps the zero-fan loop running."
+        }
+      ],
+      "useCases": [
+        "津巴布韦哈拉雷东门中心（Eastgate Centre）仿生白蚁丘热压通风与混凝土夜间蓄冷，比同规模空调大厦节能逾 90%",
+        "岭南传统“冷巷+天井”民居与伊朗古波斯风塔（Badgir）在电力诞生数百年以前便已将热压与风压被动降温运用至极致"
+      ],
+      "useCasesEn": [
+        "Harare's biomimetic Eastgate Centre combining termite-mound stack chimneys with thermal mass to cut HVAC energy by over 90%",
+        "Traditional Persian windcatchers (badgirs) and southern Chinese courtyard lightwells cooling dense homes centuries before electric air conditioning"
+      ],
+      "pitfalls": [
+        "只在高处开了壮观的排风天窗却忘了在建筑底部留出等面积的低位进风口——根据质量守恒，没有畅通进风补给时热空气根本排不出去，室内只会闷成“蒸笼”"
+      ],
+      "pitfallsEn": [
+        "Building grand roof vents without matching low-level intake openings—by conservation of mass, hot air cannot rise out unless cool replacement air can enter freely below."
+      ],
+      "relatedIds": [
+        "ar-sectional-void",
+        "ar-street-enclosure",
+        "ch-le-chatelier"
+      ],
+      "references": [
+        {
+          "title": "Natural Ventilation & Stack Effect — Whole Building Design Guide (NIBS)",
+          "source": "WBDG / NIBS",
+          "url": "https://www.wbdg.org/resources/natural-ventilation",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Passive Cooling & Stack Ventilation — U.S. Department of Energy",
+          "source": "Energy.gov",
+          "url": "https://www.energy.gov/energysaver/cooling-your-home-naturally",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "热浮力驱动零能耗自然拔风环",
+          "titleEn": "BUOYANCY-DRIVEN NATURAL DRAFT CYCLE",
+          "metaZh": "ΔP ∝ H·ΔT",
+          "metaEn": "DP ~ H * DT",
+          "centerZh": "热压拔风",
+          "centerEn": "THERMAL DRAFT",
+          "cycleNodes": [
+            { "labelZh": "低窗进冷", "labelEn": "Cool Intake" },
+            { "labelZh": "吸热膨胀", "labelEn": "Heat Gain" },
+            { "labelZh": "浮力拔升", "labelEn": "Buoyant Rise" },
+            { "labelZh": "高窗抽排", "labelEn": "High Exhaust" }
+          ]
+        },
+        "durationSec": 5.8,
+        "phases": [
+          {
+            "id": "cool-intake",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "低位引入凉风",
+            "labelEn": "Cool Low Intake"
+          },
+          {
+            "id": "thermal-gain",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "室内吸热降密",
+            "labelEn": "Thermal Warming"
+          },
+          {
+            "id": "buoyant-rise",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "竖井热浮力攀升",
+            "labelEn": "Buoyant Ascent"
+          },
+          {
+            "id": "high-exhaust",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "高窗排风抽吸",
+            "labelEn": "High Exhaust Draw"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-transit-oriented",
+      "domainId": "architecture",
+      "subDomainId": "ar-urban",
+      "topicId": "ar-tod",
+      "titleZh": "公交导向城市开发",
+      "titleEn": "Transit-Oriented Development",
+      "intuition": "以轨交站点为高密度混合功能核心，把通勤、居住、商业与绿地折叠进 5~10 分钟舒适步行圈",
+      "intuitionEn": "Clustering high-density mixed-use housing, jobs, and parks within a 5-to-10-minute walk of rail hubs replaces sprawl with walkable mobility.",
+      "difficulty": "beginner",
+      "tags": [
+        "城市规划",
+        "15分钟生活圈",
+        "土地混合利用",
+        "慢行交通"
+      ],
+      "tagsEn": [
+        "Urban Planning",
+        "Walkable Core",
+        "Mixed-Use Density",
+        "Active Mobility"
+      ],
+      "definition": "公交导向城市开发（TOD）由美国规划师彼得·卡尔索普于 1990 年代系统提出，旨在扭转小汽车主导的摊大饼式郊区蔓延。其核心空间法则是在地铁、轻轨或快速公交枢纽半径 400~800 米（步行 5~10 分钟）内，阶梯式布局高容积率复合功能体——将商业、办公、公共图书馆、多元住宅与开放广场立体叠合，越靠近站点建筑密度越高且无须穿越宽阔车行道即可直达；向外则逐圈过渡至中低密度社区与生态绿廊，借步行优先街网与微循环接驳，使居民日常出行自然转向低碳高效的公共交通，同时靠站城一体土地增值反哺巨额轨道建设运维资金（轨道+物业模式）。",
+      "definitionEn": "Systematized by urbanist Peter Calthorpe in the 1990s, transit-oriented development (TOD) counters car-dependent suburban sprawl by concentrating compact, walkable, mixed-use neighborhoods within a 400-to-800-meter (5-to-10-minute walk) catchment around high-capacity rail or bus rapid transit hubs. Density peaks directly above and beside the station—blending jobs, retail, civic plazas, and diverse housing—before stepping down smoothly into quieter residential districts and greenways. By pairing land-use intensity with pedestrian-first streets, TOD boosts ridership, slashes per-capita carbon emissions, and enables value-capture financing to sustain transit infrastructure.",
+      "naming": "Transit-Oriented Development（简称 TOD）与小汽车导向开发（AOD / Auto-Oriented）形成鲜明对比，强调“以轨定城、站城融合”。",
+      "namingEn": "TOD stands in direct contrast to Auto-Oriented Development (AOD), anchoring urban land value and street design around mass transit instead of parking lots.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把城市比作一串穿在高速铁路珍珠项链上的丰满明珠——每颗珠子（TOD 站城片区）本身麻雀虽小五脏俱全，下楼步行五分钟就能买菜、上班、遛娃、坐地铁去另一颗珠子，而不是把睡觉的床、上班的办公桌和吃饭的餐桌彼此隔开 20 公里每天靠私家车堵在高速路上奔波。不像在哪里：真正成功的 TOD 绝不只是“在地铁口盖几栋孤零零的超高层睡城住宅楼”——如果只有住宅而缺乏就业岗位、底层街区商业与遮荫连续步行道，它只会沦为早晚高峰单向潮汐拥挤的“TAD（仅邻近公交的开发）”。"
+      },
+      "analogyEn": {
+        "audience": "Everyday necklace analogy",
+        "content": "Where it fits: Like a string of self-sufficient pearls threaded along a fast rail line—each node packs daily errands, jobs, homes, and parks inside a pleasant five-minute stroll, instead of scattering bedrooms, offices, and shops twenty kilometers apart along congested highways. Where it breaks down: Merely building isolated bedroom towers beside a subway exit is 'transit-adjacent,' not true TOD; without mixed jobs, active street-level shops, and safe crossings, stations suffer crushing one-way rush-hour tides."
+      },
+      "steps": [
+        {
+          "phaseId": "hub-anchor",
+          "title": "大运量轨道站点锚定城市高可达性中心",
+          "body": "以地铁或城际轨交枢纽作为片区几何原点，立体衔接换乘大厅与地下/空中公共步行连廊。"
+        },
+        {
+          "phaseId": "walk-core",
+          "title": "400~800 米步行核心圈叠合混合功能密度",
+          "body": "在 5~10 分钟步行半径内紧凑布置商业、办公、居住与公共服务，减少不必要长距离机动车出行。"
+        },
+        {
+          "phaseId": "green-ring",
+          "title": "由密向疏过渡至慢行绿廊与外围接驳社区",
+          "body": "向边缘平滑降低建筑高度，以连续单车道、社区巴士与生态公园绿环收束边界，兼顾活力与宜居。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "hub-anchor",
+          "title": "High-capacity rail hub anchors urban accessibility",
+          "body": "A metro or commuter rail station establishes the spatial focal point, integrating concourses directly into street and skyway walks."
+        },
+        {
+          "phaseId": "walk-core",
+          "title": "5-to-10-minute walk shed layers dense mixed uses",
+          "body": "Within 400 to 800 meters, compact retail, workplaces, housing, and civic halls shorten daily trips and balance two-way ridership."
+        },
+        {
+          "phaseId": "green-ring",
+          "title": "Density tapers into cycling greenways and feeder districts",
+          "body": "Heights step down gracefully toward neighborhood parks, protected bike lanes, and feeder shuttles serving outer residential zones."
+        }
+      ],
+      "useCases": [
+        "东京涩谷与香港港铁“铁路+物业（R+P）”站城一体化开发，以轨交沿线商业住宅收益持续自我造血运营全球顶级公交网",
+        "哥本哈根“指状规划”与巴西库里蒂巴 BRT 走廊将高密度开发严格锁定在公交轴线上，在手指缝隙间永久保留大片森林绿楔"
+      ],
+      "useCasesEn": [
+        "Hong Kong MTR's 'Rail plus Property' and Tokyo station-city hubs funding world-class transit networks through integrated air-rights development",
+        "Copenhagen's Finger Plan concentrating dense growth along five rail corridors while locking permanent green wedges in between"
+      ],
+      "pitfalls": [
+        "把地铁站周边宝贵的黄金地块全修成巨型地面停车场或封闭大马路立交——这等于用沥青荒漠切断了步行可达性，让站点周边沦为既不适合步行又浪费运力的低效孤岛"
+      ],
+      "pitfallsEn": [
+        "Surrounding a rail station with vast surface parking lots or highway ramps—asphalt moats destroy walkability and waste the highest-accessibility land in the city."
+      ],
+      "relatedIds": [
+        "ar-street-enclosure",
+        "bi-trophic-cascade",
+        "be-consistent-hashing"
+      ],
+      "references": [
+        {
+          "title": "TOD Standard v3.0 — Institute for Transportation and Development Policy (ITDP)",
+          "source": "ITDP",
+          "url": "https://itdp.org/publication/tod-standard/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Transit-Oriented Development Overview — Federal Transit Administration",
+          "source": "U.S. FTA",
+          "url": "https://www.transit.dot.gov/TOD",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "轨交枢纽向步行核与绿环梯度递减",
+          "titleEn": "RAIL HUB TO WALK CORE & GREEN RING",
+          "nodes": [
+            { "id": "hub", "x": 0.14, "y": 0.54, "w": 0.16, "zh": "轨交枢纽", "en": "Rail Hub", "subZh": "超高可达", "subEn": "Zero-Min", "highlightPhase": [0, 0.34] },
+            { "id": "core", "x": 0.39, "y": 0.54, "w": 0.18, "zh": "5分钟步行核", "en": "5-Min Core", "subZh": "高密站城", "subEn": "400m Dense", "highlightPhase": [0.22, 0.62] },
+            { "id": "mix", "x": 0.65, "y": 0.3, "w": 0.18, "zh": "复合商住区", "en": "Mixed-Use", "subZh": "职住平衡", "subEn": "Live + Work", "highlightPhase": [0.46, 0.8] },
+            { "id": "plaza", "x": 0.65, "y": 0.78, "w": 0.18, "zh": "公共慢行广场", "en": "Civic Plaza", "subZh": "人本街道", "subEn": "Pedestrian", "highlightPhase": [0.46, 0.8] },
+            { "id": "green", "x": 0.87, "y": 0.54, "w": 0.16, "zh": "生态绿环", "en": "Green Edge", "subZh": "单车接驳", "subEn": "Bike Feeder", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "hub", "to": "core", "start": 0.04, "end": 0.34, "labelZh": "立体出站", "labelEn": "Direct", "accent": true },
+            { "from": "core", "to": "mix", "start": 0.32, "end": 0.64, "labelZh": "高密混合", "labelEn": "Density", "accent": true },
+            { "from": "core", "to": "plaza", "start": 0.32, "end": 0.64, "labelZh": "慢行优先", "labelEn": "Walk First", "accent": true },
+            { "from": "mix", "to": "green", "start": 0.64, "end": 0.94, "labelZh": "梯度降密", "labelEn": "Taper", "dashed": true },
+            { "from": "plaza", "to": "green", "start": 0.64, "end": 0.94, "labelZh": "绿道衔接", "labelEn": "Greenway", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "hub-anchor",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "轨交枢纽锚定",
+            "labelEn": "Transit Hub Anchor"
+          },
+          {
+            "id": "walk-core",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "步行核混合叠合",
+            "labelEn": "Walkable Mixed Core"
+          },
+          {
+            "id": "green-ring",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "阶梯过渡至绿环",
+            "labelEn": "Green Edge Transition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-street-enclosure",
+      "domainId": "architecture",
+      "subDomainId": "ar-urban",
+      "topicId": "ar-scale",
+      "titleZh": "街道宽高比与人本尺度",
+      "titleEn": "Street Height-to-Width Ratio",
+      "intuition": "建筑高度与街道宽度的比值决定人类在户外的空间包覆感，1:1 至 1:2 最具活力而 1:5 沦为疏离荒原",
+      "intuitionEn": "The ratio of building height to street width sets outdoor enclosure: 1:1 to 1:2 feels vibrant and human, while 1:5 dissolves into bleak void.",
+      "difficulty": "beginner",
+      "tags": [
+        "城市设计",
+        "空间围合度",
+        "芦原义信",
+        "扬盖尔人本尺度"
+      ],
+      "tagsEn": [
+        "Urban Design",
+        "Spatial Enclosure",
+        "Human Scale",
+        "Street Proportion"
+      ],
+      "definition": "街道之所以令人流连忘返或倍感孤寂，往往藏在沿街建筑檐口高度（H）与街道断面宽度（W）的几何比例之中。日本建筑师芦原义信与丹麦城市学家扬·盖尔的研究揭示了与人眼自然仰角高度契合的黄金区间：当 H:W 约等于 1:1（仰角 45°）时，街道宛如露天起居室，拥有紧凑亲密的强围合感与社交温度；当 H:W 落在 1:2（仰角约 27°）时，既保有清晰边界感又兼顾充沛阳光与通透天际线，成为最具活力的商业林荫道比例；一旦道路过度拓宽令 H:W 稀释至 1:4 甚至 1:5 以下，视野里的建筑退化为遥远背景板，空间围合感彻底瓦解，行人心理安全感骤降。",
+      "definitionEn": "Whether an urban street feels inviting or alienating hinges largely on the cross-sectional proportion between flanking facade height (H) and street width (W). Grounded in human vertical field-of-view studies by Yoshinobu Ashihara and Jan Gehl, a 1:1 ratio (45-degree sight angle) creates intimate 'outdoor rooms' rich in pedestrian warmth; a 1:2 ratio (~27 degrees) balances crisp spatial enclosure with generous sunlight and sky view for vibrant avenues; once arterial widening stretches H:W past 1:4 or 1:5, facades recede into distant wallpaper, enclosure evaporates, and walking feels exposed and exhausting.",
+      "naming": "Enclosure 意为“空间围合感”，把城市街道视作没有屋顶的“户外客厅”，以人眼视觉仰角定义舒适边界。",
+      "namingEn": "Enclosure treats urban streets as roofless 'outdoor rooms' calibrated to comfortable human visual angles rather than vehicle lane counts.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像挑选咖啡馆的座位——在层高适中、桌距亲近的木质小馆（1:1~1:2）里，大家很自然放松聊天；把同样一张咖啡桌孤零零摆在空荡荡的巨大机场停机坪正中央（1:5），即便椅子再贵你也会觉得四面灌风、浑身不自在想赶快逃离。不像在哪里：街道断面并非只有砖墙决定——即使马路本身较宽，城市设计师依然可以通过栽植两排高大连续的行道树冠、增设街心林荫带或外摆骑楼，在视觉上将一条 1:4 宽路重新“切分”成多条宜人的 1:1.5 人行微空间。"
+      },
+      "analogyEn": {
+        "audience": "Everyday cafe analogy",
+        "content": "Where it fits: Like choosing where to drink coffee—a warm bistro with clear walls (1:1 to 1:2) puts people immediately at ease, whereas sitting at the same table stranded in the middle of an empty airport tarmac (1:5) feels exposed and windswept. Where it breaks down: Masonry walls are not the only boundary—continuous street-tree canopies, arcades, and planted medians can visually subdivide a wide corridor back into comfortable 1:1.5 pedestrian rooms."
+      },
+      "steps": [
+        {
+          "phaseId": "ratio-intimate",
+          "title": "1:1 紧凑街巷塑造亲密“户外客厅”围合感",
+          "body": "约 45° 视觉仰角将人流、橱窗与立面紧紧拥抱，历史老城街巷与步行商业里弄极具停留魅力。"
+        },
+        {
+          "phaseId": "ratio-balanced",
+          "title": "1:2 平衡大道兼顾清晰边界、日照与活力",
+          "body": "约 27° 仰角恰好容纳整栋立面与朗阔天空，结合首层通透橱窗与行道树成为现代宜居主街典范。"
+        },
+        {
+          "phaseId": "ratio-dispersed",
+          "title": "1:5 失尺度宽阔通衢瓦解围合并驱离行人",
+          "body": "双向十车道加超大退界令立面远离视线焦点，街道退化为单纯机动车高速通道，公共生活迅速凋零。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "ratio-intimate",
+          "title": "1:1 intimate alleys craft cozy outdoor rooms",
+          "body": "A 45-degree facade sight angle frames storefronts and social encounters closely, giving historic lanes magnetic pedestrian warmth."
+        },
+        {
+          "phaseId": "ratio-balanced",
+          "title": "1:2 balanced avenues harmonize enclosure and daylight",
+          "body": "A 27-degree view captures both active ground-floor facades and open sky, supporting lively tree-lined civic boulevards."
+        },
+        {
+          "phaseId": "ratio-dispersed",
+          "title": "1:5 oversized arterials dissolve enclosure and deter walking",
+          "body": "Multi-lane setbacks shrink buildings into distant edges, turning the street into a hostile wind-swept highway devoid of lingering life."
+        }
+      ],
+      "useCases": [
+        "巴黎奥斯曼林荫大道、京都町屋小巷与成都太古里严格把控 H:W 断面尺度与底层界面连续性，创造高粘性商业步行体验",
+        "老旧新城宽马路“道路瘦身（Road Diet）”改造：缩减多余机动车道，植入双排行道树、口袋公园与外摆区重塑人本围合感"
+      ],
+      "useCasesEn": [
+        "Classic walkable districts from Paris boulevards to Kyoto machiya lanes maintaining tight H:W enclosure and active ground-floor storefronts",
+        "Urban 'road diet' retrofits narrowing excessive car lanes and planting continuous tree canopies to restore human-scale comfort"
+      ],
+      "pitfalls": [
+        "把“街道越宽越气派、楼间距拉得越开越好”误当成现代化标志——超过 1:4 的巨型无遮荫退界广场与宽马路不仅夏天暴晒冬天灌风，还彻底杀死了街道商业活力与邻里偶遇"
+      ],
+      "pitfallsEn": [
+        "Equating monumental road width and deep blank setbacks with modern prestige—ratios beyond 1:4 create sun-baked, windswept voids that kill street retail and spontaneous civic life."
+      ],
+      "relatedIds": [
+        "ar-transit-oriented",
+        "ar-stack-ventilation",
+        "ds-gestalt-principles"
+      ],
+      "references": [
+        {
+          "title": "Cities for People & Human Scale — Gehl Institute / Global Designing Cities",
+          "source": "Global Designing Cities Initiative",
+          "url": "https://globaldesigningcities.org/publication/global-street-design-guide/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Urban Street Design Guide — NACTO",
+          "source": "NACTO",
+          "url": "https://nacto.org/publication/urban-street-design-guide/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "三档街道断面围合比例对比",
+          "titleEn": "STREET CROSS-SECTION ENCLOSURE SCALE",
+          "tracks": [
+            {
+              "labelZh": "1:1 亲密巷",
+              "labelEn": "1:1 Intimate",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.3, "labelZh": "左立面", "labelEn": "Facade" },
+                { "t": 0.34, "dur": 0.32, "labelZh": "45° 强围合巷", "labelEn": "45 deg Cozy", "accent": true },
+                { "t": 0.68, "dur": 0.3, "labelZh": "右立面", "labelEn": "Facade" }
+              ]
+            },
+            {
+              "labelZh": "1:2 平衡街",
+              "labelEn": "1:2 Balanced",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.21, "labelZh": "左立面", "labelEn": "Facade" },
+                { "t": 0.25, "dur": 0.5, "labelZh": "27° 活力商业街", "labelEn": "27 deg Lively", "accent": true },
+                { "t": 0.77, "dur": 0.21, "labelZh": "右立面", "labelEn": "Facade" }
+              ]
+            },
+            {
+              "labelZh": "1:5 疏离路",
+              "labelEn": "1:5 Dispersed",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.09, "labelZh": "墙", "labelEn": "W" },
+                { "t": 0.13, "dur": 0.74, "labelZh": "11° 失尺度车行荒原", "labelEn": "11 deg Lost Enclosure", "dim": true },
+                { "t": 0.89, "dur": 0.09, "labelZh": "墙", "labelEn": "W" }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.8,
+        "phases": [
+          {
+            "id": "ratio-intimate",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "1:1 亲密户外客厅",
+            "labelEn": "1:1 Intimate Room"
+          },
+          {
+            "id": "ratio-balanced",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "1:2 平衡活力街区",
+            "labelEn": "1:2 Balanced Avenue"
+          },
+          {
+            "id": "ratio-dispersed",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "1:5 疏离失尺度路",
+            "labelEn": "1:5 Dispersed Void"
+          }
+        ]
+      }
+    }
+  ]
+}

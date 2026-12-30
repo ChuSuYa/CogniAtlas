@@ -1,0 +1,103 @@
+/* ==========================================================================
+   CogniAtlas / 知域 — Unified Google Translate Standard Typography & Tokens
+   Font Stack: Roboto (Latin) + Noto Sans SC / Microsoft YaHei (Chinese)
+   ========================================================================== */
+
+@import '@fontsource/roboto/latin-300.css';
+@import '@fontsource/roboto/latin-400.css';
+@import '@fontsource/roboto/latin-500.css';
+@import '@fontsource/roboto/latin-700.css';
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Palette — Dark (Default) */
+  --bg: #050608;
+  --bg-rgb: 5, 6, 8;
+  --surface: #0B0D12;
+  --surface-rgb: 11, 13, 18;
+  --surface-panel: rgba(11, 13, 18, 0.93);
+  --surface-solid: #0B0D12;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text-1: #ECEDEF;
+  --text-2: #9AA0AA;
+  --text-3: #5E6470;
+  --danger: #E5484D;
+
+  /* Dynamic Domain Accent (never used for large fills) */
+  --accent: #3DDC97;
+  --accent-rgb: 61, 220, 151;
+
+  /* Unified Google Translate Standard Typography */
+  --font-standard: 'Roboto', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --font-display: var(--font-standard);
+  --font-sans: var(--font-standard);
+  --font-mono: var(--font-standard);
+
+  /* Type Scale */
+  --size-display: clamp(44px, 4.8vw, 76px);
+  --size-h1: clamp(32px, 3.2vw, 48px);
+  --size-h2: clamp(22px, 2vw, 30px);
+  --size-body: 15px;
+  --size-meta: 11.5px;
+
+  /* Grid & Spacing (4px base unit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --gutter: 28px;
+  --page-margin: clamp(36px, 4.5vw, 72px);
+  --titlebar-h: 44px;
+
+  /* Sharp editorial radii */
+  --radius-panel: 2px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-camera: cubic-bezier(0.83, 0, 0.17, 1);
+  --dur-micro: 180ms;
+  --dur-comp: 420ms;
+  --dur-text: 680ms;
+  --dur-camera: 1400ms;
+
+  /* Layering */
+  --z-stage: 1;
+  --z-labels: 10;
+  --z-view: 20;
+  --z-theater: 40;
+  --z-titlebar: 60;
+  --z-modal: 80;
+  --z-intro: 90;
+  --z-cursor: 100;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Palette — Light */
+  --bg: #F2EFE7;
+  --bg-rgb: 242, 239, 231;
+  --surface: #FAF8F3;
+  --surface-rgb: 250, 248, 243;
+  --surface-panel: rgba(250, 248, 243, 0.95);
+  --surface-solid: #FAF8F3;
+  --surface-hover: rgba(20, 20, 24, 0.045);
+  --line: rgba(20, 20, 24, 0.09);
+  --line-strong: rgba(20, 20, 24, 0.2);
+  --text-1: #141418;
+  --text-2: #4A4A53;
+  --text-3: #63636D;
+  --accent: #0F6E4A;
+}

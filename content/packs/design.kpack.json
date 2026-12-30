@@ -1,0 +1,579 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-design",
+  "name": "平面与交互设计",
+  "nameEn": "Graphic & Interaction Design",
+  "description": "知域官方首批知识包：覆盖字体字距行距、格式塔视觉分组、OKLCH 感知色彩空间与缓动弹簧物理",
+  "descriptionEn": "CogniAtlas official starter pack: covers typography kerning and leading, Gestalt visual grouping, the perceptual OKLCH color space, and easing & spring motion physics.",
+  "cards": [
+    {
+      "id": "ds-kerning-leading",
+      "domainId": "design",
+      "subDomainId": "ds-visual",
+      "topicId": "ds-typography",
+      "titleZh": "字距与行距",
+      "titleEn": "Kerning & Leading",
+      "intuition": "字距调节字符间视觉匀称，行距留出阅读换行的呼吸轨道",
+      "intuitionEn": "Kerning balances optical space between letter pairs, while leading gives lines vertical breathing room for effortless reading.",
+      "difficulty": "beginner",
+      "tags": [
+        "字体排印",
+        "字距",
+        "行距",
+        "可读性"
+      ],
+      "tagsEn": [
+        "Typography",
+        "Kerning",
+        "Leading",
+        "Readability"
+      ],
+      "definition": "字距（Kerning）与行距（Leading / Line-Height）是决定版面精致度与阅读疲劳感的两把微观标尺。字距专门微调特定相邻字符对（如 A 与 V、T 与 o）之间因轮廓倾斜造成的光学空洞，使整词重心均匀（区分于对全段统一加减的字间距 Tracking）；行距源自铅字排版时代夹在行间的铅条厚度，衡量相邻两行基线的垂直间距——大展示标题宜收紧行高凝聚张力（0.9–1.1），长正文则需宽裕行高（1.5–1.8）避免视线换行串行。",
+      "definitionEn": "Kerning and leading (line-height) are the two micro-typographic rulers that govern visual polish and reading fatigue. Kerning selectively adjusts spacing between specific adjacent letter pairs (such as A and V, or T and o) whose diagonal or overhanging contours create awkward optical holes, keeping each word's visual rhythm even—distinct from tracking, which uniformly tightens or loosens an entire run of text. Leading, named after metal lead strips inserted between rows of handset type, measures baseline-to-baseline vertical spacing: large display headlines tighten line-height (0.9–1.1) for graphic tension, whereas long body copy needs generous leading (1.5–1.8) so the eye returns cleanly to the next line without doubling back.",
+      "naming": "Leading 读作 /ˈlɛdɪŋ/ 而非“引导”，得名于活字印刷车间往铅字行间嵌入的金属铅条（Lead）。",
+      "namingEn": "Leading is pronounced /ˈlɛdɪŋ/ (like the metal, not 'guiding'), derived from thin strips of lead placed between rows of metal movable type in printshops.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：合理行距与字距就像写代码时严格的缩进规范与方法间空行——语法编译器（人眼识字）哪怕挤成一坨也能勉强解析，但留出恰当呼吸间隙能让代码审查（长文阅读）一眼扫出段落边界与层级。不像在哪里：代码对齐追求机械等宽字符，而优秀拉丁展示字体的字距调整追求“视觉面积相等”而非数学边界框等距。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Perspective",
+        "content": "Where it fits: Well-tuned kerning and leading resemble clean code indentation and blank lines between methods—the parser (your brain decoding characters) can technically read crammed text, but structured whitespace lets reviewers (readers of long prose) scan hierarchy and boundaries at a glance. Where it differs: Code editors align glyphs on rigid monospace grids, whereas fine Latin display typography aims for equal perceived optical area rather than uniform mathematical bounding-box gaps."
+      },
+      "steps": [
+        {
+          "phaseId": "optical-gap",
+          "title": "识别斜边字符对的视觉断层",
+          "body": "将 A 与 V 按矩形边界框机械并排时，中间会塌出一块刺眼白洞，割裂词组的整体韵律。"
+        },
+        {
+          "phaseId": "kern-tighten",
+          "title": "光学字距微调消除不均空洞",
+          "body": "启⽤ font-kerning 或手动微调负字距让 V 的左翼探入 A 上方留白，使字符视觉密度匀称平衡。"
+        },
+        {
+          "phaseId": "leading-rhythm",
+          "title": "匹配字号与行宽设定无单位行高",
+          "body": "在 CSS 中使用无单位 line-height 随字号等比缩放，为长正文留足 1.6–1.8 的舒展换行轨道。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "optical-gap",
+          "title": "Spot optical holes between angled letter pairs",
+          "body": "Placing A and V side by side using rigid rectangular bounding boxes opens a glaring white wedge that fractures the word's rhythm."
+        },
+        {
+          "phaseId": "kern-tighten",
+          "title": "Apply optical kerning to balance glyph density",
+          "body": "Enable font-kerning or apply negative kerning so the left arm of V tucks over A's slope, restoring even visual weight."
+        },
+        {
+          "phaseId": "leading-rhythm",
+          "title": "Set unitless line-height matched to size and measure",
+          "body": "Use unitless CSS line-height that scales proportionally with font size, giving long body text a comfortable 1.6–1.8 return track."
+        }
+      ],
+      "useCases": [
+        "品牌大字标与展示级 Display 标题收紧字距（-0.02em）与行高（0.9），塑造锐利杂志封面气场",
+        "长文阅读面板配合 38em 最大行宽与 1.8 行高降低中英混排视觉疲劳"
+      ],
+      "useCasesEn": [
+        "Tightening kerning (-0.02em) and line-height (0.9) on brand wordmarks and display headlines to achieve crisp editorial magazine impact",
+        "Pairing a 38em max line measure with 1.8 line-height in long-form reading panels to reduce eye strain across mixed scripts"
+      ],
+      "pitfalls": [
+        "在 CSS 中给 line-height 写死固定像素值（如 24px），一旦子元素字号放大就会导致两行文字互相叠压碰撞"
+      ],
+      "pitfallsEn": [
+        "Hardcoding fixed pixel values (such as 24px) for CSS line-height, causing adjacent lines to collide and overlap whenever a child element scales up its font size"
+      ],
+      "relatedIds": [
+        "fe-flexbox-grid",
+        "ds-gestalt-principles",
+        "ds-oklch-color"
+      ],
+      "references": [
+        {
+          "title": "font-kerning — CSS MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-kerning",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "line-height — CSS MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/line-height",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "layout-grid",
+        "params": {
+          "preset": "kerning-leading",
+          "titleZh": "字距调整与基线行距标尺",
+          "titleEn": "KERNING & BASELINE LEADING"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "optical-gap",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "光学空洞",
+            "labelEn": "Optical Gap"
+          },
+          {
+            "id": "kern-tighten",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "字距咬合",
+            "labelEn": "Tighten Kern"
+          },
+          {
+            "id": "leading-rhythm",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "行高呼吸感",
+            "labelEn": "Leading Rhythm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ds-gestalt-principles",
+      "domainId": "design",
+      "subDomainId": "ds-interaction",
+      "topicId": "ds-perception",
+      "titleZh": "格式塔原则",
+      "titleEn": "Gestalt Principles",
+      "intuition": "大脑天生先看整体再看局部，靠留白接近与样式相似不加边框也能清晰分组",
+      "intuitionEn": "The brain perceives wholes before parts, letting whitespace proximity and visual similarity group interfaces without heavy borders.",
+      "difficulty": "beginner",
+      "tags": [
+        "视觉心理学",
+        "接近性",
+        "相似性",
+        "信息层级"
+      ],
+      "tagsEn": [
+        "Visual Psychology",
+        "Proximity",
+        "Similarity",
+        "Visual Hierarchy"
+      ],
+      "definition": "格式塔心理学诞生于 20 世纪初德国，核心论断是“整体先于并不同于部分之和”——人脑面对离散像素时会自动将其组织为有意义的群组。在界面设计中，最常用三条法则：接近性（距离近的控件自然归为一组，比生硬画框更优雅）、相似性（共享颜色、字号或形态的元素被默认具备同类交互功能）与闭合性（人脑会自动补全虚线或被边缘裁切卡片的完整轮廓，暗示可继续滑动）。",
+      "definitionEn": "Originating in early 20th-century Germany, Gestalt psychology argues that the perceived whole precedes and differs from the sum of its parts—the human brain instinctively organizes discrete pixels into coherent structures. In interface design, three principles do the heaviest lifting: Proximity (nearby controls naturally bind into a group, far cleaner than drawing boxes around everything), Similarity (elements sharing color, scale, or shape are assumed to share behavior), and Closure (the mind completes dashed outlines or cards cropped at the viewport edge, signaling that more content lies off-screen).",
+      "naming": "Gestalt 是德语“完形/整体形态”的音译，强调知觉对完整结构的本能组织倾向。",
+      "namingEn": "Gestalt is a German noun meaning 'unified form' or 'whole shape,' capturing perception's innate drive to organize fragments into structured wholes.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：格式塔分组就像编程语言里通过包目录和模块边界组织代码高内聚——把强相关的字段放紧（组内 8px）、把不同板块拉开留白（组间 32px），读代码和看界面都无需堆砌冗余注释框（卡片边框与重阴影）。不像在哪里：程序语法解析严格依赖括号定界符，而人眼的接近性法则极具压倒性——如果表单标签离上一栏输入框比离自己对应的输入框更近，用户必然会看错归属。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Perspective",
+        "content": "Where it fits: Gestalt grouping mirrors organizing high-cohesion code into clean packages and module boundaries—placing tightly related fields close together (8px inner gap) and separating distinct sections with wider space (32px outer gap) communicates architecture without noisy boilerplate boxes (heavy card borders and drop shadows). Where it differs: Compilers rely strictly on explicit braces and delimiters, whereas human proximity perception overrides logical intent—if a form label sits closer to the previous input than to its own field, users will inevitably misread which box it belongs to."
+      },
+      "steps": [
+        {
+          "phaseId": "uniform-field",
+          "title": "等距均布元素缺乏层级归属",
+          "body": "所有点阵保持相同间距与样式时，大脑无法区分区块关系，信息扫描效率极低。"
+        },
+        {
+          "phaseId": "proximity-cluster",
+          "title": "拉大组间留白立刻涌现接近性分组",
+          "body": "无需绘制厚重边框，仅把组内间距收窄、组间留白加倍，人脑立刻自动感知出三大独立板块。"
+        },
+        {
+          "phaseId": "similarity-accent",
+          "title": "叠加相似性色彩点亮主次焦点",
+          "body": "为同功能群组赋予一致主题色高亮，协同闭合虚框边界形成一目了然的界面信息骨架。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "uniform-field",
+          "title": "Equally spaced grids lack structural hierarchy",
+          "body": "When every item shares identical spacing and styling, the brain sees a flat sea of dots and struggles to scan relationships."
+        },
+        {
+          "phaseId": "proximity-cluster",
+          "title": "Widen outer gaps to trigger instant proximity grouping",
+          "body": "Without drawing heavy borders, tightening inner spacing and doubling gaps between clusters makes three distinct sections emerge immediately."
+        },
+        {
+          "phaseId": "similarity-accent",
+          "title": "Layer similarity accents to spotlight primary groups",
+          "body": "Assigning a consistent accent color to related items alongside subtle dashed closure boundaries crystallizes the layout skeleton."
+        }
+      ],
+      "useCases": [
+        "去除冗余嵌套边框与大投影，仅靠严格 4px 倍数间距阶梯（8px 组内 / 32px 组间）建立高级编辑式版面",
+        "用卡片在屏幕边缘半露截断（闭合性）自然提示横向轮播可滚动，省去多余箭头装饰"
+      ],
+      "useCasesEn": [
+        "Eliminating nested boxes and heavy shadows by using a strict 4px spacing scale (8px within groups, 32px between sections) for clean editorial layouts",
+        "Letting the next carousel card peek out cropped at the screen edge (Closure) to naturally invite horizontal scrolling without extra arrow clutter"
+      ],
+      "pitfalls": [
+        "表单中每个“标签 + 输入框”的上下间距设成一样宽，导致用户分不清标题究竟属于上面还是下面的输入框"
+      ],
+      "pitfallsEn": [
+        "Giving equal top and bottom margins to every label-and-input pair in a form, leaving users uncertain whether each label describes the field above or below it"
+      ],
+      "relatedIds": [
+        "ds-kerning-leading",
+        "fe-flexbox-grid",
+        "film-dutch-angle-thirds"
+      ],
+      "references": [
+        {
+          "title": "Gestalt Principles — Interaction Design Foundation",
+          "source": "IxDF",
+          "url": "https://www.interaction-design.org/literature/topics/gestalt-principles",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Law of Proximity (Gestalt Principles) — Laws of UX",
+          "source": "Laws of UX",
+          "url": "https://lawsofux.com/law-of-proximity/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "layout-grid",
+        "params": {
+          "preset": "gestalt",
+          "titleZh": "格式塔接近性与相似性分组",
+          "titleEn": "GESTALT PROXIMITY & SIMILARITY"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "uniform-field",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "均匀无分组",
+            "labelEn": "Uniform Field"
+          },
+          {
+            "id": "proximity-cluster",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "接近性聚簇",
+            "labelEn": "Proximity Groups"
+          },
+          {
+            "id": "similarity-accent",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "相似性焦点",
+            "labelEn": "Similarity Highlight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ds-oklch-color",
+      "domainId": "design",
+      "subDomainId": "ds-visual",
+      "topicId": "ds-color-system",
+      "titleZh": "OKLCH 色彩",
+      "titleEn": "OKLCH Color Space",
+      "intuition": "按人眼真实亮度感知校准的现代色彩模型，换色相不跑偏、对比度完全可预测",
+      "intuitionEn": "A perceptually uniform color space calibrated to human vision, keeping brightness and contrast predictable across every hue.",
+      "difficulty": "intermediate",
+      "tags": [
+        "OKLCH",
+        "色彩科学",
+        "CSS Color 4",
+        "无障碍对比度"
+      ],
+      "tagsEn": [
+        "OKLCH",
+        "Color Science",
+        "CSS Color 4",
+        "Accessible Contrast"
+      ],
+      "definition": "OKLCH 是基于 Björn Ottosson 的 Oklab 感知均匀色彩空间构建的极坐标格式，由感知明度（L）、色度（C，纯度）和色相角（H，0–360°）三维度组成。在传统 HSL 中，同样标称 50% 亮度的纯黄刺眼夺目而纯蓝却晦暗发沉；而在 OKLCH 中，只要固定 L 值，无论把色相 H 旋转到红、绿还是蓝，人眼看到的视觉明暗与文字对比度都高度一致，同时原生支持超越旧 sRGB 的 Display P3 广色域显示。",
+      "definitionEn": "OKLCH is the polar coordinate form of Björn Ottosson's Oklab perceptual color space, parameterized by perceived Lightness (L), Chroma (C, color intensity), and Hue angle (H, 0–360°). In legacy HSL, pure yellow at 50% lightness looks blindingly bright while pure blue at 50% looks dark and murky; in OKLCH, holding L constant yields remarkably consistent perceived brightness and text contrast across reds, greens, and blues alike, while natively addressing wide-gamut Display P3 colors beyond sRGB.",
+      "naming": "OK 取自作者 Oklab（意为做得“恰到好处”的感知 Lab 空间），L/C/H 分别代表 Lightness、Chroma 与 Hue。",
+      "namingEn": "OK comes from Oklab (named for doing an 'okay,' perceptually well-behaved Lab job), while L, C, and H stand for Lightness, Chroma, and Hue.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：用 HSL 写主题调色板就像在非正交耦合的接口里改一个字段却意外连带破坏另一个约束（改色相导致对比度崩掉）；而 OKLCH 就像把明度、纯度、色相解耦成完全正交的独立参数，程序化批量生成 20 个领域色或悬停态时，只需改单一轴即可保证无障碍可读性绝不翻车。不像在哪里：极高色度 C 的某些 OKLCH 坐标可能超出普通 sRGB 显示器物理显色边界，浏览器需自动执行色域映射（Gamut Mapping）压回屏幕可显范围。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Perspective",
+        "content": "Where it fits: Building a theme palette in HSL feels like editing a tightly coupled API where tweaking one field silently breaks another invariant (rotating hue destroys contrast). OKLCH decouples lightness, chroma, and hue into orthogonal parameters, so programmatically generating 20 domain accents or hover states along a single axis preserves accessible contrast predictably. Where it differs: Very high chroma values in OKLCH can fall outside a standard sRGB monitor's physical gamut, requiring the browser to apply gamut mapping back into displayable color space."
+      },
+      "steps": [
+        {
+          "phaseId": "hsl-uneven",
+          "title": "旧 HSL 等值亮度在人眼看来高低错落",
+          "body": "在传统 HSL 中保持 L=50% 旋转色相，黄绿刺眼、蓝紫晦暗，导致按钮文字对比度忽高忽低。"
+        },
+        {
+          "phaseId": "oklch-calibrate",
+          "title": "切换 OKLCH 对齐人类视觉明度标尺",
+          "body": "OKLCH 依据人眼视锥细胞响应曲线重标定明度轴，同样 L=0.7 下任意色相均呈现同等视觉权重。"
+        },
+        {
+          "phaseId": "p3-system",
+          "title": "精准派生多领域色板与 P3 广色域",
+          "body": "借助 CSS 原生 oklch() 轻松衍生暗场、典藏浅场与高饱和 P3 强调色，彻底告别发灰发脏的过渡。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "hsl-uneven",
+          "title": "Equal HSL lightness produces erratic visual brightness",
+          "body": "Rotating hue at a fixed HSL L=50% leaves yellow glaring and blue dim, causing button text contrast to fluctuate unpredictably."
+        },
+        {
+          "phaseId": "oklch-calibrate",
+          "title": "Switch to OKLCH to align with human lightness perception",
+          "body": "Calibrated to human cone-cell response, OKLCH keeps every hue at L=0.7 visually balanced with uniform optical weight."
+        },
+        {
+          "phaseId": "p3-system",
+          "title": "Derive balanced multi-domain palettes and P3 accents",
+          "body": "Native CSS oklch() cleanly generates dark-mode, light-mode, and vibrant Display P3 palettes without muddy gray midpoints."
+        }
+      ],
+      "useCases": [
+        "为多领域知识库（如 20 个一级领域主题色）生成视觉响度完全均衡的统一色环",
+        "设计系统中以统一 L 值自动保证浅色/暗色主题下按钮与正文文字的无障碍对比度达标"
+      ],
+      "useCasesEn": [
+        "Generating a visually balanced color wheel for multi-domain systems (such as 20 top-level knowledge domains) with equal optical loudness",
+        "Locking perceived lightness L in design tokens to automatically guarantee WCAG contrast compliance across light and dark themes"
+      ],
+      "pitfalls": [
+        "在旧版只支持 HEX 的画布工具中直接粘贴高色度 P3 的 OKLCH 值未做色域裁剪，可能导致跨设备颜色偏色"
+      ],
+      "pitfallsEn": [
+        "Pasting high-chroma Display P3 oklch() coordinates directly into legacy HEX-only canvas tools without gamut clipping, causing unexpected color shifts across screens"
+      ],
+      "relatedIds": [
+        "ds-kerning-leading",
+        "ds-gestalt-principles",
+        "cg-pbr"
+      ],
+      "references": [
+        {
+          "title": "oklch() — CSS Color Values MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "OKLCH in CSS: why we moved from RGB and HSL — Evil Martians",
+          "source": "Evil Martians",
+          "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "oklch-color",
+          "titleZh": "HSL 亮度失衡 VS OKLCH 感知均匀",
+          "titleEn": "HSL VS OKLCH UNIFORMITY",
+          "leftZh": "HSL L=50% · 视觉明暗参差",
+          "leftEn": "HSL UNEVEN",
+          "rightZh": "OKLCH L=0.72 · 感知等亮",
+          "rightEn": "OKLCH UNIFORM"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "hsl-uneven",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "HSL 明暗不均",
+            "labelEn": "HSL Uneven"
+          },
+          {
+            "id": "oklch-calibrate",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "感知明度校准",
+            "labelEn": "L Calibration"
+          },
+          {
+            "id": "p3-system",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "均衡色环呈现",
+            "labelEn": "Uniform Palette"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ds-easing-springs",
+      "domainId": "design",
+      "subDomainId": "ds-interaction",
+      "topicId": "ds-motion-physics",
+      "titleZh": "缓动与弹簧",
+      "titleEn": "Easing & Spring Physics",
+      "intuition": "告别僵硬匀速直线，用三次贝塞尔加减速与弹簧惯性赋予界面可触手感",
+      "intuitionEn": "Replace robotic constant-speed motion with cubic-Bézier curves and spring inertia for tactile, responsive interfaces.",
+      "difficulty": "intermediate",
+      "tags": [
+        "微交互",
+        "三次贝塞尔",
+        "弹簧物理",
+        "阻尼"
+      ],
+      "tagsEn": [
+        "Micro-Interactions",
+        "Cubic Bézier",
+        "Spring Physics",
+        "Damping"
+      ],
+      "definition": "现实世界里几乎没有物体会瞬间起速或骤然刹停，因此匀速线性动画在界面上总会显得机械生硬。三次贝塞尔缓动（如 expo-out 的 cubic-bezier(0.22,1,0.36,1)）在固定时长内快速冲出、柔和刹停，适合淡入、弹窗与镜头推进；而基于胡克定律的弹簧物理模型由质量、刚度（Stiffness）和阻尼（Damping）驱动，不强求死板时长，却能自然承接用户拖拽初速度，并在中途被打断反向操作时丝滑回弹不跳帧。",
+      "definitionEn": "Almost nothing in the physical world accelerates instantaneously or halts dead in its tracks, which is why linear constant-velocity UI motion feels stiff and unnatural. Cubic-Bézier easing curves (such as expo-out, cubic-bezier(0.22, 1, 0.36, 1)) burst out quickly and decelerate gracefully over a fixed duration—ideal for fades, modals, and camera glides. Spring physics models, governed by Hooke's law through mass, stiffness, and damping, abandon fixed durations to preserve a user's drag velocity and seamlessly redirect mid-flight when interrupted without visual snapping.",
+      "naming": "Easing 意为“缓入缓出”；Spring Physics 直接取自经典力学阻尼谐振弹簧方程 F = −kx − cv。",
+      "namingEn": "Easing refers to gently accelerating into or decelerating out of motion; Spring Physics borrows directly from the classical damped harmonic oscillator F = −kx − cv.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：三次贝塞尔缓动像一份静态编排好的定时批处理调度表（严格 420ms 跑完），而弹簧物理模型则像一个实时闭环 PID 反馈控制器——每帧根据当前位置误差和瞬时速度动态计算下一帧加速度，哪怕目标点在中途突然变卦也能无缝平滑收敛。不像在哪里：弹簧动画若阻尼设得太低会来回弹跳拖沓分散注意力，严肃生产力工具通常选用接近临界阻尼（高刚度、适中阻尼）的干脆手势响应。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Perspective",
+        "content": "Where it fits: Cubic-Bézier easing acts like a statically scheduled batch job (finishing in exactly 420ms along a fixed script), whereas spring physics operates like a real-time closed-loop PID controller—each frame recalculates acceleration from position error and live velocity, smoothly converging even if the target changes mid-flight. Where it differs: Setting spring damping too low introduces distracting bounce; serious productivity interfaces favor near-critically damped springs (high stiffness, balanced damping) for crisp, decisive response."
+      },
+      "steps": [
+        {
+          "phaseId": "linear-rigid",
+          "title": "匀速线性运动显得生硬失重",
+          "body": "对照虚线展示的 linear 匀速直线缺乏启动爆发与收尾余韵，像失真机器零件般生硬。"
+        },
+        {
+          "phaseId": "spring-impulse",
+          "title": "高刚度弹簧提供迅捷跟手爆发力",
+          "body": "受刚度系数拉动，元素在交互瞬间高速响应并携带惯性越过或逼近目标位置。"
+        },
+        {
+          "phaseId": "damping-settle",
+          "title": "阻尼吸收多余动能优雅收敛静止",
+          "body": "阻尼摩擦力平稳耗散震荡能量，令卡片倾斜、弹窗展开或打断回弹自然落定。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "linear-rigid",
+          "title": "Constant-speed linear motion feels stiff and weightless",
+          "body": "The dashed linear reference lacks an initial burst and soft landing, moving like an artificial mechanical slider."
+        },
+        {
+          "phaseId": "spring-impulse",
+          "title": "High spring stiffness delivers snappy initial response",
+          "body": "Pulled by the spring constant, the element accelerates briskly on input and carries natural momentum toward or slightly past the target."
+        },
+        {
+          "phaseId": "damping-settle",
+          "title": "Damping absorbs excess kinetic energy to settle cleanly",
+          "body": "Velocity-proportional friction dissipates oscillation smoothly so card tilts, drawers, and interrupted gestures come to rest naturally."
+        }
+      ],
+      "useCases": [
+        "卡片 3D 倾斜、磁吸按钮、可打断手势抽屉与惯性滚动（弹簧物理 / lerp 阻尼）",
+        "标题按字浮现、页面镜头转场与透明度渐变（expo-out / expo-in-out 三次贝塞尔）"
+      ],
+      "useCasesEn": [
+        "3D card tilt, magnetic buttons, interruptible gesture drawers, and inertial scrolling driven by spring physics or damped lerp",
+        "Letter-by-letter title reveals, view transitions, and opacity fades paced by expo-out or expo-in-out cubic-Bézier curves"
+      ],
+      "pitfalls": [
+        "在交互出场和微反馈中滥用低阻尼大幅回弹，会让页面显得轻浮幼稚且拖慢高频操作节奏"
+      ],
+      "pitfallsEn": [
+        "Overusing underdamped, overly bouncy springs on routine UI transitions, making the product feel toy-like and slowing down frequent interactions"
+      ],
+      "relatedIds": [
+        "fe-reflow-repaint",
+        "cg-bezier-nurbs",
+        "cg-rigging-weights"
+      ],
+      "references": [
+        {
+          "title": "The Basics of Easing — web.dev",
+          "source": "web.dev",
+          "url": "https://web.dev/articles/the-basics-of-easing",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "easing-function — CSS Values MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "easing-spring",
+          "titleZh": "弹簧阻尼曲线 VS 线性匀速",
+          "titleEn": "SPRING PHYSICS VS LINEAR",
+          "xAxisZh": "时间 t",
+          "xAxisEn": "TIME t",
+          "yAxisZh": "位移进度",
+          "yAxisEn": "PROGRESS",
+          "calloutZh": "惯性过冲与阻尼收敛",
+          "calloutEn": "DAMPED SPRING",
+          "secondaryZh": "线性匀速 (生硬)",
+          "secondaryEn": "LINEAR (RIGID)"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "linear-rigid",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "初速爆发",
+            "labelEn": "Impulse Launch"
+          },
+          {
+            "id": "spring-impulse",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "惯性过冲",
+            "labelEn": "Overshoot"
+          },
+          {
+            "id": "damping-settle",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "阻尼平稳收敛",
+            "labelEn": "Damped Settle"
+          }
+        ]
+      }
+    }
+  ]
+}

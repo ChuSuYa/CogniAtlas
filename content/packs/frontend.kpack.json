@@ -1,0 +1,1840 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-frontend",
+  "name": "前端与 Web 工程",
+  "nameEn": "Frontend & Web Engineering",
+  "description": "知域官方首批知识包：覆盖浏览器事件循环、渲染管线、声明式框架、布局与安全协议",
+  "descriptionEn": "Official CogniAtlas foundational pack covering the browser event loop, rendering pipeline, declarative frameworks, CSS layout, and web security.",
+  "cards": [
+    {
+      "id": "fe-event-loop",
+      "domainId": "frontend",
+      "subDomainId": "fe-runtime",
+      "topicId": "fe-event-loop",
+      "titleZh": "事件循环",
+      "titleEn": "Event Loop",
+      "intuition": "单线程主循环在清空调用栈后，先排空微任务再取下一宏任务",
+      "intuitionEn": "A single-threaded loop drains every microtask after the call stack empties, before the next macrotask.",
+      "difficulty": "intermediate",
+      "tags": [
+        "运行时",
+        "异步调度",
+        "微任务",
+        "浏览器内核"
+      ],
+      "tagsEn": [
+        "Runtime",
+        "Async Scheduling",
+        "Microtasks",
+        "Browser Engine"
+      ],
+      "definition": "事件循环是浏览器与 Node.js 用来协调单线程 JavaScript 执行、异步 I/O 回调与屏幕渲染的核心调度机制。同步代码在调用栈中逐帧压入并执行；耗时异步操作交由宿主线程处理并在就绪后写入不同优先级的任务队列。每当调用栈清空，事件循环会触发微任务检查点，把当前微任务队列及其递归产生的新微任务全部排空，随后在合适的刷新时机提交页面渲染，最后再取出下一个宏任务开启新一轮循环。",
+      "definitionEn": "The Event Loop is the core scheduling mechanism used by browsers and Node.js to coordinate single-threaded JavaScript execution, asynchronous I/O callbacks, and screen rendering. Synchronous code runs frame by frame on the call stack, while slow async operations are offloaded to host threads and queued by priority once ready. Whenever the call stack empties, the loop runs a microtask checkpoint—draining the entire microtask queue including newly enqueued recursive microtasks—before committing a visual paint if a frame is due and dequeuing the next macrotask.",
+      "naming": "Event Loop 直译为“事件循环”，强调运行时持续监听外部输入、定时器和网络完成事件并按轮次分发的循环结构。",
+      "namingEn": "Literally 'Event Loop', highlighting a runtime cycle that continuously listens for user input, timers, and network completions and dispatches them turn by turn.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像 Netty 的单线程 EventLoopGroup 搭配高低优先级任务队列，通过非阻塞回调在单核上撑起高并发 I/O；微任务队列则像每次请求收尾前必须立刻执行的本地事务钩子。不像在哪里：浏览器的事件循环还要在轮次间隙穿插约 16.6ms 一次的 UI 渲染管线，而且微任务队列一旦无限递归追加新任务，会彻底饿死渲染与后续宏任务，直接冻结整张页面。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: It closely resembles a single-threaded Netty EventLoopGroup paired with tiered priority queues, sustaining high I/O concurrency on one core via non-blocking callbacks, while microtasks act like local post-request transaction hooks that must flush immediately. Where it diverges: A browser event loop must also interleave a ~16.6 ms UI rendering pipeline between turns, and recursively queueing microtasks can starve rendering and macrotasks indefinitely, freezing the entire page."
+      },
+      "steps": [
+        {
+          "phaseId": "sync-stack",
+          "title": "同步代码压栈执行",
+          "body": "主脚本或当前任务进入调用栈按顺序执行，此阶段线程完全独占，无法响应点击或绘制新帧。"
+        },
+        {
+          "phaseId": "web-apis",
+          "title": "异步工作卸载至宿主线程",
+          "body": "遇到网络请求、定时器或 DOM 监听时，交由浏览器的网络/定时器线程并行处理，就绪后分别投递至微任务或宏任务队列。"
+        },
+        {
+          "phaseId": "microtasks",
+          "title": "排空全部微任务",
+          "body": "调用栈一旦为空，立刻执行微任务检查点，连续清空 Promise.then 与 queueMicrotask 队列，直至队列完全为空。"
+        },
+        {
+          "phaseId": "macrotask",
+          "title": "进入渲染与下一宏任务",
+          "body": "若到达屏幕刷新节拍则执行样式布局与绘制，随后从宏任务队列取出下一条定时或输入回调开始新循环。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "sync-stack",
+          "title": "Execute Synchronous Code on the Call Stack",
+          "body": "The main script or active task pushes frames onto the call stack sequentially; while running, the main thread is monopolized and cannot respond to clicks or paint frames."
+        },
+        {
+          "phaseId": "web-apis",
+          "title": "Offload Async Work to Host Threads",
+          "body": "Network fetches, timers, and DOM listeners are delegated to browser background threads, which enqueue callbacks into the microtask or macrotask queue upon completion."
+        },
+        {
+          "phaseId": "microtasks",
+          "title": "Drain the Entire Microtask Queue",
+          "body": "As soon as the call stack clears, the microtask checkpoint executes every pending Promise.then and queueMicrotask callback until the queue is completely empty."
+        },
+        {
+          "phaseId": "macrotask",
+          "title": "Render if Due, Then Pull Next Macrotask",
+          "body": "If the display refresh cadence aligns, the browser runs style, layout, and paint before pulling the next timer or input callback from the macrotask queue to begin a new turn."
+        }
+      ],
+      "useCases": [
+        "定位 Promise.then、setTimeout 与 requestAnimationFrame 的精确执行顺序",
+        "利用任务切片（yield to main thread）拆分长计算，避免掉帧与输入卡顿"
+      ],
+      "useCasesEn": [
+        "Pinpointing the exact execution order among Promise.then, setTimeout, and requestAnimationFrame callbacks",
+        "Chunking heavy computation via task slicing (yielding to the main thread) to prevent dropped frames and input lag"
+      ],
+      "pitfalls": [
+        "在微任务中递归调用 Promise.then 会导致微任务检查点永不结束，从而永久阻塞界面渲染与用户交互"
+      ],
+      "pitfallsEn": [
+        "Recursively scheduling Promise.then inside a microtask keeps the microtask checkpoint running forever, permanently blocking screen paints and user interaction"
+      ],
+      "relatedIds": [
+        "fe-critical-rendering-path",
+        "fe-debounce-throttle",
+        "be-backpressure"
+      ],
+      "references": [
+        {
+          "title": "The event loop — JavaScript MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "HTML Living Standard: Event Loops",
+          "source": "WHATWG",
+          "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "event-loop",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "sync-stack",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "同步调用栈",
+            "labelEn": "Call Stack"
+          },
+          {
+            "id": "web-apis",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "宿主异步",
+            "labelEn": "Web APIs"
+          },
+          {
+            "id": "microtasks",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "清空微任务",
+            "labelEn": "Microtasks"
+          },
+          {
+            "id": "macrotask",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "取宏任务",
+            "labelEn": "Macrotask"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-critical-rendering-path",
+      "domainId": "frontend",
+      "subDomainId": "fe-runtime",
+      "topicId": "fe-render-pipeline",
+      "titleZh": "关键渲染路径",
+      "titleEn": "Critical Rendering Path",
+      "intuition": "浏览器把 HTML、CSS 与 JS 翻译成首屏像素的必经流水线",
+      "intuitionEn": "The mandatory pipeline browsers follow to transform HTML, CSS, and JavaScript into first-screen pixels.",
+      "difficulty": "intermediate",
+      "tags": [
+        "渲染管线",
+        "DOM",
+        "CSSOM",
+        "首屏性能"
+      ],
+      "tagsEn": [
+        "Rendering Pipeline",
+        "DOM",
+        "CSSOM",
+        "First-Paint Performance"
+      ],
+      "definition": "关键渲染路径描述浏览器从接收到 HTML 字节流开始，直至把首屏画面首次绘制到显示器上的完整阶段链条。浏览器并行将 HTML 增量解析为 DOM 树、将阻塞渲染的样式表解析为 CSSOM 树，再把二者合并过滤掉不可见节点生成渲染树；随后经由布局计算每个盒子的几何坐标，光栅化绘制图层像素，最后交给合成线程与 GPU 拼装成最终屏幕帧。",
+      "definitionEn": "The Critical Rendering Path (CRP) describes the end-to-end sequence of stages a browser executes from receiving the first HTML bytes to painting the initial viewport pixels on screen. The engine incrementally tokenizes HTML into the DOM tree while parsing render-blocking stylesheets into the CSSOM tree, then merges them—pruning invisible nodes—into a Render Tree. Next, layout computes each box's exact geometry, paint rasterizes pixels into layers, and the compositor hands those layers to the GPU for final screen assembly.",
+      "naming": "Critical Rendering Path 强调“关键路径”概念：缩短处于依赖链上的阻塞资源，就能直接提前首次绘制时间。",
+      "namingEn": "Emphasizes the 'critical path' concept: shortening any blocking dependency along this chain directly moves up the first visual paint.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它就像一条带严格前置依赖的 Flink DAG 批处理流水线，DOM 和 CSSOM 两条上游流必须汇合 Join 成 Render Tree，才能进入下游的几何计算与栅格化落盘。不像在哪里：HTML 解析本身是流式增量的，而默认同步 script 标签却像一个全局栅栏，会强行暂停解析等待脚本下载并读完 CSSOM，避免样式与结构状态竞态。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Think of a Flink DAG pipeline with strict upstream dependencies—the DOM and CSSOM streams must join into a Render Tree before downstream geometry calculation and pixel rasterization can run. Where it diverges: While HTML parsing is streaming and incremental, a synchronous script tag acts like a global barrier that pauses parsing until the script downloads and CSSOM finishes, preventing script-style race conditions."
+      },
+      "steps": [
+        {
+          "phaseId": "parse-trees",
+          "title": "并行构建 DOM 与 CSSOM",
+          "body": "HTML 字节流经词法分析增量构造成 DOM 树，外部样式表则解析为完整的级联规则树 CSSOM。"
+        },
+        {
+          "phaseId": "render-tree",
+          "title": "合并为可见渲染树",
+          "body": "将 DOM 与 CSSOM 匹配合并，剔除 head、script 与 display:none 元素，仅保留需要参与几何与绘制的节点。"
+        },
+        {
+          "phaseId": "layout-paint",
+          "title": "几何布局与图层绘制",
+          "body": "基于视口尺寸计算每个盒子的精确宽高与坐标，随后将文字、背景、阴影光栅化进各自图层。"
+        },
+        {
+          "phaseId": "composite",
+          "title": "GPU 合成上屏",
+          "body": "合成线程按层叠顺序将多个独立位图图层交给 GPU 拼合，输出到屏幕帧缓冲。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "parse-trees",
+          "title": "Build DOM and CSSOM in Parallel",
+          "body": "Incoming HTML bytes are tokenized incrementally into a DOM tree while external stylesheets are parsed into the full cascading CSSOM rule tree."
+        },
+        {
+          "phaseId": "render-tree",
+          "title": "Merge Into the Visible Render Tree",
+          "body": "The engine matches DOM nodes with CSSOM rules and strips out head, script, and display:none elements, retaining only visible boxes."
+        },
+        {
+          "phaseId": "layout-paint",
+          "title": "Compute Layout Geometry and Paint Layers",
+          "body": "Layout calculates exact widths, heights, and coordinates relative to the viewport, and paint rasterizes text, fills, and shadows into bitmaps."
+        },
+        {
+          "phaseId": "composite",
+          "title": "Composite Layers on the GPU",
+          "body": "The compositor thread combines independent bitmap layers in stacking order on the GPU and outputs the finished frame buffer to the display."
+        }
+      ],
+      "useCases": [
+        "优化首屏指标 FCP / LCP：内联首屏关键 CSS 并为非关键脚本添加 defer",
+        "利用 preload / preconnect 提前发现关键资源，压缩网络往返次数"
+      ],
+      "useCasesEn": [
+        "Improving FCP and LCP by inlining critical above-the-fold CSS and marking non-essential scripts with defer",
+        "Using preload and preconnect hints to discover critical assets early and eliminate extra network round-trips"
+      ],
+      "pitfalls": [
+        "在 head 中放置未带 defer/async 的大型外部脚本会同时阻塞 HTML 解析并等待 CSSOM 完成，显著拉长白屏时间"
+      ],
+      "pitfallsEn": [
+        "Placing large synchronous scripts without defer or async inside <head> blocks HTML parsing while also waiting on CSSOM, dramatically prolonging blank screens"
+      ],
+      "relatedIds": [
+        "fe-reflow-repaint",
+        "fe-ssr-hydration",
+        "fe-event-loop"
+      ],
+      "references": [
+        {
+          "title": "Critical rendering path — Web performance MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Constructing the Object Model — web.dev",
+          "source": "web.dev",
+          "url": "https://web.dev/articles/critical-rendering-path/constructing-the-object-model",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "关键渲染路径",
+          "titleEn": "CRITICAL RENDERING PATH",
+          "nodes": [
+            {
+              "id": "dom",
+              "x": 0.16,
+              "y": 0.34,
+              "w": 0.16,
+              "h": 0.17,
+              "zh": "DOM 树",
+              "en": "DOM",
+              "subZh": "HTML 增量解析",
+              "subEn": "HTML",
+              "highlightPhase": [
+                0,
+                0.3
+              ]
+            },
+            {
+              "id": "css",
+              "x": 0.16,
+              "y": 0.7,
+              "w": 0.16,
+              "h": 0.17,
+              "zh": "CSSOM",
+              "en": "CSSOM",
+              "subZh": "样式阻塞",
+              "subEn": "CSS",
+              "highlightPhase": [
+                0,
+                0.3
+              ]
+            },
+            {
+              "id": "rt",
+              "x": 0.42,
+              "y": 0.52,
+              "w": 0.17,
+              "h": 0.19,
+              "zh": "渲染树",
+              "en": "Render Tree",
+              "subZh": "合并可见节点",
+              "subEn": "MERGE",
+              "highlightPhase": [
+                0.25,
+                0.55
+              ]
+            },
+            {
+              "id": "lay",
+              "x": 0.66,
+              "y": 0.52,
+              "w": 0.15,
+              "h": 0.19,
+              "zh": "布局与绘制",
+              "en": "Layout+Paint",
+              "subZh": "几何与像素",
+              "subEn": "RASTER",
+              "highlightPhase": [
+                0.5,
+                0.8
+              ]
+            },
+            {
+              "id": "gpu",
+              "x": 0.87,
+              "y": 0.52,
+              "w": 0.14,
+              "h": 0.19,
+              "zh": "合成上屏",
+              "en": "Composite",
+              "subZh": "GPU 图层",
+              "subEn": "GPU",
+              "highlightPhase": [
+                0.75,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "dom",
+              "to": "rt",
+              "start": 0.08,
+              "end": 0.35,
+              "accent": true
+            },
+            {
+              "from": "css",
+              "to": "rt",
+              "start": 0.1,
+              "end": 0.36,
+              "accent": true
+            },
+            {
+              "from": "rt",
+              "to": "lay",
+              "start": 0.38,
+              "end": 0.65,
+              "accent": true
+            },
+            {
+              "from": "lay",
+              "to": "gpu",
+              "start": 0.66,
+              "end": 0.94,
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "parse-trees",
+            "start": 0,
+            "end": 0.28,
+            "labelZh": "构建双树",
+            "labelEn": "DOM + CSSOM"
+          },
+          {
+            "id": "render-tree",
+            "start": 0.28,
+            "end": 0.52,
+            "labelZh": "生成渲染树",
+            "labelEn": "Render Tree"
+          },
+          {
+            "id": "layout-paint",
+            "start": 0.52,
+            "end": 0.78,
+            "labelZh": "布局与绘制",
+            "labelEn": "Layout & Paint"
+          },
+          {
+            "id": "composite",
+            "start": 0.78,
+            "end": 1,
+            "labelZh": "GPU 合成",
+            "labelEn": "Composite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-reflow-repaint",
+      "domainId": "frontend",
+      "subDomainId": "fe-runtime",
+      "topicId": "fe-render-pipeline",
+      "titleZh": "重排与重绘",
+      "titleEn": "Reflow & Repaint",
+      "intuition": "改尺寸牵动全局重排，改颜色只需局部重绘，改变换直通合成",
+      "intuitionEn": "Changing geometry triggers costly reflow, changing colors triggers repaint, and transforms jump straight to GPU compositing.",
+      "difficulty": "beginner",
+      "tags": [
+        "浏览器渲染",
+        "布局抖动",
+        "性能优化",
+        "合成层"
+      ],
+      "tagsEn": [
+        "Browser Rendering",
+        "Layout Thrashing",
+        "Performance Optimization",
+        "Compositor Layer"
+      ],
+      "definition": "当脚本或样式修改了元素的尺寸、定位、字体或增删节点时，浏览器必须重新计算受影响子树乃至整页的盒模型几何位置，这一高开销步骤称为重排（Reflow / Layout），且必然触发后续重绘。若仅改动背景色、文字色或边框颜色等不影响占位的外观属性，浏览器可跳过布局直接重新填充像素，即重绘（Repaint）。而 transform 与 opacity 的变化甚至可绕过重排与重绘，由 GPU 合成线程直接完成。",
+      "definitionEn": "When scripts or styles alter an element's dimensions, positioning, typography, or DOM structure, the browser must recompute box geometry across the affected subtree or entire document—an expensive step called Reflow (Layout) that always triggers a subsequent Repaint. Changing purely cosmetic properties like color or background-color skips layout and only re-rasterizes pixels (Repaint). Animating transform and opacity can bypass both reflow and repaint entirely, running directly on the GPU compositor thread.",
+      "naming": "Reflow 原意为“重新排流”，源自文档流中一个盒子变动会像多米诺骨牌一样推挤后续元素重新排布。",
+      "namingEn": "'Reflow' refers to re-flowing the document layout: shifting one box in normal flow pushes subsequent elements like falling dominoes.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：重排类似给数据库大表执行 ALTER TABLE 变更列宽导致全页数据重排与索引重建，而重绘就像原地更新一条不改变行长的非索引字段，合成层动画则像直接改前端缓存视图。不像在哪里：浏览器默认会攒批延迟执行重排，但一旦 JS 在修改样式后立刻读取 offsetWidth 等几何属性，就会强行打破批处理触发“同步强制重排（布局抖动）”。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Reflow resembles running ALTER TABLE to change column widths on a huge database table, forcing page-wide data reorganization and index rebuilds; repaint is an in-place update of a fixed-width non-indexed column, while compositor animation is merely tweaking a frontend cache view. Where it diverges: Browsers normally batch layout changes lazily, but reading geometric properties like offsetWidth right after a style write breaks batching and forces a synchronous layout flush (layout thrashing)."
+      },
+      "steps": [
+        {
+          "phaseId": "reflow-cascade",
+          "title": "几何属性变更引发连锁重排",
+          "body": "修改 width、top 或字体大小会令当前及相邻盒子的位置失效，触发整条子树重新计算几何边界。"
+        },
+        {
+          "phaseId": "repaint-only",
+          "title": "纯视觉属性跳过布局直接重绘",
+          "body": "修改 color 或 background-color 不影响盒模型占位，仅重新光栅化受影响区域的像素。"
+        },
+        {
+          "phaseId": "gpu-composite",
+          "title": "transform 与 opacity 直达合成层",
+          "body": "将位移与淡入淡出交给 transform 与 opacity，跳过布局与绘制阶段，在独立合成层流畅跑满 60fps。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "reflow-cascade",
+          "title": "Geometry Edits Trigger Cascading Reflow",
+          "body": "Mutating width, top, or font-size invalidates the geometry of the target box and its neighbors, forcing layout recalculation across the subtree."
+        },
+        {
+          "phaseId": "repaint-only",
+          "title": "Visual-Only Edits Skip Straight to Repaint",
+          "body": "Updating color or background-color leaves box dimensions untouched, allowing the browser to skip layout and re-rasterize only the affected area."
+        },
+        {
+          "phaseId": "gpu-composite",
+          "title": "Transforms and Opacity Run on the Compositor",
+          "body": "Moving and fading elements with transform and opacity bypasses both layout and paint, maintaining silky 60 fps on a dedicated GPU layer."
+        }
+      ],
+      "useCases": [
+        "动画与拖拽交互一律改用 translate3d / scale 替代修改 left / top / width",
+        "读写分离：先批量读取全部元素 offsetHeight，再统一写入样式，消除循环中的布局抖动"
+      ],
+      "useCasesEn": [
+        "Using translate3d and scale instead of animating left, top, or width for smooth transitions and drag interactions",
+        "Batching DOM reads (e.g., offsetHeight) before DOM style writes to eliminate layout thrashing inside loops"
+      ],
+      "pitfalls": [
+        "在 for 循环里交替执行修改样式与读取 getBoundingClientRect() 会导致每轮迭代都触发一次强制同步重排，造成严重掉帧"
+      ],
+      "pitfallsEn": [
+        "Alternating style mutations and getBoundingClientRect() reads inside a loop forces a synchronous reflow on every iteration, causing severe frame drops"
+      ],
+      "relatedIds": [
+        "fe-critical-rendering-path",
+        "ds-easing-springs",
+        "fe-flexbox-grid"
+      ],
+      "references": [
+        {
+          "title": "Avoid large, complex layouts and layout thrashing — web.dev",
+          "source": "web.dev",
+          "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Reflow — MDN Web Docs Glossary",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Reflow",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "reflow-repaint",
+          "titleZh": "重排 vs 合成层更新",
+          "titleEn": "REFLOW VS COMPOSITE",
+          "leftZh": "修改 width · 连锁重排",
+          "leftEn": "WIDTH -> REFLOW",
+          "rightZh": "transform · 零重排合成",
+          "rightEn": "TRANSFORM -> GPU"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "reflow-cascade",
+            "start": 0,
+            "end": 0.35,
+            "labelZh": "连锁重排",
+            "labelEn": "Reflow Cascade"
+          },
+          {
+            "id": "repaint-only",
+            "start": 0.35,
+            "end": 0.7,
+            "labelZh": "局部重绘",
+            "labelEn": "Repaint"
+          },
+          {
+            "id": "gpu-composite",
+            "start": 0.7,
+            "end": 1,
+            "labelZh": "合成层直通",
+            "labelEn": "GPU Composite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-vdom-diff",
+      "domainId": "frontend",
+      "subDomainId": "fe-framework",
+      "topicId": "fe-vdom-reconcile",
+      "titleZh": "虚拟 DOM 差异比对",
+      "titleEn": "Virtual DOM Diffing",
+      "intuition": "先在内存轻树中按层与 Key 找出最小差异，再精准修补真实 DOM",
+      "intuitionEn": "Compare lightweight in-memory trees level by level using keys, then patch only the minimal real DOM changes.",
+      "difficulty": "intermediate",
+      "tags": [
+        "React",
+        "协调算法",
+        "Virtual DOM",
+        "Key"
+      ],
+      "tagsEn": [
+        "React",
+        "Reconciliation",
+        "Virtual DOM",
+        "Key"
+      ],
+      "definition": "虚拟 DOM 是用轻量级普通 JavaScript 对象在内存中描述界面结构的树形快照。当应用状态变化时，框架先重新计算一棵新虚拟树，再通过协调算法（Reconciliation）与旧树进行差异比对。为避开通用树比对 O(n³) 的昂贵复杂度，框架采用同层比较、不同节点类型直接整树替换，并借助列表项稳定的 key 识别移动与复用，将复杂度压低至 O(n)，最终只把最小化补丁提交给真实 DOM。",
+      "definitionEn": "The Virtual DOM is an in-memory tree of lightweight plain JavaScript objects describing the intended UI structure. Whenever state updates, the framework produces a fresh virtual tree and runs a reconciliation algorithm to diff it against the previous one. To avoid the O(n^3) cost of general tree diffing, frameworks compare nodes level by level, replace subtrees immediately when node types differ, and rely on stable list keys to detect moves and reuse instances—bringing complexity down to O(n) before committing a minimal batch of patches to the real DOM.",
+      "naming": "Reconciliation（协调）强调将声明式的目标状态树与浏览器中实际存在的命令式 DOM 树对齐的过程。",
+      "namingEn": "'Reconciliation' highlights the process of aligning a declarative target UI tree with the browser's imperative live DOM tree.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像 Kubernetes 的声明式控制循环（Desired State vs Actual State），开发者只需声明最终想要什么配置，控制器自动算 Diff 并只变更差异字段。不像在哪里：虚拟 DOM 的比对仍在每次状态更新时自顶向下重新执行组件函数并分配内存对象，因此在极高频局部更新下，会比直接绑定依赖的 Signals 多出一层树遍历开销。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: It mirrors Kubernetes' declarative control loop (Desired State vs. Actual State)—developers declare what the end state should look like, and the reconciler computes the diff and mutates only the delta. Where it diverges: Virtual DOM diffing still re-executes component functions top-down and allocates new object trees on every update, introducing extra traversal overhead under high-frequency local updates compared to direct dependency-tracked Signals."
+      },
+      "steps": [
+        {
+          "phaseId": "next-vdom",
+          "title": "状态变更生成新虚拟树",
+          "body": "组件基于最新 props 与 state 产出描述新界面的纯对象树，此时尚未触碰浏览器真实节点。"
+        },
+        {
+          "phaseId": "keyed-diff",
+          "title": "同层比对与 Key 复用识别",
+          "body": "逐层对照旧树与新树：同类型且同 key 的节点原地复用实例并保留内部状态，类型不同则卸载重建。"
+        },
+        {
+          "phaseId": "patch-commit",
+          "title": "批量提交最小 DOM 补丁",
+          "body": "把属性修改、节点移动或增删汇总成最小变更集，一次性写入真实 DOM 完成界面更新。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "next-vdom",
+          "title": "Generate a New Virtual Tree on State Change",
+          "body": "Components compute a fresh plain-object snapshot from updated props and state without touching live browser DOM nodes yet."
+        },
+        {
+          "phaseId": "keyed-diff",
+          "title": "Diff Level by Level and Match Keys",
+          "body": "The reconciler compares old and new trees at the same depth: matching types and keys reuse instances and state, while differing types unmount and rebuild."
+        },
+        {
+          "phaseId": "patch-commit",
+          "title": "Commit Minimal DOM Patches in Batch",
+          "body": "Attribute edits, node insertions, removals, and reorders are distilled into a minimal patch set and flushed to the real DOM in one commit."
+        }
+      ],
+      "useCases": [
+        "在可排序或可增删列表中为每项提供业务唯一 ID 作为 key，保证输入框焦点与组件状态不错位",
+        "主动切换组件的 key 强制重置其内部状态（如切换聊天对象时清空草稿状态）"
+      ],
+      "useCasesEn": [
+        "Assigning stable business IDs as keys in sortable or editable lists so input focus and component state stay aligned",
+        "Intentionally changing a component's key to force a clean state reset (such as clearing a draft when switching chat threads)"
+      ],
+      "pitfalls": [
+        "用数组下标 index 作为可重排列表的 key 会导致 diff 错认复用对象，使已输入内容或动画状态错绑到其他数据行"
+      ],
+      "pitfallsEn": [
+        "Using array indices as keys in reorderable lists misleads the diff algorithm, attaching typed input values or animations to the wrong data rows"
+      ],
+      "relatedIds": [
+        "fe-signals",
+        "fe-ssr-hydration",
+        "fe-reflow-repaint"
+      ],
+      "references": [
+        {
+          "title": "Preserving and Resetting State — React Docs",
+          "source": "React Official Docs",
+          "url": "https://react.dev/learn/preserving-and-resetting-state",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Render and Commit — React Docs",
+          "source": "React Official Docs",
+          "url": "https://react.dev/learn/render-and-commit",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "vdom-diff",
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "next-vdom",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "构建新虚拟树",
+            "labelEn": "Next VDOM"
+          },
+          {
+            "id": "keyed-diff",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "Key 差异比对",
+            "labelEn": "Keyed Diff"
+          },
+          {
+            "id": "patch-commit",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "提交最小补丁",
+            "labelEn": "DOM Patch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-ssr-hydration",
+      "domainId": "frontend",
+      "subDomainId": "fe-framework",
+      "topicId": "fe-ssr-hydration",
+      "titleZh": "SSR 与水合",
+      "titleEn": "SSR & Hydration",
+      "intuition": "服务端先送出可阅读的静态 HTML，浏览器再注入事件与状态令其复活",
+      "intuitionEn": "The server streams readable static HTML first; the browser then injects events and state to bring it alive.",
+      "difficulty": "intermediate",
+      "tags": [
+        "SSR",
+        "Hydration",
+        "首屏渲染",
+        "SEO"
+      ],
+      "tagsEn": [
+        "SSR",
+        "Hydration",
+        "First Paint",
+        "SEO"
+      ],
+      "definition": "服务端渲染（SSR）是在服务器端提前执行组件代码，生成包含完整内容的静态 HTML 文本并直出给浏览器，从而让用户和搜索引擎无需等待庞大 JS 下载即可立刻看到正文。然而首屏直出的 HTML 尚未挂载任何事件监听与交互状态，就像失去水分的干壳。随后浏览器加载客户端脚本执行水合（Hydration），复用现有 DOM 节点并绑定事件处理与组件状态，使页面从“可见”真正变为“可交互”。",
+      "definitionEn": "Server-Side Rendering (SSR) executes UI components on the server to send complete, readable HTML directly to the browser, letting users and search crawlers see page content immediately without waiting for heavy JavaScript bundles. However, that initial HTML is an inert shell lacking event listeners and live state. Once the client bundle loads, the browser performs Hydration—walking and reusing existing DOM nodes while attaching event handlers and reactive state—transitioning the page from visible to fully interactive.",
+      "naming": "Hydration 源自生物学“补水复活”的意象：服务端发送的是干燥静态骨架，客户端脚本为其注入交互生命力。",
+      "namingEn": "'Hydration' borrows a biological metaphor of rehydrating a dried shell: the server ships a dry static skeleton, and client scripts infuse it with interactive life.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：SSR 很像把静态模板预渲染进 Redis/CDN 先秒出可读快照，而水合就像后台异步把冷缓存预热成带完整事务连接的热实例。不像在哪里：水合要求服务端产出的首帧 HTML 结构与客户端首次渲染结果严格逐节点一致，一旦两边用到随机数、本地时钟或 localStorage，就会触发水合失配告警并迫使浏览器回退重绘。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: SSR resembles pre-rendering read-only snapshots into Redis or a CDN for instant display, while hydration behaves like asynchronously warming a cold cache into a live instance wired with active transaction hooks. Where it diverges: Hydration requires the server-rendered DOM structure to match the client's first render node-for-node; reading random numbers, local clocks, or localStorage during initial render causes hydration mismatches and costly fallback re-renders."
+      },
+      "steps": [
+        {
+          "phaseId": "server-render",
+          "title": "服务端渲染生成 HTML 流",
+          "body": "服务器拉取首屏数据并运行组件树，把带完整文案的 HTML 标记第一时间发送给客户端。"
+        },
+        {
+          "phaseId": "first-paint",
+          "title": "浏览器即刻绘制可读内容",
+          "body": "浏览器解析 HTML 立即呈现首屏画面，此时按钮虽已可见，但尚未绑定交互事件。"
+        },
+        {
+          "phaseId": "hydrate-attach",
+          "title": "下载脚本并执行水合接管",
+          "body": "客户端通过 hydrateRoot 遍历既有 DOM 节点，复用节点并挂载事件监听器与响应式状态，页面完全可交互。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "server-render",
+          "title": "Render and Stream HTML on the Server",
+          "body": "The server fetches initial data, executes the component tree, and streams populated HTML markup to the client as early as possible."
+        },
+        {
+          "phaseId": "first-paint",
+          "title": "Browser Paints Readable Content Immediately",
+          "body": "The browser parses the incoming HTML to render a visible first screen right away, even though buttons are not yet wired to handlers."
+        },
+        {
+          "phaseId": "hydrate-attach",
+          "title": "Download Scripts and Hydrate Live DOM",
+          "body": "The client runs hydrateRoot to walk and adopt existing DOM nodes, attaching event listeners and reactive state so the page becomes fully interactive."
+        }
+      ],
+      "useCases": [
+        "内容站、电商详情页与文档系统同时兼顾极速首屏可见（FCP）与搜索引擎抓取",
+        "结合流式 SSR（Streaming SSR）与 Suspense 分块送出页面，避免慢查询拖累整个文档"
+      ],
+      "useCasesEn": [
+        "Delivering fast First Contentful Paint (FCP) and reliable SEO indexing for editorial sites, e-commerce product pages, and documentation portals",
+        "Combining Streaming SSR with Suspense to flush ready chunks early without slow queries stalling the entire document"
+      ],
+      "pitfalls": [
+        "在首屏渲染路径直接读取 window、Date.now() 或浏览器本地存储会导致服务端与客户端 DOM 树不一致，引发水合报错与画面闪烁"
+      ],
+      "pitfallsEn": [
+        "Reading window, Date.now(), or localStorage directly during initial render creates server-client DOM discrepancies, triggering hydration errors and visual flicker"
+      ],
+      "relatedIds": [
+        "fe-critical-rendering-path",
+        "fe-vdom-diff",
+        "fe-signals"
+      ],
+      "references": [
+        {
+          "title": "hydrateRoot — React Reference",
+          "source": "React Official Docs",
+          "url": "https://react.dev/reference/react-dom/client/hydrateRoot",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Rendering on the Web — web.dev",
+          "source": "web.dev",
+          "url": "https://web.dev/articles/rendering-on-the-web",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "SSR 与客户端水合",
+          "titleEn": "SSR & HYDRATION PIPELINE",
+          "nodes": [
+            {
+              "id": "srv",
+              "x": 0.16,
+              "y": 0.5,
+              "w": 0.17,
+              "h": 0.22,
+              "zh": "服务端渲染",
+              "en": "Server SSR",
+              "subZh": "直出 HTML",
+              "subEn": "HTML STREAM",
+              "highlightPhase": [
+                0,
+                0.34
+              ]
+            },
+            {
+              "id": "paint",
+              "x": 0.48,
+              "y": 0.34,
+              "w": 0.19,
+              "h": 0.2,
+              "zh": "首屏可读画面",
+              "en": "Static Paint",
+              "subZh": "可见但未响应",
+              "subEn": "FCP",
+              "highlightPhase": [
+                0.3,
+                0.65
+              ]
+            },
+            {
+              "id": "bundle",
+              "x": 0.48,
+              "y": 0.72,
+              "w": 0.19,
+              "h": 0.18,
+              "zh": "JS 运行时包",
+              "en": "Client JS",
+              "subZh": "事件与状态",
+              "subEn": "HYDRATE",
+              "highlightPhase": [
+                0.4,
+                0.72
+              ]
+            },
+            {
+              "id": "live",
+              "x": 0.82,
+              "y": 0.52,
+              "w": 0.19,
+              "h": 0.24,
+              "zh": "水合激活页面",
+              "en": "Interactive",
+              "subZh": "复用 DOM 接管",
+              "subEn": "TTI LIVE",
+              "highlightPhase": [
+                0.68,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "srv",
+              "to": "paint",
+              "start": 0.08,
+              "end": 0.38,
+              "labelZh": "HTML",
+              "labelEn": "HTML",
+              "accent": true
+            },
+            {
+              "from": "srv",
+              "to": "bundle",
+              "start": 0.18,
+              "end": 0.52,
+              "labelZh": "JS",
+              "labelEn": "JS",
+              "dashed": true
+            },
+            {
+              "from": "paint",
+              "to": "live",
+              "start": 0.58,
+              "end": 0.88,
+              "accent": true
+            },
+            {
+              "from": "bundle",
+              "to": "live",
+              "start": 0.62,
+              "end": 0.92,
+              "labelZh": "绑定事件",
+              "labelEn": "ATTACH",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "server-render",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "服务端直出",
+            "labelEn": "Server Render"
+          },
+          {
+            "id": "first-paint",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "静态首屏",
+            "labelEn": "First Paint"
+          },
+          {
+            "id": "hydrate-attach",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "水合激活",
+            "labelEn": "Hydration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-signals",
+      "domainId": "frontend",
+      "subDomainId": "fe-framework",
+      "topicId": "fe-fine-grained",
+      "titleZh": "Signals 细粒度响应式",
+      "titleEn": "Fine-Grained Signals",
+      "intuition": "数据节点自动记录订阅者，值一变只精准更新绑定的单个 DOM 文本",
+      "intuitionEn": "Reactive state nodes automatically track subscribers and surgically update only the exact bound DOM text node.",
+      "difficulty": "advanced",
+      "tags": [
+        "Signals",
+        "响应式图",
+        "SolidJS",
+        "TC39"
+      ],
+      "tagsEn": [
+        "Signals",
+        "Reactive Graph",
+        "SolidJS",
+        "TC39"
+      ],
+      "definition": "Signals 是一种以细粒度依赖图为核心的响应式原语，包含可写状态（State）、缓存派生值（Computed）和副作用（Effect）三类节点。当派生值或副作用在读取某个信号时，运行时会自动在信号与订阅者之间建立有向边；当信号值发生变更时，更新沿依赖图精准推送到真正受影响的下游计算与单个 DOM 绑定点，既不需要整棵组件函数重新执行，也不需要构建和比对虚拟 DOM 树。",
+      "definitionEn": "Signals are fine-grained reactive primitives built around a live dependency graph of writable States, cached Derived computations (Computed), and Side Effects. When a computed value or effect reads a signal during execution, the runtime automatically records a directed subscription edge. When that signal changes, updates propagate exclusively along affected edges down to the exact DOM text or attribute binding—eliminating component-wide re-execution as well as Virtual DOM allocation and diffing.",
+      "naming": "Signal 意为“信号源”，借鉴硬件电路与响应式数据流，强调值变动自动沿连线触发下游响应。",
+      "namingEn": "'Signal' evokes electrical circuits and reactive dataflows, where a value change automatically sends a pulse along wired connections to downstream listeners.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它就像数据库里的增量物化视图（Materialized View）或 Excel 公式依赖有向无环图，上游单元格一变，仅沿着拓扑边重算受影响单元格。不像在哪里：前端 Signals 通常采用“推拉混合（Push-Pull）”与惰性求值，上游只先标记下游脏位，直到真正被读取时才按需重算，避免钻石依赖（Diamond Problem）产生重复闪烁。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Signals act like incremental Materialized Views in a database or an Excel formula DAG—updating an upstream cell recalculates only topologically dependent cells. Where it diverges: Modern UI Signals typically combine push-pull scheduling with lazy evaluation, marking downstream nodes dirty on write and recomputing only when actually read, preventing redundant glitches in diamond dependency graphs."
+      },
+      "steps": [
+        {
+          "phaseId": "auto-track",
+          "title": "读取时自动收集依赖边",
+          "body": "派生计算与 DOM 副作用在执行期间读取源信号，运行时透明记录订阅关系，无需手写依赖数组。"
+        },
+        {
+          "phaseId": "dirty-propagate",
+          "title": "状态变更精准标脏传播",
+          "body": "源信号写入新值后，沿依赖图把相关派生节点标脏，无关组件与兄弟分支完全静止不动。"
+        },
+        {
+          "phaseId": "surgical-dom",
+          "title": "定点刷新单个 DOM 节点",
+          "body": "副作用仅重算真正变动的派生值并直接改写目标文本或属性，绕过整树重建与虚拟 DOM Diff。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "auto-track",
+          "title": "Auto-Track Dependencies on Read",
+          "body": "When derived computations or DOM effects read a source signal, the runtime transparently records dependency edges without manual dependency arrays."
+        },
+        {
+          "phaseId": "dirty-propagate",
+          "title": "Mark Dependent Graph Branches Dirty",
+          "body": "Writing a new value to the source signal marks only connected downstream nodes dirty while leaving unrelated components and sibling branches completely idle."
+        },
+        {
+          "phaseId": "surgical-dom",
+          "title": "Surgically Patch the Single Target DOM Node",
+          "body": "The active effect recomputes only changed derived values and writes directly to the bound text node or attribute, bypassing whole-tree re-renders and VDOM diffing."
+        }
+      ],
+      "useCases": [
+        "高频刷新的金融行情表、画布参数面板或大型交互表单，避免整页级联重渲染",
+        "在 SolidJS、Vue、Angular 及 TC39 Signals 提案中构建跨组件共享的轻量化状态图"
+      ],
+      "useCasesEn": [
+        "Powering high-frequency financial tickers, canvas inspector panels, and large interactive forms without cascading page re-renders",
+        "Building lightweight cross-component state graphs in SolidJS, Vue, Angular, Preact, and the TC39 Signals proposal"
+      ],
+      "pitfalls": [
+        "在读取信号之前就提前解构出原始值（脱离追踪作用域），会断开自动依赖收集导致界面不再响应更新"
+      ],
+      "pitfallsEn": [
+        "Destructuring raw values out of a signal outside its reactive tracking scope severs automatic dependency collection, leaving the UI frozen on updates"
+      ],
+      "relatedIds": [
+        "fe-vdom-diff",
+        "fe-event-loop",
+        "be-kafka-partition"
+      ],
+      "references": [
+        {
+          "title": "Angular Signals Guide — Official Documentation",
+          "source": "Angular Docs",
+          "url": "https://angular.dev/guide/signals",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Signals — Preact Official Guide",
+          "source": "Preact Docs",
+          "url": "https://preactjs.com/guide/v10/signals/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "SIGNALS 细粒度依赖图",
+          "titleEn": "FINE-GRAINED SIGNAL GRAPH",
+          "nodes": [
+            {
+              "id": "sig",
+              "x": 0.16,
+              "y": 0.5,
+              "w": 0.17,
+              "h": 0.2,
+              "zh": "Signal 源",
+              "en": "count()",
+              "subZh": "1 -> 2",
+              "subEn": "STATE",
+              "highlightPhase": [
+                0,
+                0.35
+              ]
+            },
+            {
+              "id": "memo",
+              "x": 0.48,
+              "y": 0.32,
+              "w": 0.19,
+              "h": 0.2,
+              "zh": "Computed",
+              "en": "double()",
+              "subZh": "仅重算受影响边",
+              "subEn": "DERIVED",
+              "highlightPhase": [
+                0.3,
+                0.68
+              ]
+            },
+            {
+              "id": "idle",
+              "x": 0.48,
+              "y": 0.72,
+              "w": 0.19,
+              "h": 0.18,
+              "zh": "无关分支",
+              "en": "Sibling UI",
+              "subZh": "零执行跳过",
+              "subEn": "SKIPPED",
+              "dimmed": true
+            },
+            {
+              "id": "dom",
+              "x": 0.82,
+              "y": 0.32,
+              "w": 0.19,
+              "h": 0.2,
+              "zh": "单个文本节点",
+              "en": "Text Node",
+              "subZh": "精准更新",
+              "subEn": "DIRECT DOM",
+              "highlightPhase": [
+                0.65,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "sig",
+              "to": "memo",
+              "start": 0.1,
+              "end": 0.42,
+              "labelZh": "推脏标",
+              "labelEn": "NOTIFY",
+              "accent": true
+            },
+            {
+              "from": "memo",
+              "to": "dom",
+              "start": 0.5,
+              "end": 0.88,
+              "labelZh": "定点写入",
+              "labelEn": "PATCH",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "auto-track",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "依赖追踪",
+            "labelEn": "Auto-Track"
+          },
+          {
+            "id": "dirty-propagate",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "依赖标脏",
+            "labelEn": "Propagate"
+          },
+          {
+            "id": "surgical-dom",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "定点 DOM 更新",
+            "labelEn": "Direct Update"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-flexbox-grid",
+      "domainId": "frontend",
+      "subDomainId": "fe-layout-eng",
+      "topicId": "fe-css-layout",
+      "titleZh": "Flexbox 与 Grid",
+      "titleEn": "Flexbox & CSS Grid",
+      "intuition": "Flexbox 沿单轴按内容弹性排布，Grid 用二维行列轨道先定骨架",
+      "intuitionEn": "Flexbox arranges items flexibly along one axis from content out; Grid locks two-dimensional row and column tracks from the container in.",
+      "difficulty": "beginner",
+      "tags": [
+        "CSS 布局",
+        "Flexbox",
+        "Grid",
+        "响应式"
+      ],
+      "tagsEn": [
+        "CSS Layout",
+        "Flexbox",
+        "Grid",
+        "Responsive Design"
+      ],
+      "definition": "Flexbox（弹性盒）与 CSS Grid（网格布局）是现代网页互补的两大核心排版引擎。Flexbox 面向一维布局，沿单一主轴（行或列）自内而外依据子项尺寸分配剩余空间、控制伸缩和对齐，非常适合导航条、按钮组与单行列表。CSS Grid 面向二维布局，允许容器自外而内先声明明确的行轨道与列轨道，让子项同时对齐横纵两轴、跨行跨列甚至重叠，适合宏观页面骨架与多栏编辑式卡片墙。",
+      "definitionEn": "Flexbox (Flexible Box Layout) and CSS Grid are complementary modern web layout engines. Flexbox is one-dimensional: it distributes space, stretches, and aligns children along a single main axis (row or column) driven from content outward, making it ideal for navbars, button groups, and single-line toolbars. CSS Grid is two-dimensional: containers first define explicit row and column tracks from the outside in, letting items align simultaneously on both axes, span multiple tracks, or overlap—ideal for page skeletons and multi-column card galleries.",
+      "naming": "Flexbox 强调元素沿轴线“弹性伸缩”，Grid 则取自平面设计中的“瑞士网格系统”概念。",
+      "namingEn": "'Flexbox' highlights elastic stretching along an axis, while 'Grid' inherits the Swiss graphic design grid system.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：Flexbox 就像一维顺序数组或队列，你只关心元素在一条流水线上的间距、折行和对齐；Grid 则像关系型数据库表的二维行列坐标系，单元格按行号和列号严格对齐并支持合并跨列。不像在哪里：在网页里二者绝非二选一，最佳实践恰恰是用 Grid 搭整体页面骨架，再在单个网格单元内部用 Flexbox 排版图标与文字。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Flexbox works like a one-dimensional array or queue where you only care about spacing, wrapping, and alignment along a single pipeline, whereas Grid mirrors a relational table's 2D row-and-column coordinate system with strict alignment and cell spanning. Where it diverges: In web UI, they are not mutually exclusive—best practice pairs Grid for outer page macro-layout with Flexbox inside each grid cell for icons and inline controls."
+      },
+      "steps": [
+        {
+          "phaseId": "flex-axis",
+          "title": "Flexbox 沿单主轴分配空间",
+          "body": "设置 display:flex 后，子项按主轴方向排列，justify-content 与 flex-grow 动态吸收或释放空余宽度。"
+        },
+        {
+          "phaseId": "grid-tracks",
+          "title": "Grid 同时约束行与列轨道",
+          "body": "通过 grid-template-columns 与 repeat(auto-fill, minmax(...)) 建立二维轨道，所有卡片边界自然对齐。"
+        },
+        {
+          "phaseId": "hybrid-layout",
+          "title": "宏观 Grid 与微观 Flex 协同",
+          "body": "页面宏观分栏与不规则跨格交由 Grid，组件内部按钮、徽章与基线居中交给 Flexbox。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "flex-axis",
+          "title": "Distribute Space Along One Main Axis with Flexbox",
+          "body": "Enabling display:flex arranges children along a single axis where justify-content and flex-grow dynamically absorb or distribute spare space."
+        },
+        {
+          "phaseId": "grid-tracks",
+          "title": "Lock Rows and Columns Together with CSS Grid",
+          "body": "Defining grid-template-columns and repeat(auto-fill, minmax(...)) establishes two-dimensional tracks so card edges align effortlessly across rows and columns."
+        },
+        {
+          "phaseId": "hybrid-layout",
+          "title": "Combine Macro Grid with Micro Flexbox",
+          "body": "Use Grid for overarching page regions and multi-track spans, then apply Flexbox inside individual cells for buttons, badges, and baseline alignment."
+        }
+      ],
+      "useCases": [
+        "使用 Grid 的 repeat(auto-fill, minmax(300px, 1fr)) 零媒体查询实现自适应卡片墙",
+        "使用 Flexbox 的 align-items 与 gap 实现工具栏、面包屑与胶囊按钮的精确居中对齐"
+      ],
+      "useCasesEn": [
+        "Creating responsive card galleries with zero media queries using repeat(auto-fill, minmax(300px, 1fr))",
+        "Centering and spacing toolbars, breadcrumbs, and pill buttons cleanly with Flexbox align-items and gap"
+      ],
+      "pitfalls": [
+        "给 Flex 子项设置过长文本却忘了加 min-width: 0，会导致子项撑破容器无法正常省略号截断"
+      ],
+      "pitfallsEn": [
+        "Forgetting min-width: 0 on a flex child holding long text lets the content overflow its container and prevents ellipsis truncation from working"
+      ],
+      "relatedIds": [
+        "fe-reflow-repaint",
+        "ds-gestalt-principles",
+        "ds-kerning-leading"
+      ],
+      "references": [
+        {
+          "title": "Relationship of grid layout to other layout methods — MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Basic concepts of flexbox — MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "layout-grid",
+        "params": {
+          "preset": "flexbox-grid",
+          "titleZh": "一维 FLEXBOX VS 二维 GRID",
+          "titleEn": "1D FLEXBOX VS 2D GRID"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "flex-axis",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "一维主轴弹性",
+            "labelEn": "Flex Main Axis"
+          },
+          {
+            "id": "grid-tracks",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "二维行列轨道",
+            "labelEn": "2D Grid Tracks"
+          },
+          {
+            "id": "hybrid-layout",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "跨轨协同排布",
+            "labelEn": "Hybrid Span"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-tree-shaking",
+      "domainId": "frontend",
+      "subDomainId": "fe-layout-eng",
+      "topicId": "fe-build-perf",
+      "titleZh": "摇树优化",
+      "titleEn": "Tree Shaking",
+      "intuition": "借 ES 模块静态依赖图摇落未被引用代码，只打包真正用到的函数",
+      "intuitionEn": "Use static ES Module dependency graphs to shake off unused exports and bundle only reachable functions.",
+      "difficulty": "intermediate",
+      "tags": [
+        "打包优化",
+        "ES Modules",
+        "死代码消除",
+        "构建工程"
+      ],
+      "tagsEn": [
+        "Bundle Optimization",
+        "ES Modules",
+        "Dead Code Elimination",
+        "Build Engineering"
+      ],
+      "definition": "摇树优化是前端打包工具（Rollup、Webpack、Vite/esbuild）在构建期执行的死代码消除技术。它依赖 ES Modules 顶层 import/export 的静态语法结构，在不实际运行代码的前提下，从入口文件出发遍历模块依赖图，标记所有可达导出；对于从未被任何路径引用的“枯叶”函数与常量，在压缩阶段彻底剔除出最终产物，从而显著缩小首屏下载与解析成本。",
+      "definitionEn": "Tree Shaking is a build-time dead-code elimination optimization performed by bundlers such as Rollup, Webpack, and Vite/esbuild. Relying on the static top-level syntax of ES Module import and export statements, the bundler traverses the dependency graph from application entry points without executing code, marking every reachable export. Unreferenced 'dead leaves'—unused functions and constants—are then stripped out during minification, dramatically cutting first-load download and parse costs.",
+      "naming": "Tree Shaking 意为“摇动大树抖落枯叶”，形象描绘通过静态分析清除依赖树中冗余代码的过程。",
+      "namingEn": "'Tree Shaking' invokes shaking a tree so dead leaves fall away, illustrating static analysis pruning redundant exports from a module dependency tree.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像 Java/Go 链接期或 GraalVM Native Image 的可达性分析与死代码剪枝（DCE），从 main 入口做图遍历，把不可达符号剔除出二进制。不像在哪里：JavaScript 存在大量模块加载即执行的顶层副作用（如修改全局 prototype 或导入 CSS），如果库的 package.json 没有显式声明 sideEffects:false，打包器为保证语义安全只能保守保留整份文件。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: It parallels link-time reachability analysis and dead-code elimination in Go, Java, or GraalVM Native Image—traversing symbols from main and pruning unreachable code from the binary. Where it diverges: JavaScript modules frequently run top-level side effects on import (such as mutating prototypes or loading CSS), so unless a library declares sideEffects: false in package.json, bundlers must conservatively retain entire files to preserve semantics."
+      },
+      "steps": [
+        {
+          "phaseId": "static-graph",
+          "title": "构建 ES 模块静态依赖图",
+          "body": "解析顶层 import 与 export 语句，建立从应用入口到各工具库具体具名导出的精确引用边。"
+        },
+        {
+          "phaseId": "mark-unused",
+          "title": "标记不可达导出与检查副作用",
+          "body": "遍历可达节点并结合 sideEffects 配置，确认哪些未被导入的函数属于可安全移除的纯代码。"
+        },
+        {
+          "phaseId": "prune-bundle",
+          "title": "压缩阶段剪枝输出精简产物",
+          "body": "由 esbuild / Terser 将未标记引用的死代码彻底删除，仅保留运行时真正需要的极简代码。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "static-graph",
+          "title": "Build the Static ES Module Graph",
+          "body": "The bundler parses top-level import and export statements to trace exact reference edges from entry files to specific named exports."
+        },
+        {
+          "phaseId": "mark-unused",
+          "title": "Mark Unreachable Exports and Check Side Effects",
+          "body": "Graph traversal identifies unreachable symbols and checks sideEffects flags to determine which unimported functions are pure and safe to drop."
+        },
+        {
+          "phaseId": "prune-bundle",
+          "title": "Prune Dead Code During Minification",
+          "body": "Minifiers like esbuild or Terser strip all unmarked dead code, emitting a compact bundle containing only runtime-necessary logic."
+        }
+      ],
+      "useCases": [
+        "按需具名导入 lodash-es 或图标库，将原本数百 KB 的全量工具库压缩至数 KB",
+        "编写组件库时发布 ESM 产物并精确配置 package.json 的 sideEffects 字段"
+      ],
+      "useCasesEn": [
+        "Importing named utilities from lodash-es or icon packs to shrink multi-hundred-kilobyte libraries down to a few kilobytes",
+        "Publishing ESM builds with accurate package.json sideEffects metadata when authoring component libraries"
+      ],
+      "pitfalls": [
+        "使用 CommonJS 的 require() 或在 Babel 中误把 ESM 转译成 CommonJS，会破坏静态结构令摇树优化完全失效"
+      ],
+      "pitfallsEn": [
+        "Using CommonJS require() or accidentally letting Babel transpile ESM into CommonJS destroys static analyzability and disables tree shaking completely"
+      ],
+      "relatedIds": [
+        "fe-critical-rendering-path",
+        "fe-ssr-hydration",
+        "fe-debounce-throttle"
+      ],
+      "references": [
+        {
+          "title": "Tree Shaking — MDN Web Docs Glossary",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Reduce JavaScript payloads with tree shaking — web.dev",
+          "source": "web.dev",
+          "url": "https://web.dev/articles/reduce-javascript-payloads-with-tree-shaking",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "tree-shaking",
+          "titleZh": "摇树优化与死代码消除",
+          "titleEn": "ESM TREE SHAKING",
+          "stages": [
+            {
+              "zh": "ESM 源码",
+              "en": "ESM Source",
+              "subZh": "含 10 个导出",
+              "subEn": "EXPORTS"
+            },
+            {
+              "zh": "静态图剪枝",
+              "en": "Static Prune",
+              "subZh": "sideEffects:false",
+              "subEn": "ANALYZE"
+            },
+            {
+              "zh": "精简产物",
+              "en": "Compact Bundle",
+              "subZh": "仅留 2 个用到",
+              "subEn": "MINIFIED"
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "static-graph",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "静态图分析",
+            "labelEn": "Static Graph"
+          },
+          {
+            "id": "mark-unused",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "标记枯叶",
+            "labelEn": "Mark Dead"
+          },
+          {
+            "id": "prune-bundle",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "剪枝打包",
+            "labelEn": "Prune Output"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-debounce-throttle",
+      "domainId": "frontend",
+      "subDomainId": "fe-layout-eng",
+      "topicId": "fe-build-perf",
+      "titleZh": "防抖与节流",
+      "titleEn": "Debounce & Throttle",
+      "intuition": "防抖等你停手后再发一次，节流让你按固定节拍匀速触发",
+      "intuitionEn": "Debounce waits until you stop firing before running once; throttle enforces a steady max firing cadence.",
+      "difficulty": "beginner",
+      "tags": [
+        "交互优化",
+        "事件控频",
+        "定时器",
+        "性能"
+      ],
+      "tagsEn": [
+        "Interaction Tuning",
+        "Rate Control",
+        "Timers",
+        "Performance"
+      ],
+      "definition": "防抖（Debounce）与节流（Throttle）是驯服高频连续事件（如键入、滚动、拖拽与窗口缩放）的两种控频模式。防抖会在每次触发时重置倒计时，只有连续静默超过指定时长才真正执行最后一次调用，适合搜索联想与自动保存；节流则强制规定在任意时间窗口内最多执行一次，确保持续操作期间仍能按稳定频率反馈，适合滚动加载与拖拽采样。",
+      "definitionEn": "Debounce and Throttle are two rate-control patterns for taming high-frequency continuous events such as typing, scrolling, dragging, and window resizing. Debounce resets a countdown timer on every trigger and runs only once after activity stays quiet for a set delay—ideal for search autocomplete and autosave. Throttle guarantees at most one execution per fixed time window, preserving steady visual feedback during continuous motion—ideal for infinite scroll checks and drag sampling.",
+      "naming": "Debounce 源自电子开关消除机械触点抖动的硬件术语；Throttle 原意为发动机节气门，用来限制最大流量速率。",
+      "namingEn": "'Debounce' comes from electrical engineering for filtering mechanical switch chatter; 'Throttle' borrows from engine valves that cap maximum flow rate.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：节流就像 API 网关的固定窗口限流器（Rate Limiter），不管瞬时涌来多少请求，每 100ms 最多放行 1 个；防抖则像日志聚合或写缓冲合并窗口，只要新事件还在不断到达就顺延刷盘计时器，停歇后一次性落盘。不像在哪里：前端的防抖与节流还常区分前沿触发（leading，立即响应防重复点击）与后沿触发（trailing，确保收尾状态不丢失）。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Throttle mirrors a fixed-window API gateway rate limiter that admits at most one request every 100 ms regardless of burst size, while debounce resembles a coalescing write buffer that extends its flush timer while new events keep arriving and commits once quiet. Where it diverges: Frontend implementations also distinguish leading-edge firing (instant feedback against double-clicks) from trailing-edge firing (guaranteeing the final state is never lost)."
+      },
+      "steps": [
+        {
+          "phaseId": "raw-burst",
+          "title": "高频原始事件密集触发",
+          "body": "用户连续敲击键盘或拖动滚动条，短时间内密集涌出大量回调请求，直接执行会拖垮主线程或接口。"
+        },
+        {
+          "phaseId": "debounce-wait",
+          "title": "防抖重置计时直至静默",
+          "body": "每次新输入都会取消旧定时器并重新计时，直到输入彻底停顿超过等待阈值，才合并发出唯一一次调用。"
+        },
+        {
+          "phaseId": "throttle-cadence",
+          "title": "节流按固定节拍稳定采样",
+          "body": "开启冷却窗口，窗口期内忽略多余触发，到达节拍边界立刻放行下一次执行，保持持续平滑响应。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "raw-burst",
+          "title": "Rapid Raw Events Fire in a Dense Burst",
+          "body": "Continuous keystrokes or scroll ticks flood the main thread with callbacks that would overwhelm rendering or backend APIs if handled unthrottled."
+        },
+        {
+          "phaseId": "debounce-wait",
+          "title": "Debounce Resets Until Activity Settles",
+          "body": "Each incoming event cancels the previous timer and restarts the countdown, emitting a single consolidated call only after silence exceeds the threshold."
+        },
+        {
+          "phaseId": "throttle-cadence",
+          "title": "Throttle Samples at a Fixed Cadence",
+          "body": "A cooldown window drops excess triggers in between while allowing the next call right on the interval boundary to keep feedback smooth."
+        }
+      ],
+      "useCases": [
+        "搜索框实时联想与笔记自动持久化（500ms 防抖，大幅削减无效请求与磁盘写入）",
+        "滚动监听、鼠标轨迹采样与防按钮连点（节流或前沿防抖）"
+      ],
+      "useCasesEn": [
+        "Applying 500 ms debounce to search autocomplete and note autosave to cut redundant API calls and disk writes",
+        "Using throttle (or leading debounce) for scroll listeners, pointer tracking, and double-click submission guards"
+      ],
+      "pitfalls": [
+        "对滚动加载或拖拽跟随误用纯防抖，会让用户不停拖动时画面完全僵住，直到松手后才突然跳变"
+      ],
+      "pitfallsEn": [
+        "Applying pure debounce to scroll loading or drag tracking freezes updates while the user keeps moving, snapping abruptly only after they release"
+      ],
+      "relatedIds": [
+        "fe-event-loop",
+        "be-backpressure",
+        "fe-reflow-repaint"
+      ],
+      "references": [
+        {
+          "title": "Debounce — MDN Web Docs Glossary",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Throttle — MDN Web Docs Glossary",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Throttle",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "防抖 VS 节流控频对比",
+          "titleEn": "DEBOUNCE VS THROTTLE",
+          "tracks": [
+            {
+              "labelZh": "原始高频",
+              "labelEn": "RAW EVENTS",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.08
+                },
+                {
+                  "t": 0.13
+                },
+                {
+                  "t": 0.19
+                },
+                {
+                  "t": 0.25
+                },
+                {
+                  "t": 0.52
+                },
+                {
+                  "t": 0.58
+                },
+                {
+                  "t": 0.64
+                },
+                {
+                  "t": 0.71
+                }
+              ]
+            },
+            {
+              "labelZh": "防抖 静默后发",
+              "labelEn": "DEBOUNCE",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.25,
+                  "dur": 0.15,
+                  "dim": true
+                },
+                {
+                  "t": 0.4,
+                  "accent": true,
+                  "labelZh": "合并触发",
+                  "labelEn": "FIRE"
+                },
+                {
+                  "t": 0.71,
+                  "dur": 0.15,
+                  "dim": true
+                },
+                {
+                  "t": 0.86,
+                  "accent": true,
+                  "labelZh": "合并触发",
+                  "labelEn": "FIRE"
+                }
+              ]
+            },
+            {
+              "labelZh": "节流 固定节拍",
+              "labelEn": "THROTTLE",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.08,
+                  "dur": 0.18,
+                  "accent": true,
+                  "labelZh": "节拍1",
+                  "labelEn": "T1"
+                },
+                {
+                  "t": 0.26,
+                  "dur": 0.18,
+                  "accent": true,
+                  "labelZh": "节拍2",
+                  "labelEn": "T2"
+                },
+                {
+                  "t": 0.52,
+                  "dur": 0.18,
+                  "accent": true,
+                  "labelZh": "节拍3",
+                  "labelEn": "T3"
+                },
+                {
+                  "t": 0.71,
+                  "dur": 0.18,
+                  "accent": true,
+                  "labelZh": "节拍4",
+                  "labelEn": "T4"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "raw-burst",
+            "start": 0,
+            "end": 0.32,
+            "labelZh": "高频输入",
+            "labelEn": "Raw Burst"
+          },
+          {
+            "id": "debounce-wait",
+            "start": 0.32,
+            "end": 0.66,
+            "labelZh": "防抖合并",
+            "labelEn": "Debounce"
+          },
+          {
+            "id": "throttle-cadence",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "节流匀速",
+            "labelEn": "Throttle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe-cors-preflight",
+      "domainId": "frontend",
+      "subDomainId": "fe-layout-eng",
+      "topicId": "fe-web-security",
+      "titleZh": "CORS 预检",
+      "titleEn": "CORS Preflight",
+      "intuition": "跨域非简单请求发出前，浏览器先发 OPTIONS 问服务器是否放行",
+      "intuitionEn": "Before sending a non-simple cross-origin request, browsers send an OPTIONS probe to ask the server's permission.",
+      "difficulty": "intermediate",
+      "tags": [
+        "浏览器安全",
+        "HTTP",
+        "CORS",
+        "同源策略"
+      ],
+      "tagsEn": [
+        "Browser Security",
+        "HTTP",
+        "CORS",
+        "Same-Origin Policy"
+      ],
+      "definition": "跨源资源共享（CORS）预检是浏览器在同源策略保护下自动触发的安全握手机制。当网页尝试向不同协议、域名或端口的后端发起非简单请求（例如使用 PUT/DELETE 方法，或携带 Authorization、application/json 等自定义请求头）时，浏览器不会贸然发送正式请求，而是先自动发出一趟不带业务体与凭证的 OPTIONS 预检请求，询问目标服务器是否许可该来源、方法与请求头；只有收到合法的 Access-Control-Allow-* 放行响应后，才真正发出业务请求。",
+      "definitionEn": "A CORS (Cross-Origin Resource Sharing) preflight is a safety handshake triggered automatically by browsers under the Same-Origin Policy. When a page attempts a non-simple request to a different scheme, domain, or port—such as PUT/DELETE methods or custom headers like Authorization and application/json—the browser first sends a lightweight OPTIONS request without payload or credentials to ask whether the server allows that origin, method, and headers. Only after receiving valid Access-Control-Allow-* approval headers does the browser transmit the actual request.",
+      "naming": "Preflight 取自航空“起飞前检查”，寓意在可能改写远端数据的正式请求起飞前，先向塔台确认权限。",
+      "namingEn": "'Preflight' borrows aviation's pre-takeoff safety inspection: checking clearance with the control tower before launching a state-mutating request.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像分布式微服务调用前向网关发起的一次轻量级权限探针（Dry-Run Check），通过后再发送真正的写操作 RPC，且可用 Access-Control-Max-Age 缓存放行结果。不像在哪里：CORS 纯粹是浏览器替用户执行的客户端约束而非服务器端防火墙——用 curl 或服务端脚本直接请求完全绕过预检，且后端鉴权中间件必须匿名放行 OPTIONS，否则预检直接 401 失败。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: It resembles a lightweight dry-run authorization probe against an API gateway prior to executing a mutating RPC, with approvals cacheable via Access-Control-Max-Age. Where it diverges: CORS is strictly a browser-enforced client protection rather than a server firewall—curl and backend scripts bypass preflight entirely, and backend auth middleware must permit unauthenticated OPTIONS requests or preflight fails with 401."
+      },
+      "steps": [
+        {
+          "phaseId": "options-probe",
+          "title": "浏览器拦截并自动发出 OPTIONS",
+          "body": "检测到跨域 JSON 或自定义请求头后，浏览器附带 Origin、Request-Method 与 Request-Headers 先行探路。"
+        },
+        {
+          "phaseId": "server-allow",
+          "title": "服务器返回 204 与放行响应头",
+          "body": "后端核验白名单后返回 Access-Control-Allow-Origin/Methods/Headers，并可附带 Max-Age 缓存预检结果。"
+        },
+        {
+          "phaseId": "actual-request",
+          "title": "预检通过后发送正式业务请求",
+          "body": "确认安全后浏览器立刻发出携带真实载荷与鉴权令牌的正式请求并向脚本暴露响应体。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "options-probe",
+          "title": "Browser Intercepts and Sends OPTIONS Probe",
+          "body": "Upon detecting a cross-origin JSON payload or custom header, the browser probes first with Origin, Access-Control-Request-Method, and Request-Headers."
+        },
+        {
+          "phaseId": "server-allow",
+          "title": "Server Approves with 204 and Allow Headers",
+          "body": "After verifying the allowlist, the backend responds with Access-Control-Allow-Origin, Methods, and Headers, optionally caching approval via Max-Age."
+        },
+        {
+          "phaseId": "actual-request",
+          "title": "Browser Dispatches the Actual Request",
+          "body": "Once preflight succeeds, the browser sends the real payload and auth token and exposes the response body to frontend scripts."
+        }
+      ],
+      "useCases": [
+        "前后端分离架构配置网关 CORS 规则与 Access-Control-Max-Age 减少重复 OPTIONS 往返",
+        "排查浏览器 Network 面板中正式请求未发出却报 CORS Error 的鉴权拦截问题"
+      ],
+      "useCasesEn": [
+        "Configuring API gateway CORS policies and Access-Control-Max-Age headers in decoupled frontend/backend architectures to reduce repeat OPTIONS round-trips",
+        "Diagnosing Network panel CORS errors where the real API request never fired because the preflight handshake was rejected"
+      ],
+      "pitfalls": [
+        "服务端全局鉴权拦截器要求所有接口携带 Bearer Token，却忘记放行无令牌的 OPTIONS 预检，导致所有跨域写入直接 401 阻断"
+      ],
+      "pitfallsEn": [
+        "Requiring Bearer tokens in global auth middleware without exempting tokenless OPTIONS preflight requests causes every cross-origin write to fail with 401"
+      ],
+      "relatedIds": [
+        "fe-event-loop",
+        "be-zero-copy",
+        "fe-ssr-hydration"
+      ],
+      "references": [
+        {
+          "title": "Cross-Origin Resource Sharing (CORS) — MDN",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Preflight request — MDN Web Docs Glossary",
+          "source": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "cors",
+          "titleZh": "CORS OPTIONS 预检握手",
+          "titleEn": "CORS PREFLIGHT HANDSHAKE",
+          "stages": [
+            {
+              "zh": "浏览器源 A",
+              "en": "Origin A",
+              "subZh": "fetch(PUT)",
+              "subEn": "BROWSER"
+            },
+            {
+              "zh": "目标接口源 B",
+              "en": "API Origin B",
+              "subZh": "CORS 校验",
+              "subEn": "SERVER"
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "options-probe",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "OPTIONS 预检",
+            "labelEn": "OPTIONS Probe"
+          },
+          {
+            "id": "server-allow",
+            "start": 0.34,
+            "end": 0.66,
+            "labelZh": "204 放行响应",
+            "labelEn": "Allow Headers"
+          },
+          {
+            "id": "actual-request",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "正式业务请求",
+            "labelEn": "Actual Request"
+          }
+        ]
+      }
+    }
+  ]
+}

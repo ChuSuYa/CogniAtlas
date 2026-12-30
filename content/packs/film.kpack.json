@@ -1,0 +1,1544 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-film",
+  "name": "影视导演、运镜与剪辑",
+  "nameEn": "Cinema Directing, Cinematography & Editing",
+  "description": "知域官方首批知识包：覆盖经典运镜、光学景深、180 度轴线、布光与蒙太奇剪辑语言",
+  "descriptionEn": "Official CogniAtlas launch pack covering classic camera movement, optical depth of field, the 180-degree rule, lighting craft, and montage editing grammar.",
+  "cards": [
+    {
+      "id": "film-dolly-zoom",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-optics-lens",
+      "titleZh": "滑动变焦",
+      "titleEn": "Dolly Zoom",
+      "intuition": "机位后退同时焦距拉长，前景人物大小不变而背景空间剧烈畸变",
+      "intuitionEn": "Move the camera backward while zooming in so the subject holds its frame size as the background warps violently.",
+      "difficulty": "intermediate",
+      "tags": [
+        "希区柯克变焦",
+        "透视",
+        "运镜",
+        "焦距"
+      ],
+      "tagsEn": [
+        "Hitchcock Zoom",
+        "Perspective",
+        "Camera Movement",
+        "Focal Length"
+      ],
+      "definition": "滑动变焦（又称眩晕镜头或希区柯克变焦）通过反向耦合摄影机物理移动与镜头焦距变化产生强烈空间失衡感：摄影机沿轨道平稳后退的同时匀速拉长焦距（缩小视场角），或向前推近同时广角拉宽。当两者倍率精确抵消时，前景人物在画面中的尺寸纹丝不动，但背景景物随透视压缩率剧变而疯狂扑面逼近或抽离拉远，直观外化角色内心的眩晕、恐惧与顿悟。",
+      "definitionEn": "A dolly zoom (also called the Vertigo effect or Hitchcock zoom) produces intense spatial disorientation by coupling physical camera translation with opposite optical zooming: the camera smoothly dollies backward along a track while zooming in to narrow the field of view, or dollies forward while zooming out. When both rates cancel each other precisely, the foreground subject stays the exact same size in the frame while perspective compression makes the background surge forward or drop away, externalizing vertigo, dread, or sudden realization.",
+      "naming": "Dolly 指摄影轨道车移动，Zoom 指光学变焦；因希区柯克 1958 年经典《迷魂记》闻名，亦称 Vertigo Effect。",
+      "namingEn": "Combines 'dolly' (wheeled camera track movement) and 'zoom' (optical focal-length change); popularized by Alfred Hitchcock's 1958 classic Vertigo.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：这很像做底层存储引擎灰度迁移时保持对外 API 响应格式和延迟指标恒定（前景主角尺寸锁定），但后台路由拓扑与依赖扇出视角却在悄悄剧烈重组（背景透视重构）。不像在哪里：系统迁移力求让用户无感知，而滑动变焦恰恰要通过“主角稳态与世界崩塌”的强烈反差，精准刺激观众的视觉前庭神经制造心理震撼。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Like migrating a live storage engine while keeping external API schemas and latency metrics completely flat (locking the foreground subject's size) as the underlying routing topology and fan-out geometry radically reshape behind the scenes (background perspective warp). Where it differs: Infrastructure migrations aim to be invisible to users, whereas a dolly zoom deliberately exploits the clash between a steady subject and a collapsing world to jolt the viewer's visual perception."
+      },
+      "steps": [
+        {
+          "phaseId": "wide-close",
+          "title": "近距离广角确立初始构图",
+          "body": "摄影机在近处以广角（如 24mm）锁定前景主体，宽广视场角把纵深走廊与背景尽收画内。"
+        },
+        {
+          "phaseId": "counter-sync",
+          "title": "机位后拉与长焦放大同步反向配合",
+          "body": "轨道车匀速后退同时变焦环顺滑推向长焦（如 85mm），精控同步率让前景人像始终占据相同画幅高度。"
+        },
+        {
+          "phaseId": "tele-warp",
+          "title": "背景透视急剧压缩制造眩晕张力",
+          "body": "窄视角裁切并放大远景，背景墙面仿佛瞬间涌向主角身后，触发强烈的心理冲击与顿悟感。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "wide-close",
+          "title": "Frame Close with a Wide Lens",
+          "body": "Position the camera near the subject on a wide focal length (e.g., 24mm) so the broad field of view captures deep architectural corridors behind them."
+        },
+        {
+          "phaseId": "counter-sync",
+          "title": "Counter-Sync Track Pull and Optical Zoom",
+          "body": "Dolly backward at a steady pace while zooming smoothly toward telephoto (e.g., 85mm), synchronizing both rates so the subject maintains constant height in frame."
+        },
+        {
+          "phaseId": "tele-warp",
+          "title": "Compress Perspective for Visceral Tension",
+          "body": "The narrow telephoto angle magnifies and flattens distant geometry, making background walls seem to rush inward behind the character to trigger dread or epiphany."
+        }
+      ],
+      "useCases": [
+        "表现角色突然意识到惊人真相或深陷恐高、偏执与窒息情绪的戏剧高潮（如《大白鲨》《好家伙》）",
+        "在 CG 动画与 WebGL 镜头导演中同步插值相机距离与 FOV 营造空间抽离转场"
+      ],
+      "useCasesEn": [
+        "Heightening dramatic turning points when a character grasps a shocking truth or experiences panic, vertigo, or claustrophobia (e.g., Jaws, Goodfellas).",
+        "Interpolating camera distance and field of view in tandem inside CG animation or WebGL scene directors to create unsettling spatial transitions."
+      ],
+      "pitfalls": [
+        "把主体紧贴扁平白墙拍摄或未留足纵深背景层次，会导致透视畸变几乎看不出来，沦为普通平移"
+      ],
+      "pitfallsEn": [
+        "Staging the subject right against a flat wall without layered background depth renders the perspective shift nearly invisible, reducing the shot to a plain zoom."
+      ],
+      "relatedIds": [
+        "film-camera-movements",
+        "film-dof-bokeh",
+        "film-dutch-angle-thirds"
+      ],
+      "references": [
+        {
+          "title": "Camera Movements & Dolly Zoom Guide — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Camera Angles & Dolly Zoom Explained — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/camera-angles/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "dolly-zoom",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "wide-close",
+            "start": 0,
+            "end": 0.3,
+            "labelZh": "近距广角 24mm",
+            "labelEn": "Wide 24mm"
+          },
+          {
+            "id": "counter-sync",
+            "start": 0.3,
+            "end": 0.7,
+            "labelZh": "后退加长焦同步",
+            "labelEn": "Counter-Sync"
+          },
+          {
+            "id": "tele-warp",
+            "start": 0.7,
+            "end": 1,
+            "labelZh": "长焦 85mm 压缩",
+            "labelEn": "Tele 85mm Warp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-180-rule",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-axis-movement",
+      "titleZh": "180 度轴线法则",
+      "titleEn": "180-Degree Rule",
+      "intuition": "机位始终待在人物视线轴线同一侧，确保正反打剪辑时左右朝向不穿帮",
+      "intuitionEn": "Keep the camera on one side of the characters' eyeline axis so left-right screen orientation stays consistent across cuts.",
+      "difficulty": "beginner",
+      "tags": [
+        "轴线法则",
+        "空间连贯性",
+        "正反打",
+        "分镜"
+      ],
+      "tagsEn": [
+        "Line of Action",
+        "Spatial Continuity",
+        "Shot-Reverse-Shot",
+        "Storyboarding"
+      ],
+      "definition": "180 度轴线法则又称视线轴线法则，是维持银幕空间方向一致性的核心准则。当两位角色对谈或物体沿某轨迹运动时，二者之间会形成一条假想的“动作轴线”（Line of Action），将片场划分为两个 180° 半区。摄影机在同场戏的所有正反打与过肩机位都应停留在轴线同一侧，这样 A 始终在画左向右看、B 始终在画右向左看，观众便能毫不费力地建立稳定的空间心理地图。",
+      "definitionEn": "The 180-degree rule (or axis of action rule) is the foundational principle of screen-direction continuity in filmmaking. Whenever two characters converse or a subject moves along a trajectory, an imaginary 'line of action' divides the set into two 180-degree semicircles. Keeping every shot-reverse-shot and over-the-shoulder setup on the same side of this line ensures Character A consistently occupies the left looking right and Character B stays on the right looking left, allowing viewers to maintain an effortless mental map of the space.",
+      "naming": "180-Degree Rule 直指轴线单侧构成的 180 度安全布机半圆弧。",
+      "namingEn": "Named for the 180-degree semicircular arc on one side of the line of action within which camera placements remain spatially consistent.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像跨服务调用里约定好的统一坐标系或数据字节序（Endianness）契约——只要上下游遵守同一侧约定，任意切换视图（接口）都能无缝拼合；贸然“越轴”就像中途把左右坐标翻了个面，导致调用方瞬间错乱。不像在哪里：软件契约违背几乎总是 Bug，而电影大师会在审讯僵局或混乱打斗中故意越轴，或用中性镜头/移动长镜头平滑过轴来主动制造不安与权力反转。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Like a shared coordinate convention or byte-order (endianness) contract across distributed services—so long as every endpoint respects the same side of the convention, switching views composes seamlessly, whereas crossing the axis mid-scene flips left and right like an unexpected endianness inversion. Where it differs: Breaking a software contract is almost always a bug, while skilled directors intentionally cross the line—or bridge it via a neutral shot or continuous camera move—to evoke confusion or a shift in power."
+      },
+      "steps": [
+        {
+          "phaseId": "establish-axis",
+          "title": "确立双方视线的动作轴线",
+          "body": "在双人全景或关系镜头中先画定连接两位主体的假想轴线，明确画面左右方位基准。"
+        },
+        {
+          "phaseId": "safe-semicircle",
+          "title": "单侧 180° 半圆内切换正反打",
+          "body": "机位在轴线同侧自由移动拍摄特写与过肩镜头，保证人物眼神始终相向交汇。"
+        },
+        {
+          "phaseId": "intentional-cross",
+          "title": "借助中性镜头或运镜合法过轴",
+          "body": "若剧情需要切换至轴线另一侧，应插入轴线正中镜头或让镜头运动连续越过，避免硬切晕眩。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "establish-axis",
+          "title": "Establish the Line of Action",
+          "body": "Start with a two-shot or master shot that draws the imaginary sightline connecting the subjects and anchors left-right spatial orientation."
+        },
+        {
+          "phaseId": "safe-semicircle",
+          "title": "Cut Within the Safe 180-Degree Arc",
+          "body": "Place close-ups and over-the-shoulder cameras exclusively on one side of the axis so opposing eyelines consistently meet across cuts."
+        },
+        {
+          "phaseId": "intentional-cross",
+          "title": "Cross Legally via Neutral Shot or Movement",
+          "body": "When story beats demand shifting to the opposite side, bridge with a centered neutral shot or move the camera continuously across the line to prevent jarring disorientation."
+        }
+      ],
+      "useCases": [
+        "对话戏、访谈双机位录制与体育赛事转播机位布设，确保观众随时分清敌我攻防方向",
+        "心理惊悚与对峙冲突戏中刻意打破轴线制造失衡与压迫感"
+      ],
+      "useCasesEn": [
+        "Dialogue scenes, multi-camera interviews, and live sports broadcasts where viewers must track opposing directions and eyelines effortlessly.",
+        "Psychological thrillers and heated confrontations that purposefully break the axis to unsettle the audience or signal a power reversal."
+      ],
+      "pitfalls": [
+        "双机位拍访谈时不小心把 B 机架到了轴线对面，剪辑成片后看起来像两位嘉宾都在往同一个方向看空气而非对话"
+      ],
+      "pitfallsEn": [
+        "Accidentally placing Camera B on the wrong side of the axis during a two-camera interview, making both speakers appear in the edit to stare in the same direction instead of at each other."
+      ],
+      "relatedIds": [
+        "film-camera-movements",
+        "film-jl-cut",
+        "film-match-cut"
+      ],
+      "references": [
+        {
+          "title": "What is the 180 Degree Rule in Film? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-the-180-degree-rule-film/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "180-Degree Rule: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/180-degree-rule/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "top-down-stage",
+        "params": {
+          "preset": "180-rule",
+          "titleZh": "180° 视线轴线安全区",
+          "titleEn": "180-DEGREE LINE OF ACTION"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "establish-axis",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "确立动作轴线",
+            "labelEn": "Line of Action"
+          },
+          {
+            "id": "safe-semicircle",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "同侧半弧机位",
+            "labelEn": "Safe Arc"
+          },
+          {
+            "id": "intentional-cross",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "保持视线相向",
+            "labelEn": "Consistent Eyeline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-camera-movements",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-axis-movement",
+      "titleZh": "基础运镜（摇 / 俯仰 / 推拉 / 跟）",
+      "titleEn": "Basic Camera Movements",
+      "intuition": "原地旋转是摇与俯仰，位移穿行是推拉与横移，不同轨迹传达不同情绪",
+      "intuitionEn": "Pivoting in place gives pans and tilts, while translating through space gives dollies and trucks—each conveying distinct emotion.",
+      "difficulty": "beginner",
+      "tags": [
+        "运镜",
+        "摇镜头",
+        "推拉",
+        "跟拍"
+      ],
+      "tagsEn": [
+        "Camera Movement",
+        "Pan",
+        "Dolly",
+        "Tracking Shot"
+      ],
+      "definition": "影视运镜按机位是否发生空间位移分为两大谱系。原地旋转类以脚架云台为轴心：水平左右扫视称为摇（Pan），适合展示环境全貌与人物视线落点；上下转动称为俯仰（Tilt），常用来渲染建筑压迫感或仰望崇高感。物理位移类让整台机器穿行空间：沿光轴前后移动是推拉（Dolly In/Out），带来强烈的心理逼近或疏离；侧向平行移动是横移（Truck）与跟拍（Tracking），把观众直接带入角色行进节拍。",
+      "definitionEn": "Cinematic camera movements fall into two fundamental families based on whether the camera physically translates through space. Pivoting moves lock the camera on a tripod head: rotating horizontally is a pan, ideal for surveying environments or tracing a gaze, while rotating vertically is a tilt, emphasizing architectural scale or stature. Translating moves carry the entire rig through space: moving forward or backward along the optical axis is a dolly in/out, heightening intimacy or isolation, while moving laterally parallel to the subject is a truck or tracking shot that carries the viewer along with the character's momentum.",
+      "naming": "Pan 源自 Panorama（全景），Dolly 取自铺轨移动车，Truck 意为沿横向轨道平移。",
+      "namingEn": "'Pan' shortens 'panorama', 'dolly' refers to the wheeled track platform, and 'truck' denotes rolling the camera rig laterally along a horizontal path.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它完全对应三维引擎相机变换矩阵中的旋转矩阵（Rotation: Pan/Tilt）与平移向量（Translation: Dolly/Truck）两个正交自由度——缩放焦距只是改投影矩阵 FOV，并不产生前景背景的真实视差。不像在哪里：程序里移动相机只需改三行坐标，而实拍中每一次推拉横移都必须契合人物情绪动机，无意义的乱晃只会消耗观众注意力。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Directly mirrors the two orthogonal degrees of freedom in a 3D engine's camera transform matrix—rotation (pan/tilt) versus translation (dolly/truck)—whereas optical zooming merely alters projection FOV without creating true parallax. Where it differs: Moving a virtual camera takes three coordinate values, whereas every real-world push or track must be motivated by character emotion or narrative beats, or else aimless motion merely fatigues the viewer."
+      },
+      "steps": [
+        {
+          "phaseId": "pan-rotate",
+          "title": "摇（Pan）与俯仰（Tilt）原地转轴",
+          "body": "机位锚定不动，仅绕垂直或水平轴旋转镜头，类似观众站在原地转头环顾四周。"
+        },
+        {
+          "phaseId": "dolly-depth",
+          "title": "推拉（Dolly）纵深逼近或抽离",
+          "body": "摄影机沿纵深轨道前进或后撤，真实改变前景与背景视差，放大情感投入或孤独抽离感。"
+        },
+        {
+          "phaseId": "truck-track",
+          "title": "横移（Truck）与跟拍同步随行",
+          "body": "机身沿横向轨道或稳定器与行走中的主体并肩移动，让前景物体擦肩掠过营造强烈动势。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "pan-rotate",
+          "title": "Pivot in Place with Pan and Tilt",
+          "body": "Anchor the tripod head and rotate around the vertical or horizontal axis, mimicking a stationary observer turning their head to survey the scene."
+        },
+        {
+          "phaseId": "dolly-depth",
+          "title": "Move Along Depth with Dolly In/Out",
+          "body": "Roll the camera physically forward or backward along the lens axis to produce genuine foreground-background parallax and amplify intimacy or detachment."
+        },
+        {
+          "phaseId": "truck-track",
+          "title": "Glide Laterally with Truck and Tracking",
+          "body": "Travel sideways alongside a moving subject on tracks or a gimbal so foreground elements sweep past the lens and infuse the shot with kinetic energy."
+        }
+      ],
+      "useCases": [
+        "用缓慢 Dolly-In 配合台词把观众视线不动声色地聚焦到主角微妙的眼神变化上",
+        "使用横向 Tracking Shot 拍摄经典边走边聊长镜头，在单一镜头里流畅交代人物关系与空间环境"
+      ],
+      "useCasesEn": [
+        "Using a slow dolly-in during crucial dialogue to pull viewer focus subtly toward a character's micro-expressions without cutting.",
+        "Staging classic walk-and-talk long takes with a lateral tracking shot to convey character dynamics and geography in one fluid move."
+      ],
+      "pitfalls": [
+        "把光学变焦（Zoom）误当成物理推轨（Dolly-In）——变焦只是平面裁切放大，缺乏真实穿越三维空间的立体视差感"
+      ],
+      "pitfallsEn": [
+        "Mistaking an optical zoom for a physical dolly-in—zooming simply magnifies a flat plane and lacks the immersive three-dimensional parallax of moving through space."
+      ],
+      "relatedIds": [
+        "film-dolly-zoom",
+        "film-180-rule",
+        "film-dutch-angle-thirds"
+      ],
+      "references": [
+        {
+          "title": "Camera Movements Explained — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Camera Movements: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/camera-movements/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "top-down-stage",
+        "params": {
+          "preset": "camera-moves",
+          "titleZh": "摇 / 推拉 / 横移俯视轨迹",
+          "titleEn": "PAN · DOLLY · TRUCK"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "pan-rotate",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "摇镜头 Pan",
+            "labelEn": "Pan"
+          },
+          {
+            "id": "dolly-depth",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "纵深推拉 Dolly",
+            "labelEn": "Dolly"
+          },
+          {
+            "id": "truck-track",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "横向跟拍 Truck",
+            "labelEn": "Truck"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-dof-bokeh",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-optics-lens",
+      "titleZh": "景深与散景",
+      "titleEn": "Depth of Field & Bokeh",
+      "intuition": "景深划定前后清晰带宽度，散景决定焦外光斑化开的柔美质感",
+      "intuitionEn": "Depth of field sets the sharp focus band along the lens axis, while bokeh shapes the aesthetic softness of out-of-focus light.",
+      "difficulty": "beginner",
+      "tags": [
+        "光学景深",
+        "散景",
+        "光圈",
+        "焦点引导"
+      ],
+      "tagsEn": [
+        "Depth of Field",
+        "Bokeh",
+        "Aperture",
+        "Focus Pull"
+      ],
+      "definition": "景深（Depth of Field）指沿镜头光轴方向，画面中呈现出可接受清晰锐度的前后距离区间。它由光圈大小、焦距长短与拍摄物距共同决定：开大光圈（如 f/1.4）、使用长焦或贴近主体会产生极浅景深，将主体从杂乱环境中剥离；收缩光圈（如 f/11）则获得前后通透的大景深（深焦摄影）。而散景（Bokeh）专指落出焦平面以外的背景点光源化作柔和光斑的视觉美学品质，其形状直接受镜头光圈叶片数影响。",
+      "definitionEn": "Depth of field (DoF) is the front-to-back distance range along the optical axis that renders with acceptable sharpness. Controlled jointly by aperture diameter, focal length, and subject distance, wide apertures (e.g., f/1.4), longer lenses, and closer focusing yield a razor-thin focal plane that isolates subjects from cluttered backgrounds, whereas narrow apertures (e.g., f/11) keep near and distant planes simultaneously sharp in deep-focus cinematography. Bokeh specifically describes the visual quality of out-of-focus point lights blooming into soft discs whose geometry mirrors the lens's aperture blades.",
+      "naming": "Bokeh 源自日语“暈け（boke）”，意为虚化雾感，特指焦外模糊区域而非单纯失焦。",
+      "namingEn": "'Bokeh' derives from the Japanese word 'boke' (meaning blur or haze), describing the aesthetic quality of out-of-focus regions rather than simple misfocus.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：浅景深就像日志分析工具里的精准聚焦过滤器，把无关背景噪声柔化成低权重摘要，让屏幕里唯一的视觉焦点锁定主角；深焦镜头则像全链路追踪视图，让前景与远景多个事件同屏清晰并置。不像在哪里：浅景深不仅是为了好看的奶油虚化，如果焦平面薄至几厘米，演员稍微前倾就会脱焦，对跟焦员提出极高实时控制要求。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Shallow depth of field acts like a precision log filter that blurs irrelevant background noise into low-weight context so attention locks onto a single signal, while deep focus resembles a full distributed trace keeping foreground and distant events legible simultaneously. Where it differs: Shallow DoF is not merely ornamental blur—when the focal plane shrinks to centimeters, even a slight lean throws an actor's eyes out of focus, demanding tight real-time focus pulling."
+      },
+      "steps": [
+        {
+          "phaseId": "deep-focus",
+          "title": "小光圈大景深全景清晰",
+          "body": "使用 f/11–f/16 收缩光圈，前景主体与远景光点都在弥散圆阈值内保持锐利清晰。"
+        },
+        {
+          "phaseId": "open-aperture",
+          "title": "开大光圈收窄清晰焦平面",
+          "body": "将光圈开大至 f/1.4–f/2.0 并拉远主体与背景距离，清晰区间骤然变薄仅覆盖主体双眼。"
+        },
+        {
+          "phaseId": "creamy-bokeh",
+          "title": "焦外点光源化作柔美散景光斑",
+          "body": "远离焦平面的背景灯光扩散为柔和圆润的散景光盘，强力引导观众视线聚焦于唯一锐利主体。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "deep-focus",
+          "title": "Hold Deep Focus with a Narrow Aperture",
+          "body": "Stop the lens down to f/11–f/16 so both foreground subjects and distant light sources remain crisply resolved within the circle-of-confusion limit."
+        },
+        {
+          "phaseId": "open-aperture",
+          "title": "Open the Aperture to Narrow the Focal Plane",
+          "body": "Widen the iris to f/1.4–f/2.0 and separate subject from background so the razor-thin zone of sharpness slices exclusively across the subject's eyes."
+        },
+        {
+          "phaseId": "creamy-bokeh",
+          "title": "Render Distant Lights as Soft Bokeh",
+          "body": "Background point lights far beyond the focal plane bloom into smooth, rounded bokeh discs that effortlessly channel the viewer's gaze onto the sharp subject."
+        }
+      ],
+      "useCases": [
+        "人物情感特写使用大光圈浅景深消除杂乱环境干扰，或借助“移焦（Rack Focus）”在两人物间切换注意力",
+        "史诗场景与多层次场面调度采用深焦镜头（如《公民凯恩》）令前景与远景动作同时叙事"
+      ],
+      "useCasesEn": [
+        "Intimate character close-ups using shallow depth of field to suppress busy environments, or executing rack focuses to shift attention between two characters.",
+        "Deep-focus staging (as in Citizen Kane) where simultaneous foreground and background actions carry layered narrative meaning in one frame."
+      ],
+      "pitfalls": [
+        "盲目全片开满 f/1.2 导致角色转身或说话微动就鼻尖清楚眼睛模糊，且丧失了交代所处环境的叙事语境"
+      ],
+      "pitfallsEn": [
+        "Shooting an entire scene wide open at f/1.2 so slight head movements leave the nose sharp and eyes soft, while stripping away vital environmental storytelling."
+      ],
+      "relatedIds": [
+        "film-dolly-zoom",
+        "film-three-point-lighting",
+        "cg-raytracing-gi"
+      ],
+      "references": [
+        {
+          "title": "What is Depth of Field in Photography & Film? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-depth-of-field-definition/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Depth of Field: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/depth-of-field/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "dof-bokeh",
+          "titleZh": "深景深 F/16 VS 浅景深散景 F/1.4",
+          "titleEn": "DEEP FOCUS VS SHALLOW BOKEH",
+          "leftZh": "深景深 f/16 · 背景清晰",
+          "leftEn": "DEEP DOF f/16",
+          "rightZh": "浅景深 f/1.4 · 柔美散景",
+          "rightEn": "SHALLOW BOKEH f/1.4"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "deep-focus",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "深焦全景",
+            "labelEn": "Deep Focus"
+          },
+          {
+            "id": "open-aperture",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "光圈大开",
+            "labelEn": "Open Aperture"
+          },
+          {
+            "id": "creamy-bokeh",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "焦外散景",
+            "labelEn": "Bokeh Isolation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-dutch-angle-thirds",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-axis-movement",
+      "titleZh": "荷兰角与三分构图",
+      "titleEn": "Dutch Angle & Rule of Thirds",
+      "intuition": "三分线构建稳定视觉平衡，倾斜水平线的荷兰角则瞬间打破秩序制造不安",
+      "intuitionEn": "The rule of thirds builds harmonious balance, whereas canting the horizon in a Dutch angle breaks order to trigger unease.",
+      "difficulty": "beginner",
+      "tags": [
+        "构图法则",
+        "三分法",
+        "荷兰角",
+        "视觉张力"
+      ],
+      "tagsEn": [
+        "Composition",
+        "Rule of Thirds",
+        "Dutch Angle",
+        "Visual Tension"
+      ],
+      "definition": "三分构图用两横两竖四条线将画面均分为九宫格，把人物眼睛、地平线或核心道具安放在分割线与四个黄金交叉点上，比呆板居中更具动态呼吸感与视线留白（Lead Room）。而荷兰角（倾斜构图）刻意沿滚转轴将摄影机歪斜一定角度，令地平线与建筑垂直线集体倾倒，源于德国表现主义电影，专用于传达秩序崩塌、人物惊恐、迷醉或潜藏危机；二者常叠加使用，在倾斜网格内依然按三分交点锚定主体。",
+      "definitionEn": "The rule of thirds divides the frame into a 3x3 grid using two horizontal and two vertical lines; placing eyes, horizons, or key props along those lines and their four intersections creates natural dynamism and generous lead room compared to static dead-center framing. A Dutch angle (canted framing) intentionally rolls the camera around its optical axis so horizons and vertical architecture tilt diagonally—a hallmark of German Expressionist cinema used to evoke destabilization, paranoia, intoxication, or impending danger. Filmmakers frequently combine both by anchoring the subject on a thirds intersection inside the tilted grid.",
+      "naming": "Dutch Angle 并非来自荷兰，而是源自德语 Deutsch（德国表现主义电影常用手法）在好莱坞的音译误读。",
+      "namingEn": "'Dutch angle' does not refer to the Netherlands; it arose in Hollywood as a phonetic corruption of 'Deutsch', referencing German Expressionist cinema.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：三分构图就像前端与排版系统里经过验证的标准 12 列栅格基准，让人一眼扫视即能精准捕获重心与层级；荷兰角则像监控大盘里故意倾斜破格的高危告警态，立刻违背常规水平基线把注意力拉满。不像在哪里：界面设计几乎从不刻意倾斜文字容器，而电影需要主动在“平稳三分”和“失衡倾斜”之间切换对比，才能把心理落差推到极致。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: The rule of thirds acts like a proven 12-column UI layout grid that lets the eye parse hierarchy and focal weight instantly, while a Dutch angle behaves like a deliberately skewed high-severity alert widget that violates normal baselines to command urgency. Where it differs: Interface layouts almost never tilt text containers, whereas cinema intentionally alternates between balanced thirds and canted frames to heighten psychological contrast."
+      },
+      "steps": [
+        {
+          "phaseId": "thirds-balance",
+          "title": "水平三分网格建立安定基线",
+          "body": "在端正水平画面中，将主体置于右上或左上三分交点，并在视线前方留出充足叙事空间。"
+        },
+        {
+          "phaseId": "roll-tilt",
+          "title": "绕光轴滚转倾斜地平线",
+          "body": "将机位沿滚转轴偏斜 10°–20°，打破人眼对垂直重力的本能预期，瞬间注入紧张与失控情绪。"
+        },
+        {
+          "phaseId": "composed-chaos",
+          "title": "倾斜画框内依然借三分点锚定主体",
+          "body": "三分九宫格随相机一同旋转，保持眼睛落在交叉锚点上，让失衡显得克制有意而非失手歪拍。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "thirds-balance",
+          "title": "Establish Stability on a Level Thirds Grid",
+          "body": "Keep the horizon level and place the subject on an upper-left or upper-right intersection with open lead room in the direction of their gaze."
+        },
+        {
+          "phaseId": "roll-tilt",
+          "title": "Roll the Camera Axis to Tilt the Horizon",
+          "body": "Cant the camera 10–20 degrees along its roll axis, defying the viewer's gravitational baseline to inject immediate tension and disorientation."
+        },
+        {
+          "phaseId": "composed-chaos",
+          "title": "Anchor the Subject Inside the Tilted Grid",
+          "body": "Rotate the thirds grid along with the frame so the character's eyes remain anchored on a power point, making the imbalance feel deliberate rather than sloppy."
+        }
+      ],
+      "useCases": [
+        "绝大多数日常叙事、访谈与风光的稳健均衡构图（三分法 + 视线留白）",
+        "悬疑反转、精神危机或反派压迫场景（荷兰角，切忌无节制滥用以免削弱冲击力）"
+      ],
+      "useCasesEn": [
+        "Everyday narrative scenes, interviews, and landscapes relying on rule-of-thirds placement and lead room for poised, readable framing.",
+        "Psychological breakdowns, suspense twists, or villainous intimidation using restrained Dutch angles to signal that the world is off-kilter."
+      ],
+      "pitfalls": [
+        "倾斜幅度过小（如仅歪 2°–3°）会让观众误以为脚架没调平，反而产生业余的穿帮感"
+      ],
+      "pitfallsEn": [
+        "Using a timid tilt of just 2–3 degrees, which reads to audiences as an unleveled tripod mistake rather than an intentional stylistic choice."
+      ],
+      "relatedIds": [
+        "film-dolly-zoom",
+        "ds-gestalt-principles",
+        "film-camera-movements"
+      ],
+      "references": [
+        {
+          "title": "What is a Dutch Angle Shot? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/dutch-angle-shot-camera-movement/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Rule of Thirds in Film — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-the-rule-of-thirds/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "top-down-stage",
+        "params": {
+          "preset": "dutch-thirds",
+          "titleZh": "三分构图与荷兰角倾斜",
+          "titleEn": "RULE OF THIRDS & DUTCH ANGLE"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "thirds-balance",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "三分平衡基线",
+            "labelEn": "Rule of Thirds"
+          },
+          {
+            "id": "roll-tilt",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "荷兰角倾斜",
+            "labelEn": "Dutch Tilt"
+          },
+          {
+            "id": "composed-chaos",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "回正秩序对比",
+            "labelEn": "Contrast Reset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-jl-cut",
+      "domainId": "film",
+      "subDomainId": "film-editing",
+      "topicId": "film-sound-edit",
+      "titleZh": "J 剪辑与 L 剪辑",
+      "titleEn": "J-Cut & L-Cut",
+      "intuition": "错开声音与画面的切点：J 剪辑声先于画引出下场，L 剪辑声留画后承接反应",
+      "intuitionEn": "Offset audio and picture cuts: J-cuts let upcoming sound lead the scene in, while L-cuts carry prior audio over reaction shots.",
+      "difficulty": "beginner",
+      "tags": [
+        "声画分离",
+        "剪辑节奏",
+        "J-Cut",
+        "L-Cut"
+      ],
+      "tagsEn": [
+        "Split Edit",
+        "Editing Rhythm",
+        "J-Cut",
+        "L-Cut"
+      ],
+      "definition": "J 剪辑与 L 剪辑统称交错剪辑（Split Edit），是消除生硬“声画同切”最核心的剪辑技法。在非编时间线上，J 剪辑让下一镜头的声音提前铺进当前画面之下，因音频轨向左伸出形似字母 J，能自然勾起好奇并柔化转场；L 剪辑则让当前镜头的台词或环境音延续到下一镜头画面之上，音频轨向右延展形似字母 L，最常用于对话戏中提前切看听者的微表情反应。",
+      "definitionEn": "J-cuts and L-cuts—collectively known as split edits—are the primary editorial tools for replacing jarring synchronized audio-video hard cuts with fluid transitions. On a nonlinear editing timeline, a J-cut brings the next shot's audio in ahead of its video, forming a 'J' silhouette on the lower audio track to pique curiosity and soften scene changes. An L-cut lets the current shot's dialogue or ambience bleed across the picture cut into the next shot, forming an 'L' shape ideal for cutting early to a listener's reaction while the speaker finishes a line.",
+      "naming": "直接取自视频轨（上方）与音频轨（下方）在剪辑软件时间轴上错位拼出的英文字母 J 与 L 轮廓。",
+      "namingEn": "Named directly after the 'J' and 'L' shapes formed when overlapping audio tracks extend left or right past the video cut point on a timeline.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像高可用服务的滚动发布与双轨优雅交接（Blue-Green / Drain），绝不同一毫秒粗暴掐断旧连接再建新连接，而是让音频流与视频流交错预热、平滑接力，彻底消除断层卡顿。不像在哪里：系统切换追求对用户完全透明，而 J/L 剪辑还会主动利用听觉超前或滞后去操纵观众的心理预期与情绪余韵。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Works just like zero-downtime blue-green deployment or graceful connection draining—rather than severing both streams on the exact same millisecond, audio and video overlap and hand off cleanly to eliminate perceptual hiccups. Where it differs: Production rollouts strive to be completely imperceptible, whereas J- and L-cuts actively weaponize auditory anticipation and lingering resonance to guide audience emotion."
+      },
+      "steps": [
+        {
+          "phaseId": "j-audio-lead",
+          "title": "J 剪辑：下场声音提前潜入",
+          "body": "镜头仍停留在室内场景 A，但场景 B 的街道车声或对白已提前响起，引导大脑抢先预判转场。"
+        },
+        {
+          "phaseId": "j-video-follow",
+          "title": "J 剪辑：画面顺理成章切入新场",
+          "body": "在听觉预期建立后切至场景 B 画面，转场顺滑无突兀感，仿佛眼睛顺着声音自然转头。"
+        },
+        {
+          "phaseId": "l-video-lead",
+          "title": "L 剪辑：画面先切而前声延续",
+          "body": "说话者话音未落画面便已切至倾听者的特写反应，前一段声音作为情绪纽带稳稳缝合两个镜头。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "j-audio-lead",
+          "title": "J-Cut: Pre-Lap Incoming Audio",
+          "body": "Hold the picture on Scene A while street noise or dialogue from Scene B enters early beneath it, priming the viewer's brain for the upcoming shift."
+        },
+        {
+          "phaseId": "j-video-follow",
+          "title": "J-Cut: Cut Picture into the New Scene",
+          "body": "Once the incoming sound establishes expectation, cut to Scene B's picture so the transition feels as effortless as turning your head toward a sound."
+        },
+        {
+          "phaseId": "l-video-lead",
+          "title": "L-Cut: Cut Picture Early While Sound Trails",
+          "body": "Cut away to the listener's close-up before the speaker finishes talking, letting the trailing voice act as an emotional seam binding both shots."
+        }
+      ],
+      "useCases": [
+        "对话正反打剪辑（几乎所有高水平电影对话都在大量穿插 L 剪辑，捕捉倾听者反应而非只拍说话的嘴）",
+        "大时空跨场转场用 J 剪辑以闹钟、列车或音乐前奏自然牵引观众进入下一场戏"
+      ],
+      "useCasesEn": [
+        "Dialogue coverage in narrative cinema, where L-cuts constantly prioritize the listener's subtle facial reactions instead of merely watching whoever is speaking.",
+        "Bridging dramatic jumps across time and location using a J-cut alarm, train roar, or musical cue to pull viewers seamlessly into the next scene."
+      ],
+      "pitfalls": [
+        "所有镜头一律保持视频和音频对齐硬切，会让对话像乒乓球发球一样呆板生硬、剪辑痕迹过重"
+      ],
+      "pitfallsEn": [
+        "Cutting video and audio strictly in lockstep on every shot, which makes dialogue feel mechanical like a ping-pong match and exposes every edit."
+      ],
+      "relatedIds": [
+        "film-match-cut",
+        "film-montage",
+        "film-180-rule"
+      ],
+      "references": [
+        {
+          "title": "What is a J Cut and L Cut? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-a-j-cut-in-film/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "What is an L-Cut in Film? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-an-l-cut-in-film/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "jl-cut",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "j-audio-lead",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "J 剪辑声先入",
+            "labelEn": "J-Cut Audio Lead"
+          },
+          {
+            "id": "j-video-follow",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "J 剪辑画跟进",
+            "labelEn": "J-Cut Video Cut"
+          },
+          {
+            "id": "l-video-lead",
+            "start": 0.5,
+            "end": 1,
+            "labelZh": "L 剪辑画先切声延留",
+            "labelEn": "L-Cut Audio Trail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-match-cut",
+      "domainId": "film",
+      "subDomainId": "film-editing",
+      "topicId": "film-continuity-assoc",
+      "titleZh": "匹配剪辑",
+      "titleEn": "Match Cut",
+      "intuition": "借相似图形、动作动势或声音韵律无缝缝合两段时空，赋予诗意隐喻",
+      "intuitionEn": "Bridge two distant moments through matching shapes, motion trajectories, or rhythms to fuse continuity with poetic metaphor.",
+      "difficulty": "intermediate",
+      "tags": [
+        "图形匹配",
+        "动作匹配",
+        "无缝转场",
+        "叙事隐喻"
+      ],
+      "tagsEn": [
+        "Graphic Match",
+        "Match on Action",
+        "Seamless Transition",
+        "Visual Metaphor"
+      ],
+      "definition": "匹配剪辑通过前后两个镜头共享的构图形状、色彩位置、动作轨迹或声音质感，将两个截然不同的时空连成一气呵成的视觉桥梁。它主要分为两类：动作匹配（Match on Action）在开门、挥拳等运动中段切换景别以隐藏剪辑点，维系流畅动势；图形匹配（Graphic Match）则把骨头与太空船、熄灭的火柴与沙漠红日精准叠位，在瞬间跨越百万年时间的同时迸发出强烈的主题隐喻。",
+      "definitionEn": "A match cut seamlessly bridges two distinct shots—often across vast leaps in time or geography—by aligning a shared compositional shape, color placement, motion vector, or sound texture across the cut point. It takes two principal forms: match on action cuts mid-movement (such as opening a door or throwing a punch) to hide the edit inside continuous momentum, while a graphic match overlays congruent silhouettes—like a spinning bone into a spacecraft or a dying match into a desert sunrise—compressing epochs while sparking a bold thematic metaphor.",
+      "naming": "Match Cut 直译“匹配剪辑”，核心在于前后镜头切点处存在精准对齐的视觉或听觉锚点。",
+      "namingEn": "Literally a cut where visual geometry, kinetic momentum, or sonic cadence matches accurately across the outgoing and incoming frames.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它极像前端的共享元素 FLIP 过渡动画（或架构演进中保持签名兼容的无缝接口替换）——抓住前后两个状态中形状或位置完全吻合的锚点元素，把突兀跳转转化成丝滑连续形变。不像在哪里：图形匹配并非单纯炫技的丝滑转场，更肩负着压缩漫长时间与建立深刻概念隐喻的叙事重任。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Mirrors shared-element FLIP UI transitions—or drop-in interface swaps with identical signatures—anchoring a shared coordinate or shape across two states so a hard jump morphs into continuous flow. Where it differs: A great graphic match is never just eye-candy polish; it carries narrative weight by compressing vast stretches of time and forging an immediate conceptual metaphor."
+      },
+      "steps": [
+        {
+          "phaseId": "anchor-setup",
+          "title": "前镜头在固定画幅位置建立锚点",
+          "body": "在镜头 A 结尾让火柴火光、旋转物体或动作手势落到明确屏幕坐标与动量方向上。"
+        },
+        {
+          "phaseId": "seam-bridge",
+          "title": "精准切点触发图形或动作无缝衔接",
+          "body": "在运动中段或形状最契合的瞬间落刀，让视觉暂留自动把前后两个实体融为一体。"
+        },
+        {
+          "phaseId": "new-world-payoff",
+          "title": "新时空展开并释放隐喻张力",
+          "body": "镜头 B 揭示全新场景（如红日或飞船），观众在惊叹丝滑衔接的瞬间领悟二者象征联系。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "anchor-setup",
+          "title": "Lock a Visual or Kinetic Anchor in Shot A",
+          "body": "Position the outgoing match flame, spinning silhouette, or physical gesture at a precise screen coordinate and momentum vector near the cut."
+        },
+        {
+          "phaseId": "seam-bridge",
+          "title": "Strike the Cut at Peak Alignment",
+          "body": "Cut right at the peak of motion or geometric overlap so persistence of vision fuses the outgoing object seamlessly into the incoming form."
+        },
+        {
+          "phaseId": "new-world-payoff",
+          "title": "Unfold the New Setting and Metaphor",
+          "body": "Reveal the incoming world (a rising desert sun or orbital station), rewarding viewers with both tactile smoothness and sudden symbolic resonance."
+        }
+      ],
+      "useCases": [
+        "经典大跨度时空跳跃与宿命隐喻（《2001 太空漫游》抛起的兽骨切太空站、《阿拉伯的劳伦斯》火柴切日出）",
+        "日常动作戏与交互演示中在动作进行至 1/3 处切换景别，让剪辑彻底隐形"
+      ],
+      "useCasesEn": [
+        "Iconic leaps across time and thematic rhymes (the thrown bone cutting to a space station in 2001: A Space Odyssey, or the match to sunrise in Lawrence of Arabia).",
+        "Everyday action choreography and product demos cutting roughly one-third through a movement so the edit becomes completely invisible."
+      ],
+      "pitfalls": [
+        "前后两个物体的屏幕坐标或运动速度没有严格对齐，会让原本惊艳的图形匹配变成尴尬生硬的跳切"
+      ],
+      "pitfallsEn": [
+        "Allowing the paired objects' screen coordinates, scale, or velocity to drift out of alignment, turning an intended match cut into a clunky jump cut."
+      ],
+      "relatedIds": [
+        "film-jl-cut",
+        "film-kuleshov-effect",
+        "film-montage"
+      ],
+      "references": [
+        {
+          "title": "Match Cuts: Creative Transitions Explained — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/match-cuts-creative-transitions/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "What is Film Editing? Techniques & Transitions — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/what-is-film-editing/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "匹配剪辑 · 图形与动势无缝桥接",
+          "titleEn": "MATCH CUT BRIDGE",
+          "tracks": [
+            {
+              "labelZh": "镜头画面",
+              "labelEn": "SHOTS",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.04,
+                  "dur": 0.44,
+                  "labelZh": "镜头 A · 燃起火柴",
+                  "labelEn": "SHOT A · MATCH"
+                },
+                {
+                  "t": 0.48,
+                  "dur": 0.48,
+                  "accent": true,
+                  "labelZh": "镜头 B · 沙漠日出",
+                  "labelEn": "SHOT B · SUNRISE"
+                }
+              ]
+            },
+            {
+              "labelZh": "锚点匹配",
+              "labelEn": "ANCHOR",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.42,
+                  "dur": 0.12,
+                  "accent": true,
+                  "labelZh": "圆形坐标精确重合",
+                  "labelEn": "GRAPHIC MATCH"
+                }
+              ]
+            },
+            {
+              "labelZh": "叙事跨度",
+              "labelEn": "TIMESPAN",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.04,
+                  "dur": 0.44,
+                  "dim": true,
+                  "labelZh": "室内清晨",
+                  "labelEn": "INTERIOR"
+                },
+                {
+                  "t": 0.48,
+                  "dur": 0.48,
+                  "accent": true,
+                  "labelZh": "千里荒漠",
+                  "labelEn": "DESERT"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "anchor-setup",
+            "start": 0,
+            "end": 0.4,
+            "labelZh": "锚点建立",
+            "labelEn": "Anchor Setup"
+          },
+          {
+            "id": "seam-bridge",
+            "start": 0.4,
+            "end": 0.65,
+            "labelZh": "图形动作咬合",
+            "labelEn": "Match Cut"
+          },
+          {
+            "id": "new-world-payoff",
+            "start": 0.65,
+            "end": 1,
+            "labelZh": "新时空隐喻",
+            "labelEn": "New Scene Payoff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-kuleshov-effect",
+      "domainId": "film",
+      "subDomainId": "film-editing",
+      "topicId": "film-continuity-assoc",
+      "titleZh": "库里肖夫效应",
+      "titleEn": "Kuleshov Effect",
+      "intuition": "同一张面无表情的脸剪入不同对照画面，观众会自动脑补出截然不同的情绪",
+      "intuitionEn": "Intercut the exact same expressionless face with different images and viewers instinctively project totally different emotions.",
+      "difficulty": "beginner",
+      "tags": [
+        "苏联蒙太奇",
+        "剪辑心理学",
+        "组接含义",
+        "反应镜头"
+      ],
+      "tagsEn": [
+        "Soviet Montage",
+        "Editing Psychology",
+        "Juxtaposition",
+        "Reaction Shot"
+      ],
+      "definition": "库里肖夫效应是电影理论奠基实验之一，由苏联电影人列夫·库里肖夫在 1910–1920 年代提出。他把同一段毫无表情的演员特写，分别与一碗热汤、一口灵柩和一位欢笑孩童的画面组接，观众却赞叹演员细腻演绎了饥饿、悲恸与温情。这揭示了一个核心真相：电影的深层意义往往并不孤立存在于单个镜头里，而是诞生于相邻镜头碰撞时观众大脑自动补全的因果投射之中。",
+      "definitionEn": "The Kuleshov effect is a cornerstone experiment in film theory conducted by Soviet filmmaker Lev Kuleshov in the 1910s–1920s. By intercutting the exact same neutral close-up of an actor with a bowl of hot soup, a coffin, and a laughing child, he observed audiences praising the actor's nuanced portrayals of hunger, grief, and tenderness. The experiment proved that cinematic meaning rarely resides in a single isolated shot; rather, it emerges from the causal and emotional projection the human brain automatically constructs across adjacent frames.",
+      "naming": "以苏联蒙太奇先驱列夫·库里肖夫（Lev Kuleshov）姓氏命名。",
+      "namingEn": "Named after Soviet montage pioneer and film theorist Lev Kuleshov, who demonstrated the phenomenon through his landmark editing experiments.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像函数式编程里的上下文依赖或无状态微服务——同一个纯函数输入（那张中性脸）本身并无状态，但一旦和不同的相邻数据流做 Zip/Join（热汤或灵柩），下游消费端（观众大脑）就会解读出完全不同的业务语义。不像在哪里：程序 Join 是确定性逻辑规则，而观众的语义补全带有强烈的情感投射与潜意识惯性。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Behaves like a stateless pure function or context-dependent stream join—the identical input payload (the neutral face) carries no intrinsic state, yet zipping it with distinct adjacent streams (soup or coffin) yields completely different semantics downstream in the viewer's brain. Where it differs: Code joins follow deterministic rules, whereas human viewers inject rich subconscious empathy and narrative bias into every juxtaposition."
+      },
+      "steps": [
+        {
+          "phaseId": "soup-hunger",
+          "title": "中性脸 + 热汤 → 饥饿渴望",
+          "body": "第一组将无表情特写与热气腾腾的汤碗并置，大脑自动为平淡目光赋予渴望与饥饿感。"
+        },
+        {
+          "phaseId": "coffin-grief",
+          "title": "同一张脸 + 灵柩 → 深沉悲恸",
+          "body": "像素完全不变的同一段面部素材改配灵柩后，观众瞬间从中读出克制隐忍的哀伤。"
+        },
+        {
+          "phaseId": "child-warmth",
+          "title": "同一张脸 + 孩童 → 慈爱温情",
+          "body": "切换为明媚孩童画面后，同样冷峻的线条又被观众投射成柔和的欣慰，印证剪辑创造意义。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "soup-hunger",
+          "title": "Neutral Face + Soup -> Hunger",
+          "body": "Juxtapose the blank close-up with a steaming bowl of soup, and the viewer's mind automatically reads yearning and appetite into the flat gaze."
+        },
+        {
+          "phaseId": "coffin-grief",
+          "title": "Same Face + Coffin -> Deep Grief",
+          "body": "Pair the pixel-identical facial footage with a coffin, and audiences immediately perceive restrained, heartbreaking sorrow."
+        },
+        {
+          "phaseId": "child-warmth",
+          "title": "Same Face + Child -> Tenderness",
+          "body": "Cut the very same shot against a cheerful child, and those unaltered features seem to soften into affection—proving editing creates meaning."
+        }
+      ],
+      "useCases": [
+        "用克制的微表情反应镜头搭配特写道具，以“少即是多”的方式激发比夸张表演更强的情感共鸣",
+        "喜剧与悬疑片通过先展示主角惊恐眼神再切出荒诞微小物体的“期待违背”制造反差笑点"
+      ],
+      "useCasesEn": [
+        "Pairing understated reaction shots with evocative insert shots so 'less is more' elicits deeper emotional resonance than exaggerated acting.",
+        "Comedy and suspense setups that show wide-eyed dread before cutting to an absurdly harmless object to land a sharp visual punchline."
+      ],
+      "pitfalls": [
+        "导演过度要求演员把所有情绪写在脸上，却忽略通过视线落点与对照镜头留给观众参与想象的空间"
+      ],
+      "pitfallsEn": [
+        "Over-directing actors to telegraph every emotion explicitly on their faces instead of trusting eyelines and juxtaposed shots to invite viewer imagination."
+      ],
+      "relatedIds": [
+        "film-montage",
+        "film-match-cut",
+        "ps-anchoring-effect"
+      ],
+      "references": [
+        {
+          "title": "What is the Kuleshov Effect? — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/kuleshov-effect-examples/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Kuleshov Effect: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/kuleshov-effect/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "kuleshov-effect",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "soup-hunger",
+            "start": 0,
+            "end": 0.333,
+            "labelZh": "组接热汤·饥饿",
+            "labelEn": "Soup -> Hunger"
+          },
+          {
+            "id": "coffin-grief",
+            "start": 0.333,
+            "end": 0.666,
+            "labelZh": "组接灵柩·悲恸",
+            "labelEn": "Coffin -> Grief"
+          },
+          {
+            "id": "child-warmth",
+            "start": 0.666,
+            "end": 1,
+            "labelZh": "组接孩童·温情",
+            "labelEn": "Child -> Warmth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-montage",
+      "domainId": "film",
+      "subDomainId": "film-editing",
+      "topicId": "film-montage-syntax",
+      "titleZh": "蒙太奇",
+      "titleEn": "Montage",
+      "intuition": "把碎片镜头按节拍与冲突重组，浓缩漫长岁月或撞出全新隐喻思想",
+      "intuitionEn": "Assemble fragmented shots with escalating rhythm or contrast to compress long spans of time or collide ideas into new meaning.",
+      "difficulty": "intermediate",
+      "tags": [
+        "蒙太奇",
+        "爱森斯坦",
+        "节奏压缩",
+        "辩证冲突"
+      ],
+      "tagsEn": [
+        "Montage",
+        "Eisenstein",
+        "Time Compression",
+        "Dialectical Editing"
+      ],
+      "definition": "蒙太奇原为法语“建筑装配”之意，在电影中衍生出两大核心传统。苏联导演爱森斯坦将其提升为“冲突辩证法”：通过度量（不断缩短镜长提速）、节奏、调性、泛音与理性隐喻五种蒙太奇让两股对立画面正面撞击，催生第三种抽象思想；而好莱坞叙事蒙太奇则侧重用音乐串联一组精选短镜头，在几十秒内高效浓缩数年训练成长、四季流转或复杂筹备过程。",
+      "definitionEn": "Derived from the French word for architectural assembly, montage branches into two major cinematic traditions. Soviet director Sergei Eisenstein elevated it into dialectical collision—metric (shortening shot lengths to accelerate pulse), rhythmic, tonal, overtonal, and intellectual montage—where two contrasting images clash to synthesize a third abstract concept. In Hollywood narrative cinema, montage typically strings together curated short shots over music to condense months of training, changing seasons, or elaborate preparations into a crisp, emotionally charged minute.",
+      "naming": "Montage 源自法语 monter（组装/拼接），强调电影不是被动录像，而是镜头单元的有机构建。",
+      "namingEn": "From the French verb 'monter' (to assemble or mount), emphasizing that cinema is not passive recording but structured synthesis of shot units.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：好莱坞叙事蒙太奇就像把长达数年的原始事件流做高压缩比时间窗口聚合（Rollup Summary），数十秒交付关键状态跃迁；爱森斯坦理性蒙太奇则像把两个异构数据集做交叉关联，提炼出单表本身不存在的全新洞察。不像在哪里：数据聚合追求保真客观，而蒙太奇可以刻意加快剪切频率与声画反差去把观众心率直接推上顶峰。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Hollywood narrative montage works like high-ratio time-window rollup aggregation over years of raw event logs, surfacing only decisive state transitions in seconds; Eisensteinian intellectual montage acts like cross-joining two disparate datasets to infer an insight absent from either table alone. Where it differs: Analytics strive for objective fidelity, whereas montage deliberately accelerates cut frequency and audiovisual contrast to spike viewer adrenaline."
+      },
+      "steps": [
+        {
+          "phaseId": "slow-setup",
+          "title": "长镜铺垫奠定初始情绪基调",
+          "body": "序列起手采用较舒缓的镜头时长，交待训练起步、行动起点或冲突双方的初始对峙。"
+        },
+        {
+          "phaseId": "metric-accel",
+          "title": "镜长递减加速推高心理张力",
+          "body": "随着音乐节拍推进，逐个压缩镜头持续时长并穿插特写与运动冲突，令观众肾上腺素飙升。"
+        },
+        {
+          "phaseId": "synthesis-peak",
+          "title": "碰撞高潮达成叙事跃迁或隐喻",
+          "body": "在最短促密集的切点爆发后定格至结果画面，以极高信息密度完成人物蜕变或思想点题。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "slow-setup",
+          "title": "Anchor the Baseline with Longer Shots",
+          "body": "Open the sequence with measured shot durations to establish the starting baseline—the first day of training, a departure, or opposing forces."
+        },
+        {
+          "phaseId": "metric-accel",
+          "title": "Accelerate Tension via Metric Shortening",
+          "body": "Progressively tighten shot durations in sync with musical pulse while intercutting tight details and opposing motions to drive heart rates upward."
+        },
+        {
+          "phaseId": "synthesis-peak",
+          "title": "Resolve the Collision into Climax or Theme",
+          "body": "Following the tightest flurry of cuts, land on a decisive payoff frame that seals the character's transformation or crystallizes the underlying metaphor."
+        }
+      ],
+      "useCases": [
+        "用 60 秒训练/成长蒙太奇优雅跨越数月艰苦过程而不必流水账式平铺直叙（如《洛奇》《飞屋环游记》开场）",
+        "用交叉剪辑与度量加速构建拆弹、营救或决战前夕的窒息紧迫感"
+      ],
+      "useCasesEn": [
+        "Compressing months of training, romance, or aging into a vivid 60-second arc without tedious exposition (e.g., Rocky, the opening of Up).",
+        "Using cross-cutting and metric acceleration to ratchet up breathless urgency during bomb defusals, rescues, or climax showdowns."
+      ],
+      "pitfalls": [
+        "堆砌大量缺乏内在情感递进与视觉统一性的快切碎片（空洞 MV 剪辑），只剩眼花缭乱却讲不清任何变化"
+      ],
+      "pitfallsEn": [
+        "Stringing together flashy rapid-fire clips with no clear emotional progression or visual throughline—hollow music-video cutting that confuses rather than moves viewers."
+      ],
+      "relatedIds": [
+        "film-kuleshov-effect",
+        "film-match-cut",
+        "film-jl-cut"
+      ],
+      "references": [
+        {
+          "title": "Soviet Montage Theory Explained — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/soviet-montage-theory/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Montage: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/montage/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "蒙太奇 · 度量加速与情感高潮",
+          "titleEn": "METRIC & RHYTHMIC MONTAGE",
+          "tracks": [
+            {
+              "labelZh": "画面切点",
+              "labelEn": "SHOT LENGTH",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.03,
+                  "dur": 0.25,
+                  "labelZh": "起手铺垫",
+                  "labelEn": "SETUP"
+                },
+                {
+                  "t": 0.29,
+                  "dur": 0.17,
+                  "labelZh": "推进",
+                  "labelEn": "BUILD"
+                },
+                {
+                  "t": 0.47,
+                  "dur": 0.12,
+                  "accent": true,
+                  "labelZh": "冲突 A",
+                  "labelEn": "CLASH A"
+                },
+                {
+                  "t": 0.6,
+                  "dur": 0.09,
+                  "accent": true,
+                  "labelZh": "B",
+                  "labelEn": "B"
+                },
+                {
+                  "t": 0.7,
+                  "dur": 0.06,
+                  "accent": true,
+                  "labelZh": "C",
+                  "labelEn": "C"
+                },
+                {
+                  "t": 0.77,
+                  "dur": 0.05,
+                  "accent": true,
+                  "labelZh": "D",
+                  "labelEn": "D"
+                },
+                {
+                  "t": 0.83,
+                  "dur": 0.14,
+                  "accent": true,
+                  "labelZh": "点题定格",
+                  "labelEn": "PEAK"
+                }
+              ]
+            },
+            {
+              "labelZh": "张力曲线",
+              "labelEn": "TENSION",
+              "kind": "envelope",
+              "envelopePoints": [
+                [
+                  0,
+                  0.15
+                ],
+                [
+                  0.28,
+                  0.3
+                ],
+                [
+                  0.55,
+                  0.58
+                ],
+                [
+                  0.82,
+                  0.96
+                ],
+                [
+                  0.96,
+                  0.35
+                ],
+                [
+                  1,
+                  0.15
+                ]
+              ],
+              "events": [
+                {
+                  "t": 0.16,
+                  "labelZh": "慢",
+                  "labelEn": "SLOW"
+                },
+                {
+                  "t": 0.65,
+                  "labelZh": "快切加速",
+                  "labelEn": "ACCEL"
+                },
+                {
+                  "t": 0.84,
+                  "labelZh": "爆发",
+                  "labelEn": "SYNTHESIS"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "slow-setup",
+            "start": 0,
+            "end": 0.32,
+            "labelZh": "舒缓起手",
+            "labelEn": "Slow Setup"
+          },
+          {
+            "id": "metric-accel",
+            "start": 0.32,
+            "end": 0.76,
+            "labelZh": "度量快切提速",
+            "labelEn": "Metric Accel"
+          },
+          {
+            "id": "synthesis-peak",
+            "start": 0.76,
+            "end": 1,
+            "labelZh": "碰撞点题",
+            "labelEn": "Peak Synthesis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "film-three-point-lighting",
+      "domainId": "film",
+      "subDomainId": "film-cinematography",
+      "topicId": "film-lighting-design",
+      "titleZh": "三点布光",
+      "titleEn": "Three-Point Lighting",
+      "intuition": "主光塑形定影、辅光控反差氛围、轮廓光把主体从暗背景中雕出来",
+      "intuitionEn": "A key light sculpts form, a fill light tunes shadow contrast, and a rim light carves the subject cleanly off dark backgrounds.",
+      "difficulty": "beginner",
+      "tags": [
+        "布光",
+        "主光",
+        "辅光",
+        "轮廓光"
+      ],
+      "tagsEn": [
+        "Lighting",
+        "Key Light",
+        "Fill Light",
+        "Rim Light"
+      ],
+      "definition": "三点布光是影视摄影、访谈棚拍与 3D 灯光设计的基石框架，由三盏职能分明的灯具协同塑造三维立体感。主光（Key Light）置于相机一侧约 45° 高位，提供主要曝光与明暗骨架；辅光（Fill Light）位于相机另一侧柔和补亮阴影面，通过调整主辅光比精准决定画面是明快高调（High-Key）还是冷峻悬疑低调（Low-Key）；轮廓光（Back/Rim Light）从主体后上方投射，勾勒肩头一圈亮边，将人物彻底与暗背景剥离开来。",
+      "definitionEn": "Three-point lighting is the foundational illumination grammar for cinema, studio interviews, and 3D rendering, assigning distinct sculptural roles to three fixtures. The key light sits roughly 45 degrees off-camera and elevated, setting primary exposure and shadow geometry. The softer fill light sits opposite the key to lift shadow detail—its ratio against the key dictates whether the mood feels airy and high-key or brooding and low-key. Finally, the back (or rim) light shines from high behind the subject, tracing a crisp luminous edge along head and shoulders to separate them from dark backgrounds.",
+      "naming": "Three-Point Lighting 直指围绕主体建立立体造型所需的三个基础光位锚点。",
+      "namingEn": "Refers directly to the three classic spatial fixture anchors positioned around a subject to build three-dimensional depth on a flat screen.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：三点布光就像设计清晰的关注点分离（Separation of Concerns）——主光负责主干亮度，辅光专职调节动态对比度，轮廓光专责前景与背景的层次隔离，各自独立可调而互不干扰。不像在哪里：真实片场并非机械套死三盏灯，而是以此为心智基线，常用窗户自然光充当主光、一块反光板替代辅光、或用负补光（黑旗吸光）反向拉大戏剧反差。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Embodies clean separation of concerns—the key light owns primary exposure, the fill light independently dials contrast ratio, and the rim light manages foreground-background isolation without coupling one to another. Where it differs: Real-world cinematographers rarely bolt down three rigid studio lamps; they treat the trio as a mental baseline, substituting a window for the key, a bounce card for fill, or black negative fill to deepen dramatic shadows."
+      },
+      "steps": [
+        {
+          "phaseId": "key-light",
+          "title": "开启 45° 主光奠定明暗骨架",
+          "body": "在暗场中首先点亮最强主光，于主体面部投下富有雕塑感的立体受光面与明暗交界线。"
+        },
+        {
+          "phaseId": "fill-ratio",
+          "title": "加入对侧柔辅光控制光比情绪",
+          "body": "于主光对面补入较弱柔光，微调阴影保留程度：弱辅光悬疑深沉，强辅光清爽明朗。"
+        },
+        {
+          "phaseId": "rim-separation",
+          "title": "点亮后方轮廓光实现空间剥离",
+          "body": "从背侧高位打出一道纤细高光勾边，令主体肩颈瞬间跃出深暗背景，完成电影级纵深。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "key-light",
+          "title": "Sculpt Volume with a 45-Degree Key Light",
+          "body": "Bring up the primary key light first in darkness to carve clear lit planes, modeling shadows, and dimensional facial structure."
+        },
+        {
+          "phaseId": "fill-ratio",
+          "title": "Dial Contrast Ratio with Opposing Soft Fill",
+          "body": "Introduce softer light from the opposite side to control shadow density: low fill evokes moody drama, while stronger fill yields bright, welcoming clarity."
+        },
+        {
+          "phaseId": "rim-separation",
+          "title": "Separate from the Background with Rim Light",
+          "body": "Add an elevated backlight from behind the subject to etch a crisp specular rim along shoulders and hair, lifting them effortlessly off the dark backdrop."
+        }
+      ],
+      "useCases": [
+        "人物专访、播客视频与产品摄影快速搭建专业立体光影",
+        "Three.js / Blender 3D 角色与晶体展示场景搭建不扁平、有边缘光泽的虚拟棚拍灯阵"
+      ],
+      "useCasesEn": [
+        "Rapidly dialing in polished, dimensional lighting for studio interviews, video podcasts, and commercial product shoots.",
+        "Configuring virtual light rigs in Three.js or Blender so 3D characters and hero props avoid flat shading and gleam with crisp edge definition."
+      ],
+      "pitfalls": [
+        "把辅光亮度开得与主光一样强，会彻底抹平脸部明暗交界线，让人物像被身份证件照闪光灯拍扁一样毫无立体感"
+      ],
+      "pitfallsEn": [
+        "Cranking the fill light to match key-light intensity, which erases facial shadow modeling and flattens the subject like an on-camera passport flash."
+      ],
+      "relatedIds": [
+        "film-dof-bokeh",
+        "cg-raytracing-gi",
+        "cg-pbr"
+      ],
+      "references": [
+        {
+          "title": "Three-Point Lighting Setup Guide — StudioBinder",
+          "source": "StudioBinder",
+          "url": "https://www.studiobinder.com/blog/three-point-lighting-setup/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "3 Point Lighting: Everything You Need to Know — Nashville Film Institute",
+          "source": "Nashville Film Institute",
+          "url": "https://www.nfi.edu/3-point-lighting/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "three-point-lighting",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "key-light",
+            "start": 0,
+            "end": 0.36,
+            "labelZh": "主光塑形",
+            "labelEn": "Key Light"
+          },
+          {
+            "id": "fill-ratio",
+            "start": 0.36,
+            "end": 0.64,
+            "labelZh": "辅光控反差",
+            "labelEn": "Fill Light"
+          },
+          {
+            "id": "rim-separation",
+            "start": 0.64,
+            "end": 1,
+            "labelZh": "轮廓光剥离",
+            "labelEn": "Back / Rim Light"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "cogniatlas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "知域 · CogniAtlas — 全行业视觉认知知识库",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate": "node scripts/validate-content.mjs",
+    "verify-links": "node scripts/verify-links.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "^6.0.1",
+    "@tauri-apps/api": "^2.4.0",
+    "@tauri-apps/plugin-dialog": "^2.2.0",
+    "@tauri-apps/plugin-fs": "^2.2.0",
+    "@tauri-apps/plugin-opener": "^2.2.6",
+    "gifenc": "^1.0.3",
+    "lenis": "^1.2.3",
+    "lucide-react": "^0.511.0",
+    "pinyin-pro": "^3.26.0",
+    "postprocessing": "^6.37.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.176.0",
+    "zod": "^3.24.4",
+    "zustand": "^5.0.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.4.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.176.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}

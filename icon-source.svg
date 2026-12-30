@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#111926" />
+      <stop offset="55%" stop-color="#080A0F" />
+      <stop offset="100%" stop-color="#050608" />
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="22%" stop-color="#8DF5D2" stop-opacity="0.92" />
+      <stop offset="52%" stop-color="#4CC9F0" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#4CC9F0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="edgeGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#7AF5CD" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#ECEDEF" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#4CC9F0" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="innerFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#3DDC97" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#7B8CFF" stop-opacity="0.14" />
+    </linearGradient>
+    <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+  </defs>
+
+  <!-- Deep dark rounded-square canvas -->
+  <rect width="1024" height="1024" rx="180" fill="url(#bgGlow)" />
+
+  <!-- Subtle orbital ring -->
+  <ellipse cx="512" cy="512" rx="390" ry="132" transform="rotate(-18 512 512)"
+    fill="none" stroke="#ECEDEF" stroke-opacity="0.10" stroke-width="2.5" />
+  <ellipse cx="512" cy="512" rx="390" ry="132" transform="rotate(-18 512 512)"
+    fill="none" stroke="#4CC9F0" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="14 22" />
+
+  <!-- Soft ambient halo behind crystal -->
+  <circle cx="512" cy="512" r="240" fill="url(#coreGlow)" filter="url(#softBlur)" opacity="0.55" />
+
+  <!-- Subtle translucent facet fills -->
+  <polygon points="512,132 764,458 512,560 260,458" fill="url(#innerFacet)" />
+  <polygon points="512,560 764,458 512,892 260,458" fill="url(#innerFacet)" opacity="0.7" />
+
+  <!-- Outer crystal wireframe -->
+  <polygon points="512,132 764,458 512,892 260,458"
+    fill="none" stroke="url(#edgeGrad)" stroke-width="7" stroke-linejoin="miter" />
+
+  <!-- Secondary crystal facets (fine luminous lines) -->
+  <g fill="none" stroke="url(#edgeGrad)" stroke-linecap="round">
+    <line x1="512" y1="132" x2="512" y2="892" stroke-width="3.5" stroke-opacity="0.55" />
+    <line x1="260" y1="458" x2="764" y2="458" stroke-width="3" stroke-opacity="0.45" />
+    <polyline points="512,132 392,458 512,892" stroke-width="4.5" stroke-opacity="0.82" />
+    <polyline points="512,132 632,458 512,892" stroke-width="4.5" stroke-opacity="0.82" />
+    <polygon points="392,458 512,340 632,458 512,598" stroke-width="3" stroke-opacity="0.6" />
+    <line x1="260" y1="458" x2="512" y2="340" stroke-width="2.5" stroke-opacity="0.4" />
+    <line x1="764" y1="458" x2="512" y2="340" stroke-width="2.5" stroke-opacity="0.4" />
+    <line x1="260" y1="458" x2="512" y2="598" stroke-width="2.5" stroke-opacity="0.4" />
+    <line x1="764" y1="458" x2="512" y2="598" stroke-width="2.5" stroke-opacity="0.4" />
+  </g>
+
+  <!-- Central luminous star point -->
+  <circle cx="512" cy="480" r="138" fill="url(#coreGlow)" opacity="0.88" />
+  <circle cx="512" cy="480" r="24" fill="#FFFFFF" />
+  <circle cx="512" cy="480" r="42" fill="none" stroke="#8DF5D2" stroke-opacity="0.55" stroke-width="2.5" />
+
+  <!-- Tiny constellation vertices -->
+  <circle cx="512" cy="132" r="7" fill="#ECEDEF" />
+  <circle cx="764" cy="458" r="6" fill="#4CC9F0" />
+  <circle cx="260" cy="458" r="6" fill="#3DDC97" />
+  <circle cx="512" cy="892" r="7" fill="#ECEDEF" />
+</svg>

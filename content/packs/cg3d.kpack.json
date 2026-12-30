@@ -1,0 +1,1398 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-cg3d",
+  "name": "3D 建模与 CG",
+  "nameEn": "3D Modeling & Computer Graphics",
+  "description": "知域官方首批知识包：覆盖细分拓扑、曲线曲面、UV 与法线贴图、PBR、骨骼蒙皮与光线追踪",
+  "descriptionEn": "Official CogniAtlas foundational pack covering subdivision topology, parametric curves, UV and normal mapping, PBR shading, skeletal rigging, and ray tracing.",
+  "cards": [
+    {
+      "id": "cg-subdivision-surface",
+      "domainId": "cg3d",
+      "subDomainId": "cg-modeling",
+      "topicId": "cg-subd-topo",
+      "titleZh": "细分曲面",
+      "titleEn": "Subdivision Surface",
+      "intuition": "用稀疏低模控制笼递归切分平滑，在极少顶点下雕出电影级曲面",
+      "intuitionEn": "Recursively split and smooth a sparse low-poly control cage to sculpt film-grade surfaces with minimal vertices.",
+      "difficulty": "beginner",
+      "tags": [
+        "Catmull-Clark",
+        "建模",
+        "曲面",
+        "OpenSubdiv"
+      ],
+      "tagsEn": [
+        "Catmull-Clark",
+        "3D Modeling",
+        "Surfaces",
+        "OpenSubdiv"
+      ],
+      "definition": "细分曲面（最经典为 Catmull-Clark 算法）通过递归切分粗略的多边形控制笼并加权平均相邻顶点，把棱角分明的低面数网格逐步收敛为连续光滑的极限曲面。艺术家只需拖动几十个低模控制点，即可实时驱动数十万面的高精度模型；若需保留局部硬朗折角，可在边界附近添加支撑循环边或设置边折痕权重（Crease），同时配合 Pixar OpenSubdiv 在 GPU 上按需细分。",
+      "definitionEn": "Subdivision Surfaces—most classically via the Catmull-Clark algorithm—recursively split a coarse polygon control cage and average neighboring vertices to converge an angular low-poly mesh into a smooth continuous limit surface. Artists manipulate just dozens of control points to drive hundreds of thousands of polished polygons in real time. To preserve crisp hard edges locally, modelers add supporting edge loops near corners or apply edge crease weights, often evaluated dynamically on the GPU with Pixar's OpenSubdiv.",
+      "naming": "Subdivision Surface 意为“细分曲面”，其中最主流的 Catmull-Clark 以发明者皮克斯联合创始人 Edwin Catmull 与 Jim Clark 命名。",
+      "namingEn": "'Subdivision Surface' denotes recursive surface splitting; the flagship Catmull-Clark variant honors Pixar co-founder Edwin Catmull and Jim Clark.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像配置中心里的少量声明式模板参数通过编译器展开成庞大的生产配置——只需维护极少控制顶点（源码），高面数光滑网格像按需派生的只读视图，修改零散点即可平滑全局生效。不像在哪里：细分算法对输入四边面拓扑极为敏感，一旦夹杂多边面（N-gon）或高价极点，就会像脏数据一样在曲面收敛处产生不可消除的褶皱与捏合瑕疵。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Think of a tiny declarative template in a config center that compiles into a massive production deployment—you maintain only sparse control vertices (source), while the dense smooth mesh behaves like a derived read-only view that updates smoothly from small edits. Where it diverges: Subdivision math is highly sensitive to quad topology; stray N-gons or high-valence poles act like corrupted data, producing stubborn pinches and creases on the limit surface."
+      },
+      "steps": [
+        {
+          "phaseId": "control-cage",
+          "title": "搭建低面数四边控制笼",
+          "body": "先用尽量少的四边面勾勒物体的宏观剪影，确保结构简洁且易于大尺度调整。"
+        },
+        {
+          "phaseId": "recursive-split",
+          "title": "递归插值切分与顶点平滑",
+          "body": "每级细分把一个四边面一分为四，按 Catmull-Clark 权重重新计算面心、边中点与原顶点位置。"
+        },
+        {
+          "phaseId": "limit-surface",
+          "title": "逼近光滑极限曲面与局部折痕",
+          "body": "迭代至 2–3 级后曲面高度平滑，通过支撑循环边或 Crease 权重精确界定软过渡与锐利倒角。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "control-cage",
+          "title": "Block Out a Sparse Quad Control Cage",
+          "body": "Sketch the macro silhouette with as few quad faces as possible so broad proportions stay clean and effortless to reshape."
+        },
+        {
+          "phaseId": "recursive-split",
+          "title": "Recursively Subdivide and Smooth Vertices",
+          "body": "Each subdivision level splits every quad into four and recalculates face centers, edge midpoints, and original vertices using Catmull-Clark weights."
+        },
+        {
+          "phaseId": "limit-surface",
+          "title": "Converge to the Limit Surface with Controlled Creases",
+          "body": "By levels 2-3 the mesh reaches smooth continuity; supporting loops or crease weights precisely govern soft transitions versus crisp bevels."
+        }
+      ],
+      "useCases": [
+        "角色有机形体、汽车外壳与消费电子工业外观的非破坏式曲面建模",
+        "在视口保持低细分流畅编辑，仅在最终离线渲染时启用高细分级别"
+      ],
+      "useCasesEn": [
+        "Non-destructive curved modeling for organic characters, automotive bodywork, and consumer hardware casings",
+        "Keeping low subdivision levels in the viewport for responsive editing while raising subdivision at final offline render time"
+      ],
+      "pitfalls": [
+        "在未加支撑边的前提下直接对硬表面倒角做细分，会让整个机械块坍缩成一团圆润的“肥皂块”"
+      ],
+      "pitfallsEn": [
+        "Subdividing hard-surface mechanical shapes without adding supporting edge loops collapses sharp bevels into soft, soap-bar blobs"
+      ],
+      "relatedIds": [
+        "cg-topology-edge-loops",
+        "cg-bezier-nurbs",
+        "cg-boolean-operations"
+      ],
+      "references": [
+        {
+          "title": "Subdivision Surface Modifier — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "OpenSubdiv Overview — Pixar Graphics Technologies",
+          "source": "Pixar OpenSubdiv",
+          "url": "https://graphics.pixar.com/opensubdiv/docs/intro.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "geo-transform",
+        "params": {
+          "mode": "subdivision",
+          "titleZh": "CATMULL-CLARK 细分曲面",
+          "titleEn": "SUBDIVISION SURFACE"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "control-cage",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "低模控制笼",
+            "labelEn": "Control Cage"
+          },
+          {
+            "id": "recursive-split",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "递归细分",
+            "labelEn": "Subdivide"
+          },
+          {
+            "id": "limit-surface",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "光滑极限面",
+            "labelEn": "Limit Surface"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-topology-edge-loops",
+      "domainId": "cg3d",
+      "subDomainId": "cg-modeling",
+      "topicId": "cg-subd-topo",
+      "titleZh": "拓扑与循环边",
+      "titleEn": "Topology & Edge Loops",
+      "intuition": "像肌肉纤维一样排布四边面走线，让模型弯折变形时不塌陷起皱",
+      "intuitionEn": "Flow quad edge loops like anatomical muscle fibers so meshes bend and deform cleanly without pinching.",
+      "difficulty": "intermediate",
+      "tags": [
+        "拓扑",
+        "循环边",
+        "四边面",
+        "动画形变"
+      ],
+      "tagsEn": [
+        "Topology",
+        "Edge Loops",
+        "Quads",
+        "Deformation"
+      ],
+      "definition": "三维拓扑指网格上顶点、边与多边形之间的连接结构而非单纯的外形轮廓。优秀拓扑以四边面为主体，通过首尾相连的循环边（Edge Loops）顺应物体结构或生物肌理走向——例如环绕眼眶、口轮匝肌与肘膝关节布置同心环线。这样既能让细分曲面平滑无破面，也能在骨骼弯曲挤压时均匀延展折叠，把三边或五边“极点（Poles）”藏在不易形变的平坦区。",
+      "definitionEn": "3D topology refers to how vertices, edges, and faces connect across a mesh rather than its raw silhouette alone. Clean topology relies predominantly on four-sided quads organized into continuous Edge Loops that follow structural forms or anatomical musculature—such as concentric rings around eye sockets, mouths, and elbow or knee joints. This flow keeps subdivision surfaces artifact-free, enables uniform bending and compression during animation, and tucks unavoidable 3-edge or 5-edge poles into flat, low-deformation areas.",
+      "naming": "Edge Loop 直译“循环边”，指在四边面网格中每遇到四价顶点就直穿对边而形成的连续边环。",
+      "namingEn": "'Edge Loop' describes a continuous ring of edges across a quad mesh formed by stepping straight across each 4-valence vertex to the opposite edge.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：外观相同但拓扑迥异的两个模型，就像功能接口一致但底层代码架构截然不同的两套系统——杂乱三角面如同耦合面条代码，静止看没问题，一旦要做动画形变（需求迭代）立刻崩坏；规整四边循环边则是高内聚模块边界，支持整条选中与局部加线。不像在哪里：实时游戏引擎渲染前仍会把所有四边面切分成三角形，四边拓扑核心服务于建模、细分、重拓扑与形变阶段。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Two identical silhouettes with different topology mirror two services sharing an API contract over wildly different internals—messy triangles act like spaghetti code that looks fine static but breaks under animation (feature changes), while clean quad loops provide cohesive module boundaries supporting ring selection and clean loop cuts. Where it diverges: Real-time engines still triangulate all quads before rasterization; quad topology primarily serves modeling, subdivision, retopology, and skinning."
+      },
+      "steps": [
+        {
+          "phaseId": "quad-flow",
+          "title": "以纯四边面建立主轮廓流",
+          "body": "优先使用四边面构建大形体，确保细分插值方向可预测且方便用 Alt+Click 整环选取调整。"
+        },
+        {
+          "phaseId": "joint-loops",
+          "title": "在关节与五官处布置同心循环边",
+          "body": "沿着眼周、嘴角与手肘弯曲轴线排布平行保护环，为动画拉伸预留充足折弯分段。"
+        },
+        {
+          "phaseId": "hide-poles",
+          "title": "将极点转移至低形变平坦区",
+          "body": "当需要改变布线方向时不可避免会出现 5 边或 3 边极点，应把它们挪离高光曲面与关节折叠线。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "quad-flow",
+          "title": "Establish Primary Form with Pure Quad Flow",
+          "body": "Build primary masses using quads so subdivision direction stays predictable and whole loops can be selected or cut in one click."
+        },
+        {
+          "phaseId": "joint-loops",
+          "title": "Place Concentric Loops at Joints and Features",
+          "body": "Arrange parallel support rings around eyes, lips, and bending axes like elbows to supply ample segments for animated stretching."
+        },
+        {
+          "phaseId": "hide-poles",
+          "title": "Redirect Poles Into Flat, Low-Stress Zones",
+          "body": "When edge flow must change direction, move unavoidable 3-edge or 5-edge poles away from glossy curved highlights and joint creases."
+        }
+      ],
+      "useCases": [
+        "将百万面数字雕刻高模重拓扑（Retopology）为可绑定动画的游戏与影视中低模",
+        "机械倒角与挖孔周围添加闭合保护环以消除法线拉扯阴影"
+      ],
+      "useCasesEn": [
+        "Retopologizing multi-million-polygon digital sculpts into animation-ready mid- or low-poly game and film meshes",
+        "Adding closed perimeter support loops around mechanical bevels and cutouts to eliminate shading distortion"
+      ],
+      "pitfalls": [
+        "在高曲率曲面或角色肩肘弯折正中心留下五边极点或长条三角面，绑定弯曲后必然出现尖刺穿模与黑斑着色"
+      ],
+      "pitfallsEn": [
+        "Leaving 5-edge poles or skinny triangles directly across high-curvature surfaces or joint hinges causes jagged clipping and dark shading artifacts when bent"
+      ],
+      "relatedIds": [
+        "cg-subdivision-surface",
+        "cg-rigging-weights",
+        "cg-uv-unwrapping"
+      ],
+      "references": [
+        {
+          "title": "Topology — Polycount Wiki",
+          "source": "Polycount Wiki",
+          "url": "http://wiki.polycount.com/wiki/Topology",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Retopology — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "geo-transform",
+        "params": {
+          "mode": "topology-loops",
+          "titleZh": "四边面拓扑与循环边弯曲",
+          "titleEn": "TOPOLOGY & EDGE LOOPS"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "quad-flow",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "四边网格流",
+            "labelEn": "Quad Flow"
+          },
+          {
+            "id": "joint-loops",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "关节弯曲形变",
+            "labelEn": "Loop Bending"
+          },
+          {
+            "id": "hide-poles",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "平滑回弹",
+            "labelEn": "Clean Recovery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-boolean-operations",
+      "domainId": "cg3d",
+      "subDomainId": "cg-modeling",
+      "topicId": "cg-boolean-ops",
+      "titleZh": "布尔运算",
+      "titleEn": "Boolean Operations",
+      "intuition": "把三维实体当作集合，直接用并、差、交快速挖洞与拼装硬表面",
+      "intuitionEn": "Treat 3D solids as geometric sets—union, subtract, or intersect them to carve hard-surface forms fast.",
+      "difficulty": "beginner",
+      "tags": [
+        "CSG",
+        "硬表面",
+        "集合运算",
+        "修改器"
+      ],
+      "tagsEn": [
+        "CSG",
+        "Hard Surface",
+        "Set Operations",
+        "Modifiers"
+      ],
+      "definition": "三维布尔运算源于构造实体几何（CSG），将封闭的水密网格视作空间点集，通过并集（Union 合并一体并删去内部穿插面）、差集（Difference 用切割体掏出孔洞凹槽）和交集（Intersection 仅保留重叠体积）三种集合操作快速生成复杂硬表面零件。在非破坏式修改器流程中，可随时拖动切割体实时更新槽口位置，但最终若要细分或导出游戏通常还需清理切割边缘产生的多边面。",
+      "definitionEn": "Rooted in Constructive Solid Geometry (CSG), 3D Boolean operations treat watertight meshes as spatial point sets to rapidly build intricate hard-surface parts through Union (fusing volumes and removing internal faces), Difference (carving holes and recesses with a cutter solid), and Intersection (retaining only overlapping volume). In non-destructive modifier workflows, moving a cutter updates cutouts live—though subdividing or exporting to games typically requires cleaning up resulting N-gons along cut edges.",
+      "naming": "以英国数学家乔治·布尔命名，将逻辑代数中的并、交、差直接拓展至三维空间体积。",
+      "namingEn": "Named after English mathematician George Boole, extending logical algebra's union, intersection, and difference directly to 3D volumes.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：三维布尔与 SQL 中的 UNION、EXCEPT、INTERSECT 集合运算在数学语义上完全同构，输入两个封闭集合即产出精确的新体积结果。不像在哪里：SQL 集合运算边界清晰无误差，而三维网格浮点求交遇到共面重叠或未封闭（非流形）模型时极易触发数值退化，导致破面、法线翻转或残余碎三角面。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: 3D Booleans are mathematically isomorphic to SQL's UNION, EXCEPT, and INTERSECT set operators—passing two closed sets produces a deterministic combined volume. Where it diverges: SQL set boundaries are exact, whereas 3D floating-point mesh intersections degrade on coplanar overlapping faces or open non-manifold meshes, producing missing polygons, flipped normals, or sliver triangles."
+      },
+      "steps": [
+        {
+          "phaseId": "union-op",
+          "title": "并集融合体积并清除内面",
+          "body": "将两个相交实体合并为单一连续外壳，自动剔除包裹在内部不可见的穿插多边形。"
+        },
+        {
+          "phaseId": "diff-op",
+          "title": "差集掏空切割孔洞与凹槽",
+          "body": "从目标实体中减去切割体占据的空间体积，是机械零件打孔、开槽最高效的建模手段。"
+        },
+        {
+          "phaseId": "intersect-op",
+          "title": "交集提取共同重叠区域",
+          "body": "仅保留两个三维形体同时覆盖的公共交叠体，常用于倒角轮廓裁切与异形零件生成。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "union-op",
+          "title": "Fuse Volumes and Strip Internal Faces with Union",
+          "body": "Combine two overlapping solids into one seamless outer shell while automatically discarding hidden intersecting geometry inside."
+        },
+        {
+          "phaseId": "diff-op",
+          "title": "Carve Holes and Grooves with Difference",
+          "body": "Subtract the cutter solid's volume from the base object—the fastest workflow for drilling recesses, vents, and mechanical slots."
+        },
+        {
+          "phaseId": "intersect-op",
+          "title": "Extract Overlapping Volume with Intersection",
+          "body": "Keep only the region shared simultaneously by both solids, useful for chamfered silhouette trims and custom interlocking parts."
+        }
+      ],
+      "useCases": [
+        "硬表面武器、机甲与工业外壳快速概念设计与非破坏式开孔打槽",
+        "3D 打印模型合并独立部件为单一水密实体（Union）以确保切片不漏层"
+      ],
+      "useCasesEn": [
+        "Rapid hard-surface concept modeling and non-destructive cutouts for weapons, mechs, and industrial enclosures",
+        "Merging separate parts into a single watertight solid via Union so 3D-printer slicers avoid layer gaps"
+      ],
+      "pitfalls": [
+        "让切割体表面与目标体表面完全共面平齐，或对存在破洞的非流形网格执行布尔，会导致求解器失效甚至整个模型消失"
+      ],
+      "pitfallsEn": [
+        "Aligning cutter faces perfectly coplanar with target faces—or running Booleans on open non-manifold meshes—can break the solver or make the mesh vanish"
+      ],
+      "relatedIds": [
+        "cg-subdivision-surface",
+        "cg-topology-edge-loops",
+        "cg-bezier-nurbs"
+      ],
+      "references": [
+        {
+          "title": "Boolean Modifier — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "OpenSCAD Constructive Solid Geometry Cheat Sheet",
+          "source": "OpenSCAD",
+          "url": "https://openscad.org/cheatsheet/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "geo-transform",
+        "params": {
+          "mode": "boolean",
+          "titleZh": "三维实体布尔并/差/交",
+          "titleEn": "CSG BOOLEAN OPERATIONS"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "union-op",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "并集 Union",
+            "labelEn": "Union"
+          },
+          {
+            "id": "diff-op",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "差集 Difference",
+            "labelEn": "Difference"
+          },
+          {
+            "id": "intersect-op",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "交集 Intersect",
+            "labelEn": "Intersection"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-bezier-nurbs",
+      "domainId": "cg3d",
+      "subDomainId": "cg-modeling",
+      "topicId": "cg-curves",
+      "titleZh": "贝塞尔与 NURBS",
+      "titleEn": "Bézier & NURBS",
+      "intuition": "用精确数学多项式而非碎三角形描述曲线曲面，放大无限倍依然顺滑",
+      "intuitionEn": "Define curves and surfaces with exact math polynomials instead of faceted triangles so they stay smooth at any zoom.",
+      "difficulty": "intermediate",
+      "tags": [
+        "参数曲线",
+        "贝塞尔",
+        "NURBS",
+        "CAD"
+      ],
+      "tagsEn": [
+        "Parametric Curves",
+        "Bézier",
+        "NURBS",
+        "CAD"
+      ],
+      "definition": "贝塞尔曲线通过锚点与切线手柄配合伯恩斯坦多项式生成平滑路径，是字体轮廓、矢量图与动画缓动曲线的基础；但单段贝塞尔牵一发而动全身，且无法精确表达完美正圆。NURBS（非均匀有理 B 样条）是其更通用的超集：借助节点向量实现局部控制（移动一个控制点仅影响局部跨度），并引入控制点权重（有理项）精确表达圆、椭圆与抛物线，成为汽车与航空工业级 CAD 曲面的黄金标准。",
+      "definitionEn": "Bézier curves generate smooth paths from anchor points and tangent handles using Bernstein polynomials, powering typography, vector graphics, and animation easing—yet editing one control point affects the entire curve and single segments cannot represent exact circles. NURBS (Non-Uniform Rational B-Splines) generalize them with knot vectors for local control (moving a point only affects nearby spans) and rational control-point weights that represent exact circles, ellipses, and parabolas—making NURBS the gold standard for automotive and aerospace CAD surfacing.",
+      "naming": "Bézier 源于雷诺汽车工程师皮埃尔·贝塞尔；NURBS 为 Non-Uniform Rational B-Splines 的缩写。",
+      "namingEn": "Bézier honors Renault engineer Pierre Bézier; NURBS stands for Non-Uniform Rational B-Splines.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：多边形网格像把函数采样离散化存入数组表（有分辨率上限），而贝塞尔/NURBS 就像直接存下解析表达式公式，任意缩放分辨率都能实时精准求值无锯齿。不像在哪里：贝塞尔的任意控制点修改带有全局耦合效应，而 NURBS 的节点向量把影响域隔离在局部区间，就像把全局共享变量改造成局部作用域状态。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Polygon meshes resemble storing discretized function samples in a fixed-resolution lookup array, whereas Bézier and NURBS store the analytical formula itself so it evaluates crisply at any zoom level. Where it diverges: Any Bézier control point couples globally across the span, whereas NURBS knot vectors isolate influence locally—much like replacing global shared state with tightly scoped local variables."
+      },
+      "steps": [
+        {
+          "phaseId": "control-poly",
+          "title": "放置锚点与切线控制多边形",
+          "body": "用起止锚点与中间控制点搭出控制多边形，手柄方向直接决定曲线在端点处的切线斜率。"
+        },
+        {
+          "phaseId": "de-casteljau",
+          "title": "递归线性插值求取曲线点",
+          "body": "在参数 u∈[0,1] 处对相邻线段做逐层线性插值（德卡斯特里奥算法），收敛得到光滑曲线轨迹。"
+        },
+        {
+          "phaseId": "nurbs-local",
+          "title": "NURBS 权重与局部连续性拓展",
+          "body": "引入控制点权重与非均匀节点向量后，可局部精调工业曲面曲率连续性（G2/G3）并精确表达正圆弧。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "control-poly",
+          "title": "Place Anchors and Tangent Control Polygons",
+          "body": "Define start and end anchors plus intermediate handles whose vectors directly determine the curve's tangent slope at each endpoint."
+        },
+        {
+          "phaseId": "de-casteljau",
+          "title": "Evaluate Points via Recursive Linear Interpolation",
+          "body": "At parameter u in [0, 1], De Casteljau's algorithm recursively lerps adjacent control segments until converging on a smooth point along the curve."
+        },
+        {
+          "phaseId": "nurbs-local",
+          "title": "Extend to Exact Arcs and Local Control with NURBS",
+          "body": "Adding rational weights and non-uniform knot vectors enables exact circular arcs and local tuning of industrial G2/G3 curvature continuity."
+        }
+      ],
+      "useCases": [
+        "汽车车身、消费电子外观的工业级 CAD 曲面建模与 IGES/STEP 工程制造导出",
+        "网页 SVG 路径、字体字形轮廓与动画时间缓动曲线（cubic-bezier）定义"
+      ],
+      "useCasesEn": [
+        "Industrial Class-A CAD surfacing for car bodies and electronics with IGES/STEP manufacturing export",
+        "Defining SVG vector paths, outline font glyphs, and cubic-bezier UI animation easing curves"
+      ],
+      "pitfalls": [
+        "把 NURBS 曲面直接导入实时游戏引擎前未做合理曲面细分烘焙，会导致面数爆炸或接缝处法线割裂"
+      ],
+      "pitfallsEn": [
+        "Importing NURBS directly into real-time game engines without controlled tessellation causes polygon-count explosions or visible normal seams between patches"
+      ],
+      "relatedIds": [
+        "cg-subdivision-surface",
+        "ds-easing-springs",
+        "cg-boolean-operations"
+      ],
+      "references": [
+        {
+          "title": "Curves Structure — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/curves/structure.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "A Primer on Bézier Curves — Pomax",
+          "source": "Pomax",
+          "url": "https://pomax.github.io/bezierinfo/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "geo-transform",
+        "params": {
+          "mode": "bezier-nurbs",
+          "titleZh": "DE CASTELJAU 贝塞尔构造",
+          "titleEn": "BEZIER & NURBS CURVE"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "control-poly",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "控制多边形",
+            "labelEn": "Control Polygon"
+          },
+          {
+            "id": "de-casteljau",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "逐层线性插值",
+            "labelEn": "De Casteljau"
+          },
+          {
+            "id": "nurbs-local",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "连续光滑轨迹",
+            "labelEn": "Smooth Spline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-uv-unwrapping",
+      "domainId": "cg3d",
+      "subDomainId": "cg-shading",
+      "topicId": "cg-uv-mapping",
+      "titleZh": "UV 展开",
+      "titleEn": "UV Unwrapping",
+      "intuition": "像沿接缝剪开纸箱并摊平，把三维表面每个顶点映射到二维贴图坐标",
+      "intuitionEn": "Cut seams and flatten a 3D surface like a cardboard box so every vertex maps cleanly to 2D texture coordinates.",
+      "difficulty": "beginner",
+      "tags": [
+        "UV 映射",
+        "接缝",
+        "纹理贴图",
+        "着色"
+      ],
+      "tagsEn": [
+        "UV Mapping",
+        "Seams",
+        "Texturing",
+        "Shading"
+      ],
+      "definition": "UV 展开是将三维模型表面沿艺术家指定的接缝（Seam）切开并摊平到二维单位正方形 [0,1]×[0,1] 坐标空间的过程。模型上每个顶点除三维位置 (X,Y,Z) 外还携带一对二维纹理坐标 (U,V)，渲染器据此精准查询 2D 贴图上的颜色、粗糙度或法线像素。优良的 UV 需将接缝藏在视觉死角、保持各部件纹理密度（Texel Density）一致，并用棋盘格检验无明显拉伸畸变。",
+      "definitionEn": "UV Unwrapping cuts a 3D mesh along artist-defined seams and flattens its surface into the 2D unit square [0, 1] x [0, 1]. Alongside 3D position (X, Y, Z), each vertex stores 2D texture coordinates (U, V) that let the renderer sample color, roughness, or normal pixels from flat images. Good UVs hide seams in inconspicuous creases, maintain uniform texel density across parts, and pass checkerboard inspection with minimal distortion.",
+      "naming": "因 X、Y、Z 已被三维空间占用，纹理二维坐标顺延取字母表前两位 U 与 V 命名。",
+      "namingEn": "Because X, Y, and Z already denote 3D spatial axes, 2D texture axes take the preceding letters U and V.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：UV 坐标就像三维几何顶点指向二维纹理缓存数组的外键映射索引表——改贴图内容时无需动模型结构，只需换查表目标图片。不像在哪里：数据库外键可以零损耗一对一映射，而把弯曲三维球面强行摊成二维平面必然面临类似地图投影的几何拉伸权衡，接缝太少会严重扭曲，接缝太多又容易在贴图边缘露出拼缝。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: UV coordinates act like a foreign-key index mapping 3D mesh vertices to entries in a 2D texture cache—you can swap artwork without touching geometry. Where it diverges: Database foreign keys map cleanly one-to-one without loss, whereas flattening curved 3D shells onto a 2D plane imposes map-projection trade-offs: too few seams cause severe stretching, while too many seams risk visible texture borders."
+      },
+      "steps": [
+        {
+          "phaseId": "mark-seams",
+          "title": "在隐蔽折角标记切割接缝",
+          "body": "类似裁缝决定衣物缝线位置，将接缝放在衣物内侧、硬表面 90° 折角等不易察觉的边上。"
+        },
+        {
+          "phaseId": "unwrap-islands",
+          "title": "沿接缝展开为二维 UV 岛",
+          "body": "算法将三维面片松弛摊平为若干互不重叠的二维 UV 岛，最小化面积与角度畸变。"
+        },
+        {
+          "phaseId": "pack-checker",
+          "title": "棋盘格校验拉伸并紧凑排布",
+          "body": "赋予棋盘格测试贴图确认方格均匀无拉长，随后统一像素密度并紧凑装入 [0,1] 贴图框。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "mark-seams",
+          "title": "Mark Cutting Seams Along Hidden Creases",
+          "body": "Like a tailor placing garment stitches, hide seams along inner edges, undersides, or sharp 90-degree hard-surface corners."
+        },
+        {
+          "phaseId": "unwrap-islands",
+          "title": "Unwrap Surfaces Into Flat 2D UV Islands",
+          "body": "The unwrapping solver relaxes and flattens cut 3D patches into non-overlapping 2D islands while minimizing area and angle distortion."
+        },
+        {
+          "phaseId": "pack-checker",
+          "title": "Verify with a Checkerboard and Pack Efficiently",
+          "body": "Inspect a checker grid to confirm square, unstretched texels, equalize texel density, and pack islands tightly inside [0, 1] space."
+        }
+      ],
+      "useCases": [
+        "游戏与影视资产在 Substance Painter / Blender 中绘制精细表面材质与做旧细节",
+        "为烘焙法线贴图与光照贴图（Lightmap）提供无重叠的二维像素存储空间"
+      ],
+      "useCasesEn": [
+        "Painting detailed surface materials, wear, and decals on game and film assets in Substance Painter or Blender",
+        "Providing non-overlapping 2D pixel layouts for baking normal maps and static lightmaps"
+      ],
+      "pitfalls": [
+        "在未应用物体缩放（Ctrl+A Apply Scale）前直接展开 UV，会导致模型贴图沿某轴向严重拉扁失真"
+      ],
+      "pitfallsEn": [
+        "Unwrapping a mesh before applying non-uniform object scale (Apply Scale) stretches textures unevenly along the scaled axis"
+      ],
+      "relatedIds": [
+        "cg-normal-mapping",
+        "cg-pbr",
+        "cg-topology-edge-loops"
+      ],
+      "references": [
+        {
+          "title": "UV Unwrapping — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/index.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Texture Coordinates & UV Mapping — Polycount Wiki",
+          "source": "Polycount Wiki",
+          "url": "https://wiki.polycount.com/wiki/Texture_Coordinates",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "uv-unwrap",
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "mark-seams",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "标记接缝",
+            "labelEn": "Mark Seams"
+          },
+          {
+            "id": "unwrap-islands",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "展开 UV 岛",
+            "labelEn": "Unwrap Islands"
+          },
+          {
+            "id": "pack-checker",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "棋盘校验映射",
+            "labelEn": "UV [0,1] Pack"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-normal-mapping",
+      "domainId": "cg3d",
+      "subDomainId": "cg-shading",
+      "topicId": "cg-normal-detail",
+      "titleZh": "法线贴图",
+      "titleEn": "Normal Mapping",
+      "intuition": "不增加一个三角形，仅靠贴图偏转光照法线方向骗出高模凹凸质感",
+      "intuitionEn": "Fake high-poly surface bumps without adding a single triangle by bending lighting normals per pixel via a texture.",
+      "difficulty": "intermediate",
+      "tags": [
+        "切线空间",
+        "法线烘焙",
+        "TBN 矩阵",
+        "游戏优化"
+      ],
+      "tagsEn": [
+        "Tangent Space",
+        "Normal Baking",
+        "TBN Matrix",
+        "Game Optimization"
+      ],
+      "definition": "法线贴图把高模表面成千上万处微凹凸的法线方向向量 (X,Y,Z) 编码进一张二维图片的 RGB 通道中。实时渲染低模时，片元着色器读取每像素对应的扰动向量，经由切线空间 TBN 矩阵转换后参与光照计算，从而在不增加真实多边形开销的前提下，让平滑低模反射出铆钉、毛孔与布纹级别的明暗光影。由于平直法线 (0,0,1) 映射到 [0,1] 颜色区间为 (0.5,0.5,1.0)，切线空间法线贴图整体呈标志性的淡蓝紫色。",
+      "definitionEn": "Normal Mapping encodes fine high-poly surface normal directions (X, Y, Z) into the RGB channels of a 2D texture. When rendering a low-poly mesh in real time, the fragment shader decodes each pixel's perturbed normal vector and transforms it through a tangent-space TBN matrix before computing lighting—delivering crisp rivets, skin pores, and fabric weaves with zero added geometry. Because a flat normal (0, 0, 1) maps to (0.5, 0.5, 1.0) in [0, 1] color range, tangent-space normal maps display their signature pale blue-violet tint.",
+      "naming": "Normal 在几何中指垂直于切平面的“法线向量”；Tangent Space 指跟随每个三角形局部朝向的切线空间。",
+      "namingEn": "'Normal' denotes the vector perpendicular to a surface; 'Tangent Space' is the local coordinate frame riding along each triangle's orientation.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：把千万面雕刻细节烘焙进法线贴图供低模实时查表，就像把复杂离线数仓聚合结果预计算成轻量化宽表缓存，上线查询零重算却输出同样精准结果。不像在哪里：法线贴图只在表面内部改变光线反射角，并不会真正改变物体外轮廓剪影——从极低掠射角看边缘时依然会暴露低模平直棱角。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Baking multi-million-poly sculpt details into a normal map for fast low-poly lookup mirrors pre-aggregating heavy offline warehouse jobs into a compact read cache that serves identical results at near-zero runtime cost. Where it diverges: Normal maps only perturb interior shading angles without altering actual geometry, so grazing-angle silhouettes still reveal the flat low-poly edges."
+      },
+      "steps": [
+        {
+          "phaseId": "bake-high-low",
+          "title": "高模细节烘焙至切线空间 RGB",
+          "body": "将高模相对低模局部表面的法线偏移量编码到 [0,1] RGB 像素中，使贴图随角色形变依然正确。"
+        },
+        {
+          "phaseId": "tbn-transform",
+          "title": "着色器解码并经 TBN 矩阵转换",
+          "body": "读取非色彩（Non-Color）贴图后执行 sample×2−1 还原 [-1,1] 向量，并借助 TBN 矩阵对齐到世界/视角空间。"
+        },
+        {
+          "phaseId": "light-illusion",
+          "title": "扰动逐像素明暗产生立体凹凸",
+          "body": "光照方程改用扰动法线计算漫反射与高光，让极简低模呈现出媲美高模的精细立体浮雕质感。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "bake-high-low",
+          "title": "Bake High-Poly Detail Into Tangent-Space RGB",
+          "body": "Encode surface normal offsets from high-poly to low-poly meshes into [0, 1] RGB pixels so shading stays accurate even as characters deform."
+        },
+        {
+          "phaseId": "tbn-transform",
+          "title": "Decode and Transform via the TBN Matrix",
+          "body": "Sample the map in Non-Color space, remap with sample * 2 - 1 back to [-1, 1], and align the vector to world or view space via TBN."
+        },
+        {
+          "phaseId": "light-illusion",
+          "title": "Perturb Per-Pixel Shading for Sculpted Depth",
+          "body": "Feeding perturbed normals into diffuse and specular equations gives a sparse low-poly mesh rich, high-poly embossed relief."
+        }
+      ],
+      "useCases": [
+        "实时 3A 游戏与 WebGL 场景将百万面雕刻角色压缩为数万面低模且保留皮肤毛孔与衣褶细节",
+        "在 PBR 材质管线中与粗糙度贴图组合营造拉丝金属与砖石肌理"
+      ],
+      "useCasesEn": [
+        "Compressing multi-million-polygon AAA game and WebGL characters into tens of thousands of triangles while preserving pores and cloth folds",
+        "Pairing normal maps with roughness maps in PBR shaders to craft brushed metal, masonry, and leather grain"
+      ],
+      "pitfalls": [
+        "导入法线贴图时忘记把色彩空间设为 Non-Color/Linear 而错误应用了 sRGB 伽马校正，会导致法线方向整体偏移、阴影错乱"
+      ],
+      "pitfallsEn": [
+        "Forgetting to set a normal map's color space to Non-Color/Linear applies sRGB gamma correction, skewing normal vectors and breaking lighting angles"
+      ],
+      "relatedIds": [
+        "cg-uv-unwrapping",
+        "cg-pbr",
+        "cg-ambient-occlusion"
+      ],
+      "references": [
+        {
+          "title": "Normal Mapping — LearnOpenGL",
+          "source": "LearnOpenGL",
+          "url": "https://learnopengl.com/Advanced-Lighting/Normal-Mapping",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Normal Map Node — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/vector/normal_map.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "normal-map",
+          "titleZh": "平直低模 VS 法线扰动",
+          "titleEn": "FLAT LOW-POLY VS NORMAL MAP",
+          "leftZh": "平直法线 · 光滑单调",
+          "leftEn": "FLAT NORMALS",
+          "rightZh": "切线法线贴图 · 微表面凹凸",
+          "rightEn": "PERTURBED NORMALS"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "bake-high-low",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "平直低模",
+            "labelEn": "Flat Mesh"
+          },
+          {
+            "id": "tbn-transform",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "法线向量扰动",
+            "labelEn": "TBN Perturb"
+          },
+          {
+            "id": "light-illusion",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "微表面光照",
+            "labelEn": "Micro Shading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-pbr",
+      "domainId": "cg3d",
+      "subDomainId": "cg-shading",
+      "topicId": "cg-pbr-material",
+      "titleZh": "PBR",
+      "titleEn": "Physically Based Rendering",
+      "intuition": "遵循能量守恒与微表面光学模型，让同一材质在任意光照下都真实可信",
+      "intuitionEn": "Follow energy conservation and microfacet optics so one material looks believable under any lighting setup.",
+      "difficulty": "intermediate",
+      "tags": [
+        "PBR",
+        "金属度",
+        "粗糙度",
+        "BRDF"
+      ],
+      "tagsEn": [
+        "PBR",
+        "Metallic",
+        "Roughness",
+        "BRDF"
+      ],
+      "definition": "基于物理的渲染（PBR）摒弃了早期凭经验拼凑高光参数的 Blinn-Phong 模型，建立在微表面理论、能量守恒（出射光绝不超过入射光）和物理 BRDF（常用 Cook-Torrance 模型）三大支柱之上。主流金属度-粗糙度工作流只需基础色（Albedo）、金属度（Metallic）与粗糙度（Roughness）三个直观物理量：非金属具有低基础反射率与漫反射本色，纯金属则吸收折射光、没有漫反射并用基础色直接染色镜面高光。",
+      "definitionEn": "Physically Based Rendering (PBR) replaces ad-hoc empirical shaders like Blinn-Phong with three physical pillars: microfacet surface theory, energy conservation (reflected light never exceeds incident light), and physical BRDFs such as Cook-Torrance. The standard Metallic-Roughness workflow relies on three intuitive inputs—Albedo, Metallic, and Roughness: dielectrics keep low base reflectance with colored diffuse scatter, whereas pure metals absorb refracted light, exhibit zero diffuse term, and tint specular highlights directly with their base color.",
+      "naming": "Physically Based Rendering 简称 PBR，核心思想是用真实物理规律取代针对单一打光手工调假参数。",
+      "namingEn": "Abbreviated PBR, emphasizing physically grounded optical laws rather than hand-tweaking fake shader values per lighting rig.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：传统经验着色器像在业务代码里到处硬编码特殊环境的 if/else 魔法常数，换个光照场景就全崩；PBR 则像把环境光照与材质物理契约彻底解耦，只要材质参数遵循能量守恒规范，无论放进晴天、夜场还是棚拍环境都能自适应输出正确结果。不像在哪里：实时 PBR 仍需借助预计算环境贴图（IBL）和近似菲涅尔公式在物理真实与 60fps 算力间取得平衡。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Legacy empirical shaders resemble hard-coding environment-specific magic constants in business logic that break when deployed elsewhere, whereas PBR cleanly decouples lighting environments from physical material contracts—an energy-conserving asset adapts accurately across daylight, night, or studio rigs. Where it diverges: Real-time PBR still relies on pre-filtered environment maps (IBL) and Fresnel approximations to balance physical realism against 60 fps budgets."
+      },
+      "steps": [
+        {
+          "phaseId": "microfacet-rough",
+          "title": "粗糙度决定微表面高光散射",
+          "body": "表面被建模为无数微小镜面：低粗糙度微面整齐朝向形成锐利镜面反射，高粗糙度则将高光均匀打散。"
+        },
+        {
+          "phaseId": "energy-metal",
+          "title": "金属度划分电介质与金属光学响应",
+          "body": "能量守恒确保漫反射与镜面反射占比之和不超 1；金属度为 1 时关闭漫反射，高光直接呈现金属本色。"
+        },
+        {
+          "phaseId": "fresnel-edge",
+          "title": "菲涅尔效应强化掠射角边缘反射",
+          "body": "无论粗糙还是光滑材质，当视线与表面夹角趋近掠射角时，镜面反射率都会陡然抬升，赋予真实轮廓质感。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "microfacet-rough",
+          "title": "Roughness Controls Microfacet Highlight Scatter",
+          "body": "Surfaces are modeled as microscopic mirrors: low roughness aligns facets for sharp reflections, while high roughness scatters highlights broadly."
+        },
+        {
+          "phaseId": "energy-metal",
+          "title": "Metallic Splits Dielectric and Conductive Optics",
+          "body": "Energy conservation caps combined diffuse and specular output at 1; at Metallic = 1, diffuse drops to zero and specular takes the metal's base tint."
+        },
+        {
+          "phaseId": "fresnel-edge",
+          "title": "Fresnel Boosts Reflection at Grazing Angles",
+          "body": "Regardless of material type, reflectivity rises sharply as the viewing angle nears grazing edges, imparting realistic rim sheen and form definition."
+        }
+      ],
+      "useCases": [
+        "Blender Principled BSDF、Unreal / Unity 与 Three.js 跨引擎统一材质资产标准",
+        "结合 HDR 环境光（IBL）无需手工补假高光即可渲染逼真金属、陶瓷与磨砂塑料"
+      ],
+      "useCasesEn": [
+        "Maintaining consistent cross-engine material assets across Blender Principled BSDF, Unreal Engine, Unity, and Three.js",
+        "Combining PBR with HDR Image-Based Lighting (IBL) to render believable metals, ceramics, and matte plastics without fake fill lights"
+      ],
+      "pitfalls": [
+        "把带环境阴影烘焙的普通照片直接当 Albedo 贴图，或给非金属乱设 0.5 金属度，会破坏物理能量守恒令材质发灰发塑料"
+      ],
+      "pitfallsEn": [
+        "Using photos containing baked shadows as Albedo maps, or setting Metallic to 0.5 on non-metals, violates energy conservation and yields washed-out plastic looks"
+      ],
+      "relatedIds": [
+        "cg-normal-mapping",
+        "cg-raytracing-gi",
+        "cg-ambient-occlusion"
+      ],
+      "references": [
+        {
+          "title": "PBR Theory — LearnOpenGL",
+          "source": "LearnOpenGL",
+          "url": "https://learnopengl.com/PBR/Theory",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Principled BSDF — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "pbr",
+          "titleZh": "PBR 哑光电介质 VS 高光金属",
+          "titleEn": "PBR DIELECTRIC VS METALLIC",
+          "leftZh": "非金属 · 粗糙 0.85",
+          "leftEn": "DIELECTRIC R=0.85",
+          "rightZh": "金属 · 粗糙 0.15",
+          "rightEn": "METALLIC R=0.15"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "microfacet-rough",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "漫反射哑光",
+            "labelEn": "Matte Dielectric"
+          },
+          {
+            "id": "energy-metal",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "能量守恒过渡",
+            "labelEn": "Metallic Shift"
+          },
+          {
+            "id": "fresnel-edge",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "金属镜面与菲涅尔",
+            "labelEn": "Specular & Fresnel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-rigging-weights",
+      "domainId": "cg3d",
+      "subDomainId": "cg-anim-render",
+      "topicId": "cg-rigging",
+      "titleZh": "骨骼绑定与权重",
+      "titleEn": "Rigging & Skinning Weights",
+      "intuition": "给网格植入层级骨架，并用柔和权重热力图把关节弯曲平滑传递给皮肤",
+      "intuitionEn": "Implant a hierarchical skeleton inside a mesh and paint smooth weight gradients so joints flex naturally.",
+      "difficulty": "intermediate",
+      "tags": [
+        "骨骼绑定",
+        "蒙皮权重",
+        "LBS",
+        "角色动画"
+      ],
+      "tagsEn": [
+        "Skeletal Rigging",
+        "Skinning Weights",
+        "LBS",
+        "Character Animation"
+      ],
+      "definition": "骨骼绑定（Rigging）是在三维网格内部构建父子层级关节骨架与控制器，而蒙皮权重（Skinning Weights）则为表面每个顶点分配受各根骨骼影响的百分比系数（通常归一化使总和为 1）。当动画师旋转父骨骼时，线性混合蒙皮（LBS）按权重对顶点做加权变换：远离关节的部位完全跟随单一骨骼刚性移动，关节交界处则通过平滑渐变权重柔和弯折，避免折断或糖果纸式塌陷。",
+      "definitionEn": "Rigging builds a parent-child hierarchy of bones and control handles inside a 3D mesh, while Skinning Weights assign each vertex normalized percentages (summing to 1) dictating how strongly nearby bones pull it. When an animator rotates a parent bone, Linear Blend Skinning (LBS) computes a weighted transform per vertex: rigid regions follow a single bone fully, while joint transitions blend smoothly across adjacent bones to bend cleanly without tearing or candy-wrapper collapse.",
+      "naming": "Rigging 源自帆船的“索具装配”，比喻为角色搭建整套牵引操纵系统；Weight Painting 则指用红到蓝热力笔刷涂抹影响权重。",
+      "namingEn": "'Rigging' borrows from sailing-ship rigging—the network of ropes controlling sails—while 'Weight Painting' refers to brushing heat-map influence values onto vertices.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：骨骼层级树像一套级联传播的分布式配置继承树（父节点旋转矩阵逐级下传给子骨骼），而每个顶点的骨骼权重向量就像微服务按比例分配的灰度路由权重（0.6 走骨 A + 0.4 走骨 B，总和归一化为 1.0）。不像在哪里：线性混合蒙皮对大幅度扭转矩阵直接做线性平均会产生体积塌陷（糖果纸效应），工程上常需借助双四元数蒙皮或矫正形态键修复。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: A bone hierarchy mirrors cascading configuration inheritance—parent rotation matrices propagate down to every child bone—while each vertex's weight vector acts like normalized canary traffic routing (0.6 Bone A + 0.4 Bone B = 1.0). Where it diverges: Linearly averaging matrices under extreme twists causes volume collapse (the candy-wrapper artifact), which engineers mitigate using dual-quaternion skinning or corrective blendshapes."
+      },
+      "steps": [
+        {
+          "phaseId": "skeleton-hierarchy",
+          "title": "搭建父子层级骨架",
+          "body": "按人体或机械解剖关节放置骨骼，父骨骼的旋转与位移自动通过变换矩阵级联传递给所有子骨骼。"
+        },
+        {
+          "phaseId": "weight-gradient",
+          "title": "在关节处涂抹平滑渐变权重",
+          "body": "给肘部与肩部交界顶点分配平滑过渡的多骨权重并保持总和归一化为 1，消除生硬折痕。"
+        },
+        {
+          "phaseId": "pose-deform",
+          "title": "姿态驱动顶点实时蒙皮形变",
+          "body": "进入姿态模式弯折骨骼，GPU 顶点着色器按权重加权融合变换矩阵，使表皮网格自然舒展压缩。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "skeleton-hierarchy",
+          "title": "Construct a Parent-Child Bone Hierarchy",
+          "body": "Position bones along anatomical or mechanical joints so rotating a parent bone cascades transforms down through all child segments."
+        },
+        {
+          "phaseId": "weight-gradient",
+          "title": "Paint Smooth Normalized Joint Weight Gradients",
+          "body": "Blend multi-bone influence gradually across elbows and shoulders with weights normalized to 1.0 to eliminate harsh folding creases."
+        },
+        {
+          "phaseId": "pose-deform",
+          "title": "Drive Real-Time Skin Deformation from Poses",
+          "body": "As bones bend in pose mode, GPU vertex shaders blend bone matrices by vertex weight so the outer mesh stretches and compresses organically."
+        }
+      ],
+      "useCases": [
+        "游戏与动画电影角色肢体运动、布料随动与机械臂反向动力学（IK）控制",
+        "通过骨骼数据复用让不同体型的角色模型共享同一套动作捕捉动画资产"
+      ],
+      "useCasesEn": [
+        "Animating game and film character limbs, secondary cloth motion, and robotic arms with Inverse Kinematics (IK)",
+        "Retargeting shared motion-capture libraries across characters of different body proportions via standardized skeletons"
+      ],
+      "pitfalls": [
+        "忘记开启权重自动归一化或遗留微小脏权重（如左脚误刷了 0.05 右手权重），会导致角色挥手时脚踝莫名拉出尖刺"
+      ],
+      "pitfallsEn": [
+        "Forgetting weight normalization or leaving stray micro-weights (like 0.05 right-hand weight on a left foot) spikes stray vertices whenever the character waves"
+      ],
+      "relatedIds": [
+        "cg-topology-edge-loops",
+        "cg-subdivision-surface",
+        "ds-easing-springs"
+      ],
+      "references": [
+        {
+          "title": "Armature Skinning — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Weight Painting — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/index.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "rigging-weights",
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "skeleton-hierarchy",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "初始舒展骨架",
+            "labelEn": "Rest Skeleton"
+          },
+          {
+            "id": "weight-gradient",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "关节权重融合",
+            "labelEn": "Weight Blend"
+          },
+          {
+            "id": "pose-deform",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "平滑形变回弹",
+            "labelEn": "Skin Deform"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-raytracing-gi",
+      "domainId": "cg3d",
+      "subDomainId": "cg-anim-render",
+      "topicId": "cg-raytracing-gi",
+      "titleZh": "光线追踪与全局光照",
+      "titleEn": "Ray Tracing & Global Illumination",
+      "intuition": "从相机逆向发射光线并模拟多次弹射，自然呈现反射、软阴影与墙面溢色",
+      "intuitionEn": "Trace light rays backward from the camera across multiple bounces to naturally produce reflections, soft shadows, and color bleed.",
+      "difficulty": "advanced",
+      "tags": [
+        "路径追踪",
+        "全局光照",
+        "颜色溢出",
+        "渲染方程"
+      ],
+      "tagsEn": [
+        "Path Tracing",
+        "Global Illumination",
+        "Color Bleeding",
+        "Rendering Equation"
+      ],
+      "definition": "光线追踪通过从虚拟相机穿过每个像素逆向发射光线，与场景几何求交并继续向四周弹射，从而物理级模拟镜面反射、玻璃折射与精确软阴影。当追踪不再止步于直接光源，而是用蒙特卡洛路径追踪（Path Tracing）累加光线在墙面、地面与物体间多次漫反射弹射的能量时，就实现了全局光照（GI）：即使处于背光死角也能被红墙反弹的暖光柔和染亮（Color Bleeding），赋予画面电影级空间可信度。",
+      "definitionEn": "Ray Tracing casts rays backward from the virtual camera through every pixel to intersect geometry and bounce across the scene, physically simulating crisp reflections, glass refraction, and accurate soft shadows. Extending tracing beyond direct lights via Monte Carlo Path Tracing sums energy from multiple diffuse bounces off walls, floors, and objects to achieve Global Illumination (GI)—even shadowed alcoves catch warm color bleeding bounced off a nearby red wall, imparting cinematic spatial realism.",
+      "naming": "Global Illumination（全局光照）与仅算光源直照的局部光照相对，强调场景内每个表面本身也是次级间接光源。",
+      "namingEn": "'Global Illumination' contrasts with direct-only local lighting, recognizing that every lit surface also acts as a secondary indirect light emitter.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：路径追踪就像在高维状态空间里做大规模并行的蒙特卡洛随机抽样模拟，每条像素光线独立走一条随机游走链路并聚合期望值，极易在 GPU 数千核心与 RT Core 上横向扩展。不像在哪里：采样次数不足时画面会布满随机高频噪点（方差高），必须配合俄罗斯轮盘赌提前终止低贡献路径以及 AI 降噪器才能在有限时间内收敛干净。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Path tracing works like massively parallel Monte Carlo random-walk simulation over a high-dimensional state space—each pixel ray samples independent paths and averages expected energy, scaling cleanly across thousands of GPU cores and RT Cores. Where it diverges: Low sample counts leave high-variance stochastic noise, requiring Russian Roulette path termination and AI denoisers to converge cleanly within budget."
+      },
+      "steps": [
+        {
+          "phaseId": "primary-ray",
+          "title": "相机发射主视线命中物体表面",
+          "body": "从镜头中心穿过像素平面投射主视线，借助 BVH 空间加速结构快速定位首个几何交点。"
+        },
+        {
+          "phaseId": "indirect-bounce",
+          "title": "衍生次级间接光线携带表面颜色",
+          "body": "光线依材质 BRDF 在交点处随机方向弹射至周边红色墙面，吸收并携带墙面漫反射色温回馈给物体。"
+        },
+        {
+          "phaseId": "light-converge",
+          "title": "多次弹射抵达光源并蒙特卡洛收敛",
+          "body": "继续追踪直至命中顶面面光源或满足轮盘赌终止条件，将数百次采样平均并降噪输出逼真全局光影。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "primary-ray",
+          "title": "Cast Primary Camera Rays to Hit Surfaces",
+          "body": "Rays shoot from the lens through each pixel and traverse a BVH spatial acceleration structure to locate the closest geometric intersection."
+        },
+        {
+          "phaseId": "indirect-bounce",
+          "title": "Spawn Indirect Bounce Rays Carrying Color Bleed",
+          "body": "At the hit point, rays scatter randomly per the material's BRDF toward nearby colored walls, picking up diffuse tint to bounce back onto objects."
+        },
+        {
+          "phaseId": "light-converge",
+          "title": "Reach Light Sources and Converge via Monte Carlo",
+          "body": "Rays keep bouncing until hitting an area light or ending via Russian Roulette; averaging hundreds of samples plus denoising yields lifelike GI."
+        }
+      ],
+      "useCases": [
+        "影视离线渲染（Blender Cycles、Arnold）与建筑室内自然采光可视化",
+        "新一代硬件光追游戏（RTX / OptiX）实现实时准确镜面反射与动态间接漫反射"
+      ],
+      "useCasesEn": [
+        "Offline feature-film rendering (Blender Cycles, Arnold) and physically accurate architectural daylight visualization",
+        "Hardware-accelerated real-time ray tracing (RTX / OptiX) for accurate reflections and dynamic indirect bounce lighting in modern games"
+      ],
+      "pitfalls": [
+        "把最大漫反射弹射次数设得过低（如 0 或 1），会让封闭室内或玻璃容器内部彻底变黑失去真实通透感"
+      ],
+      "pitfallsEn": [
+        "Capping max diffuse or transmission bounces too low (0 or 1) leaves enclosed interiors and glass vessels pitch-black and lifeless"
+      ],
+      "relatedIds": [
+        "cg-pbr",
+        "cg-ambient-occlusion",
+        "film-three-point-lighting"
+      ],
+      "references": [
+        {
+          "title": "Cycles Render Engine Introduction — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/cycles/introduction.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Light Paths & Max Bounces — Blender Cycles Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "raytracing-gi",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "primary-ray",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "主视线命中",
+            "labelEn": "Primary Ray"
+          },
+          {
+            "id": "indirect-bounce",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "间接弹射溢色",
+            "labelEn": "Indirect GI"
+          },
+          {
+            "id": "light-converge",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "抵达光源收敛",
+            "labelEn": "Light Path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg-ambient-occlusion",
+      "domainId": "cg3d",
+      "subDomainId": "cg-anim-render",
+      "topicId": "cg-occlusion",
+      "titleZh": "环境光遮蔽",
+      "titleEn": "Ambient Occlusion",
+      "intuition": "在墙角、缝隙与物体接触处压暗环境光，瞬间消除飘浮塑料感",
+      "intuitionEn": "Darken ambient light inside corners, crevices, and contact gaps to instantly eliminate floating plastic CG.",
+      "difficulty": "beginner",
+      "tags": [
+        "AO",
+        "SSAO",
+        "接触阴影",
+        "实时渲染"
+      ],
+      "tagsEn": [
+        "AO",
+        "SSAO",
+        "Contact Shadows",
+        "Real-Time Rendering"
+      ],
+      "definition": "环境光遮蔽（AO）用来估算三维表面某一点向四周半球视野中，有多少比例被邻近几何体遮挡而难以接收到漫射环境光。在墙角、衣褶、机械螺丝缝与物体紧贴桌面的接触缝隙中，光线进出受阻自然显得幽暗；补上这层细腻压暗能让原本像“漂浮在空中”的物体立刻扎根地面。实时渲染中常用屏幕空间环境光遮蔽（SSAO），直接利用深度与法线缓冲高速近似计算。",
+      "definitionEn": "Ambient Occlusion (AO) estimates what fraction of the surrounding hemisphere above a 3D surface point is blocked by nearby geometry from receiving diffuse ambient light. Corners, cloth folds, bolt seams, and gaps where objects touch surfaces naturally trap shadows; adding this subtle darkening immediately grounds objects that would otherwise appear to float. Real-time engines commonly compute Screen-Space Ambient Occlusion (SSAO) at high speed directly from the depth and normal buffers.",
+      "naming": "Occlusion 意为“遮挡/闭合”，直指邻近几何体挡住四面八方环境散射光的物理现象。",
+      "namingEn": "'Occlusion' means blocking or closing off—directly describing nearby geometry shielding a point from omnidirectional ambient light.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：SSAO 就像不查完整分布式图数据库（全场景光追），而是直接对当前返回页里的局部缓存切片（屏幕深度缓冲）做快速邻域扫描估算密度，以极低延迟换取 80% 视觉收益。不像在哪里：由于屏幕空间只看得到相机眼前一层深度，被前景遮住的背面几何无法参与遮蔽计算，镜头移到屏幕边缘时偶尔会出现淡淡光晕截断。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer Lens",
+        "content": "Where it fits: Instead of querying a full distributed graph database (scene-wide ray tracing), SSAO scans only the local cached viewport slice (screen depth buffer) to estimate neighborhood density, trading full accuracy for 80% of the visual payoff at tiny latency. Where it diverges: Because screen space sees only the frontmost depth layer, occluded back-facing geometry cannot contribute, occasionally causing faint halos near screen borders."
+      },
+      "steps": [
+        {
+          "phaseId": "no-ao-float",
+          "title": "纯均匀环境光导致物体漂浮发平",
+          "body": "缺乏遮蔽计算时，缝隙与开阔平面的环境亮度完全一致，嵌套物体边界缺少层次与重量感。"
+        },
+        {
+          "phaseId": "hemisphere-sample",
+          "title": "半球邻域采样估算遮挡比例",
+          "body": "在每像素法线半球内随机采样并与深度缓冲比对，统计被周围表面挡住的样本比例并平滑去噪。"
+        },
+        {
+          "phaseId": "contact-anchor",
+          "title": "叠乘压暗缝隙锚定空间接触",
+          "body": "将遮蔽系数乘入环境光照通道，使交接缝与凹槽自然沉暗，立体纵深与厚重质感立刻浮现。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "no-ao-float",
+          "title": "Uniform Ambient Light Makes Objects Look Floating",
+          "body": "Without occlusion, crevices receive the same ambient brightness as open faces, flattening boundaries and robbing nested forms of weight."
+        },
+        {
+          "phaseId": "hemisphere-sample",
+          "title": "Sample the Normal Hemisphere Against Depth",
+          "body": "For each pixel, random hemisphere samples compare against the depth buffer to measure how much nearby geometry blocks ambient light, followed by blur denoising."
+        },
+        {
+          "phaseId": "contact-anchor",
+          "title": "Multiply Crevice Darkening to Ground Contacts",
+          "body": "Multiplying the occlusion factor into the ambient channel deepens contact seams and recesses, instantly restoring depth and tactile weight."
+        }
+      ],
+      "useCases": [
+        "实时 3D 游戏与 WebGL 引擎开启 SSAO / GTAO 补强接触阴影与室内墙角纵深",
+        "在着色器节点中用烘焙 AO 贴图驱动凹槽积灰、锈迹与陈旧磨损遮罩"
+      ],
+      "useCasesEn": [
+        "Enabling SSAO or GTAO in real-time 3D games and WebGL engines to sharpen contact shadows and interior corner depth",
+        "Using baked AO maps inside shader graphs as procedural masks for grime, rust, and edge wear inside crevices"
+      ],
+      "pitfalls": [
+        "把 AO 直接乘在直射光而非仅限环境光通道上，或把半径与强度拉得过高，会让整个场景角落脏黑发泥"
+      ],
+      "pitfallsEn": [
+        "Multiplying AO over direct sunlight instead of strictly the ambient channel—or cranking radius and strength too high—makes corners look muddy and soot-stained"
+      ],
+      "relatedIds": [
+        "cg-raytracing-gi",
+        "cg-pbr",
+        "cg-normal-mapping"
+      ],
+      "references": [
+        {
+          "title": "SSAO — LearnOpenGL",
+          "source": "LearnOpenGL",
+          "url": "https://learnopengl.com/Advanced-Lighting/SSAO",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Ambient Occlusion Node — Blender Manual",
+          "source": "Blender Manual",
+          "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/ao.html",
+          "kind": "doc",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "split-compare",
+        "params": {
+          "preset": "ambient-occlusion",
+          "titleZh": "无遮蔽 VS 环境光遮蔽",
+          "titleEn": "NO AO VS AMBIENT OCCLUSION",
+          "leftZh": "无 AO · 边界发平漂浮",
+          "leftEn": "NO AO (FLAT)",
+          "rightZh": "开启 AO · 缝隙接触阴影",
+          "rightEn": "WITH AO CREVICE"
+        },
+        "durationSec": 5,
+        "phases": [
+          {
+            "id": "no-ao-float",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "无遮蔽对比",
+            "labelEn": "Without AO"
+          },
+          {
+            "id": "hemisphere-sample",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "扫描缝隙遮挡",
+            "labelEn": "Occlusion Sweep"
+          },
+          {
+            "id": "contact-anchor",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "接触阴影成型",
+            "labelEn": "Contact Anchor"
+          }
+        ]
+      }
+    }
+  ]
+}

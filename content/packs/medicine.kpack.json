@@ -1,0 +1,957 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-medicine",
+  "name": "医学与生命健康",
+  "nameEn": "Medicine & Health",
+  "description": "知域官方知识包：涵盖心动周期、动作电位与突触传递、特异性免疫应答、炎症级联、药代药效动力学与双盲随机对照试验",
+  "descriptionEn": "Official CogniAtlas pack covering the cardiac cycle, action potentials and synapses, adaptive immunity, inflammatory cascades, PK/PD modeling, and double-blind RCTs",
+  "cards": [
+    {
+      "id": "md-cardiac-cycle",
+      "domainId": "medicine",
+      "subDomainId": "md-physiology",
+      "topicId": "md-cardio",
+      "titleZh": "心动周期",
+      "titleEn": "Cardiac Cycle",
+      "intuition": "心房心室借压差与四组单向瓣膜接力舒缩，把每次心跳变成永不逆流的生命泵循环",
+      "intuitionEn": "Atria and ventricles alternate contraction and relaxation across four one-way valves to drive unidirectional blood flow every beat.",
+      "difficulty": "beginner",
+      "tags": [
+        "血流动力学",
+        "心电机械耦联",
+        "心脏瓣膜",
+        "心血管生理"
+      ],
+      "tagsEn": [
+        "Hemodynamics",
+        "Heart Valves",
+        "Systole & Diastole",
+        "Cardiovascular Physiology"
+      ],
+      "definition": "心动周期是指心脏完成一次完整收缩（收缩期，Systole）与舒张（舒张期，Diastole）所经历的全部机械、压力与瓣膜开闭事件，在静息心率约 75 次/分时历时约 0.8 秒。它由窦房结自律电冲动触发，依次经历心房收缩补血、心室等容收缩蓄压、动脉瓣推开快速射血以及等容舒张与心室充盈四个阶段。血液永远严格顺着“高压指向低压”的压力梯度单向流动，而听诊器听到的第一、第二心音（咚-嗒）正是房室瓣与半月瓣先后骤闭震荡产生的声学回响。",
+      "definitionEn": "The cardiac cycle encompasses every electrical, pressure, volume, and valvular event during one complete heartbeat of contraction (systole) and relaxation (diastole), lasting roughly 0.8 seconds at a resting heart rate of 75 beats per minute. Initiated by sinoatrial nodal pacing, the heart sequences atrial kick, isovolumetric ventricular contraction, rapid systolic ejection into the aorta and pulmonary artery, and diastolic refilling. Blood flows strictly down pressure gradients while four passive one-way valves prevent regurgitation, generating the classic lub-dub heart sounds upon abrupt closure.",
+      "naming": "Cardiac 源自希腊语 kardia（心脏），Cycle 强调收缩与舒张首尾相接、受压力梯度与瓣膜门控驱动的闭环机械节律。",
+      "namingEn": "Derived from the Greek kardia (heart) and kyklos (circle), emphasizing the repeating closed loop of pressure-driven filling and ejection.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一座双级水闸蓄水泵站——上游闸门（房室瓣）先打开让水库（心室）快速灌满，随后上游闸门砰然关闭、泵壁发力压缩水压，等水压超过下游河道（主动脉）再顶开下游闸门将水流高压推出，整个过程滴水不倒流。不像在哪里：普通机械水泵只靠刚性活塞硬推，而心脏的舒张期同样是主动耗能的弹性回抽过程，并且心肌细胞本身自带电传导网络，能依据运动耗氧需求实时动态调节心率与搏出量。"
+      },
+      "analogyEn": {
+        "audience": "Everyday mechanical analogy",
+        "content": "Where it fits: Like a two-stage hydraulic lock pump where an intake gate opens to fill the main chamber, snaps shut as chamber walls compress fluid pressure, and forces the outlet gate open only once internal pressure exceeds the discharge pipe. Where it breaks down: Unlike a passive mechanical cylinder, myocardial relaxation consumes ATP to sequester calcium, and the heart's intrinsic pacemaker dynamically adjusts rate and contractility beat by beat via autonomic signals."
+      },
+      "steps": [
+        {
+          "phaseId": "atrial-systole",
+          "title": "心房收缩完成心室末期补液",
+          "body": "窦房结除极引发心房收缩，将最后约 20% 血液压入已接近满盈的心室，形成舒张末期容积。"
+        },
+        {
+          "phaseId": "isovol-contract",
+          "title": "心室等容收缩关闭房室瓣并骤升室内压",
+          "body": "心室肌骤然发力使室内压瞬间超过心房压，二尖瓣与三尖瓣啪然关闭发出第一心音，四瓣皆闭容积不变。"
+        },
+        {
+          "phaseId": "ventricular-eject",
+          "title": "冲开半月瓣向主动脉与肺动脉高速射血",
+          "body": "左室压力突破主动脉舒张压约 80 mmHg 后推开主动脉瓣，将约 70 mL 搏出量泵入全身动脉网。"
+        },
+        {
+          "phaseId": "diastolic-fill",
+          "title": "心室舒张回抽关闭半月瓣并开启充盈",
+          "body": "射血末期动脉压反超室内压令半月瓣关闭产生第二心音，随后室内压骤降冲开房室瓣进入新一轮充盈。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "atrial-systole",
+          "title": "Atrial kick tops off ventricular preload",
+          "body": "Atrial depolarization drives a final contraction that pushes roughly 20% extra blood into the ventricles, establishing end-diastolic volume."
+        },
+        {
+          "phaseId": "isovol-contract",
+          "title": "Isovolumetric contraction spikes chamber pressure",
+          "body": "Ventricular pressure overtakes atrial pressure, slamming mitral and tricuspid valves shut (S1 sound) while pressure climbs sharply at constant volume."
+        },
+        {
+          "phaseId": "ventricular-eject",
+          "title": "Semilunar valves open for rapid arterial ejection",
+          "body": "Once left ventricular pressure exceeds aortic diastolic pressure near 80 mmHg, the aortic valve opens and ejects stroke volume into systemic circulation."
+        },
+        {
+          "phaseId": "diastolic-fill",
+          "title": "Diastolic relaxation resets valves and refills chambers",
+          "body": "Falling ventricular pressure snaps the semilunar valves shut (S2 sound), then drops below atrial pressure to reopen AV valves for rapid passive filling."
+        }
+      ],
+      "useCases": [
+        "临床心电图（ECG）结合超声心动图（Wiggers 图谱）诊断瓣膜狭窄、关闭不全与射血分数降低型心衰",
+        "智能手表光电脉搏波（PPG）与动脉有创血压波形监测实时评估心率变异性与血流灌注状态"
+      ],
+      "useCasesEn": [
+        "Integrating ECG, phonocardiography, and echocardiography via the Wiggers diagram to diagnose valve stenosis, regurgitation, and heart failure",
+        "Interpreting arterial pressure waveforms and wearable optical pulse sensors to track stroke dynamics and hemodynamic stability"
+      ],
+      "pitfalls": [
+        "误以为心室充盈主要依赖心房用力挤血——静息状态下约 70%~80% 的心室充盈发生在心房尚未收缩的被动舒张期，心房收缩只起末期“增压补液”作用"
+      ],
+      "pitfallsEn": [
+        "Assuming atrial contraction does most of ventricular filling—at rest, 70% to 80% of filling occurs passively during early diastole before the atrial kick even fires."
+      ],
+      "relatedIds": [
+        "md-action-potential",
+        "bi-oxidative-phosphorylation",
+        "ph-doppler-effect"
+      ],
+      "references": [
+        {
+          "title": "Cardiac Cycle — OpenStax Anatomy and Physiology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Physiology, Cardiac Cycle — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "心动周期压差与瓣膜节律",
+          "titleEn": "CARDIAC CYCLE HEMODYNAMICS",
+          "metaZh": "0.8s 搏动",
+          "metaEn": "0.8S BEAT",
+          "centerZh": "单向泵血",
+          "centerEn": "ONE-WAY PUMP",
+          "cycleNodes": [
+            { "labelZh": "心房补液", "labelEn": "Atrial Kick" },
+            { "labelZh": "等容蓄压", "labelEn": "Isovol. Press" },
+            { "labelZh": "动脉射血", "labelEn": "Systolic Eject" },
+            { "labelZh": "舒张充盈", "labelEn": "Diastole Fill" }
+          ]
+        },
+        "durationSec": 5.6,
+        "phases": [
+          {
+            "id": "atrial-systole",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "心房收缩补液",
+            "labelEn": "Atrial Systole"
+          },
+          {
+            "id": "isovol-contract",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "等容收缩升压",
+            "labelEn": "Isovolumetric Contraction"
+          },
+          {
+            "id": "ventricular-eject",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "心室射血期",
+            "labelEn": "Ventricular Ejection"
+          },
+          {
+            "id": "diastolic-fill",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "舒张充盈复位",
+            "labelEn": "Diastolic Filling"
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-action-potential",
+      "domainId": "medicine",
+      "subDomainId": "md-physiology",
+      "topicId": "md-neuro",
+      "titleZh": "动作电位与突触传递",
+      "titleEn": "Action Potential & Synapse",
+      "intuition": "膜电位越过阈值瞬间引发钠钾通道接力翻转，全或无尖峰沿轴突疾驰并在突触化作化学信使",
+      "intuitionEn": "Crossing threshold triggers an all-or-none sodium-potassium voltage spike that races down axons and releases synaptic neurotransmitters.",
+      "difficulty": "intermediate",
+      "tags": [
+        "神经电生理",
+        "离子通道",
+        "全或无定律",
+        "神经递质"
+      ],
+      "tagsEn": [
+        "Neurophysiology",
+        "Ion Channels",
+        "All-or-None Law",
+        "Neurotransmitters"
+      ],
+      "definition": "动作电位是神经元与心肌等可兴奋细胞进行长距离高速通讯的标准化电脉冲。静息时细胞内相对胞外维持约 -70 mV 负电位；当树突汇总的兴奋信号令轴丘电位升至约 -55 mV 阈电位时，电压门控钠通道雪崩式敞开，Na+ 剧烈内流使膜电位瞬间翻转至 +35 mV 以上（去极化），随即钠通道失活而钾通道开放、K+ 外流令电位迅速跌回甚至短暂过冲至超极化不应期。由于绝对不应期阻断回传，脉冲单向传至轴突末梢触发钙离子内流与囊泡释放，在突触间隙完成“电—化学—电”的精准跨细胞接力。",
+      "definitionEn": "An action potential is a standardized, regenerative electrical impulse enabling rapid long-distance signaling across neurons and excitable tissues. From a resting membrane potential near -70 mV, sufficient excitatory input depolarizes the axon hillock to threshold (about -55 mV), snapping open voltage-gated sodium channels so Na+ floods inward to reverse polarity past +35 mV. Rapid sodium channel inactivation and delayed potassium efflux then repolarize and briefly hyperpolarize the membrane, enforcing a refractory period that keeps propagation strictly unidirectional until axon-terminal calcium influx releases neurotransmitters across the synaptic cleft.",
+      "naming": "Action Potential（动作电位）与静息电位（Resting Potential）成对出现，Synapse 源自希腊语 synapsis，意为“扣合连接处”。",
+      "namingEn": "Action potential contrasts active voltage firing against the baseline resting potential; synapse stems from Greek synapsis, meaning a clasp or junction.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像点燃一排多米诺骨牌——手指轻推不到临界角（阈下刺激）骨牌纹丝不动；一旦越过临界点，第一张立刻以固定高度砸倒下一张，信号传到百米之外丝毫不衰减，而倒下的骨牌必须先扶起来（不应期）才能再次响应，排尾的骨牌则撞击开关（突触）向下一列发射信使。不像在哪里：多米诺靠重力机械传递，而有髓鞘轴突采用“跳跃传导”，电信号仅在朗飞结处反复再生，令传导速度飙升至每秒上百米，且信息强度靠放电频率而非脉冲高低编码。"
+      },
+      "analogyEn": {
+        "audience": "Everyday mechanical analogy",
+        "content": "Where it fits: Like tipping a row of spring-loaded dominoes—a gentle nudge below threshold fails to topple anything, but exceeding threshold triggers a full-height cascade that never fades with distance and cannot reverse until fallen pieces reset. Where it breaks down: Myelinated axons jump electrotonically between nodes of Ranvier at over 100 m/s, and neurons encode stimulus intensity through firing frequency rather than taller voltage spikes."
+      },
+      "steps": [
+        {
+          "phaseId": "depolarize",
+          "title": "越过阈值触发钠通道雪崩式去极化",
+          "body": "膜电位从 -70 mV 升至 -55 mV 阈值后，电压门控 Na+ 通道正反馈全开，电位毫秒内冲破 +35 mV 尖峰。"
+        },
+        {
+          "phaseId": "repolarize",
+          "title": "钠通道失活叠加钾外流驱动快速复极",
+          "body": "尖峰顶处 Na+ 通道自动失活锁闭，电压门控 K+ 通道敞开带走正电荷，将膜电位急速拉回负区间。"
+        },
+        {
+          "phaseId": "refractory",
+          "title": "超极化不应期与突触囊泡递质释放",
+          "body": "K+ 通道缓慢关闭形成短暂超极化不应期确保单向传导，末梢 Ca2+ 内流促使递质释放激活下游受体。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "depolarize",
+          "title": "Threshold crossing triggers Na+ depolarization spike",
+          "body": "Crossing -55 mV unleashes positive-feedback opening of voltage-gated Na+ channels, driving membrane polarity rapidly past +35 mV."
+        },
+        {
+          "phaseId": "repolarize",
+          "title": "Na+ inactivation and K+ efflux restore negativity",
+          "body": "At peak voltage, sodium channels inactivate while delayed K+ channels open, allowing potassium outflow to pull potential rapidly downward."
+        },
+        {
+          "phaseId": "refractory",
+          "title": "Refractory undershoot enforces one-way synaptic relay",
+          "body": "Slow K+ closure creates a hyperpolarizing refractory window preventing back-propagation while terminal Ca2+ triggers synaptic vesicle exocytosis."
+        }
+      ],
+      "useCases": [
+        "利多卡因等局部麻醉药精准阻断电压门控钠通道，阻止痛觉动作电位向大脑皮层上传",
+        "选择性 5-羟色胺再摄取抑制剂（SSRI）调节突触间隙递质滞留时间以干预抑郁与焦虑环路"
+      ],
+      "useCasesEn": [
+        "Local anesthetics such as lidocaine selectively block voltage-gated sodium channels to halt peripheral pain signaling",
+        "Neuromodulatory drugs like SSRIs and cholinesterase inhibitors tune neurotransmitter clearance across synaptic clefts"
+      ],
+      "pitfalls": [
+        "误以为更强的刺激会产生电压更高的动作电位——单次尖峰幅度受全或无定律约束基本恒定，大脑是通过单位时间内脉冲发放的频率编码刺激强弱"
+      ],
+      "pitfallsEn": [
+        "Believing stronger stimuli produce taller action potential spikes—amplitude is fixed by the all-or-none principle, so intensity is encoded by spike firing rate."
+      ],
+      "relatedIds": [
+        "md-cardiac-cycle",
+        "md-pkpd-modeling",
+        "bi-oxidative-phosphorylation"
+      ],
+      "references": [
+        {
+          "title": "The Action Potential — OpenStax Anatomy and Physiology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Physiology, Action Potential — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "跨膜电压尖峰与不应期波形",
+          "titleEn": "MEMBRANE SPIKE & REFRACTORY CURVE",
+          "xAxisZh": "时间 (ms)",
+          "xAxisEn": "TIME (MS)",
+          "yAxisZh": "膜电位 (mV)",
+          "yAxisEn": "VOLTAGE (MV)",
+          "calloutZh": "全或无尖峰",
+          "calloutEn": "ALL-OR-NONE SPIKE",
+          "secondaryZh": "阈电位 -55mV",
+          "secondaryEn": "THRESHOLD -55MV",
+          "curvePoints": [
+            [0.0, 0.28],
+            [0.14, 0.28],
+            [0.24, 0.37],
+            [0.3, 0.42],
+            [0.36, 0.92],
+            [0.42, 0.68],
+            [0.5, 0.28],
+            [0.58, 0.12],
+            [0.68, 0.16],
+            [0.8, 0.26],
+            [1.0, 0.28]
+          ],
+          "baselinePoints": [
+            [0.0, 0.4],
+            [1.0, 0.4]
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "depolarize",
+            "start": 0,
+            "end": 0.36,
+            "labelZh": "阈上骤然去极化",
+            "labelEn": "Rapid Depolarization"
+          },
+          {
+            "id": "repolarize",
+            "start": 0.36,
+            "end": 0.66,
+            "labelZh": "钾外流快速复极",
+            "labelEn": "K+ Repolarization"
+          },
+          {
+            "id": "refractory",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "超极化与突触递质",
+            "labelEn": "Refractory & Release"
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-adaptive-immunity",
+      "domainId": "medicine",
+      "subDomainId": "md-immunology",
+      "topicId": "md-adaptive",
+      "titleZh": "特异性免疫应答",
+      "titleEn": "Adaptive Immune Response",
+      "intuition": "免疫系统先拆解病原指纹呈递给淋巴细胞，再克隆定制抗体与记忆哨兵实现长期精准防御",
+      "intuitionEn": "Antigen-presenting cells display pathogen signatures to expand bespoke T and B cell clones and forge lasting immunological memory.",
+      "difficulty": "intermediate",
+      "tags": [
+        "T细胞与B细胞",
+        "抗体中和",
+        "克隆选择",
+        "免疫记忆"
+      ],
+      "tagsEn": [
+        "T & B Lymphocytes",
+        "Antibody Neutralization",
+        "Clonal Selection",
+        "Immune Memory"
+      ],
+      "definition": "特异性免疫应答（获得性免疫）是脊椎动物针对特定病原抗原演化出的高精度“定制防御体系”。当树突状细胞等抗原呈递细胞（APC）吞噬病原体后，会将其蛋白碎片装上 MHC 分子迁往淋巴结，筛选出表面受体与之唯一契合的初始 T 细胞与 B 细胞。被选中的极少数细胞在辅助性 T 细胞协同下剧烈克隆扩增：细胞免疫派出杀伤性 T 细胞清除已被感染的宿主细胞，体液免疫则由浆细胞大量分泌特异性抗体中和游离病原，并留存长寿记忆细胞，令二次遭遇同一病原时的反应速度与抗体滴度呈指数级跃升。",
+      "definitionEn": "The adaptive immune response is a pathogen-specific defense system capable of tailored molecular recognition and long-term immunological memory. Antigen-presenting cells such as dendritic cells ingest invaders, process peptide fragments onto MHC molecules, and migrate to lymph nodes to activate rare matching naive T and B lymphocytes. Through clonal selection and helper T-cell co-stimulation, cytotoxic T cells eliminate infected host cells while differentiated plasma cells secrete high-affinity neutralizing antibodies; surviving memory lymphocytes enable dramatically faster, stronger recall upon re-exposure.",
+      "naming": "Adaptive 意为“可适应的、后天习得的”，强调其通过抗原经历动态重塑淋巴细胞库与长期记忆，区别于与生俱来的固有免疫。",
+      "namingEn": "Adaptive denotes learned, antigen-tailored specificity and memory that remodel lymphocyte repertoires over time, distinct from fixed innate immunity.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：固有免疫像大门外见可疑人物就一视同仁拦截的巡逻保安，而特异性免疫像刑侦实验室与特种部队——侦察兵（APC）先提取入侵者的分子指纹送往指挥中心（淋巴结），档案库匹配出唯一能识别该指纹的特工（T/B 细胞）后立刻大规模扩编量产定制手铐（抗体），案结后还把通缉令存档（记忆细胞），下次嫌犯刚露头便秒速擒获。不像在哪里：免疫系统并非按需“现画图纸”造受体，而是早在出生前就靠 V(D)J 基因重排随机预先造出数十亿种不同受体，遇到抗原时只是把恰好命中者挑出来疯狂复制。"
+      },
+      "analogyEn": {
+        "audience": "Everyday security analogy",
+        "content": "Where it fits: Innate immunity acts like perimeter guards stopping any intruder generically, whereas adaptive immunity works like a forensic unit collecting molecular fingerprints (APC), matching one specialist agent in headquarters (lymph node), mass-producing custom locks (antibodies), and archiving wanted posters (memory cells) for instant future interception. Where it breaks down: Receptors are not sculpted on demand from the pathogen; V(D)J recombination pre-generates billions of random receptors beforehand and merely clones whichever matches."
+      },
+      "steps": [
+        {
+          "phaseId": "antigen-capture",
+          "title": "抗原呈递细胞捕获并展示病原碎片",
+          "body": "树突状细胞在感染灶吞噬病原体，经蛋白酶拆解后借 MHC 分子将特征抗原肽呈递于细胞表面。"
+        },
+        {
+          "phaseId": "clonal-select",
+          "title": "淋巴结双线激活辅助 T 细胞与 B 细胞",
+          "body": "在淋巴结内匹配特定抗原肽的初始 T 细胞活化增殖，为识别同源抗原的 B 细胞提供关键共刺激信号。"
+        },
+        {
+          "phaseId": "effector-memory",
+          "title": "效应清除与长寿免疫记忆双轨形成",
+          "body": "浆细胞泵出高亲和力抗体中和病原、杀伤 T 细胞清扫受染细胞，同时分化出记忆细胞守卫未来。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "antigen-capture",
+          "title": "APCs capture and display processed antigen peptides",
+          "body": "Dendritic cells engulf pathogens at the infection site, cleave antigens into peptides, and present them on surface MHC molecules."
+        },
+        {
+          "phaseId": "clonal-select",
+          "title": "Dual T-cell and B-cell clonal activation",
+          "body": "Rare antigen-matched helper T cells proliferate inside lymph nodes and co-stimulate cognate B cells to undergo clonal expansion."
+        },
+        {
+          "phaseId": "effector-memory",
+          "title": "Effector clearance and durable memory retention",
+          "body": "Plasma cells flood tissues with neutralizing antibodies alongside cytotoxic T cells, while long-lived memory cells persist for rapid future recall."
+        }
+      ],
+      "useCases": [
+        "mRNA、灭活与重组蛋白疫苗借安全抗原预先诱导特异性抗体与记忆细胞，大幅降低重症风险",
+        "CAR-T 细胞免疫疗法与单克隆抗体靶向药物精准识别并清除特定肿瘤表面标志物"
+      ],
+      "useCasesEn": [
+        "Vaccines safely prime high-affinity antibodies and memory lymphocytes without enduring virulent infection",
+        "Monoclonal antibodies and engineered CAR-T therapies harness antigen specificity to target cancers and autoimmune mediators"
+      ],
+      "pitfalls": [
+        "以为打完疫苗当天就能获得完整保护——初次特异性克隆扩增与亲和力成熟通常需要 1~2 周时间才能达到高保护滴度"
+      ],
+      "pitfallsEn": [
+        "Expecting immediate protection hours after a first vaccine dose—primary clonal expansion and affinity maturation typically require one to two weeks."
+      ],
+      "relatedIds": [
+        "md-inflammatory-cascade",
+        "bi-central-dogma",
+        "ch-molecular-chirality"
+      ],
+      "references": [
+        {
+          "title": "Adaptive Immune Response — OpenStax Anatomy and Physiology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Immunobiology: Principles of Innate and Adaptive Immunity — NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK27090/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "抗原呈递与淋巴克隆防御链",
+          "titleEn": "ANTIGEN PRESENTATION TO ANTIBODY",
+          "nodes": [
+            { "id": "ag", "x": 0.14, "y": 0.54, "w": 0.16, "zh": "外源抗原", "en": "Antigen", "subZh": "病原表位", "subEn": "Epitope", "highlightPhase": [0, 0.28] },
+            { "id": "apc", "x": 0.36, "y": 0.54, "w": 0.17, "zh": "呈递细胞", "en": "APC / MHC", "subZh": "加工展示", "subEn": "Process", "highlightPhase": [0.18, 0.48] },
+            { "id": "tcell", "x": 0.61, "y": 0.32, "w": 0.17, "zh": "辅助 T 细胞", "en": "Helper T", "subZh": "共刺激信号", "subEn": "Co-Signal", "highlightPhase": [0.42, 0.72] },
+            { "id": "bcell", "x": 0.61, "y": 0.75, "w": 0.17, "zh": "克隆 B 细胞", "en": "B Cell Clone", "subZh": "分化浆细胞", "subEn": "Plasma Diff", "highlightPhase": [0.48, 0.78] },
+            { "id": "ab", "x": 0.85, "y": 0.54, "w": 0.17, "zh": "抗体与记忆", "en": "Ab & Memory", "subZh": "精准中和", "subEn": "Neutralize", "highlightPhase": [0.72, 1] }
+          ],
+          "edges": [
+            { "from": "ag", "to": "apc", "start": 0.04, "end": 0.28, "labelZh": "吞噬", "labelEn": "Engulf", "accent": true },
+            { "from": "apc", "to": "tcell", "start": 0.26, "end": 0.52, "labelZh": "MHC", "labelEn": "MHC-II", "accent": true },
+            { "from": "apc", "to": "bcell", "start": 0.3, "end": 0.56, "labelZh": "识别", "labelEn": "Bind", "accent": true },
+            { "from": "tcell", "to": "bcell", "start": 0.5, "end": 0.68, "labelZh": "细胞因子", "labelEn": "Cytokine", "dashed": true },
+            { "from": "bcell", "to": "ab", "start": 0.66, "end": 0.94, "labelZh": "分泌", "labelEn": "Secrete", "accent": true },
+            { "from": "tcell", "to": "ab", "start": 0.68, "end": 0.94, "labelZh": "记忆", "labelEn": "Memory", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "antigen-capture",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "捕获与 MHC 呈递",
+            "labelEn": "Antigen Presentation"
+          },
+          {
+            "id": "clonal-select",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "T/B 协同克隆",
+            "labelEn": "Clonal Selection"
+          },
+          {
+            "id": "effector-memory",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "抗体中和与记忆",
+            "labelEn": "Antibody & Memory"
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-inflammatory-cascade",
+      "domainId": "medicine",
+      "subDomainId": "md-immunology",
+      "topicId": "md-inflammation",
+      "titleZh": "炎症级联反应",
+      "titleEn": "Inflammatory Cascade",
+      "intuition": "局部损伤触发组胺与细胞因子逐级放大，扩张血管调兵清障，并靠负反馈及时鸣金收兵",
+      "intuitionEn": "Local injury amplifies histamine and cytokine signals to widen vessels, recruit leukocytes, and trigger active resolution feedback.",
+      "difficulty": "intermediate",
+      "tags": [
+        "细胞因子",
+        "血管通透性",
+        "白细胞趋化",
+        "炎症消退"
+      ],
+      "tagsEn": [
+        "Cytokines",
+        "Vascular Permeability",
+        "Chemotaxis",
+        "Active Resolution"
+      ],
+      "definition": "炎症级联反应是机体面对组织创伤、病原入侵或异物刺激时启动的多步放大防御程序。受损细胞与组织巨噬细胞释放危险信号（DAMPs/PAMPs）后，肥大细胞迅速脱颗粒释放组胺、前列腺素与白三烯，导致局部微动脉扩张、毛细血管内皮间隙增大，呈现临床经典的“红、肿、热、痛”四征；随后细胞因子与趋化因子像信号弹一样引导中性粒细胞与单核细胞穿出血管清除坏死碎片，最后必须由脂氧素、消退素与 IL-10 等抗炎介质主动按下刹车，否则级联失控将演变为慢性组织纤维化或致命细胞因子风暴。",
+      "definitionEn": "The inflammatory cascade is a multi-step signal-amplification program triggered by tissue injury or microbial invasion. Danger signals prompt mast cells and resident macrophages to release histamine, prostaglandins, and cytokines that dilate arterioles and increase capillary permeability, producing classic redness, swelling, heat, and pain. Chemokine gradients then recruit neutrophils and monocytes to clear pathogens and debris, after which specialized pro-resolving mediators and anti-inflammatory cytokines actively dampen the loop to restore homeostasis rather than letting runaway inflammation damage healthy tissue.",
+      "naming": "Inflammation 源自拉丁语 inflammare（点燃），Cascade 意为“瀑布级联”，刻画微量初始警报经多级生化反应逐层放大的动力特征。",
+      "namingEn": "Combines Latin inflammare (to set ablaze) with cascade, highlighting sequential biochemical amplification from a tiny initial trigger.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像街区发生火情后的一级级应急响应——烟感警报（组织损伤）触发街道开放应急专用道（血管扩张增透），消防车与清障队（白细胞）顺着浓烟坐标涌入扑救并清理废墟，火灭后指挥部再下达撤离令（消退介质）恢复交通。不像在哪里：急性炎症本质上不是需要一律消灭的“坏事”，它是组织启动修复的前置清场工序；真正危险的是撤离令失灵（慢性低度炎症）或消防水炮把整条街冲垮（过度免疫风暴）。"
+      },
+      "analogyEn": {
+        "audience": "Everyday emergency analogy",
+        "content": "Where it fits: Like a staged urban fire response—a smoke sensor clears emergency highway lanes (vasodilation), dispatches fire trucks and cleanup crews (leukocytes) straight to the blaze, and finally issues a stand-down order (pro-resolving mediators) to reopen normal traffic. Where it breaks down: Acute inflammation is not inherently harmful pathology; tissue repair depends on it, and damage stems from either failed shutdown or excessive collateral force."
+      },
+      "steps": [
+        {
+          "phaseId": "mediator-release",
+          "title": "损伤警报点燃组胺与前列腺素释放",
+          "body": "组织受损激活肥大细胞与巨噬细胞，瞬间释放血管活性介质，使局部微血管扩张、通透性升高。"
+        },
+        {
+          "phaseId": "leukocyte-recruit",
+          "title": "趋化梯度引导白细胞黏附并渗出清障",
+          "body": "内皮细胞表达黏附分子捕获循环中的中性粒细胞，使其沿趋化因子浓度梯度爬入病灶吞噬病原。"
+        },
+        {
+          "phaseId": "active-resolution",
+          "title": "抗炎介质闭环负反馈制动并启动修复",
+          "body": "病灶清除后巨噬细胞转为修复表型，分泌消退素与 IL-10 关闭上游警报并促进血管与上皮再生。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "mediator-release",
+          "title": "Danger signals trigger histamine and prostaglandin surge",
+          "body": "Tissue damage activates mast cells and macrophages to release vasoactive mediators, widening microvessels and boosting plasma leakage."
+        },
+        {
+          "phaseId": "leukocyte-recruit",
+          "title": "Chemokine gradients pull leukocytes into injured tissue",
+          "body": "Endothelial adhesion molecules slow circulating neutrophils, guiding extravasation along chemical trails to phagocytose pathogens and debris."
+        },
+        {
+          "phaseId": "active-resolution",
+          "title": "Pro-resolving feedback brakes inflammation and heals",
+          "body": "Once threats clear, macrophages switch to reparative phenotypes, releasing IL-10 and resolvins to shut down recruitment and rebuild tissue."
+        }
+      ],
+      "useCases": [
+        "布洛芬等非甾体抗炎药（NSAIDs）通过抑制环氧合酶（COX）阻断前列腺素合成，缓解发热与炎性疼痛",
+        "重症脓毒症与自身免疫病中监测 CRP、IL-6 水平并适时使用糖皮质激素或细胞因子拮抗剂防止风暴"
+      ],
+      "useCasesEn": [
+        "NSAIDs such as ibuprofen inhibit COX enzymes to curb prostaglandin-driven fever, swelling, and nociceptor sensitization",
+        "Tracking CRP and IL-6 biomarkers in sepsis or rheumatoid arthritis to guide timely anti-cytokine or steroid intervention"
+      ],
+      "pitfalls": [
+        "把“发炎”等同于“细菌感染”而盲目服用抗生素——扭伤、痛风结晶、晒伤与自身免疫病同样触发强烈无菌性炎症，抗生素对此毫无作用"
+      ],
+      "pitfallsEn": [
+        "Equating inflammation with bacterial infection and taking antibiotics unnecessarily—sprains, gout crystals, and autoimmune flares cause sterile inflammation unaffected by antibiotics."
+      ],
+      "relatedIds": [
+        "md-adaptive-immunity",
+        "md-pkpd-modeling",
+        "be-backpressure"
+      ],
+      "references": [
+        {
+          "title": "Acute Inflammation — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Resolution of Inflammation: The Beginning Programs the End — Nature Immunology",
+          "source": "Nature Immunology",
+          "url": "https://www.nature.com/articles/ni1276",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "级联放大与主动消退闭环",
+          "titleEn": "CASCADE AMPLIFICATION & RESOLUTION",
+          "stages": [
+            { "zh": "组织损伤", "en": "Injury", "subZh": "警报信号", "subEn": "DAMPs" },
+            { "zh": "介质爆发", "en": "Mediators", "subZh": "组胺扩张", "subEn": "Histamine" },
+            { "zh": "白细胞趋化", "en": "Leukocytes", "subZh": "渗出清障", "subEn": "Clearance" },
+            { "zh": "修复重塑", "en": "Repair", "subZh": "稳态恢复", "subEn": "Restore" }
+          ],
+          "flowLabelZh": "促炎级联逐级放大",
+          "flowLabelEn": "PRO-INFLAMMATORY AMPLIFICATION",
+          "feedbackZh": "消退素 / IL-10 负反馈制动",
+          "feedbackEn": "RESOLVIN / IL-10 NEGATIVE FEEDBACK"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "mediator-release",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "损伤触发介质释放",
+            "labelEn": "Mediator Surge"
+          },
+          {
+            "id": "leukocyte-recruit",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "血管渗出与趋化",
+            "labelEn": "Leukocyte Influx"
+          },
+          {
+            "id": "active-resolution",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "负反馈消退修复",
+            "labelEn": "Active Resolution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-pkpd-modeling",
+      "domainId": "medicine",
+      "subDomainId": "md-pharmacology",
+      "topicId": "md-pkpd",
+      "titleZh": "药代与药效动力学",
+      "titleEn": "Pharmacokinetics & Pharmacodynamics",
+      "intuition": "药代刻画身体如何吸收代谢药物，药效刻画药物如何影响身体，给药方案旨在稳守治疗窗",
+      "intuitionEn": "Pharmacokinetics tracks what the body does to a drug while pharmacodynamics tracks what the drug does to the body within a safe therapeutic window.",
+      "difficulty": "intermediate",
+      "tags": [
+        "ADME过程",
+        "血药浓度曲线",
+        "治疗窗",
+        "半衰期"
+      ],
+      "tagsEn": [
+        "ADME Profile",
+        "Plasma Concentration",
+        "Therapeutic Window",
+        "Half-Life"
+      ],
+      "definition": "药代动力学（PK）与药效动力学（PD）是临床合理用药的一体两面。PK 研究“机体对药物的处置”，涵盖吸收（Absorption）、分布（Distribution）、代谢（Metabolism）与排泄（Excretion）四大 ADME 过程，决定血药浓度随时间爬升至峰浓度（Cmax）再按半衰期衰减的曲线形态；PD 则研究“药物对机体的作用”，刻画靶点受体结合比例如何转化为降压、镇痛或不良反应。给药剂量与间隔的黄金目标是让血药浓度长期落在“最低有效浓度（MEC）”与“最低中毒浓度（MTC）”之间的治疗窗内。",
+      "definitionEn": "Pharmacokinetics (PK) and pharmacodynamics (PD) form the twin quantitative pillars of rational drug therapy. PK describes what the body does to a drug through absorption, distribution, metabolism, and excretion (ADME), shaping the plasma concentration-time curve from peak Cmax through half-life elimination. PD describes what the drug does to the body by linking target-site concentration to receptor occupancy, clinical efficacy, and toxicity. Dosing regimens aim to hold drug exposure steadily inside the therapeutic window between the minimum effective concentration (MEC) and minimum toxic concentration (MTC).",
+      "naming": "希腊语 pharmakon 意为“药物”，kinetikos 指“运动迁移”（药在体内的行踪），dynamikos 指“力量效应”（药对靶点的作用力）。",
+      "namingEn": "From Greek pharmakon (drug) paired with kinetikos (motion—drug movement through the body) and dynamikos (power—biological effect on targets).",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像给底部有恒定排水口的蓄水池定时注水（给药）——水龙头流量与排水速度决定水位线升降曲线（PK），而水位太低抽水机空转无效、水位太高漫过堤坝酿成水灾，安全供水区间就是“治疗窗”；水中溶解的净化剂杀菌效力则对应药效（PD）。不像在哪里：现实人体不是单一匀质水池，许多药物需要跨越多房室分布、经历肝脏首过效应代谢，且受体脱敏或耐受会使同等血药浓度在连续服药后产生不同药效。"
+      },
+      "analogyEn": {
+        "audience": "Everyday reservoir analogy",
+        "content": "Where it fits: Like refilling a tank with a steady drain—inflow and drainage govern water height over time (PK), keeping levels between dry-out and overflow defines the therapeutic window, and the work performed by that water pressure mirrors drug action (PD). Where it breaks down: Human physiology spans multi-compartment tissues, liver first-pass metabolism, genetic enzyme variation, and receptor desensitization that shifts effect even at identical blood levels."
+      },
+      "steps": [
+        {
+          "phaseId": "absorption-rise",
+          "title": "吸收进入体循环并突破最低有效浓度",
+          "body": "口服药物经胃肠道吸收入血并越过肝脏首过代谢，血药浓度快速攀升进入起效治疗区间。"
+        },
+        {
+          "phaseId": "peak-window",
+          "title": "抵达峰浓度 Cmax 并在治疗窗内发挥药效",
+          "body": "吸收与消除速率短暂相等形成浓度峰值，药物充分结合靶点产生最大治疗效应同时避开中毒上限。"
+        },
+        {
+          "phaseId": "elimination-decay",
+          "title": "肝肾代谢排泄按半衰期指数衰减",
+          "body": "消除占主导后血药浓度按一级动力学衰减，临床据此计算给药间隔并在跌破有效线前适时续药。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "absorption-rise",
+          "title": "Absorption raises plasma levels past MEC",
+          "body": "After oral dosing and first-pass liver processing, circulating drug concentration rises swiftly across the minimum effective threshold."
+        },
+        {
+          "phaseId": "peak-window",
+          "title": "Peak Cmax drives target occupancy safely in window",
+          "body": "Absorption balances elimination at peak Cmax, maximizing therapeutic receptor engagement while remaining safely below the toxic ceiling."
+        },
+        {
+          "phaseId": "elimination-decay",
+          "title": "Clearance drives exponential half-life decay",
+          "body": "Hepatic metabolism and renal excretion lower plasma levels along a half-life curve, determining when the next maintenance dose is due."
+        }
+      ],
+      "useCases": [
+        "缓释制剂与经皮贴剂削平血药浓度尖峰、拉长有效平台期，显著降低每日服药频次与峰值毒副反应",
+        "华法林、万古霉素等窄治疗窗药物通过治疗药物监测（TDM）按患者肾功能个体化调整剂量"
+      ],
+      "useCasesEn": [
+        "Extended-release tablets flatten Cmax spikes and stretch time inside the therapeutic window to reduce peak side effects and dosing frequency",
+        "Therapeutic drug monitoring personalizes dosing for narrow-window agents like vancomycin and warfarin based on renal or genetic clearance"
+      ],
+      "pitfalls": [
+        "漏服一次药后在下次擅自“加倍补吃”——双倍剂量极易令峰值浓度 Cmax 瞬间冲破中毒阈值（MTC），尤其对降糖药、抗凝药与抗癫痫药风险极高"
+      ],
+      "pitfallsEn": [
+        "Doubling the next dose after missing a pill—a double bolus can push peak Cmax straight above the toxic threshold, especially for narrow-window drugs."
+      ],
+      "relatedIds": [
+        "md-action-potential",
+        "md-rct-double-blind",
+        "ch-molecular-chirality"
+      ],
+      "references": [
+        {
+          "title": "Pharmacokinetics — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Pharmacodynamics — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "血药浓度曲线与治疗窗边界",
+          "titleEn": "PLASMA EXPOSURE VS THERAPEUTIC FLOOR",
+          "xAxisZh": "给药后时间 (h)",
+          "xAxisEn": "TIME POST-DOSE (H)",
+          "yAxisZh": "血药浓度 Cp",
+          "yAxisEn": "PLASMA CONC.",
+          "calloutZh": "治疗窗峰 Cmax",
+          "calloutEn": "SAFE WINDOW CMAX",
+          "secondaryZh": "最低有效线 MEC",
+          "secondaryEn": "MIN EFFECTIVE MEC",
+          "curvePoints": [
+            [0.0, 0.08],
+            [0.08, 0.34],
+            [0.18, 0.64],
+            [0.28, 0.84],
+            [0.36, 0.81],
+            [0.48, 0.66],
+            [0.62, 0.49],
+            [0.76, 0.35],
+            [0.9, 0.24],
+            [1.0, 0.18]
+          ],
+          "baselinePoints": [
+            [0.0, 0.38],
+            [1.0, 0.38]
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "absorption-rise",
+            "start": 0,
+            "end": 0.3,
+            "labelZh": "快速吸收起效",
+            "labelEn": "Absorption Phase"
+          },
+          {
+            "id": "peak-window",
+            "start": 0.3,
+            "end": 0.65,
+            "labelZh": "稳守治疗窗峰值",
+            "labelEn": "Therapeutic Window"
+          },
+          {
+            "id": "elimination-decay",
+            "start": 0.65,
+            "end": 1,
+            "labelZh": "半衰期清除衰减",
+            "labelEn": "Elimination Decay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "md-rct-double-blind",
+      "domainId": "medicine",
+      "subDomainId": "md-pharmacology",
+      "topicId": "md-rct",
+      "titleZh": "双盲随机对照试验",
+      "titleEn": "Double-Blind Randomized Trial",
+      "intuition": "用随机抽签拉平已知与未知干扰，再用医患双盲屏蔽安慰剂幻想，逼出最硬的因果证据",
+      "intuitionEn": "Random allocation balances confounders while blinding both patients and clinicians isolates true treatment causality from placebo bias.",
+      "difficulty": "beginner",
+      "tags": [
+        "循证医学",
+        "随机分组",
+        "安慰剂对照",
+        "因果推断"
+      ],
+      "tagsEn": [
+        "Evidence-Based Medicine",
+        "Randomization",
+        "Placebo Control",
+        "Causal Inference"
+      ],
+      "definition": "双盲随机对照试验（Double-Blind RCT）被公认为评估医疗干预因果疗效的“临床金标准”。试验先将符合入组条件的受试者通过不可预测的随机序列分入试验组与对照组，确保年龄、基础病乃至尚未被科学认知的隐匿混杂因素在两组间统计均衡；同时采用外观、气味与服法完全一致的试验药与安慰剂/标准对照药，对受试者与临床评估医生双向设盲，彻底剥离心理期望（安慰剂效应）与观察者主观倾向，直到数据锁库后才揭盲进行意向性分析（ITT）。",
+      "definitionEn": "A double-blind randomized controlled trial (RCT) is the gold standard of evidence-based medicine for establishing causal treatment efficacy. Eligible participants are assigned via concealed random sequences to intervention or control arms, balancing both measured and unmeasured confounders in expectation. Identical-looking active treatments and placebos or standard comparators keep both participants and outcome assessors unaware of allocation—neutralizing placebo expectations and observer bias—until databases are locked and unblinded for intention-to-treat statistical analysis.",
+      "naming": "Randomized 指随机分配抵消选择偏倚，Controlled 指设置同步对照排除自然痊愈，Double-Blind 指受试者与研究者双方皆不知分组归属。",
+      "namingEn": "Randomized balances baseline traits, controlled benchmarks against placebo or standard care, and double-blind masks assignment from both patients and investigators.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一场严格的盲品咖啡大赛——先掷骰子随机决定哪半数评委喝新豆、哪半数喝旧豆，再用一模一样的不透明杯子与随机编号端上桌，既不让评委看到品牌（防先入为主）也不让发杯子的助手知道内容（防眼神暗示），等所有人打完分封箱后再拆密码本统计谁真正好喝。不像在哪里：现实临床试验还受到严格伦理约束——若已有救命标准疗法，对照组绝不能仅给无活性安慰剂，而必须与现行最佳标准方案头对头比较。"
+      },
+      "analogyEn": {
+        "audience": "Everyday blind-tasting analogy",
+        "content": "Where it fits: Like a rigorous blind coffee tasting where judges are randomly split, served identical coded cups so neither tasters nor servers know which roast is inside, and scores are locked before unsealing the key. Where it breaks down: Medical trials face strict ethics—when an effective standard of care already exists, control patients receive standard therapy rather than an inert sugar pill."
+      },
+      "steps": [
+        {
+          "phaseId": "random-alloc",
+          "title": "入组筛选并执行隐蔽随机分组",
+          "body": "按统一标准纳入受试者，通过中央随机系统不可预测地分配至两臂，均衡已知与未知混杂变量。"
+        },
+        {
+          "phaseId": "double-blind",
+          "title": "医患双向设盲同步给药与随访",
+          "body": "试验组与对照组使用外观无差别的封装制剂，屏蔽受试者心理暗示与研究者主观评估偏倚。"
+        },
+        {
+          "phaseId": "unblind-eval",
+          "title": "锁库揭盲并按意向性原则检验疗效",
+          "body": "完成预设终点采集并冻结数据库后方才揭盲对比两组结局，区分真实药效与随机波动。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "random-alloc",
+          "title": "Screen cohort and execute concealed randomization",
+          "body": "Enroll eligible patients and allocate them via central randomization to equalize baseline risk factors and hidden confounders across arms."
+        },
+        {
+          "phaseId": "double-blind",
+          "title": "Administer identical masked arms to patients and clinicians",
+          "body": "Matched active and control preparations keep both recipients and clinical assessors blind throughout follow-up to block expectation bias."
+        },
+        {
+          "phaseId": "unblind-eval",
+          "title": "Lock data, unblind codes, and analyze outcomes",
+          "body": "After freezing endpoint records, codes are unsealed for intention-to-treat comparison to isolate genuine clinical benefit from chance."
+        }
+      ],
+      "useCases": [
+        "FDA、EMA 与 NMPA 审批创新药与疫苗上市前的 III 期关键性确证临床试验",
+        "互联网产品增长实验（A/B Testing）与社会政策随机评估直接沿用了 RCT 的因果推断核心框架"
+      ],
+      "useCasesEn": [
+        "Pivotal Phase III clinical trials required by regulators like the FDA and EMA before approving new drugs or vaccines",
+        "Digital product A/B experimentation and development-economics field trials adapting randomized control logic to causal measurement"
+      ],
+      "pitfalls": [
+        "把“没有统计学显著差异（p > 0.05）”误读为“证明该药绝对无效”——样本量不足（统计效能过低）同样会导致真实疗效未被检出"
+      ],
+      "pitfallsEn": [
+        "Misreading a non-significant result (p > 0.05) as proof of zero effect—underpowered trials with small samples frequently miss real clinical differences."
+      ],
+      "relatedIds": [
+        "md-pkpd-modeling",
+        "ps-anchoring-effect",
+        "lw-burden-of-proof"
+      ],
+      "references": [
+        {
+          "title": "Randomized Controlled Trials — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470316/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "CONSORT 2010 Statement for Reporting Parallel Group Randomized Trials",
+          "source": "BMJ / CONSORT",
+          "url": "https://www.bmj.com/content/340/bmj.c332",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "随机分臂与双盲终点校验流程",
+          "titleEn": "RANDOMIZED MASKED CLINICAL FLOW",
+          "nodes": [
+            { "id": "cohort", "x": 0.14, "y": 0.54, "w": 0.16, "zh": "入组队列", "en": "Cohort", "subZh": "统一纳排", "subEn": "Eligible", "highlightPhase": [0, 0.25] },
+            { "id": "rand", "x": 0.36, "y": 0.54, "w": 0.16, "zh": "随机抽签", "en": "Randomize", "subZh": "均衡混杂", "subEn": "Balance", "highlightPhase": [0.18, 0.44] },
+            { "id": "drug", "x": 0.61, "y": 0.31, "w": 0.18, "zh": "盲态试验组", "en": "Masked Drug", "subZh": "编码制剂 A", "subEn": "Coded Arm A", "highlightPhase": [0.42, 0.74] },
+            { "id": "placebo", "x": 0.61, "y": 0.76, "w": 0.18, "zh": "盲态对照组", "en": "Masked Ctrl", "subZh": "编码对照 B", "subEn": "Coded Arm B", "highlightPhase": [0.42, 0.74] },
+            { "id": "outcome", "x": 0.85, "y": 0.54, "w": 0.16, "zh": "锁库揭盲", "en": "Unblind ITT", "subZh": "因果检定", "subEn": "Causal Test", "highlightPhase": [0.72, 1] }
+          ],
+          "edges": [
+            { "from": "cohort", "to": "rand", "start": 0.04, "end": 0.26, "labelZh": "隐蔽", "labelEn": "Conceal", "accent": true },
+            { "from": "rand", "to": "drug", "start": 0.26, "end": 0.52, "labelZh": "50%", "labelEn": "50%", "accent": true },
+            { "from": "rand", "to": "placebo", "start": 0.26, "end": 0.52, "labelZh": "50%", "labelEn": "50%", "accent": true },
+            { "from": "drug", "to": "outcome", "start": 0.62, "end": 0.92, "labelZh": "终点", "labelEn": "Endpoint", "accent": true },
+            { "from": "placebo", "to": "outcome", "start": 0.62, "end": 0.92, "labelZh": "基线", "labelEn": "Baseline", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "random-alloc",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "入组与随机分臂",
+            "labelEn": "Random Allocation"
+          },
+          {
+            "id": "double-blind",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "双盲给药随访",
+            "labelEn": "Blinded Follow-Up"
+          },
+          {
+            "id": "unblind-eval",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "锁库揭盲检验",
+            "labelEn": "Unblinded Analysis"
+          }
+        ]
+      }
+    }
+  ]
+}

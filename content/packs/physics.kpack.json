@@ -1,0 +1,557 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-physics",
+  "name": "物理与天文",
+  "nameEn": "Physics & Astronomy",
+  "description": "知域官方首批知识包：覆盖多普勒效应、傅里叶变换、引力透镜与量子双缝干涉",
+  "descriptionEn": "CogniAtlas official starter pack: covers the Doppler effect, Fourier transform, gravitational lensing, and quantum double-slit interference.",
+  "cards": [
+    {
+      "id": "ph-doppler-effect",
+      "domainId": "physics",
+      "subDomainId": "ph-waves",
+      "topicId": "ph-wave-propagation",
+      "titleZh": "多普勒效应",
+      "titleEn": "Doppler Effect",
+      "intuition": "波源迎面奔来时波前被挤压变尖变蓝，离去时波前被拉长变沉变红",
+      "intuitionEn": "An approaching wave source compresses wavefronts higher and bluer, while a receding source stretches them lower and redder.",
+      "difficulty": "beginner",
+      "tags": [
+        "波动物理",
+        "红移蓝移",
+        "天文光谱",
+        "声学"
+      ],
+      "tagsEn": [
+        "Wave Physics",
+        "Redshift & Blueshift",
+        "Spectroscopy",
+        "Acoustics"
+      ],
+      "definition": "多普勒效应描述当波源与观测者存在相对运动时，观测到的波频与波长发生系统偏移的现象。波源朝观测者高速靠近时，后发出的波峰追近前一个波峰，令波长被压缩、接收频率升高——声波听起来音调尖锐，光波光谱向短波蓝端移动（蓝移）；反之波源远离时波前被拉稀、频率降低，声调骤沉、星光向长波红端偏移（红移）。天文学正是借星系光谱红移发现了宇宙膨胀与系外行星。",
+      "definitionEn": "The Doppler effect is the systematic shift in observed frequency and wavelength caused by relative motion between a wave source and an observer. As a source approaches, each new crest is emitted closer to the previous one, compressing wavelength and raising received frequency—making sound sharper in pitch and shifting light toward shorter blue wavelengths (blueshift). As the source moves away, wavefronts stretch apart and frequency drops—lowering pitch and shifting starlight toward longer red wavelengths (redshift), the key observational tool behind cosmic expansion and exoplanet detection.",
+      "naming": "以 1842 年首次提出该原理的奥地利物理学家克里斯蒂安·多普勒（Christian Doppler）命名。",
+      "namingEn": "Named after Austrian physicist Christian Doppler, who first proposed the frequency-shift principle in 1842.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：站在路边听救护车鸣笛呼啸驶过——哪怕警笛本身发出的音高从未变过，迎面驶来时每秒撞进你耳朵的声波波峰更密集所以格外尖利，擦身远去那一瞬间音调立刻掉下一大截。不像在哪里：声波多普勒依赖空气介质，区分“波源动”还是“听者动”有细微公式差异；而真空中光速恒定，相对论光学多普勒只取决于二者的相对速度，且在宇宙大尺度上星系红移更本质源于空间本身的膨胀拉伸而非单纯星系飞驰。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Standing curbside as a wailing ambulance races past—the siren's emitted pitch never changes, yet approaching crests hit your ears closer together for a sharp whine, then abruptly drop in tone the instant it passes and retreats. Where it differs: Acoustic Doppler shifts depend on air as a medium, so source motion and listener motion differ slightly in formula; in vacuum, light travels at constant speed c, making relativistic optical Doppler depend solely on relative velocity—and cosmological galaxy redshift fundamentally arises from the expansion of space itself."
+      },
+      "steps": [
+        {
+          "phaseId": "source-move",
+          "title": "运动波源持续向外辐射同心波前",
+          "body": "波源自身保持恒定发射频率，但每辐射出一圈新波面时其圆心已向前挪动了一段距离。"
+        },
+        {
+          "phaseId": "front-compress",
+          "title": "行进前方波前挤压产生蓝移/升调",
+          "body": "迎面观测者处波间距显著缩短，单位时间收到更多波峰，对应更高声调或光谱蓝移。"
+        },
+        {
+          "phaseId": "rear-stretch",
+          "title": "后方波前拉长产生红移/降调",
+          "body": "背离观测者处相邻波面稀疏拉宽，频率跌落，成为测量遥远星系退行速度的天文标尺。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "source-move",
+          "title": "A moving source radiates concentric wavefronts along its path",
+          "body": "The emitter maintains a constant intrinsic frequency, but advances forward before launching each successive circular crest."
+        },
+        {
+          "phaseId": "front-compress",
+          "title": "Leading wavefronts bunch up into a higher-frequency blueshift",
+          "body": "Ahead of the source, spacing between crests shrinks so observers receive more peaks per second, raising pitch or blueshifting spectra."
+        },
+        {
+          "phaseId": "rear-stretch",
+          "title": "Trailing wavefronts stretch out into a lower-frequency redshift",
+          "body": "Behind the source, wavefronts widen and frequency falls, giving astronomers a ruler to measure distant galaxies' recession speeds."
+        }
+      ],
+      "useCases": [
+        "交警测速雷达、多普勒气象雷达追踪风暴旋转风速与医院彩色多普勒超声观测血流方向",
+        "NASA 哈勃与韦布望远镜借助恒星微弱蓝移/红移晃动搜寻系外行星与测算宇宙膨胀率"
+      ],
+      "useCasesEn": [
+        "Traffic speed radar, Doppler weather radar tracking storm rotation, and medical color Doppler ultrasound visualizing blood flow direction",
+        "Hubble and James Webb Space Telescope spectroscopy detecting exoplanet radial-velocity wobbles and measuring cosmic expansion"
+      ],
+      "pitfalls": [
+        "误以为救护车在开近时司机自己听到的警笛也会变尖——司机与声源相对速度为零，听到的始终是恒定原音"
+      ],
+      "pitfallsEn": [
+        "Thinking the ambulance driver also hears the siren rise in pitch as the vehicle approaches—because driver and siren share zero relative velocity, the driver hears one steady tone"
+      ],
+      "relatedIds": [
+        "ph-fourier-transform",
+        "ph-gravitational-lensing",
+        "au-harmonic-series"
+      ],
+      "references": [
+        {
+          "title": "Redshift & Blueshift — NASA Science",
+          "source": "NASA Science",
+          "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "The Doppler Effect — OpenStax University Physics Vol. 1",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "wave-spectrum",
+        "params": {
+          "mode": "doppler",
+          "titleZh": "多普勒运动波前压缩与拉伸",
+          "titleEn": "DOPPLER WAVEFRONT SHIFT"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "source-move",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "向右移动发射",
+            "labelEn": "Source Advance"
+          },
+          {
+            "id": "front-compress",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "前方蓝移压缩",
+            "labelEn": "Blueshift Compress"
+          },
+          {
+            "id": "rear-stretch",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "反向红移拉伸",
+            "labelEn": "Redshift Stretch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ph-fourier-transform",
+      "domainId": "physics",
+      "subDomainId": "ph-waves",
+      "topicId": "ph-harmonic",
+      "titleZh": "傅里叶变换",
+      "titleEn": "Fourier Transform",
+      "intuition": "把看似杂乱的任何波形拆解成一组旋转正弦波之和，在频率世界一眼看透成分",
+      "intuitionEn": "Decompose any complex waveform into a sum of rotating pure sine waves to reveal its hidden frequency spectrum.",
+      "difficulty": "intermediate",
+      "tags": [
+        "时域与频域",
+        "FFT",
+        "信号处理",
+        "谐波分解"
+      ],
+      "tagsEn": [
+        "Time & Frequency Domain",
+        "FFT",
+        "Signal Processing",
+        "Harmonic Analysis"
+      ],
+      "definition": "傅里叶变换是连接“时间世界（时域）”与“频率世界（频域）”的数学棱镜。法国数学家约瑟夫·傅里叶揭示了一个惊人事实：任何复杂的周期或非周期信号（音乐和弦、心电图、图片亮度起伏），都可以唯一拆解成一系列不同频率、振幅与相位的纯粹正弦/余弦波叠加。通过快速傅里叶变换（FFT），工程师能在毫秒内滤除电流嗡声、把 JPEG/MP3 体积压缩十倍，或在通信信道中精准分离多路信号。",
+      "definitionEn": "The Fourier Transform is a mathematical prism linking the time domain to the frequency domain. French mathematician Joseph Fourier demonstrated that virtually any periodic or non-periodic signal—musical chords, ECG traces, or image brightness profiles—can be uniquely decomposed into a superposition of pure sine and cosine waves with distinct frequencies, amplitudes, and phases. Using the Fast Fourier Transform (FFT), engineers strip out electrical hum in milliseconds, compress JPEG and MP3 files tenfold, and separate multiplexed wireless channels with surgical precision.",
+      "naming": "以 19 世纪研究热传导方程的法国数学物理学家约瑟夫·傅里叶（Joseph Fourier）命名。",
+      "namingEn": "Named after 19th-century French mathematician and physicist Joseph Fourier, who introduced trigonometric series while solving heat-conduction equations.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把一杯已经搅拌均匀的综合果昔倒进一台神奇逆向榨汁机，瞬间把里面的草莓、香蕉和牛奶按各自克数精准分离摆在桌面上——你看到的原始波动曲线是混好的果昔（时域），分离出的各频率柱状图则是配方清单（频域）。不像在哪里：现实中的短时信号面临“时间-频率不确定性原理”，时间窗口切得越短越精细，测出来的频率分辨率就越模糊，无法两者同时无限精确。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Imagine pouring a blended fruit smoothie into a reverse-blender that instantly separates out the exact grams of strawberry, banana, and milk onto the counter—the blended wavy signal is the time domain, and the separated ingredient bars are the frequency spectrum. Where it differs: Real finite-length signals obey the time-frequency uncertainty principle—slicing a shorter time window for sharper timing inevitably blurs frequency resolution, making simultaneous infinite precision impossible."
+      },
+      "steps": [
+        {
+          "phaseId": "phasor-spin",
+          "title": "多个不同转速旋转矢量首尾相连",
+          "body": "以 1f、3f、5f 等谐波频率与递减半径构造旋转圆环（本轮），合力末端描绘出复杂时域轮廓。"
+        },
+        {
+          "phaseId": "time-wave",
+          "title": "叠加合成复杂的时域目标波形",
+          "body": "只需叠加前几项奇数倍正弦波，原本圆润的波浪便迅速逼近棱角鲜明的方波信号。"
+        },
+        {
+          "phaseId": "freq-spikes",
+          "title": "频域图谱精准呈现各频率能量峰",
+          "body": "转换到频域坐标后，繁复曲线化繁为简为三根清澈锐利的离散频谱柱，一眼锁定主频与噪声频段。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "phasor-spin",
+          "title": "Chain rotating vectors spinning at harmonic speeds",
+          "body": "Linked rotating circles (epicycles) spinning at 1f, 3f, and 5f with shrinking radii trace out a complex combined vertical trajectory."
+        },
+        {
+          "phaseId": "time-wave",
+          "title": "Sum harmonics to synthesize the target time-domain wave",
+          "body": "Adding just the first few odd-harmonic sine waves rapidly transforms smooth curves into a sharp-edged square-wave approximation."
+        },
+        {
+          "phaseId": "freq-spikes",
+          "title": "Inspect clean discrete energy peaks in the frequency domain",
+          "body": "Switching to frequency coordinates collapses the complex wave into three crisp spectral spikes, isolating dominant tones and noise bands."
+        }
+      ],
+      "useCases": [
+        "音频均衡器（EQ）、主动降噪耳机滤波与 MP3 / JPEG 有损压缩（剥离人耳人眼不敏感的高频分量）",
+        "5G/Wi-Fi OFDM 无线调制解调、核磁共振（MRI）重建成像与光学衍射分析"
+      ],
+      "useCasesEn": [
+        "Audio equalizers (EQ), active noise-canceling filters, and MP3/JPEG lossy compression discarding frequencies beyond human sensitivity",
+        "5G and Wi-Fi OFDM wireless modulation, MRI k-space image reconstruction, and optical diffraction analysis"
+      ],
+      "pitfalls": [
+        "对非平稳突变信号直接做整段全局 FFT 会丢失“某个频率究竟出现在哪一秒”的时间信息，此时应改用短时傅里叶（STFT）或小波变换"
+      ],
+      "pitfallsEn": [
+        "Running a single global FFT over a non-stationary signal with sudden transients loses when each frequency occurred—use Short-Time Fourier Transform (STFT) or wavelets instead"
+      ],
+      "relatedIds": [
+        "au-harmonic-series",
+        "ph-doppler-effect",
+        "ph-double-slit"
+      ],
+      "references": [
+        {
+          "title": "Fourier Transform — Wolfram MathWorld",
+          "source": "Wolfram MathWorld",
+          "url": "https://mathworld.wolfram.com/FourierTransform.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Fourier Series — Khan Academy",
+          "source": "Khan Academy",
+          "url": "https://www.khanacademy.org/science/electrical-engineering/ee-signals/ee-fourier-series/v/ee-fourier-series-intro",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "fourier-transform",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "phasor-spin",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "谐波矢量旋转",
+            "labelEn": "Rotating Phasors"
+          },
+          {
+            "id": "time-wave",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "合成时域波形",
+            "labelEn": "Time-Domain Sum"
+          },
+          {
+            "id": "freq-spikes",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "频域谱峰分解",
+            "labelEn": "Frequency Spectrum"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ph-gravitational-lensing",
+      "domainId": "physics",
+      "subDomainId": "ph-modern",
+      "topicId": "ph-astrophysics",
+      "titleZh": "引力透镜",
+      "titleEn": "Gravitational Lensing",
+      "intuition": "大质量星系团弯曲周围时空，像宇宙级巨型放大镜把背后星光弯成光弧与光环",
+      "intuitionEn": "Massive galaxy clusters warp surrounding spacetime, acting as cosmic lenses that bend background starlight into arcs and rings.",
+      "difficulty": "intermediate",
+      "tags": [
+        "广义相对论",
+        "爱因斯坦环",
+        "暗物质",
+        "宇宙望远镜"
+      ],
+      "tagsEn": [
+        "General Relativity",
+        "Einstein Ring",
+        "Dark Matter",
+        "Cosmic Telescope"
+      ],
+      "definition": "根据爱因斯坦广义相对论，引力并非隔空拉扯的传统力，而是质量与能量对时空几何本身的弯曲。当极其遥远的背景星系发出的光线途经前景超大质量星系团时，光子沿着弯曲时空的测地线发生偏折汇聚，恰似光线穿过玻璃透镜。在地球望远镜视角下，背景星系不仅被放大增亮，还会被拉扯成发光的弧线、多重虚像，若三者近乎完美排成一线，更会浮现令人屏息的“爱因斯坦环”。",
+      "definitionEn": "In Einstein's general relativity, gravity is not an invisible tether pulling across empty space, but the curvature of spacetime geometry sculpted by mass and energy. When light from an ultra-distant background galaxy passes a massive foreground galaxy cluster, photons follow curved spacetime geodesics and bend inward like rays passing through glass. From Earth's telescopes, the background galaxy appears magnified, brightened, and stretched into luminous arcs or multiple images—and when source, lens, and observer align nearly perfectly, into a complete 'Einstein ring.'",
+      "naming": "Gravitational Lensing 直译“引力透镜”，强调引力场弯曲光线、实现宇宙天然聚光放大的光学类比。",
+      "namingEn": "Gravitational Lensing captures the optical analogy of a gravitational field bending and magnifying distant light just like a natural cosmic lens.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：把一只高脚玻璃酒杯的底座举到眼前看远处的蜡烛火苗——玻璃杯底弧面会折射烛光，把一个亮点扭曲拉伸成好几个闪亮光弧甚至一圈闭合光环，完美复刻引力透镜与爱因斯坦环的光学畸变。不像在哪里：普通玻璃凸透镜有唯一聚焦焦点，而引力场越靠近中心弯曲越强、越往外越弱，没有单一焦距，且它同样对不可见的暗物质质量敏感，因此成了天文学家“称量暗物质”的隐形天平。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Hold the base of a stemmed wineglass up to your eye and view a distant candle flame—the curved glass base refracts the flame into glowing arcs or even a closed halo, closely mimicking gravitational arcs and Einstein rings. Where it differs: A glass convex lens focuses light at one clean focal point, whereas gravity bends rays more strongly near the center than farther out with no single focal length—and because it responds equally to invisible dark matter, it serves as astronomy's scale for weighing unseen mass."
+      },
+      "steps": [
+        {
+          "phaseId": "space-curve",
+          "title": "前景巨型星系团压弯周围时空",
+          "body": "星系团及其庞大暗物质晕在宇宙空间中制造出深邃的时空曲率凹陷。"
+        },
+        {
+          "phaseId": "geodesic-bend",
+          "title": "背景星光绕行测地线发生双向偏折",
+          "body": "远方星系的光线从前景质量上下两侧掠过时向内弯折，最终重新汇聚射向地球观测者。"
+        },
+        {
+          "phaseId": "apparent-ring",
+          "title": "观测者反向延伸视线看见放大光弧与光环",
+          "body": "人类望远镜顺着入射切线反向追溯，在前景天体四周看到被极度放大的多重虚像与爱因斯坦环。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "space-curve",
+          "title": "A massive foreground cluster warps surrounding spacetime",
+          "body": "A galaxy cluster and its immense dark-matter halo carve a deep curvature well into the fabric of cosmic spacetime."
+        },
+        {
+          "phaseId": "geodesic-bend",
+          "title": "Background starlight deflects along curved geodesics",
+          "body": "Light rays from a distant galaxy skim above and below the foreground mass, bending inward to reconverge toward Earth."
+        },
+        {
+          "phaseId": "apparent-ring",
+          "title": "Back-traced sightlines reveal magnified arcs and rings",
+          "body": "Telescopes project incoming rays straight backward, revealing amplified multiple images and Einstein rings surrounding the foreground lens."
+        }
+      ],
+      "useCases": [
+        "哈勃与韦布太空望远镜借自然引力透镜放大观测宇宙大爆炸后仅数亿年诞生的极微弱早期星系",
+        "通过反推背景星系弧线畸变程度，精确绘制不可见暗物质在星系团中的三维质量分布图"
+      ],
+      "useCasesEn": [
+        "Using natural cluster lenses with Hubble and JWST to magnify faint primordial galaxies born just a few hundred million years after the Big Bang",
+        "Inverting background galaxy arc distortions to map the invisible three-dimensional distribution of dark matter inside galaxy clusters"
+      ],
+      "pitfalls": [
+        "误认为光线弯曲是因为光子带有静止质量被牛顿引力拉偏——光子静止质量为零，偏折纯粹源于光子在弯曲时空里走最短测地线，且广义相对论预言的偏折角恰好是牛顿估算的两倍"
+      ],
+      "pitfallsEn": [
+        "Assuming light bends because photons have rest mass pulled by Newtonian gravity—photons are massless, follow curved spacetime geodesics, and deflect by exactly twice the naive Newtonian prediction"
+      ],
+      "relatedIds": [
+        "ph-doppler-effect",
+        "ph-double-slit",
+        "cg-raytracing-gi"
+      ],
+      "references": [
+        {
+          "title": "Gravitational Lensing — ESA/Webb Science",
+          "source": "ESA / Webb",
+          "url": "https://esawebb.org/wordbank/gravitational-lensing/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Gravitational Lensing Review (Bartelmann, arXiv:1010.3829)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1010.3829",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "top-down-stage",
+        "params": {
+          "preset": "grav-lens",
+          "titleZh": "广义相对论引力透镜光路偏折",
+          "titleEn": "GRAVITATIONAL LENSING GEODESICS"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "space-curve",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "质量弯曲时空",
+            "labelEn": "Spacetime Curvature"
+          },
+          {
+            "id": "geodesic-bend",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "星光测地线偏折",
+            "labelEn": "Ray Deflection"
+          },
+          {
+            "id": "apparent-ring",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "成像爱因斯坦环",
+            "labelEn": "Apparent Ring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ph-double-slit",
+      "domainId": "physics",
+      "subDomainId": "ph-modern",
+      "topicId": "ph-quantum",
+      "titleZh": "双缝干涉",
+      "titleEn": "Double-Slit Interference",
+      "intuition": "哪怕每次只发射一颗电子，不加偷窥时仍像波一样同时穿双缝叠出明暗干涉纹",
+      "intuitionEn": "Even fired one electron at a time, unobserved quantum particles traverse both slits as waves to build bright-and-dark interference fringes.",
+      "difficulty": "intermediate",
+      "tags": [
+        "量子力学",
+        "波粒二象性",
+        "相干叠加",
+        "观测坍缩"
+      ],
+      "tagsEn": [
+        "Quantum Mechanics",
+        "Wave-Particle Duality",
+        "Coherent Superposition",
+        "Measurement"
+      ],
+      "definition": "双缝实验最早由托马斯·杨在 1801 年证明光的波动性：相干波穿过两条平行窄缝后化作两列子波向外扩散，在屏幕上波峰遇波峰相长叠加成亮纹、波峰遇波谷相消抵消成暗纹。进入量子时代后，实验带来最颠覆直觉的奇观：即使一次只向双缝发射一颗孤立电子或光子，屏幕上依然逐点累积出明暗干涉条纹，证明单颗粒子以概率波形式同时经历双路径并自我干涉；而一旦在缝口加装探测器获取“究竟穿过了哪条缝”的路径信息，干涉条纹便瞬间消失退化为两条普通亮带。",
+      "definitionEn": "First performed by Thomas Young in 1801 to demonstrate the wave nature of light, the double-slit experiment sends a coherent wave through two parallel narrow slits, creating overlapping wavelets that reinforce into bright maxima and cancel into dark minima on a detector screen. In quantum mechanics, the result turns astonishing: even when isolated electrons or photons are fired one by one, individual impacts still accumulate into interference fringes, showing each particle interferes with itself as a probability wave—yet placing a detector to learn which slit it entered destroys the fringes into two classical bands.",
+      "naming": "Double-Slit Experiment 直译“双缝实验”，被理查德·费曼誉为“蕴含了量子力学全部奥秘的唯一核心实验”。",
+      "namingEn": "Called the Double-Slit Experiment, famously described by Richard Feynman as the one phenomenon that holds the central mystery of quantum mechanics.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：经典波动干涉就像在平静池塘防波堤开了两道窄口，水浪涌过后在堤内扇形散开，波峰撞波峰溅起更高水花（亮纹），波峰撞波谷水面恢复平镜（暗纹）。不像在哪里：水波需要无数水分子集体起伏才能干涉，而量子世界里哪怕每次只扔一颗孤零零的“水珠”（单个电子），在落屏前依然按概率幅波函数自我干涉——并且“破坏干涉”的不是人眼意识，而是任何与粒子发生物理纠缠并留下路径记录的微观相互作用。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Classical interference resembles ocean swells passing through two narrow breakwater gaps—spreading ripples double in height where crest meets crest (bright fringe) and flatten out where crest meets trough (dark fringe). Where it differs: Water waves require billions of molecules oscillating together, whereas in quantum physics a single isolated 'droplet' (one electron) self-interferes via its probability amplitude—and destroying the pattern requires physical entanglement that records path information, not a conscious human mind watching."
+      },
+      "steps": [
+        {
+          "phaseId": "coherent-wave",
+          "title": "相干平面波抵达双缝屏障",
+          "body": "相位整齐一致的光波或量子概率波射向刻有两条微米级平行窄缝的不透明挡板。"
+        },
+        {
+          "phaseId": "wavelet-overlap",
+          "title": "双缝衍生子波在空间相干叠加",
+          "body": "两道子波向外辐射，依据到屏幕任意点路径差 ΔL 是否为波长整数倍发生相长增强或相消抵消。"
+        },
+        {
+          "phaseId": "fringe-pattern",
+          "title": "探测屏浮现余弦平方明暗干涉条纹",
+          "body": "屏幕记录下中心最亮、两侧周期性明暗交替的干涉强度曲线；若强行测定路径则干涉即刻坍缩消失。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "coherent-wave",
+          "title": "A coherent plane wave reaches the double-slit barrier",
+          "body": "Phase-aligned light or a quantum probability wave approaches an opaque screen pierced by two parallel micron-scale slits."
+        },
+        {
+          "phaseId": "wavelet-overlap",
+          "title": "Secondary wavelets overlap coherently behind both slits",
+          "body": "Two circular wavelets spread outward, interfering constructively or destructively depending on whether their path difference ΔL equals integer wavelengths."
+        },
+        {
+          "phaseId": "fringe-pattern",
+          "title": "Cosine-squared bright and dark fringes emerge on screen",
+          "body": "The detector records a bright central peak flanked by periodic fringes; measuring which-path information collapses the pattern immediately."
+        }
+      ],
+      "useCases": [
+        "光学迈克尔逊干涉仪（LIGO 引力波探测）利用纳米级相位干涉精准测量原子核尺度时空涟漪",
+        "量子计算中借助量子态概率幅的相长/相消干涉放大正确解概率、抵消错误解概率"
+      ],
+      "useCasesEn": [
+        "Optical Michelson interferometers (such as LIGO) measuring sub-proton-scale gravitational-wave ripples through nanometer phase interference",
+        "Quantum algorithms orchestrating constructive and destructive amplitude interference to amplify right answers and cancel wrong ones"
+      ],
+      "pitfalls": [
+        "把量子观测坍缩误解为“人类主观意识靠念力改变了电子”——只要探测器与电子发生物理交互记录了路径信息，哪怕无人查看结果，干涉也会消失"
+      ],
+      "pitfallsEn": [
+        "Misinterpreting wave-function collapse as human consciousness altering electrons by willpower—any physical detector interaction that records which-path data erases interference even if nobody reads it"
+      ],
+      "relatedIds": [
+        "ph-fourier-transform",
+        "ph-doppler-effect",
+        "au-harmonic-series"
+      ],
+      "references": [
+        {
+          "title": "Young's Double-Slit Interference — OpenStax University Physics Vol. 3",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Young's double-slit interference — Khan Academy",
+          "source": "Khan Academy",
+          "url": "https://www.khanacademy.org/science/physics/light-waves/interference-of-light-waves/v/youngs-double-split-part-1",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "double-slit",
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "coherent-wave",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "相干平面波",
+            "labelEn": "Coherent Wave"
+          },
+          {
+            "id": "wavelet-overlap",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "双缝子波叠加",
+            "labelEn": "Superposition"
+          },
+          {
+            "id": "fringe-pattern",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "明暗干涉条纹",
+            "labelEn": "Interference Fringes"
+          }
+        ]
+      }
+    }
+  ]
+}

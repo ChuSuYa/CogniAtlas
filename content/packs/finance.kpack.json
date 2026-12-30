@@ -1,0 +1,582 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-finance",
+  "name": "金融与经济",
+  "nameEn": "Finance & Economics",
+  "description": "知域官方首批知识包：覆盖限价订单簿撮合、复利与 72 法则、AMM 自动做市商与收益率曲线倒挂",
+  "descriptionEn": "CogniAtlas official starter pack: covers limit order book matching, compounding and the Rule of 72, automated market makers (AMM), and yield curve inversion.",
+  "cards": [
+    {
+      "id": "fn-order-book",
+      "domainId": "finance",
+      "subDomainId": "fn-markets",
+      "topicId": "fn-orderbook",
+      "titleZh": "订单簿撮合",
+      "titleEn": "Limit Order Book Matching",
+      "intuition": "买卖挂单按“价格优先、时间优先”排成两列梯队，市价单扫过卖一推高成交价",
+      "intuitionEn": "Buy and sell limit orders queue by price-time priority, while market orders sweep the best asks and push price upward.",
+      "difficulty": "intermediate",
+      "tags": [
+        "订单簿",
+        "买卖价差",
+        "撮合引擎",
+        "流动性"
+      ],
+      "tagsEn": [
+        "Order Book",
+        "Bid-Ask Spread",
+        "Matching Engine",
+        "Liquidity"
+      ],
+      "definition": "限价订单簿（LOB）是股票、期货及中心化交易所记录全部尚未成交买卖意向的实时电子账本。买盘（Bids）按出价从高到低排列，卖盘（Asks）按要价从低到高排列，最高买价与最低卖价之间的缝隙即买卖价差（Spread）。撮合引擎严格执行“价格优先、时间优先”规则：更优报价先成交，同价位按挂单先后排队；当一笔激进市价买单涌入，它会自下而上逐档吃掉卖盘流动性并推动最新成交价上移。",
+      "definitionEn": "A limit order book (LOB) is the real-time electronic ledger used by stock, futures, and centralized crypto exchanges to record all resting buy and sell interest. Bids stack from highest to lowest price, asks stack from lowest to highest, and the gap between the best bid and best ask forms the bid-ask spread. Matching engines enforce strict price-time priority: better prices fill first, and identical prices fill in arrival order. When an aggressive market buy arrives, it sweeps resting ask levels from the bottom up, consuming liquidity and shifting the last traded price higher.",
+      "naming": "Order Book 源自早期证券交易所手写登记买卖报价的实体“委托薄”，如今进化为微秒级内存撮合引擎。",
+      "namingEn": "Order Book descends from the physical ledger notebooks where early exchange specialists hand-recorded resting buy and sell quotes before microsecond in-memory engines took over.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像农贸海鲜拍卖大厅左右两张透明白板——左边贴满买家的最高愿付纸条，右边贴满渔民的最低愿卖纸条，谁喊价最实在排最顶头，喊同价则先来先得；急着提货的顾客（市价单）直接把最便宜那几档买光，剩下的渔民报价自然水涨船高。不像在哪里：菜市场可以私下讨价还价，而现代电子撮合引擎以纳秒级确定性顺序严格逐笔成交，且大单吃穿多档时会立刻产生明显的冲击滑点。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Picture two transparent boards at a wholesale seafood auction—the left holds buyers' highest offers, the right holds fishermen's lowest asking prices, ranked most competitive first and first-come-first-served on ties. An impatient shopper (market order) buys out the cheapest rows immediately, lifting the next available price. Where it differs: Market stalls allow informal haggling, whereas modern electronic matching engines execute deterministically in nanoseconds, and oversized orders sweeping multiple levels trigger immediate price slippage."
+      },
+      "steps": [
+        {
+          "phaseId": "resting-spread",
+          "title": "买卖盘按价位列队形成盘口价差",
+          "body": "限价单挂入买一至买三与卖一至卖三提供深度流动性，卖一与买一之间构成盘口价差 Spread。"
+        },
+        {
+          "phaseId": "market-sweep",
+          "title": "市价买单跨过价差吃穿卖一深度",
+          "body": "激进买单不设限价直接按最优卖价成交，按时间先后耗尽卖一挂单并继续向上扫单。"
+        },
+        {
+          "phaseId": "price-discovery",
+          "title": "盘口重排推动中间价完成价格发现",
+          "body": "卖一档清空后原卖二成为新卖一，市场中间价随真实供需博弈实时抬升。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "resting-spread",
+          "title": "Resting bids and asks queue to establish the spread",
+          "body": "Limit orders populate bid levels 1–3 and ask levels 1–3 to provide depth, leaving the bid-ask spread between the best quotes."
+        },
+        {
+          "phaseId": "market-sweep",
+          "title": "A market buy crosses the spread and sweeps best ask depth",
+          "body": "An aggressive buy executes immediately at the lowest ask, exhausting queued orders in FIFO time order and climbing higher levels."
+        },
+        {
+          "phaseId": "price-discovery",
+          "title": "Book levels shift as mid-price completes price discovery",
+          "body": "Once the best ask is depleted, the second ask becomes the new top quote and the market mid-price rises to reflect real demand."
+        }
+      ],
+      "useCases": [
+        "纳斯达克、纽交所与主流数字资产交易所的实时价格发现与大宗拆单（TWAP/VWAP）策略",
+        "评估某只标的流动性深浅：价差越窄、盘口挂单越厚，大额进出遭受的滑点损耗越小"
+      ],
+      "useCasesEn": [
+        "Real-time price discovery on Nasdaq, NYSE, and major digital asset exchanges, alongside block execution algorithms like TWAP and VWAP",
+        "Measuring an asset's liquidity depth: tighter spreads and thicker resting levels reduce slippage cost on large entries and exits"
+      ],
+      "pitfalls": [
+        "在流动性稀薄、盘口挂单稀少的冷门标的上直接下大额市价单，可能一笔扫穿数个档位以远高于预期的离谱高价成交"
+      ],
+      "pitfallsEn": [
+        "Submitting a large market order on a thinly traded asset with sparse depth, sweeping through multiple levels and filling at a far worse average price than expected"
+      ],
+      "relatedIds": [
+        "fn-amm",
+        "fn-yield-curve-inversion",
+        "be-kafka-partition"
+      ],
+      "references": [
+        {
+          "title": "Bid-Ask Spread & Market Depth — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/b/bid-askspread.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Limit Order Book & Bid-Ask Spread — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/o/order-book.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "order-book",
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "resting-spread",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "挂单形成价差",
+            "labelEn": "Resting Spread"
+          },
+          {
+            "id": "market-sweep",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "市价单扫卖一",
+            "labelEn": "Sweep Best Ask"
+          },
+          {
+            "id": "price-discovery",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "中间价抬升",
+            "labelEn": "Mid-Price Shift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-compound-rule-72",
+      "domainId": "finance",
+      "subDomainId": "fn-macro-wealth",
+      "topicId": "fn-compounding",
+      "titleZh": "复利与 72 法则",
+      "titleEn": "Compounding & Rule of 72",
+      "intuition": "利息滚入本金再生利息呈指数起飞，用 72 除以年化收益率即可速算翻倍年限",
+      "intuitionEn": "Reinvested returns earn returns of their own along an exponential curve, and dividing 72 by the annual rate estimates doubling time.",
+      "difficulty": "beginner",
+      "tags": [
+        "复利",
+        "指数增长",
+        "72 法则",
+        "时间价值"
+      ],
+      "tagsEn": [
+        "Compounding",
+        "Exponential Growth",
+        "Rule of 72",
+        "Time Value of Money"
+      ],
+      "definition": "复利是指每期赚取的收益不再单独抽走，而是自动并入下期本金继续按比例生息，遵循指数公式 A = P(1+r)ⁿ。它在初期几乎与单利直线重合，越往后斜率越呈陡峭井喷。为省去在脑中计算对数 ln(2)/ln(1+r) 的繁琐，金融界广泛使用“72 法则”心算翻倍周期：将 72 除以年化收益率百分数（如 8% 年化约 72÷8 = 9 年翻倍），同样适用于估算通胀让购买力缩水一半所需年数。",
+      "definitionEn": "Compound interest occurs when earned returns stay invested and fold back into principal each period to generate further returns, following the exponential formula A = P(1 + r)^n. Early on, the curve barely separates from linear simple interest, then bends sharply upward as the base grows. To avoid computing ln(2) / ln(1 + r) mentally, finance uses the Rule of 72: divide 72 by the annual percentage rate (for example, 8% doubles capital in roughly 72 ÷ 8 = 9 years)—equally handy for estimating how quickly inflation halves purchasing power.",
+      "naming": "72 因拥有 2、3、4、6、8、9、12 等极多整除因子且极贴近 100·ln(2)≈69.3 在常规利率区间的修正值而得名。",
+      "namingEn": "Named for 72 because it has many clean divisors (2, 3, 4, 6, 8, 9, 12) and closely approximates the adjusted 100·ln(2) ≈ 69.3 value across typical annual interest rates.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：单利就像每天往储蓄罐里投进固定 10 元硬币，增长速度一成不变；复利则像从长满湿雪的山坡顶滚下一颗雪球，表面积越大每转一圈黏上的新雪就越多，后半程体量远远甩开起步阶段。不像在哪里：投资复利是把双刃剑——高息信用卡债务与长期通货膨胀同样按指数规律反向复利滚雪球，而且真实市场收益率逐年波动，中途一次深度腰斩回撤需要翻倍涨幅才能回本。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Simple interest is dropping the same $10 bill into a jar every week at a flat pace; compounding is rolling a snowball down a damp hillside—the wider its surface grows, the more fresh snow sticks on every turn, dwarfing early progress in the final stretch. Where it differs: Compounding cuts both ways—high-APR credit card debt and persistent inflation compound exponentially against you, and volatile real markets punish deep drawdowns asymmetrically (a 50% loss requires a 100% gain just to break even)."
+      },
+      "steps": [
+        {
+          "phaseId": "slow-early",
+          "title": "前期平缓爬坡极易被低估",
+          "body": "最初几年收益基数微小，指数曲线与单利虚线贴合紧密，大多数人此时因缺乏即时反馈而放弃。"
+        },
+        {
+          "phaseId": "inflection-72",
+          "title": "跨越 72/r 翻倍节点进入拐点",
+          "body": "跨过第一个翻倍周期后，新增利息逐渐逼近乃至超过每年新投入的本金，曲线显著抬头。"
+        },
+        {
+          "phaseId": "exponential-lift",
+          "title": "后期指数级加速甩开线性增长",
+          "body": "时间成为最核心杠杆，后 20% 的持有期往往贡献了整段复利旅程超过一半的绝对增值。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "slow-early",
+          "title": "Flat early slope makes compounding easy to underestimate",
+          "body": "In the opening years the base is small and the exponential curve hugs the dashed simple-interest line, tempting impatient investors to quit."
+        },
+        {
+          "phaseId": "inflection-72",
+          "title": "Crossing the 72/r doubling point triggers the bend",
+          "body": "Past the first doubling cycle, annual interest begins rivaling or surpassing fresh contributions and the curve visibly lifts."
+        },
+        {
+          "phaseId": "exponential-lift",
+          "title": "Late-stage exponential acceleration leaves linear growth behind",
+          "body": "Time becomes the dominant lever: the final 20% of a long holding period often produces more than half of total absolute wealth."
+        }
+      ],
+      "useCases": [
+        "快速心算长期指数基金复利目标，或反推 3% 年通胀大约 24 年令现金购买力腰斩",
+        "衡量长期知识积累、软件复用率与复利型个人能力的非线性成长拐点"
+      ],
+      "useCasesEn": [
+        "Mentally projecting long-term index fund goals or estimating that 3% annual inflation halves cash purchasing power in roughly 24 years",
+        "Recognizing nonlinear payoff inflection points in cumulative learning, reusable software assets, and compounding personal skills"
+      ],
+      "pitfalls": [
+        "用算术平均收益率代替几何复合收益率估算长期结果——先涨 50% 再跌 50% 算术平均是 0%，实际本金却亏损了 25%"
+      ],
+      "pitfallsEn": [
+        "Using arithmetic average return instead of geometric compound return (CAGR)—gaining 50% then losing 50% averages 0%, yet leaves your principal down 25%"
+      ],
+      "relatedIds": [
+        "fn-yield-curve-inversion",
+        "ps-spaced-repetition",
+        "fn-order-book"
+      ],
+      "references": [
+        {
+          "title": "The Rule of 72: Definition & How to Use It — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/r/ruleof72.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Compound Interest Formula & Examples — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/c/compoundinterest.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "compound",
+          "titleZh": "指数复利曲线 VS 单利线性增长",
+          "titleEn": "COMPOUNDING & RULE OF 72",
+          "xAxisZh": "持有年限 n",
+          "xAxisEn": "YEARS n",
+          "yAxisZh": "资产总值",
+          "yAxisEn": "CAPITAL",
+          "calloutZh": "约 72/r 年翻倍拐点",
+          "calloutEn": "DOUBLE ~ 72/r",
+          "secondaryZh": "单利线性增长",
+          "secondaryEn": "SIMPLE INTEREST"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "slow-early",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "前期缓慢积累",
+            "labelEn": "Early Accumulation"
+          },
+          {
+            "id": "inflection-72",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "跨越翻倍拐点",
+            "labelEn": "Rule of 72 Inflection"
+          },
+          {
+            "id": "exponential-lift",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "指数级陡峭起飞",
+            "labelEn": "Exponential Takeoff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-amm",
+      "domainId": "finance",
+      "subDomainId": "fn-markets",
+      "topicId": "fn-defi-amm",
+      "titleZh": "AMM 自动做市商",
+      "titleEn": "Automated Market Maker",
+      "intuition": "不靠买家卖家撮合排队，直接用 x·y=k 双曲线数学公式让资金池全自动报价",
+      "intuitionEn": "Instead of matching queued buyers and sellers, a liquidity pool prices swaps automatically along the x·y = k hyperbola.",
+      "difficulty": "advanced",
+      "tags": [
+        "DeFi",
+        "Uniswap",
+        "恒定乘积",
+        "无常损失"
+      ],
+      "tagsEn": [
+        "DeFi",
+        "Uniswap",
+        "Constant Product",
+        "Impermanent Loss"
+      ],
+      "definition": "自动做市商（AMM）是去中心化金融中替代传统订单簿的链上定价协议，以 Uniswap 经典的恒定乘积公式 x·y = k 最具代表性。流动性提供者（LP）预先将两种资产按等值比例注入共享资金池；交易者无需等待对手盘，只需向池中打入 Δx 数量的资产 A，智能合约即严格维持乘积 k 不变计算出应吐出的资产 B 数量 Δy。池中某资产越稀缺，双曲线切线斜率就越陡峭，边际价格自动飙升，并依靠外部套利者抹平与全市场差价。",
+      "definitionEn": "An Automated Market Maker (AMM) is an on-chain pricing protocol that replaces traditional limit order books in decentralized finance, exemplified by Uniswap's constant-product invariant x · y = k. Liquidity providers (LPs) deposit equal-value reserves of two tokens into a shared pool; traders swap directly against the contract without waiting for a counterparty. Depositing Δx of token A yields exactly the Δy of token B that preserves the product k. As one asset grows scarcer, the hyperbola steepens, raising marginal price automatically while external arbitrageurs keep the pool aligned with global markets.",
+      "naming": "Automated Market Maker 简称 AMM，意指用确定性智能合约数学曲线取代人工与高频做市机构。",
+      "namingEn": "Automated Market Maker (AMM) signifies replacing human dealers and high-frequency market-making desks with deterministic smart-contract pricing curves.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一台装着苹果和橙子的全自动无人自助兑换机，老板（LP）提前放满水果并设定死规矩“机内苹果数 × 橙子数必须恒定”——越多人把苹果塞进去换橙子，剩下的橙子就越稀缺昂贵，绝不会被一个人瞬间搬空。不像在哪里：无人兑换机不知道外面超市水果涨跌了，一旦外面橙子暴涨，套利黄牛会立刻用低价把机器里的橙子换走，导致老板（LP）拿回手里的资产总值低于当初干脆囤在手里不动（无常损失）。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Imagine an unmanned fruit-swap kiosk stocked with apples and oranges under one rigid rule: 'apples × oranges inside must stay constant.' The more apples shoppers feed in to take oranges out, the pricier each remaining orange becomes, preventing anyone from draining the machine completely. Where it differs: The kiosk cannot see supermarket prices outside—if oranges surge elsewhere, arbitrageurs buy cheap oranges from the machine, leaving the owner (LP) with less total value than simply holding the original fruit (impermanent loss)."
+      },
+      "steps": [
+        {
+          "phaseId": "pool-init",
+          "title": "注入双边储备锚定 x·y = k 双曲线",
+          "body": "流动性提供者按当前市价存入等值资产 X 与 Y，确立恒定乘积曲线与初始切线兑换汇率。"
+        },
+        {
+          "phaseId": "swap-slide",
+          "title": "交易沿双曲线滑动自动产生滑点",
+          "body": "交易者存入 Δx 取出 Δy，状态点沿双曲线移动；单笔体量占池子越重，曲线弯曲带来的价格滑点越大。"
+        },
+        {
+          "phaseId": "arb-rebalance",
+          "title": "套利者抹平内外差价并贡献手续费",
+          "body": "当池内报价偏离外部中心化交易所，套利交易把储备点拉回公允价格，同时按笔向 LP 支付交易手续费。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "pool-init",
+          "title": "Seed dual reserves to anchor the x·y = k hyperbola",
+          "body": "Liquidity providers deposit equal-value reserves of assets X and Y, fixing the constant-product curve and its initial tangent exchange rate."
+        },
+        {
+          "phaseId": "swap-slide",
+          "title": "Swaps slide along the curve and incur automatic slippage",
+          "body": "A trader adds Δx and receives Δy as the pool state moves along the hyperbola; larger trades relative to pool depth face steeper price impact."
+        },
+        {
+          "phaseId": "arb-rebalance",
+          "title": "Arbitrageurs restore market parity and pay swap fees",
+          "body": "When pool prices diverge from centralized exchanges, arbitrage swaps push reserves back to fair value while paying LPs trading fees."
+        }
+      ],
+      "useCases": [
+        "Uniswap、Curve 等去中心化交易所为长尾资产提供 7×24 小时无需许可的持续链上流动性",
+        "Uniswap v3 集中流动性机制允许做市商把资金聚焦在窄价格区间内大幅提升资金效率"
+      ],
+      "useCasesEn": [
+        "Providing permissionless, 24/7 on-chain liquidity for long-tail tokens on decentralized exchanges such as Uniswap and Curve",
+        "Concentrating capital within narrow price ranges (as in Uniswap v3) to dramatically boost market-making capital efficiency"
+      ],
+      "pitfalls": [
+        "忽视无常损失（Impermanent Loss）——当池内两种代币相对价格发生剧烈单边暴涨暴跌时，赚取的手续费可能远抵不上被动卖飞强势资产的损失"
+      ],
+      "pitfallsEn": [
+        "Overlooking impermanent loss—when two pooled tokens diverge sharply in relative price, trading fees earned may not offset passively selling off the outperforming asset"
+      ],
+      "relatedIds": [
+        "fn-order-book",
+        "fn-compound-rule-72",
+        "be-consistent-hashing"
+      ],
+      "references": [
+        {
+          "title": "An Analysis of Uniswap Markets (arXiv:1911.03380)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1911.03380",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Automated Market Maker (AMM) — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/a/automated-market-maker-amm.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "amm-xyk",
+          "titleZh": "AMM 恒定乘积曲线 x · y = k",
+          "titleEn": "AMM CONSTANT PRODUCT x·y=k",
+          "xAxisZh": "资产 X 储备量",
+          "xAxisEn": "RESERVE X",
+          "yAxisZh": "资产 Y 储备量",
+          "yAxisEn": "RESERVE Y",
+          "calloutZh": "沿双曲线滑动换币 · Δy",
+          "calloutEn": "SWAP SLIDE x·y=k"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "pool-init",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "初始均衡储备",
+            "labelEn": "Initial Reserves"
+          },
+          {
+            "id": "swap-slide",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "沿曲线滑动换币",
+            "labelEn": "Swap Slide"
+          },
+          {
+            "id": "arb-rebalance",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "套利回归均衡",
+            "labelEn": "Arbitrage Rebalance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-yield-curve-inversion",
+      "domainId": "finance",
+      "subDomainId": "fn-macro-wealth",
+      "topicId": "fn-rates-cycle",
+      "titleZh": "收益率曲线倒挂",
+      "titleEn": "Yield Curve Inversion",
+      "intuition": "借短钱的国债利率反超借十年的长期利率，折射债市对未来衰退与降息的深层担忧",
+      "intuitionEn": "Short-term Treasury yields exceed long-term yields, signaling bond-market expectations of slower growth and future rate cuts.",
+      "difficulty": "intermediate",
+      "tags": [
+        "国债收益率",
+        "宏观经济",
+        "衰退前瞻",
+        "利率周期"
+      ],
+      "tagsEn": [
+        "Treasury Yields",
+        "Macroeconomics",
+        "Recession Signal",
+        "Rate Cycle"
+      ],
+      "definition": "国债收益率曲线以期限（3 个月至 30 年）为横轴、年化到期收益率为纵轴。经济正常扩张时，资金锁定越久通胀与不确定性越高，曲线自然左低右高向上倾斜。当央行持续暴力加息压通胀推高短端利率，同时债市资金因担忧紧缩最终拖垮增长而蜂拥抢购 10 年期长债避险、将长端收益率压低至 2 年或 3 个月短端下方时，曲线反常向下倾斜即发生“倒挂”——二战后它以极高准确率在 6 至 24 个月前预警美国经济衰退。",
+      "definitionEn": "A Treasury yield curve plots annualized yield to maturity against bond maturity from 3 months out to 30 years. During normal economic expansions, locking capital up longer demands higher inflation and uncertainty compensation, so the curve slopes upward. When central banks hike policy rates aggressively to curb inflation—lifting short-term yields—while investors pile into 10-year bonds anticipating a slowdown and future rate cuts, long-term yields drop below 2-year or 3-month rates. This downward-sloping 'inversion' has preceded nearly every post-WWII U.S. recession by 6 to 24 months.",
+      "naming": "Inversion 意为“翻转倒置”，直指长期利率高于短期利率的常识斜率被颠倒过来。",
+      "namingEn": "Inversion literally means turning upside down, describing how the usual positive spread between long-term and short-term borrowing rates flips negative.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：正常情况下把钱存银行定期 10 年的利息理应明显高于存 3 个月；但如果突然发现存 3 个月给 5%、存 10 年反倒只给 3.8% 却还有无数人抢着锁 10 年，说明大家普遍认定好日子不长，过一阵利率就会因经济遇冷被迫大降，不如趁现在赶紧锁住十年稳妥收益。不像在哪里：收益率倒挂并非立刻引发衰退的直接开关，历史上真正经济承压往往出现在倒挂结束、短端因降息迅速下坠令曲线重新陡峭化（Un-inversion）之后。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Normally, locking money into a 10-year bank CD pays noticeably more interest than a 3-month CD. If 3-month deposits suddenly pay 5% while crowds rush to lock in 10 years at 3.8%, depositors clearly believe high rates will not last once the economy cools, so they grab certainty while they can. Where it differs: Inversion is not an instant recession trigger—historically, economic stress often arrives only after the curve un-inverts and re-steepens as central banks begin cutting short-term rates."
+      },
+      "steps": [
+        {
+          "phaseId": "normal-slope",
+          "title": "正常期长端高于短端向上倾斜",
+          "body": "经济平稳扩张时，长期限溢价令 10 年期国债收益率稳稳高于 2 年期与 3 个月短债。"
+        },
+        {
+          "phaseId": "tighten-invert",
+          "title": "央行加息推高短端与避险压低长端",
+          "body": "激进加息拉起曲线左端，避险买盘涌入长债拉低右端，10Y−2Y 与 10Y−3M 利差跌破零轴。"
+        },
+        {
+          "phaseId": "recession-signal",
+          "title": "银行息差收窄与紧缩滞后传导",
+          "body": "金融机构“借短贷长”利差受压导致信贷趋紧，反映市场押注未来 6–24 个月内将步入放缓与降息周期。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "normal-slope",
+          "title": "Normal expansions produce an upward-sloping curve",
+          "body": "When growth is steady, term premiums keep 10-year Treasury yields comfortably above 2-year and 3-month maturities."
+        },
+        {
+          "phaseId": "tighten-invert",
+          "title": "Rate hikes lift short yields while safety bids depress long yields",
+          "body": "Aggressive tightening raises the left end while defensive bond buying pulls down the right, pushing 10Y−2Y and 10Y−3M spreads below zero."
+        },
+        {
+          "phaseId": "recession-signal",
+          "title": "Squeezed bank margins transmit tightening with a lag",
+          "body": "Compressed 'borrow short, lend long' spreads tighten credit, reflecting market bets on economic deceleration and rate cuts within 6–24 months."
+        }
+      ],
+      "useCases": [
+        "宏观资产配置中追踪美国 10Y−3M（纽约联储模型核心指标）与 10Y−2Y 国债利差判断周期位置",
+        "评估商业银行净息差压力与防御型久期资产配置时机"
+      ],
+      "useCasesEn": [
+        "Tracking the U.S. 10Y−3M spread (core to the NY Fed recession model) and 10Y−2Y spread to gauge macroeconomic cycle positioning",
+        "Assessing commercial bank net interest margin pressure and timing defensive duration exposure in fixed-income portfolios"
+      ],
+      "pitfalls": [
+        "看到倒挂发生当天就立刻断定次月马上崩盘——历史领先滞后期长达 6 至 24 个月，过早清仓往往踏空最后一段行情"
+      ],
+      "pitfallsEn": [
+        "Assuming a market crash is imminent on the very day the curve inverts—historical lead times span 6 to 24 months, so liquidating too early often misses late-cycle gains"
+      ],
+      "relatedIds": [
+        "fn-compound-rule-72",
+        "fn-order-book",
+        "ps-anchoring-effect"
+      ],
+      "references": [
+        {
+          "title": "The Yield Curve as a Leading Indicator — Federal Reserve Bank of New York",
+          "source": "New York Fed",
+          "url": "https://www.newyorkfed.org/research/capital_markets/ycfaq.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Inverted Yield Curve: Definition & Impact — Investopedia",
+          "source": "Investopedia",
+          "url": "https://www.investopedia.com/terms/i/invertedyieldcurve.asp",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "yield-inversion",
+          "titleZh": "国债期限收益率曲线正常 ↔ 倒挂",
+          "titleEn": "TREASURY YIELD CURVE INVERSION",
+          "xAxisZh": "期限 (3M → 2Y → 10Y)",
+          "xAxisEn": "MATURITY (3M -> 10Y)",
+          "yAxisZh": "收益率 Yield %",
+          "yAxisEn": "YIELD %",
+          "calloutZh": "短端反超长端 · 倒挂预警",
+          "calloutEn": "10Y - 2Y < 0"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "normal-slope",
+            "start": 0,
+            "end": 0.3,
+            "labelZh": "正常向上倾斜",
+            "labelEn": "Normal Curve"
+          },
+          {
+            "id": "tighten-invert",
+            "start": 0.3,
+            "end": 0.7,
+            "labelZh": "短端抬升倒挂",
+            "labelEn": "Inverted Slope"
+          },
+          {
+            "id": "recession-signal",
+            "start": 0.7,
+            "end": 1,
+            "labelZh": "陡峭化回归",
+            "labelEn": "Un-inversion"
+          }
+        ]
+      }
+    }
+  ]
+}

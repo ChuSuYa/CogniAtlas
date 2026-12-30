@@ -1,0 +1,1100 @@
+{
+  "version": 2,
+  "nodes": [
+    {
+      "id": "cs",
+      "number": "01",
+      "code": "CS",
+      "kind": "domain",
+      "nameZh": "计算机科学",
+      "nameEn": "Computer Science",
+      "shortZh": "计算机",
+      "shortEn": "CS",
+      "taglineZh": "从编程语言生态、框架内核与分布式架构，到人工智能、三维图形与游戏工程",
+      "taglineEn": "From programming languages, frameworks, and distributed systems to AI, 3D graphics, and game engineering",
+      "color": "#3DDC97",
+      "geometryIndex": 0,
+      "children": [
+        {
+          "id": "cs-programming",
+          "code": "DEV",
+          "kind": "branch",
+          "nameZh": "软件编程与语言生态",
+          "nameEn": "Programming & Languages",
+          "shortZh": "编程",
+          "shortEn": "Dev",
+          "taglineZh": "按编程语言、运行时内核与主流工程框架逐层拆解现代软件开发栈",
+          "taglineEn": "Deconstruct modern software development by language ecosystem, runtime internals, and engineering frameworks",
+          "color": "#3DDC97",
+          "geometryIndex": 0,
+          "children": [
+            {
+              "id": "cs-lang-java",
+              "code": "JAVA",
+              "kind": "ecosystem",
+              "nameZh": "Java 生态与企业级栈",
+              "nameEn": "Java Ecosystem",
+              "shortZh": "Java",
+              "shortEn": "Java",
+              "taglineZh": "深入 Spring/Spring Boot 框架原理、JVM 垃圾回收与并发同步器内核",
+              "taglineEn": "Master Spring and Spring Boot internals, JVM garbage collection, memory models, and Netty networking",
+              "color": "#5CE0A8",
+              "geometryIndex": 3,
+              "children": [
+                {
+                  "id": "cs-java-spring",
+                  "kind": "stack",
+                  "nameZh": "Spring 与 Spring Boot 框架",
+                  "nameEn": "Spring & Spring Boot",
+                  "taglineZh": "控制反转容器、动态代理切面、自动装配、声明式事务与请求分发管线",
+                  "taglineEn": "IoC containers, AOP proxies, auto-configuration, declarative transactions, and MVC dispatch",
+                  "geometryIndex": 1
+                },
+                {
+                  "id": "cs-java-jvm",
+                  "kind": "stack",
+                  "nameZh": "JVM 虚拟机与并发内核",
+                  "nameEn": "JVM & Concurrency",
+                  "taglineZh": "G1/ZGC 垃圾回收、双亲委派类加载、JMM 内存模型、AQS 锁、线程池与虚拟线程",
+                  "taglineEn": "G1/ZGC garbage collectors, classloading, JMM happens-before, AQS locks, thread pools, and virtual threads",
+                  "geometryIndex": 4
+                },
+                {
+                  "id": "cs-java-netty-io",
+                  "kind": "stack",
+                  "nameZh": "Netty 网络与 JIT 编译优化",
+                  "nameEn": "Netty I/O & JIT",
+                  "taglineZh": "主从 Reactor 线程模型、ByteBuf 池化零拷贝与热点代码即时编译逃逸分析",
+                  "taglineEn": "Multi-Reactor Netty architecture, pooled ByteBuf zero-copy slicing, and HotSpot JIT escape analysis",
+                  "geometryIndex": 7
+                }
+              ]
+            },
+            {
+              "id": "frontend",
+              "code": "WEB",
+              "kind": "ecosystem",
+              "nameZh": "JavaScript / TypeScript 与前端工程",
+              "nameEn": "JS/TS & Frontend Web",
+              "shortZh": "前端",
+              "shortEn": "Web",
+              "taglineZh": "从浏览器事件循环与像素渲染管线，到 React Fiber、Signals 与 TypeScript 类型系统",
+              "taglineEn": "From browser event loops and rendering pipelines to React Fiber, Signals, TypeScript, and WebAssembly",
+              "color": "#3DDC97",
+              "geometryIndex": 0,
+              "children": [
+                {
+                  "id": "fe-runtime",
+                  "kind": "stack",
+                  "nameZh": "浏览器运行时与渲染内核",
+                  "nameEn": "Browser Runtime & Rendering",
+                  "taglineZh": "单线程事件调度、关键渲染路径与回流重绘性能机制",
+                  "taglineEn": "Single-threaded event scheduling, critical rendering path, and layout reflow pipelines",
+                  "geometryIndex": 9,
+                  "children": [
+                    { "id": "fe-event-loop", "kind": "topic", "nameZh": "事件调度机制", "nameEn": "Event Scheduling" },
+                    { "id": "fe-render-pipeline", "kind": "topic", "nameZh": "像素渲染管线", "nameEn": "Rendering Pipeline" }
+                  ]
+                },
+                {
+                  "id": "fe-framework",
+                  "kind": "stack",
+                  "nameZh": "React 与现代响应式框架",
+                  "nameEn": "React & Reactive Frameworks",
+                  "taglineZh": "虚拟 DOM Diff、Fiber 并发增量调度、Hooks 链表、SSR 水合与细粒度 Signals",
+                  "taglineEn": "Virtual DOM reconciliation, React Fiber scheduling, Hooks state cells, SSR hydration, and Signals",
+                  "geometryIndex": 5,
+                  "children": [
+                    { "id": "fe-vdom-reconcile", "kind": "topic", "nameZh": "虚拟 DOM、Fiber 与 Hooks", "nameEn": "VDOM, Fiber & Hooks" },
+                    { "id": "fe-ssr-hydration", "kind": "topic", "nameZh": "服务端渲染与水合", "nameEn": "SSR & Hydration" },
+                    { "id": "fe-fine-grained", "kind": "topic", "nameZh": "细粒度响应式", "nameEn": "Fine-Grained Reactivity" }
+                  ]
+                },
+                {
+                  "id": "fe-layout-eng",
+                  "kind": "stack",
+                  "nameZh": "TypeScript、样式布局与 Web 平台",
+                  "nameEn": "TypeScript, CSS & Web Platform",
+                  "taglineZh": "结构化类型收窄、Flex/Grid 引擎、打包摇树、跨域安全与离线 WebAssembly 运行时",
+                  "taglineEn": "Structural typing, Flexbox/Grid layout, tree shaking, CORS, Service Workers, and WebAssembly",
+                  "geometryIndex": 13,
+                  "children": [
+                    { "id": "fe-typescript", "kind": "topic", "nameZh": "TypeScript 类型系统", "nameEn": "TypeScript Type System" },
+                    { "id": "fe-css-layout", "kind": "topic", "nameZh": "样式布局引擎", "nameEn": "CSS Layout Systems" },
+                    { "id": "fe-build-perf", "kind": "topic", "nameZh": "打包优化与交互节流", "nameEn": "Bundling & Rate Control" },
+                    { "id": "fe-web-security", "kind": "topic", "nameZh": "同源安全、离线与 Wasm", "nameEn": "Origin Security, SW & Wasm" }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cs-lang-systems",
+              "code": "SYS",
+              "kind": "ecosystem",
+              "nameZh": "Go、Rust、Python 与系统底层",
+              "nameEn": "Go, Rust, Python & Systems",
+              "shortZh": "系统语言",
+              "shortEn": "SysLang",
+              "taglineZh": "探索 Go 协程调度、Rust 零开销所有权安全、Python 异步循环与操作系统虚拟内存",
+              "taglineEn": "Explore Go GMP goroutine scheduling, Rust ownership safety, Python asyncio/GIL, and OS virtual memory",
+              "color": "#5EE6D0",
+              "geometryIndex": 15,
+              "children": [
+                {
+                  "id": "cs-sys-go",
+                  "kind": "stack",
+                  "nameZh": "Go 运行时与并发模型",
+                  "nameEn": "Go Runtime & Concurrency",
+                  "taglineZh": "GMP 工作窃取协程调度器与基于 CSP 的 Channel 通信原语",
+                  "taglineEn": "Work-stealing GMP goroutine scheduler and CSP channel communication",
+                  "geometryIndex": 7
+                },
+                {
+                  "id": "cs-sys-rust",
+                  "kind": "stack",
+                  "nameZh": "Rust 所有权与内存安全",
+                  "nameEn": "Rust Ownership & Borrowing",
+                  "taglineZh": "无垃圾回收的编译期所有权、借用检查器与生命周期保证",
+                  "taglineEn": "Compile-time ownership, borrow checking, and lifetime memory safety without garbage collection",
+                  "geometryIndex": 12
+                },
+                {
+                  "id": "cs-sys-pyos",
+                  "kind": "stack",
+                  "nameZh": "Python 运行时与虚拟内存",
+                  "nameEn": "Python Runtime & OS Memory",
+                  "taglineZh": "Python GIL 锁与 Asyncio 协程协作调度，以及 CPU 页表与 TLB 快表地址翻译",
+                  "taglineEn": "Python GIL and asyncio cooperative scheduling alongside OS virtual memory page tables and TLB",
+                  "geometryIndex": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "code": "BE",
+          "kind": "branch",
+          "nameZh": "分布式系统与数据工程",
+          "nameEn": "Distributed & Data Systems",
+          "shortZh": "分布式",
+          "shortEn": "Dist",
+          "taglineZh": "在高并发、网络分区与海量实时流吞吐下保持一致性与低延迟的工程底座",
+          "taglineEn": "Engineering foundations preserving order, durability, and low latency across streams, storage, and clusters",
+          "color": "#7B8CFF",
+          "geometryIndex": 3,
+          "children": [
+            {
+              "id": "be-streaming",
+              "kind": "ecosystem",
+              "nameZh": "消息队列与实时流计算",
+              "nameEn": "Messaging & Stream Processing",
+              "taglineZh": "深入 Apache Kafka 分布式日志与 Apache Flink 精确一次流计算引擎",
+              "taglineEn": "Deep dive into Apache Kafka distributed logs and Apache Flink stateful stream processing",
+              "color": "#7B8CFF",
+              "geometryIndex": 9,
+              "children": [
+                {
+                  "id": "be-mq-stream",
+                  "kind": "stack",
+                  "nameZh": "Apache Kafka 内核",
+                  "nameEn": "Apache Kafka Internals",
+                  "taglineZh": "分区消费组、增量再均衡、ISR 副本高水位、日志段稀疏索引与反压控制",
+                  "taglineEn": "Partition groups, cooperative rebalancing, ISR high-watermark replication, log segments, and backpressure",
+                  "geometryIndex": 3
+                },
+                {
+                  "id": "be-flink",
+                  "kind": "stack",
+                  "nameZh": "Apache Flink 实时计算",
+                  "nameEn": "Apache Flink Streaming",
+                  "taglineZh": "事件时间 Watermark 水位线、Chandy-Lamport 分布式快照 Checkpoint 与键控窗口状态",
+                  "taglineEn": "Event-time watermarks, Chandy-Lamport distributed checkpoints, and keyed window state backends",
+                  "geometryIndex": 7
+                },
+                {
+                  "id": "be-kernel-io",
+                  "kind": "stack",
+                  "nameZh": "操作系统零拷贝传输",
+                  "nameEn": "Kernel Zero-Copy I/O",
+                  "taglineZh": "跳过用户态缓冲的 PageCache 与 DMA 网卡直传加速路径",
+                  "taglineEn": "Bypassing user-space copies via kernel PageCache and DMA sendfile transfer",
+                  "geometryIndex": 15
+                }
+              ]
+            },
+            {
+              "id": "be-storage-db",
+              "kind": "ecosystem",
+              "nameZh": "数据库内核与内存缓存",
+              "nameEn": "Database Internals & Caching",
+              "taglineZh": "透视 InnoDB B+ 树索引、MVCC 版本链、WAL 预写日志、LSM-Tree 与 Redis 事件循环",
+              "taglineEn": "Inspect B+Tree clustered indexes, MVCC version chains, WAL recovery, LSM-Trees, and Redis internals",
+              "color": "#94A3FF",
+              "geometryIndex": 14,
+              "children": [
+                {
+                  "id": "be-storage-engine",
+                  "kind": "stack",
+                  "nameZh": "存储引擎与事务日志",
+                  "nameEn": "Storage Engines & MVCC",
+                  "taglineZh": "LSM-Tree 合并、B+ 树聚簇页、MVCC 多版本读视图与 WAL 两阶段持久化",
+                  "taglineEn": "LSM-Tree compaction, B+Tree pages, MVCC ReadView chains, and write-ahead logging",
+                  "geometryIndex": 13
+                },
+                {
+                  "id": "be-redis-cache",
+                  "kind": "stack",
+                  "nameZh": "Redis 与高并发缓存治理",
+                  "nameEn": "Redis & Caching Defense",
+                  "taglineZh": "单线程 I/O 多路复用、渐进式 Rehash 以及缓存穿透、击穿与雪崩防线",
+                  "taglineEn": "Single-threaded I/O multiplexing, incremental rehashing, and cache penetration/breakdown/avalanche defenses",
+                  "geometryIndex": 6
+                }
+              ]
+            },
+            {
+              "id": "be-distributed",
+              "kind": "ecosystem",
+              "nameZh": "分布式共识、网络协议与云原生",
+              "nameEn": "Consensus, Protocols & Cloud Native",
+              "taglineZh": "从 Raft 选主共识、一致性哈希、分布式事务到 QUIC/HTTP3、TCP 拥塞控制与 K8s 调谐循环",
+              "taglineEn": "From Raft consensus, sharding, and 2PC/Saga to QUIC/HTTP3, TCP congestion control, and Kubernetes reconciliation",
+              "color": "#6FA8FF",
+              "geometryIndex": 1,
+              "children": [
+                {
+                  "id": "be-consensus",
+                  "kind": "stack",
+                  "nameZh": "分布式共识与事务协调",
+                  "nameEn": "Consensus & Distributed Transactions",
+                  "taglineZh": "Raft 状态机复制协议与跨服务 2PC / Saga 事务补偿",
+                  "taglineEn": "Raft replicated state machines and cross-service 2PC/Saga transaction orchestration",
+                  "geometryIndex": 1
+                },
+                {
+                  "id": "be-sharding",
+                  "kind": "stack",
+                  "nameZh": "一致性分片与路由",
+                  "nameEn": "Consistent Sharding",
+                  "taglineZh": "虚拟节点哈希环与弹性扩缩容最小数据迁移",
+                  "taglineEn": "Virtual-node hash rings minimizing key migration during cluster scaling",
+                  "geometryIndex": 9
+                },
+                {
+                  "id": "be-cloud-net",
+                  "kind": "stack",
+                  "nameZh": "现代传输协议与容器编排",
+                  "nameEn": "Network Protocols & Kubernetes",
+                  "taglineZh": "QUIC 与 HTTP/3 多路复用、TCP 拥塞窗口控制与 Kubernetes 控制器调谐循环",
+                  "taglineEn": "QUIC and HTTP/3 multiplexing, TCP congestion control windows, and Kubernetes reconcile loops",
+                  "geometryIndex": 19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai",
+          "code": "AI",
+          "kind": "branch",
+          "nameZh": "人工智能与大模型",
+          "nameEn": "Artificial Intelligence",
+          "shortZh": "人工智能",
+          "shortEn": "AI",
+          "taglineZh": "理解大语言模型注意力、稀疏混合专家、扩散去噪、对齐微调与高吞吐推理系统",
+          "taglineEn": "Geometric and systems intuition for Transformers, MoE routing, diffusion, alignment, RAG, and LLM inference",
+          "color": "#FF5D8F",
+          "geometryIndex": 4,
+          "children": [
+            {
+              "id": "ai-architecture",
+              "kind": "ecosystem",
+              "nameZh": "大模型架构与生成建模",
+              "nameEn": "Model Architectures & Generation",
+              "taglineZh": "自注意力机制、BPE 分词映射、MoE 混合专家稀疏路由与扩散去噪生成",
+              "taglineEn": "Self-attention, BPE tokenization, sparse MoE routing, and iterative diffusion denoising",
+              "geometryIndex": 4,
+              "children": [
+                { "id": "ai-transformer", "kind": "stack", "nameZh": "Transformer、MoE 与分词", "nameEn": "Transformers, MoE & BPE" },
+                { "id": "ai-generative", "kind": "stack", "nameZh": "迭代去噪扩散模型", "nameEn": "Diffusion Models" }
+              ]
+            },
+            {
+              "id": "ai-training-app",
+              "kind": "ecosystem",
+              "nameZh": "训练对齐、检索与推理系统",
+              "nameEn": "Training, Alignment & Inference",
+              "taglineZh": "梯度下降优化、RLHF/DPO 偏好对齐、LoRA 微调、KV Cache 分页推理、量化与 RAG",
+              "taglineEn": "Gradient optimization, RLHF/DPO alignment, LoRA, KV Cache PagedAttention, quantization, and RAG",
+              "geometryIndex": 8,
+              "children": [
+                { "id": "ai-optimization", "kind": "stack", "nameZh": "梯度优化与偏好对齐", "nameEn": "Optimization & Alignment" },
+                { "id": "ai-finetuning", "kind": "stack", "nameZh": "微调、KV Cache 与量化推理", "nameEn": "Fine-Tuning, KV Cache & Quantization" },
+                { "id": "ai-retrieval", "kind": "stack", "nameZh": "语义嵌入与检索增强 RAG", "nameEn": "Embeddings & RAG" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cg3d",
+          "code": "CG",
+          "kind": "branch",
+          "nameZh": "计算机图形学与 3D 渲染",
+          "nameEn": "3D & Computer Graphics",
+          "shortZh": "三维图形",
+          "shortEn": "3D",
+          "taglineZh": "用顶点拓扑、曲面参数、物理材质、延迟着色、SDF 步进与全局光照构建数字三维世界",
+          "taglineEn": "Craft tactile 3D worlds with topology, UV/PBR shading, skeletal rigging, deferred shading, SDFs, and ray tracing",
+          "color": "#4CC9F0",
+          "geometryIndex": 1,
+          "children": [
+            {
+              "id": "cg-modeling",
+              "kind": "ecosystem",
+              "nameZh": "几何建模与拓扑",
+              "nameEn": "Geometry & Topology",
+              "children": [
+                { "id": "cg-subd-topo", "kind": "topic", "nameZh": "细分曲面与拓扑布线", "nameEn": "SubD & Topology" },
+                { "id": "cg-boolean-ops", "kind": "topic", "nameZh": "实体布尔运算", "nameEn": "Boolean Solids" },
+                { "id": "cg-curves", "kind": "topic", "nameZh": "参数化曲线与曲面", "nameEn": "Parametric Curves" }
+              ]
+            },
+            {
+              "id": "cg-shading",
+              "kind": "ecosystem",
+              "nameZh": "贴图与物理材质",
+              "nameEn": "Texturing & Shading",
+              "children": [
+                { "id": "cg-uv-mapping", "kind": "topic", "nameZh": "平面纹理展开", "nameEn": "UV Unwrapping" },
+                { "id": "cg-normal-detail", "kind": "topic", "nameZh": "法线与微表面细节", "nameEn": "Normal Details" },
+                { "id": "cg-pbr-material", "kind": "topic", "nameZh": "物理着色模型", "nameEn": "PBR Shading" }
+              ]
+            },
+            {
+              "id": "cg-anim-render",
+              "kind": "ecosystem",
+              "nameZh": "绑定、实时管线与全局光照",
+              "nameEn": "Rigging & Rendering Pipelines",
+              "children": [
+                { "id": "cg-rigging", "kind": "topic", "nameZh": "骨骼绑定与权重", "nameEn": "Skeletal Rigging" },
+                { "id": "cg-raytracing-gi", "kind": "topic", "nameZh": "光追、延迟渲染与 SDF", "nameEn": "Ray Tracing, Deferred & SDF" },
+                { "id": "cg-occlusion", "kind": "topic", "nameZh": "环境光遮蔽", "nameEn": "Ambient Occlusion" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "game",
+          "code": "GM",
+          "kind": "branch",
+          "nameZh": "游戏工程与系统设计",
+          "nameEn": "Game Engineering & Design",
+          "shortZh": "游戏",
+          "shortEn": "Game",
+          "taglineZh": "操控手感、战斗顿帧、关卡能力门控与虚拟经济循环架构",
+          "taglineEn": "Responsive game feel, hit-stop feedback, level ability gating, pacing, and virtual economy systems",
+          "color": "#5EE6D0",
+          "geometryIndex": 17,
+          "children": [
+            {
+              "id": "gm-feel",
+              "kind": "ecosystem",
+              "nameZh": "操控手感与战斗反馈",
+              "nameEn": "Game Feel & Combat",
+              "children": [
+                { "id": "gm-coyote", "kind": "topic", "nameZh": "土狼时间与输入缓冲", "nameEn": "Coyote Time & Buffering" },
+                { "id": "gm-hitstop", "kind": "topic", "nameZh": "顿帧、受击反馈与震屏", "nameEn": "Hit-Stop & Trauma Shake" }
+              ]
+            },
+            {
+              "id": "gm-level",
+              "kind": "ecosystem",
+              "nameZh": "关卡架构与视觉引导",
+              "nameEn": "Level Architecture",
+              "children": [
+                { "id": "gm-metroidvania", "kind": "topic", "nameZh": "能力门控与防软锁图", "nameEn": "Ability Gating" },
+                { "id": "gm-pacing", "kind": "topic", "nameZh": "情绪张力与节奏波谷", "nameEn": "Tension Pacing" }
+              ]
+            },
+            {
+              "id": "gm-systems",
+              "kind": "ecosystem",
+              "nameZh": "系统数值与经济循环",
+              "nameEn": "Systems & Economy",
+              "children": [
+                { "id": "gm-faucet-sink", "kind": "topic", "nameZh": "产出漏斗与通胀调控", "nameEn": "Faucets & Sinks" },
+                { "id": "gm-mda", "kind": "topic", "nameZh": "机制动态美学设计框架", "nameEn": "MDA Framework" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-arts",
+      "number": "02",
+      "code": "MA",
+      "kind": "domain",
+      "nameZh": "影视、摄影与视听艺术",
+      "nameEn": "Cinema, Photo & Audio",
+      "shortZh": "视听",
+      "shortEn": "Media",
+      "taglineZh": "融合导演运镜、剪辑语法、ACES 色彩科学、光学摄影成像与声学混音设计",
+      "taglineEn": "Uniting cinema directing, editing grammar, ACES color pipelines, optical photography, and audio engineering",
+      "color": "#FFB547",
+      "geometryIndex": 2,
+      "children": [
+        {
+          "id": "film",
+          "code": "FM",
+          "kind": "branch",
+          "nameZh": "影视导演、运镜与剪辑",
+          "nameEn": "Cinema & Directing",
+          "taglineZh": "用焦距、轴线调度、造型布光、色彩管线与时间剪辑雕刻观众情绪",
+          "taglineEn": "Sculpt viewer attention and emotion through focal length, axis continuity, lighting, ACES grading, and editing",
+          "color": "#FFB547",
+          "geometryIndex": 2,
+          "children": [
+            {
+              "id": "film-cinematography",
+              "kind": "ecosystem",
+              "nameZh": "摄影、运镜与布光",
+              "nameEn": "Cinematography & Lighting",
+              "children": [
+                { "id": "film-optics-lens", "kind": "topic", "nameZh": "光学透视与景深", "nameEn": "Optics & Depth" },
+                { "id": "film-axis-movement", "kind": "topic", "nameZh": "轴线、运镜与构图", "nameEn": "Axis, Movement & Framing" },
+                { "id": "film-lighting-design", "kind": "topic", "nameZh": "影视造型布光", "nameEn": "Lighting Craft" }
+              ]
+            },
+            {
+              "id": "film-editing",
+              "kind": "ecosystem",
+              "nameZh": "剪辑、调色与叙事心理",
+              "nameEn": "Editing, Color & Montage",
+              "children": [
+                { "id": "film-sound-edit", "kind": "topic", "nameZh": "声画交错剪辑", "nameEn": "Audio-Visual Cuts" },
+                { "id": "film-continuity-assoc", "kind": "topic", "nameZh": "视觉匹配与心理联结", "nameEn": "Visual Association" },
+                { "id": "film-montage-syntax", "kind": "topic", "nameZh": "蒙太奇与 ACES 色彩管线", "nameEn": "Montage & ACES Color" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photography",
+          "code": "PT",
+          "kind": "branch",
+          "nameZh": "光学摄影与图像科学",
+          "nameEn": "Photography & Imaging",
+          "taglineZh": "曝光三角、光学衍射极限、传感器光电转换与数字暗房色彩管理",
+          "taglineEn": "Exposure triangle, optical diffraction MTF, Bayer sensor demosaicing, and digital color science",
+          "color": "#F2A65A",
+          "geometryIndex": 16,
+          "children": [
+            {
+              "id": "pt-exposure",
+              "kind": "ecosystem",
+              "nameZh": "光学曝光与镜头解析",
+              "nameEn": "Exposure & Lens Optics",
+              "children": [
+                { "id": "pt-triangle", "kind": "topic", "nameZh": "光圈、快门与感光度", "nameEn": "Exposure Triangle" },
+                { "id": "pt-zone", "kind": "topic", "nameZh": "区域曝光、衍射与 MTF", "nameEn": "Zone System & MTF" }
+              ]
+            },
+            {
+              "id": "pt-sensor",
+              "kind": "ecosystem",
+              "nameZh": "成像传感器与信号",
+              "nameEn": "Image Sensors",
+              "children": [
+                { "id": "pt-bayer", "kind": "topic", "nameZh": "拜耳阵列与去马赛克", "nameEn": "Bayer Demosaicing" },
+                { "id": "pt-dr", "kind": "topic", "nameZh": "动态范围与信噪比", "nameEn": "Dynamic Range & SNR" }
+              ]
+            },
+            {
+              "id": "pt-color",
+              "kind": "ecosystem",
+              "nameZh": "数字暗房与色彩管理",
+              "nameEn": "Color Science",
+              "children": [
+                { "id": "pt-lut", "kind": "topic", "nameZh": "对数灰片与查找表映射", "nameEn": "Log Profiles & 3D LUT" },
+                { "id": "pt-tone", "kind": "topic", "nameZh": "色调映射与高光滚落", "nameEn": "Highlight Rolloff" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "music",
+          "code": "AU",
+          "kind": "branch",
+          "nameZh": "音乐与声学制作",
+          "nameEn": "Music & Audio",
+          "taglineZh": "拆解声音的泛音基因、合成器包络、频谱掩蔽均衡与母带动态控制",
+          "taglineEn": "Deconstruct harmonic overtones, synthesizer envelopes, spectral EQ masking, and dynamic range control",
+          "color": "#2DD4BF",
+          "geometryIndex": 9,
+          "children": [
+            {
+              "id": "au-acoustics",
+              "kind": "ecosystem",
+              "nameZh": "声学与声音合成",
+              "nameEn": "Acoustics & Synthesis",
+              "children": [
+                { "id": "au-harmonics", "kind": "topic", "nameZh": "谐波与泛音结构", "nameEn": "Harmonic Series" },
+                { "id": "au-envelope", "kind": "topic", "nameZh": "包络发生器与音色", "nameEn": "Envelope Shaping" }
+              ]
+            },
+            {
+              "id": "au-mixing",
+              "kind": "ecosystem",
+              "nameZh": "混音、均衡与动态处理",
+              "nameEn": "Mixing, EQ & Dynamics",
+              "children": [
+                { "id": "au-dynamics", "kind": "topic", "nameZh": "动态压缩与频谱掩蔽", "nameEn": "Dynamics & EQ Masking" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-arch",
+      "number": "03",
+      "code": "DA",
+      "kind": "domain",
+      "nameZh": "设计与建筑空间",
+      "nameEn": "Design & Architecture",
+      "shortZh": "设计建筑",
+      "shortEn": "Design",
+      "taglineZh": "从微排版、设计令牌与弹簧动效，到建筑传力结构、抗震阻尼与人本城市空间",
+      "taglineEn": "From micro-typography, design tokens, and spring physics to architectural load paths, seismic damping, and urbanism",
+      "color": "#FF8A65",
+      "geometryIndex": 5,
+      "children": [
+        {
+          "id": "design",
+          "code": "DS",
+          "kind": "branch",
+          "nameZh": "平面、系统与交互设计",
+          "nameEn": "Design & Interaction",
+          "taglineZh": "字距呼吸、感知色彩、设计令牌系统、格式塔秩序与带惯性的微交互手感",
+          "taglineEn": "Typographic rhythm, perceptual color, multi-tier design tokens, Gestalt grouping, and spring interaction physics",
+          "color": "#FF8A65",
+          "geometryIndex": 5,
+          "children": [
+            {
+              "id": "ds-visual",
+              "kind": "ecosystem",
+              "nameZh": "字体排印、色彩与设计令牌",
+              "nameEn": "Typography, Color & Tokens",
+              "children": [
+                { "id": "ds-typography", "kind": "topic", "nameZh": "字距与行距节律", "nameEn": "Micro-Typography" },
+                { "id": "ds-color-system", "kind": "topic", "nameZh": "感知色彩与设计令牌", "nameEn": "Perceptual Color & Tokens" }
+              ]
+            },
+            {
+              "id": "ds-interaction",
+              "kind": "ecosystem",
+              "nameZh": "视知觉与动效物理",
+              "nameEn": "Perception & Motion",
+              "children": [
+                { "id": "ds-perception", "kind": "topic", "nameZh": "格式塔视觉分组", "nameEn": "Gestalt Grouping" },
+                { "id": "ds-motion-physics", "kind": "topic", "nameZh": "缓动曲线与弹簧模型", "nameEn": "Easing & Springs" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "code": "AR",
+          "kind": "branch",
+          "nameZh": "建筑结构与城市空间",
+          "nameEn": "Architecture & Urban Space",
+          "taglineZh": "结构荷载传递、抗震阻尼控制、空间剖面光影与城市人本尺度",
+          "taglineEn": "Structural load paths, seismic damping, sectional daylighting, and human-scale urban composition",
+          "color": "#D9C5A0",
+          "geometryIndex": 14,
+          "children": [
+            {
+              "id": "ar-structure",
+              "kind": "ecosystem",
+              "nameZh": "结构力学与抗震工程",
+              "nameEn": "Structural & Seismic Systems",
+              "children": [
+                { "id": "ar-truss-arch", "kind": "topic", "nameZh": "拱券、桁架与悬索", "nameEn": "Arches, Trusses & Cables" },
+                { "id": "ar-cantilever", "kind": "topic", "nameZh": "悬挑、剪力墙与阻尼隔震", "nameEn": "Cantilevers & Seismic Damping" }
+              ]
+            },
+            {
+              "id": "ar-spatial",
+              "kind": "ecosystem",
+              "nameZh": "空间序列与自然光影",
+              "nameEn": "Spatial Sequence & Light",
+              "children": [
+                { "id": "ar-section", "kind": "topic", "nameZh": "剖面通高与视线渗透", "nameEn": "Sectional Composition" },
+                { "id": "ar-daylight", "kind": "topic", "nameZh": "自然采光与被动通风", "nameEn": "Passive Daylight" }
+              ]
+            },
+            {
+              "id": "ar-urban",
+              "kind": "ecosystem",
+              "nameZh": "城市规划与场所营造",
+              "nameEn": "Urban Design",
+              "children": [
+                { "id": "ar-tod", "kind": "topic", "nameZh": "公交导向开发与可达性", "nameEn": "Transit-Oriented Urbanism" },
+                { "id": "ar-scale", "kind": "topic", "nameZh": "街道宽高比与人本尺度", "nameEn": "Human Street Scale" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "number": "04",
+      "code": "PH",
+      "kind": "domain",
+      "nameZh": "物理与天文",
+      "nameEn": "Physics & Astronomy",
+      "shortZh": "物理",
+      "shortEn": "Phy",
+      "taglineZh": "从波动频谱、玻尔兹曼统计熵增，到引力弯曲时空与量子叠加干涉",
+      "taglineEn": "From wave spectra and Boltzmann statistical entropy to curved spacetime and quantum interference",
+      "color": "#6FA8FF",
+      "geometryIndex": 7,
+      "children": [
+        {
+          "id": "ph-waves",
+          "kind": "branch",
+          "nameZh": "波动、频谱与统计热力学",
+          "nameEn": "Waves, Spectra & Thermodynamics",
+          "children": [
+            { "id": "ph-wave-propagation", "kind": "topic", "nameZh": "相对运动与波前压缩", "nameEn": "Wave Propagation" },
+            { "id": "ph-harmonic", "kind": "topic", "nameZh": "频域变换与统计熵增", "nameEn": "Spectral Analysis & Entropy" }
+          ]
+        },
+        {
+          "id": "ph-modern",
+          "kind": "branch",
+          "nameZh": "广义相对论与量子力学",
+          "nameEn": "Relativity & Quantum",
+          "children": [
+            { "id": "ph-astrophysics", "kind": "topic", "nameZh": "引力时空偏折", "nameEn": "Gravitational Optics" },
+            { "id": "ph-quantum", "kind": "topic", "nameZh": "量子叠加与干涉", "nameEn": "Quantum Interference" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life-science",
+      "number": "05",
+      "code": "LS",
+      "kind": "domain",
+      "nameZh": "生命科学与医学",
+      "nameEn": "Medicine & Biology",
+      "shortZh": "生命医学",
+      "shortEn": "Life",
+      "taglineZh": "贯通人体生理免疫、mRNA 疫苗递送、循证药理与分子遗传、表观调控和演化生态",
+      "taglineEn": "Bridging human physiology, mRNA immunology, pharmacology, molecular genetics, epigenetics, and ecology",
+      "color": "#FF6B6B",
+      "geometryIndex": 11,
+      "children": [
+        {
+          "id": "medicine",
+          "code": "MD",
+          "kind": "branch",
+          "nameZh": "临床医学与人体健康",
+          "nameEn": "Medicine & Health",
+          "taglineZh": "生理稳态、免疫防线、核酸疫苗递送与循证临床诊疗的底层机制",
+          "taglineEn": "Human physiology, adaptive immunity, mRNA delivery, pharmacology, and randomized clinical trials",
+          "color": "#FF6B6B",
+          "geometryIndex": 10,
+          "children": [
+            {
+              "id": "md-physiology",
+              "kind": "ecosystem",
+              "nameZh": "人体生理与循环神经",
+              "nameEn": "Human Physiology",
+              "children": [
+                { "id": "md-cardio", "kind": "topic", "nameZh": "心动周期与血流动力学", "nameEn": "Hemodynamics" },
+                { "id": "md-neuro", "kind": "topic", "nameZh": "动作电位与突触传递", "nameEn": "Synaptic Transmission" }
+              ]
+            },
+            {
+              "id": "md-immunology",
+              "kind": "ecosystem",
+              "nameZh": "免疫系统、疫苗与病理",
+              "nameEn": "Immunology & Vaccines",
+              "children": [
+                { "id": "md-adaptive", "kind": "topic", "nameZh": "特异性免疫与 mRNA 疫苗", "nameEn": "Adaptive Immunity & mRNA" },
+                { "id": "md-inflammation", "kind": "topic", "nameZh": "炎症级联反应", "nameEn": "Inflammatory Cascade" }
+              ]
+            },
+            {
+              "id": "md-pharmacology",
+              "kind": "ecosystem",
+              "nameZh": "药理学与循证医学",
+              "nameEn": "Pharmacology & EBM",
+              "children": [
+                { "id": "md-pkpd", "kind": "topic", "nameZh": "药代与药效动力学", "nameEn": "PK / PD Modeling" },
+                { "id": "md-rct", "kind": "topic", "nameZh": "双盲随机对照试验", "nameEn": "Randomized Clinical Trials" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "biology",
+          "code": "BI",
+          "kind": "branch",
+          "nameZh": "分子生物与演化生态",
+          "nameEn": "Biology & Genetics",
+          "taglineZh": "从中心法则、表观遗传与 CRISPR 编辑，到细胞代谢和种群演化网络",
+          "taglineEn": "From the central dogma, epigenetics, and CRISPR editing to cellular energy and evolutionary ecology",
+          "color": "#7BD389",
+          "geometryIndex": 11,
+          "children": [
+            {
+              "id": "bi-molecular",
+              "kind": "ecosystem",
+              "nameZh": "分子遗传与表观调控",
+              "nameEn": "Molecular & Epigenetics",
+              "children": [
+                { "id": "bi-central-dogma", "kind": "topic", "nameZh": "中心法则与表观遗传", "nameEn": "Central Dogma & Epigenetics" },
+                { "id": "bi-crispr", "kind": "topic", "nameZh": "基因靶向精准切割", "nameEn": "CRISPR-Cas9" }
+              ]
+            },
+            {
+              "id": "bi-cell",
+              "kind": "ecosystem",
+              "nameZh": "细胞生物学与代谢",
+              "nameEn": "Cell Biology",
+              "children": [
+                { "id": "bi-mitochondria", "kind": "topic", "nameZh": "氧化磷酸化与能量合成", "nameEn": "Cellular Respiration" },
+                { "id": "bi-mitosis", "kind": "topic", "nameZh": "有丝分裂与检查点", "nameEn": "Cell Cycle" }
+              ]
+            },
+            {
+              "id": "bi-evolution",
+              "kind": "ecosystem",
+              "nameZh": "演化与生态网络",
+              "nameEn": "Evolution & Ecology",
+              "children": [
+                { "id": "bi-selection", "kind": "topic", "nameZh": "自然选择与遗传漂变", "nameEn": "Selection & Drift" },
+                { "id": "bi-trophic", "kind": "topic", "nameZh": "营养级联与生态位", "nameEn": "Trophic Cascades" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "number": "06",
+      "code": "CH",
+      "kind": "domain",
+      "nameZh": "化学与材料科学",
+      "nameEn": "Chemistry & Materials",
+      "shortZh": "化学材料",
+      "shortEn": "Chem",
+      "taglineZh": "原子轨道成键、催化动力学、半导体能带、锂电电化学嵌入与高分子相变",
+      "taglineEn": "Orbital bonding, reaction catalysis, semiconductor band theory, lithium intercalation, and polymer physics",
+      "color": "#C77DFF",
+      "geometryIndex": 12,
+      "children": [
+        {
+          "id": "ch-bonding",
+          "kind": "branch",
+          "nameZh": "化学键与分子几何",
+          "nameEn": "Bonding & Structure",
+          "children": [
+            { "id": "ch-orbitals", "kind": "topic", "nameZh": "分子轨道与杂化", "nameEn": "Orbital Hybridization" },
+            { "id": "ch-chirality", "kind": "topic", "nameZh": "立体化学与手性分子", "nameEn": "Chirality" }
+          ]
+        },
+        {
+          "id": "ch-kinetics",
+          "kind": "branch",
+          "nameZh": "热力学与反应动力学",
+          "nameEn": "Thermodynamics & Kinetics",
+          "children": [
+            { "id": "ch-catalysis", "kind": "topic", "nameZh": "活化能与催化路径", "nameEn": "Catalytic Pathways" },
+            { "id": "ch-equilibrium", "kind": "topic", "nameZh": "化学平衡与勒夏特列", "nameEn": "Chemical Equilibrium" }
+          ]
+        },
+        {
+          "id": "ch-materials",
+          "kind": "branch",
+          "nameZh": "固体材料与电化学能源",
+          "nameEn": "Materials & Electrochemistry",
+          "children": [
+            { "id": "ch-semiconductor", "kind": "topic", "nameZh": "半导体能带与锂电嵌入", "nameEn": "Semiconductors & Li-Ion" },
+            { "id": "ch-polymers", "kind": "topic", "nameZh": "高分子聚合与玻璃化", "nameEn": "Polymer Physics" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "number": "07",
+      "code": "ME",
+      "kind": "domain",
+      "nameZh": "机械、控制与制造",
+      "nameEn": "Mechanics & Control",
+      "shortZh": "机械制造",
+      "shortEn": "Mech",
+      "taglineZh": "齿轮传动、连杆机构、PID 闭环控制、公差疲劳与五轴精密制造工艺",
+      "taglineEn": "Gear kinematics, linkages, PID closed-loop control, geometric tolerances, fatigue, and CNC manufacturing",
+      "color": "#8FA3B8",
+      "geometryIndex": 15,
+      "children": [
+        {
+          "id": "me-kinematics",
+          "kind": "branch",
+          "nameZh": "机构运动与闭环控制",
+          "nameEn": "Kinematics & Control",
+          "children": [
+            { "id": "me-gears", "kind": "topic", "nameZh": "渐开线齿轮与行星减速", "nameEn": "Involute & Planetary Gears" },
+            { "id": "me-linkage", "kind": "topic", "nameZh": "连杆机构与 PID 闭环控制", "nameEn": "Linkages & PID Control" }
+          ]
+        },
+        {
+          "id": "me-tolerance",
+          "kind": "branch",
+          "nameZh": "公差、应力与疲劳",
+          "nameEn": "Tolerance & Mechanics",
+          "children": [
+            { "id": "me-gdt", "kind": "topic", "nameZh": "几何公差与基准体系", "nameEn": "GD&T Datums" },
+            { "id": "me-fatigue", "kind": "topic", "nameZh": "应力集中与疲劳曲线", "nameEn": "Stress & Fatigue" }
+          ]
+        },
+        {
+          "id": "me-process",
+          "kind": "branch",
+          "nameZh": "现代精密制造工艺",
+          "nameEn": "Manufacturing Processes",
+          "children": [
+            { "id": "me-cnc", "kind": "topic", "nameZh": "五轴数控铣削路径", "nameEn": "5-Axis CNC Machining" },
+            { "id": "me-injection", "kind": "topic", "nameZh": "注塑拔模与冷却收缩", "nameEn": "Injection Molding" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "number": "08",
+      "code": "FN",
+      "kind": "domain",
+      "nameZh": "金融与经济系统",
+      "nameEn": "Finance & Economics",
+      "shortZh": "金融经济",
+      "shortEn": "Fin",
+      "taglineZh": "透视订单簿撮合、期权希腊字母定价、自动化做市、复利规律与宏观收益率周期",
+      "taglineEn": "Order-book matching, Black-Scholes options, automated market makers, compounding, and macro yield cycles",
+      "color": "#E8C547",
+      "geometryIndex": 6,
+      "children": [
+        {
+          "id": "fn-markets",
+          "kind": "branch",
+          "nameZh": "交易市场与金融衍生品",
+          "nameEn": "Market Microstructure & Derivatives",
+          "children": [
+            { "id": "fn-orderbook", "kind": "topic", "nameZh": "订单簿撮合与期权定价", "nameEn": "Order Books & Options" },
+            { "id": "fn-defi-amm", "kind": "topic", "nameZh": "自动化流动性做市", "nameEn": "Automated Market Makers" }
+          ]
+        },
+        {
+          "id": "fn-macro-wealth",
+          "kind": "branch",
+          "nameZh": "资本复利与宏观周期",
+          "nameEn": "Compounding & Macro",
+          "children": [
+            { "id": "fn-compounding", "kind": "topic", "nameZh": "指数复利与翻倍估算", "nameEn": "Compound Growth" },
+            { "id": "fn-rates-cycle", "kind": "topic", "nameZh": "国债期限结构与周期", "nameEn": "Yield Curve Dynamics" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psychology",
+      "number": "09",
+      "code": "PS",
+      "kind": "domain",
+      "nameZh": "心理与认知科学",
+      "nameEn": "Psychology & Cognition",
+      "shortZh": "心理认知",
+      "shortEn": "Psy",
+      "taglineZh": "看见人类判断的隐蔽锚点、贝叶斯信念更新、自我认知错觉与间隔记忆曲线",
+      "taglineEn": "Reveal decision anchors, Bayesian belief updating, metacognitive illusions, flow states, and memory curves",
+      "color": "#B388FF",
+      "geometryIndex": 8,
+      "children": [
+        {
+          "id": "ps-bias",
+          "kind": "branch",
+          "nameZh": "认知偏差、启发与概率推理",
+          "nameEn": "Biases, Heuristics & Inference",
+          "children": [
+            { "id": "ps-metacognition", "kind": "topic", "nameZh": "元认知与自我评估", "nameEn": "Metacognition" },
+            { "id": "ps-heuristics", "kind": "topic", "nameZh": "锚定偏差与贝叶斯更新", "nameEn": "Heuristics & Bayesian Update" }
+          ]
+        },
+        {
+          "id": "ps-learning",
+          "kind": "branch",
+          "nameZh": "心流专注与记忆机制",
+          "nameEn": "Attention & Memory",
+          "children": [
+            { "id": "ps-attention", "kind": "topic", "nameZh": "挑战与技能平衡", "nameEn": "Flow State" },
+            { "id": "ps-memory", "kind": "topic", "nameZh": "遗忘曲线与间隔提取", "nameEn": "Memory Consolidation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "humanities",
+      "number": "10",
+      "code": "HU",
+      "kind": "domain",
+      "nameZh": "法律、哲学与语言传播",
+      "nameEn": "Law, Philosophy & Language",
+      "shortZh": "人文社科",
+      "shortEn": "Hum",
+      "taglineZh": "串联契约法治、程序正义、形式逻辑、科学认识论、句法符号学与香农传播理论",
+      "taglineEn": "Connecting contract law, procedural justice, formal logic, epistemology, semiotics, and information media",
+      "color": "#F7A1C4",
+      "geometryIndex": 19,
+      "children": [
+        {
+          "id": "law",
+          "code": "LW",
+          "kind": "branch",
+          "nameZh": "法律与现代制度",
+          "nameEn": "Law & Institutions",
+          "taglineZh": "权责边界、程序正义、证据规则与开源数字版权架构",
+          "taglineEn": "Contract formation, tort causation, burden of proof, exclusionary rules, and digital IP licensing",
+          "color": "#B8A47E",
+          "geometryIndex": 13,
+          "children": [
+            {
+              "id": "lw-private",
+              "kind": "ecosystem",
+              "nameZh": "民商法与契约理论",
+              "nameEn": "Private & Contract Law",
+              "children": [
+                { "id": "lw-contract", "kind": "topic", "nameZh": "要约、承诺与对价", "nameEn": "Contract Formation" },
+                { "id": "lw-tort", "kind": "topic", "nameZh": "侵权归责与因果链", "nameEn": "Tort Liability" }
+              ]
+            },
+            {
+              "id": "lw-procedure",
+              "kind": "ecosystem",
+              "nameZh": "程序正义与证据规则",
+              "nameEn": "Procedural Justice",
+              "children": [
+                { "id": "lw-burden", "kind": "topic", "nameZh": "举证责任与证明标准", "nameEn": "Burden of Proof" },
+                { "id": "lw-exclusionary", "kind": "topic", "nameZh": "非法证据排除规则", "nameEn": "Exclusionary Rule" }
+              ]
+            },
+            {
+              "id": "lw-ip",
+              "kind": "ecosystem",
+              "nameZh": "知识产权与数字治理",
+              "nameEn": "IP & Digital Governance",
+              "children": [
+                { "id": "lw-fair-use", "kind": "topic", "nameZh": "版权与合理使用边界", "nameEn": "Copyright & Fair Use" },
+                { "id": "lw-oss-license", "kind": "topic", "nameZh": "开源协议传导机制", "nameEn": "Open Source Licensing" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "philosophy",
+          "code": "PL",
+          "kind": "branch",
+          "nameZh": "哲学与形式逻辑",
+          "nameEn": "Philosophy & Logic",
+          "taglineZh": "形式推理、逻辑谬误、科学证伪边界与伦理思想实验",
+          "taglineEn": "Formal inference, fallacies, scientific falsifiability, Occam's razor, and ethical thought experiments",
+          "color": "#A0A8C0",
+          "geometryIndex": 18,
+          "children": [
+            {
+              "id": "pl-logic",
+              "kind": "ecosystem",
+              "nameZh": "形式逻辑与论证谬误",
+              "nameEn": "Formal Logic",
+              "children": [
+                { "id": "pl-deduction", "kind": "topic", "nameZh": "演绎、归纳与溯因推理", "nameEn": "Deduction & Abduction" },
+                { "id": "pl-fallacies", "kind": "topic", "nameZh": "形式与非形式谬误", "nameEn": "Logical Fallacies" }
+              ]
+            },
+            {
+              "id": "pl-epistemology",
+              "kind": "ecosystem",
+              "nameZh": "认识论与科学哲学",
+              "nameEn": "Epistemology",
+              "children": [
+                { "id": "pl-falsification", "kind": "topic", "nameZh": "可证伪性与范式转移", "nameEn": "Falsifiability & Paradigms" },
+                { "id": "pl-occam", "kind": "topic", "nameZh": "奥卡姆剃刀与解释力", "nameEn": "Occam's Razor" }
+              ]
+            },
+            {
+              "id": "pl-ethics",
+              "kind": "ecosystem",
+              "nameZh": "伦理学与思想实验",
+              "nameEn": "Ethics",
+              "children": [
+                { "id": "pl-normative", "kind": "topic", "nameZh": "功利主义与义务论", "nameEn": "Utilitarianism & Deontology" },
+                { "id": "pl-veil", "kind": "topic", "nameZh": "无知之幕与分配正义", "nameEn": "Veil of Ignorance" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "language",
+          "code": "LG",
+          "kind": "branch",
+          "nameZh": "语言与媒介传播",
+          "nameEn": "Language & Media",
+          "taglineZh": "生成语法、语用推理、能指符号系统、叙事框架与香农信息传播",
+          "taglineEn": "Syntactic trees, conversational pragmatics, semiotics, framing effects, and Shannon information channels",
+          "color": "#F7A1C4",
+          "geometryIndex": 19,
+          "children": [
+            {
+              "id": "lg-linguistics",
+              "kind": "ecosystem",
+              "nameZh": "语言结构与语用学",
+              "nameEn": "Linguistics & Pragmatics",
+              "children": [
+                { "id": "lg-syntax", "kind": "topic", "nameZh": "生成语法与树形句法", "nameEn": "Syntax Trees" },
+                { "id": "lg-pragmatics", "kind": "topic", "nameZh": "会话含义与合作原则", "nameEn": "Gricean Pragmatics" }
+              ]
+            },
+            {
+              "id": "lg-semiotics",
+              "kind": "ecosystem",
+              "nameZh": "符号学与叙事修辞",
+              "nameEn": "Semiotics & Rhetoric",
+              "children": [
+                { "id": "lg-signifier", "kind": "topic", "nameZh": "能指、所指与隐喻映射", "nameEn": "Signifier & Signified" },
+                { "id": "lg-framing", "kind": "topic", "nameZh": "叙事框架与议程设置", "nameEn": "Framing & Agenda Setting" }
+              ]
+            },
+            {
+              "id": "lg-media",
+              "kind": "ecosystem",
+              "nameZh": "信息传播与媒介生态",
+              "nameEn": "Information & Media",
+              "children": [
+                { "id": "lg-shannon", "kind": "topic", "nameZh": "香农信道与信息熵", "nameEn": "Shannon Channel" },
+                { "id": "lg-echo", "kind": "topic", "nameZh": "信息茧房与极化扩散", "nameEn": "Echo Chambers" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

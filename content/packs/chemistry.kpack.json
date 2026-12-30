@@ -1,0 +1,965 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-chemistry",
+  "name": "化学与材料",
+  "nameEn": "Chemistry & Materials",
+  "description": "知域官方知识包：涵盖原子轨道杂化、分子手性与对映体、活化能与催化路径、勒夏特列平衡、半导体 PN 结与高分子玻璃化转变",
+  "descriptionEn": "Official CogniAtlas pack covering orbital hybridization, molecular chirality, activation energy and catalysis, Le Chatelier equilibrium, semiconductor PN junctions, and polymer glass transition",
+  "cards": [
+    {
+      "id": "ch-orbital-hybridization",
+      "domainId": "chemistry",
+      "subDomainId": "ch-bonding",
+      "topicId": "ch-orbitals",
+      "titleZh": "原子轨道杂化",
+      "titleEn": "Orbital Hybridization",
+      "intuition": "能量相近的 s 与 p 原子轨道重新线性组合，塑出等强定向的 sp3/sp2/sp 键角与分子三维几何",
+      "intuitionEn": "Comparable s and p atomic orbitals mathematically blend into directional sp3, sp2, and sp hybrids that set 3D molecular geometry.",
+      "difficulty": "intermediate",
+      "tags": [
+        "价键理论",
+        "sp3四面体",
+        "分子几何",
+        "共价键"
+      ],
+      "tagsEn": [
+        "Valence Bond Theory",
+        "sp3 Tetrahedral",
+        "Molecular Geometry",
+        "Covalent Bonding"
+      ],
+      "definition": "原子轨道杂化是莱纳斯·鲍林在价键理论中建立的量子化学模型，用来解释为何碳原子外层原本形态与能量不同的一个 2s 球形轨道和三个正交 2p 哑铃形轨道，在甲烷（CH4）中却能形成四根键长、键能与 109.5° 夹角完全等价的共价键。成键前原子将能量相近的 s 与 p 波函数线性叠加重组为等量新轨道：1s+3p 形成正四面体 sp3（如金刚石、甲烷），1s+2p 形成 120° 平面三角形 sp2（保留一条未杂化 p 轨道形成 π 键，如石墨烯、乙烯），1s+1p 则形成 180° 直线型 sp（如乙炔）。",
+      "definitionEn": "Proposed by Linus Pauling within valence bond theory, orbital hybridization explains how an atom with distinct spherical s and orthogonal dumbbell p orbitals forms equivalent, symmetric covalent bonds. Mixing wavefunctions of comparable energy yields equal numbers of directional hybrid orbitals: combining one s with three p orbitals produces tetrahedral sp3 hybrids at 109.5 degrees (methane, diamond); one s with two p orbitals yields trigonal planar sp2 hybrids at 120 degrees plus an unhybridized p orbital for pi bonding (graphene, ethylene); and one s with one p gives linear 180-degree sp hybrids (acetylene).",
+      "naming": "Hybridization 借自生物学“杂交”一词，意指不同对称性的纯原子波函数融合后诞生兼顾方向性与低排斥的新轨道形态。",
+      "namingEn": "Borrowed from biological hybridization, signifying the mixing of pure s and p wavefunctions into directional composite orbitals with minimal electron repulsion.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把一桶白色油漆（2s 轨道）和三桶红色油漆（三个 2p 轨道）倒在一起彻底搅匀，再分装成四桶色调完全一致的粉红漆（四个等价 sp3 杂化轨道），每一份都兼具 25% s 成分与 75% p 成分，并在三维空间以最大夹角 109.5° 均匀张开减少电子相互排斥。不像在哪里：杂化并非真实物理世界中原子先停下来“搅拌轨道”再去找邻居成键的时间步骤，而是量子力学用来近似描述分子成键后稳定电子云分布的数学基组变换。"
+      },
+      "analogyEn": {
+        "audience": "Everyday paint-mixing analogy",
+        "content": "Where it fits: Like blending one bucket of white paint (2s) with three buckets of red paint (2p) to yield four identical pink buckets (sp3), each with 25% s and 75% p character spaced symmetrically at 109.5 degrees to minimize repulsion. Where it breaks down: Atoms do not literally pause to stir orbitals before bonding; hybridization is a quantum-mechanical basis transformation that accurately represents the bonded electron density."
+      },
+      "steps": [
+        {
+          "phaseId": "pure-orbitals",
+          "title": "近简并的 2s 球形与 2p 正交轨道准备成键",
+          "body": "孤立碳原子的 2s 与 2p 轨道对称性迥异，直接成键无法解释甲烷四根完全等价的碳氢单键。"
+        },
+        {
+          "phaseId": "wave-mixing",
+          "title": "量子波函数按成键配位数线性叠加重组",
+          "body": "依据周围成键原子与孤对电子数目，1 个 s 轨道与 1~3 个 p 轨道线性组合，重塑定向高重叠电子云。"
+        },
+        {
+          "phaseId": "geom-lock",
+          "title": "锁定 sp3、sp2 或 sp 空间构型与键角",
+          "body": "杂化结果直接决定分子骨架：sp3 呈 109.5° 四面体、sp2 呈 120° 平面构型、sp 呈 180° 直线。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "pure-orbitals",
+          "title": "Pure 2s and 2p orbitals enter bonding proximity",
+          "body": "An isolated carbon's spherical 2s and orthogonal 2p orbitals differ in symmetry and cannot directly account for four identical bonds."
+        },
+        {
+          "phaseId": "wave-mixing",
+          "title": "Wavefunctions mix linearly to maximize overlap",
+          "body": "Depending on steric coordination, one s and one to three p wavefunctions combine into lobe-directed hybrids that strengthen sigma overlap."
+        },
+        {
+          "phaseId": "geom-lock",
+          "title": "Hybrid ratio dictates 3D geometry and bond angles",
+          "body": "The mix fixes macroscopic structure: sp3 yields 109.5-degree tetrahedra, sp2 forms 120-degree planes, and sp locks 180-degree chains."
+        }
+      ],
+      "useCases": [
+        "解释同为纯碳的金刚石（全 sp3 立体刚性网，极硬绝缘）与石墨烯（sp2 平面六元环+离域 π 电子，柔软超导电）的极端物性反差",
+        "药物化学与材料设计中通过引入 sp3 立体碳中心提升分子三维构象多样性与溶解度（Escape from Flatland 原则）"
+      ],
+      "useCasesEn": [
+        "Explaining why pure carbon forms ultra-hard insulating diamond (3D sp3 lattice) yet conductive flexible graphene (2D sp2 sheets with delocalized pi electrons)",
+        "Medicinal chemistry design increasing sp3 fraction to escape planar structures, improving aqueous solubility and target selectivity"
+      ],
+      "pitfalls": [
+        "误以为凡是四个单键就必然 100% 精确等于 109.5°——水分子（H2O）虽同属 sp3 杂化，但两对孤对电子排斥力强于成键电子对，把 H-O-H 键角硬生生压小至 104.5°"
+      ],
+      "pitfallsEn": [
+        "Assuming every sp3 center has an exact 109.5-degree bond angle—in water, stronger lone-pair repulsion compresses the H-O-H angle down to 104.5 degrees."
+      ],
+      "relatedIds": [
+        "ch-molecular-chirality",
+        "ch-pn-junction",
+        "ph-double-slit"
+      ],
+      "references": [
+        {
+          "title": "Hybrid Atomic Orbitals — OpenStax Chemistry 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Hybridization — Chemistry LibreTexts",
+          "source": "LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/09%3A_Molecular_Geometry_and_Bonding_Theories/9.05%3A_Hybrid_Orbitals",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "s / p 轨道重组与三维构型映射",
+          "titleEn": "S + P MIXING TO MOLECULAR GEOMETRY",
+          "nodes": [
+            { "id": "orb-s", "x": 0.16, "y": 0.32, "w": 0.17, "zh": "2s 球形轨道", "en": "2s Orbital", "subZh": "各向同性", "subEn": "Spherical", "highlightPhase": [0, 0.34] },
+            { "id": "orb-p", "x": 0.16, "y": 0.74, "w": 0.17, "zh": "2p 正交轨道", "en": "2p Orbitals", "subZh": "px / py / pz", "subEn": "Orthogonal", "highlightPhase": [0, 0.34] },
+            { "id": "mix", "x": 0.48, "y": 0.53, "w": 0.19, "zh": "波函数线性混合", "en": "Linear Mix", "subZh": "定向增强", "subEn": "Max Overlap", "highlightPhase": [0.3, 0.68] },
+            { "id": "sp3", "x": 0.83, "y": 0.26, "w": 0.18, "zh": "sp3 四面体", "en": "sp3 109.5 deg", "subZh": "金刚石/甲烷", "subEn": "Tetrahedral", "highlightPhase": [0.64, 1] },
+            { "id": "sp2", "x": 0.83, "y": 0.53, "w": 0.18, "zh": "sp2 平面角", "en": "sp2 120 deg", "subZh": "石墨烯/双键", "subEn": "Trigonal", "highlightPhase": [0.64, 1] },
+            { "id": "sp1", "x": 0.83, "y": 0.8, "w": 0.18, "zh": "sp 直线型", "en": "sp 180 deg", "subZh": "乙炔/三键", "subEn": "Linear", "highlightPhase": [0.64, 1] }
+          ],
+          "edges": [
+            { "from": "orb-s", "to": "mix", "start": 0.05, "end": 0.36, "labelZh": "s 成分", "labelEn": "s-Char", "accent": true },
+            { "from": "orb-p", "to": "mix", "start": 0.05, "end": 0.36, "labelZh": "p 成分", "labelEn": "p-Char", "accent": true },
+            { "from": "mix", "to": "sp3", "start": 0.56, "end": 0.92, "labelZh": "1s+3p", "labelEn": "1s+3p", "accent": true },
+            { "from": "mix", "to": "sp2", "start": 0.58, "end": 0.94, "labelZh": "1s+2p", "labelEn": "1s+2p", "accent": true },
+            { "from": "mix", "to": "sp1", "start": 0.6, "end": 0.96, "labelZh": "1s+1p", "labelEn": "1s+1p", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "pure-orbitals",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "纯 s/p 轨道输入",
+            "labelEn": "Pure s & p Orbitals"
+          },
+          {
+            "id": "wave-mixing",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "波函数线性重组",
+            "labelEn": "Wavefunction Mixing"
+          },
+          {
+            "id": "geom-lock",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "键角与构型定型",
+            "labelEn": "Geometry Lock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch-molecular-chirality",
+      "domainId": "chemistry",
+      "subDomainId": "ch-bonding",
+      "topicId": "ch-chirality",
+      "titleZh": "分子手性与对映体",
+      "titleEn": "Molecular Chirality",
+      "intuition": "化学式与键连完全相同的镜像分子却如左右手般无法重合，遇到手性生物受体时药效天壤之别",
+      "intuitionEn": "Non-superimposable mirror-image molecules share identical formulas yet fit asymmetric biological receptors completely differently.",
+      "difficulty": "intermediate",
+      "tags": [
+        "立体化学",
+        "对映异构体",
+        "手性碳",
+        "手性药物"
+      ],
+      "tagsEn": [
+        "Stereochemistry",
+        "Enantiomers",
+        "Chiral Center",
+        "Chiral Drugs"
+      ],
+      "definition": "当分子（常见于连接四个互不相同取代基的 sp3 手性碳中心）无法通过任意三维旋转与自身的镜像完全重合时，便具有“手性（Chirality）”，互为镜像的这一对立体异构体称为对映体（Enantiomers，按 R/S 或 L/D 标记）。在非手性环境中，一对对映体的熔点、沸点与溶解度完全一致，仅令偏振光向相反方向旋转；但生命体内的蛋白质、酶与受体本身全由单一手性的 L-氨基酸构筑，因此同一分子的左手版与右手版在体内识别结合能力截然不同，可能一边是救命良药，另一边却失效甚至致畸。",
+      "definitionEn": "A molecule is chiral when its mirror image cannot be superimposed onto itself by any 3D rotation—most commonly around an sp3 carbon bonded to four distinct substituents. The resulting mirror-image pair, called enantiomers (R/S or D/L), display identical melting points, boiling points, and solubilities in achiral surroundings, rotating plane-polarized light in opposite directions. Inside living organisms, however, enzymes and receptors are themselves chiral assemblies of L-amino acids; consequently, opposite enantiomers can differ dramatically in aroma, potency, metabolism, or toxicity.",
+      "naming": "Chirality 源自希腊语 kheir（手），由开尔文勋爵于 1894 年引入科学界，形象比喻左右手互为镜像却无法重叠的几何属性。",
+      "namingEn": "Coined by Lord Kelvin in 1894 from the Greek kheir (hand), capturing the exact geometry of left and right hands as non-superimposable mirrors.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像你的左手和右手，以及一只右手专用的棒球手套（生物体内的手性蛋白受体）——两只手都有五根手指且尺寸完全一致，但在放进右手手套时，只有右手能严丝合缝地三点卡合，左手硬塞进去拇指和掌心全错位；柠檬烯的两个镜像体一个闻起来是清香甜橙、另一个却是松节油味，正是鼻腔嗅觉受体“手套”精准分辨了左右手。不像在哪里：手套只涉及形状刚性贴合，而手性药物在体内有时还会受胃酸或肝酶催化在左右手之间发生动态互变（外消旋化）。"
+      },
+      "analogyEn": {
+        "audience": "Everyday glove-fitting analogy",
+        "content": "Where it fits: Like matching left and right hands to a right-handed baseball glove (a chiral protein receptor)—both hands have identical fingers and proportions, yet only the right hand aligns cleanly across every pocket, just as mirror forms of carvone smell like spearmint versus caraway. Where it breaks down: Unlike rigid leather hands, certain drugs can chemically interconvert (racemize) between enantiomers inside the body's enzymatic environment."
+      },
+      "steps": [
+        {
+          "phaseId": "stereo-center",
+          "title": "四异取代 sp3 碳核生成不可重合镜像",
+          "body": "中心碳连接四个不同官能团破坏对称面，衍生出原子连接顺序完全相同的 L 与 R 一对镜像对映体。"
+        },
+        {
+          "phaseId": "enantiomer-split",
+          "title": "对映体在手性受体微环境中发生选择性分流",
+          "body": "面对由 L-氨基酸折叠而成的三维手性结合口袋，活性构型可精准满足三点立体匹配，镜像体则空间排斥。"
+        },
+        {
+          "phaseId": "receptor-lock",
+          "title": "精准锁合触发靶向药效而错配体失活或致毒",
+          "body": "匹配构型稳固结合靶标启动预期生理效应，工业界借不对称催化定向合成单一手性纯品以剔除副反应。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "stereo-center",
+          "title": "Four-distinct-group stereocenter splits into mirror twins",
+          "body": "An asymmetric carbon bearing four unique groups lacks an internal mirror plane, yielding non-superimposable R and S enantiomers."
+        },
+        {
+          "phaseId": "enantiomer-split",
+          "title": "Asymmetric receptor pocket discriminates left vs right",
+          "body": "Approaching a chiral enzyme pocket, one enantiomer aligns all three binding points while its mirror clashes sterically."
+        },
+        {
+          "phaseId": "receptor-lock",
+          "title": "Matched isomer activates target while mirror fails",
+          "body": "Selective binding triggers intended bioactivity; asymmetric catalysis allows pharmaceutical synthesis of pure single-enantiomer drugs."
+        }
+      ],
+      "useCases": [
+        "现代新药研发采用不对称催化（2001/2021 诺贝尔化学奖）制备单一对映体药物，如埃索美拉唑与左氧氟沙星，减半剂量并降低毒性",
+        "历史上沙利度胺（反应停）悲剧促使全球药监机构强制要求对手性药物的两个对映体分别进行独立药理与毒理评估"
+      ],
+      "useCasesEn": [
+        "Asymmetric catalysis producing single-enantiomer medicines like esomeprazole and levofloxacin to boost potency and cut metabolic burden",
+        "Regulatory stereochemistry testing mandated globally after the thalidomide disaster revealed devastating enantiomer-specific teratogenicity"
+      ],
+      "pitfalls": [
+        "把“右旋（+）与左旋（-）”等同于结构命名的“R 构型与 S 构型”——R/S 是依据原子序数规则判定的绝对空间几何，而 +/- 是偏振光实验测得的旋光方向，两者没有固定一一对应关系"
+      ],
+      "pitfallsEn": [
+        "Conflating R/S structural configuration with (+)/(-) optical rotation—R/S follows atomic-priority geometry rules, whereas optical rotation direction must be measured experimentally."
+      ],
+      "relatedIds": [
+        "ch-orbital-hybridization",
+        "md-pkpd-modeling",
+        "md-adaptive-immunity"
+      ],
+      "references": [
+        {
+          "title": "Enantiomers and Chirality — OpenStax Organic Chemistry",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/organic-chemistry/pages/5-1-enantiomers-and-the-tetrahedral-carbon",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Chirality in Drug Design and Development — NCBI / PMC",
+          "source": "NIH / PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3614593/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "手性中心镜像分裂与受体三点锁合",
+          "titleEn": "MIRROR ENANTIOMERS VS CHIRAL RECEPTOR",
+          "nodes": [
+            { "id": "center", "x": 0.15, "y": 0.54, "w": 0.17, "zh": "手性碳中心", "en": "Stereocenter", "subZh": "四异取代基", "subEn": "4 Unique Grps", "highlightPhase": [0, 0.32] },
+            { "id": "iso-s", "x": 0.45, "y": 0.3, "w": 0.19, "zh": "S-左镜像体", "en": "S-Enantiomer", "subZh": "三点契合", "subEn": "3-Pt Align", "highlightPhase": [0.24, 0.68] },
+            { "id": "iso-r", "x": 0.45, "y": 0.77, "w": 0.19, "zh": "R-右镜像体", "en": "R-Enantiomer", "subZh": "位阻错配", "subEn": "Steric Clash", "highlightPhase": [0.24, 0.68], "dimmed": true },
+            { "id": "lock", "x": 0.81, "y": 0.3, "w": 0.2, "zh": "活性受体锁合", "en": "Receptor Lock", "subZh": "靶向药效", "subEn": "Active Signal", "highlightPhase": [0.64, 1] },
+            { "id": "reject", "x": 0.81, "y": 0.77, "w": 0.2, "zh": "失活或脱靶", "en": "Blocked / Off", "subZh": "结合受阻", "subEn": "No Fit", "highlightPhase": [0.64, 1], "dimmed": true }
+          ],
+          "edges": [
+            { "from": "center", "to": "iso-s", "start": 0.05, "end": 0.34, "labelZh": "镜像 A", "labelEn": "Mirror S", "accent": true },
+            { "from": "center", "to": "iso-r", "start": 0.05, "end": 0.34, "labelZh": "镜像 B", "labelEn": "Mirror R", "dashed": true },
+            { "from": "iso-s", "to": "lock", "start": 0.52, "end": 0.92, "labelZh": "精准契合", "labelEn": "Exact Fit", "accent": true },
+            { "from": "iso-r", "to": "reject", "start": 0.52, "end": 0.92, "labelZh": "空间排斥", "labelEn": "Mismatch", "dashed": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "stereo-center",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "手性中心分异",
+            "labelEn": "Stereocenter Split"
+          },
+          {
+            "id": "enantiomer-split",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "镜像对映体筛选",
+            "labelEn": "Mirror Discrimination"
+          },
+          {
+            "id": "receptor-lock",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "手性受体锁合",
+            "labelEn": "Receptor Binding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch-catalysis-activation",
+      "domainId": "chemistry",
+      "subDomainId": "ch-kinetics",
+      "topicId": "ch-catalysis",
+      "titleZh": "活化能与催化路径",
+      "titleEn": "Activation Energy & Catalysis",
+      "intuition": "催化剂不改起点与终点落差，而是另辟穿山隧道把过渡态能垒削低，令反应速率飙升百万倍",
+      "intuitionEn": "Catalysts leave start and end energies unchanged but open an alternate lower-barrier pathway that accelerates reaction rates enormously.",
+      "difficulty": "beginner",
+      "tags": [
+        "化学动力学",
+        "阿伦尼乌斯方程",
+        "过渡态",
+        "酶催化"
+      ],
+      "tagsEn": [
+        "Chemical Kinetics",
+        "Arrhenius Law",
+        "Transition State",
+        "Enzyme Catalysis"
+      ],
+      "definition": "任何化学反应即使在热力学上自发放能（ΔG < 0），也必须先克服一道断开旧键、形成高能过渡态所需的最低能量门槛——活化能（Ea）。依据阿伦尼乌斯方程 k = A·exp(-Ea/RT)，速率常数对活化能呈指数级敏感：哪怕将活化能削减短短几十千焦/摩尔，常温下的反应速率都能飙升数万乃至数亿倍。催化剂的真正魔力并非给反应物“凭空加热”，而是与反应物临时成键形成多步低能中间体，绕开原本高耸的过渡态山峰，且在释放产物后自身毫发无损地原地再生。",
+      "definitionEn": "Even thermodynamically favorable reactions (negative delta G) must first surmount an energy hurdle called the activation energy (Ea) to stretch existing bonds into an unstable transition state. Because the Arrhenius rate constant scales exponentially as exp(-Ea/RT), even a modest drop in Ea multiplies reaction speed by orders of magnitude. A catalyst achieves this without altering overall enthalpy or equilibrium: it transiently binds reactants to open a new multi-step mechanism with stabilized transition states, then regenerates unchanged for thousands of turnovers.",
+      "naming": "Activation Energy 由瑞典化学家阿伦尼乌斯在 1889 年提出；Catalysis 源自希腊语 katalysis（解松），指帮助旧键松绑重组的媒介。",
+      "namingEn": "Arrhenius introduced activation energy in 1889; catalysis comes from Greek katalysis (loosening), describing an agent that loosens bonds into an easier route.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两座海拔已知的山谷（反应物与产物）之间横亘着一座雪山垭口（未催化活化能）——绝大多数徒步者体力不够爬不过山顶，因此反应极其缓慢；催化剂相当于在山腰打通一条低海拔穿山隧道，起点和终点的海拔差（热力学放热 ΔG）丝毫未变，却让海量行人瞬间轻松翻越。不像在哪里：现实中的催化剂不是被动静止的石洞，无论是工业铂金属表面还是人体内的蛋白酶，都会与底物发生高度特异的电子云重组，甚至对底物手性具有精准筛选能力。"
+      },
+      "analogyEn": {
+        "audience": "Everyday mountain-tunnel analogy",
+        "content": "Where it fits: Like carving a low-elevation tunnel between two valleys separated by a towering alpine pass—the elevation drop from start to finish (delta G) remains identical, yet far more travelers cross per hour once the summit barrier is bypassed. Where it breaks down: Rather than a static rock bore, real catalysts such as platinum surfaces or biological enzymes actively reorganize electron clouds and bind specific molecular orientations."
+      },
+      "steps": [
+        {
+          "phaseId": "reactant-bind",
+          "title": "反应物与催化剂表面或活性口袋结合",
+          "body": "底物吸附于催化剂活性中心，削弱原有共价键并精准锁定有利碰撞取向，规避高能裸碰撞。"
+        },
+        {
+          "phaseId": "lower-barrier",
+          "title": "经低能过渡态与中间体绕过原始高能垒",
+          "body": "新反应路径将高耸单峰拆解为更平缓的低矮能垒，按阿伦尼乌斯指数律大幅拉高有效分子占比。"
+        },
+        {
+          "phaseId": "product-regen",
+          "title": "释放产物且催化剂完好脱附进入下轮循环",
+          "body": "产物脱离活性位点后热力学终点与无催化一致，而催化剂本身未被消耗可反复周转数百万次。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "reactant-bind",
+          "title": "Reactants bind catalytic active sites in optimal orientation",
+          "body": "Adsorption or enzyme binding strains target bonds and aligns reacting partners, bypassing chaotic uncatalyzed collisions."
+        },
+        {
+          "phaseId": "lower-barrier",
+          "title": "Alternative intermediate pathway slices activation peak",
+          "body": "Replacing one steep transition barrier with a lowered pathway exponentially increases the fraction of molecules able to react."
+        },
+        {
+          "phaseId": "product-regen",
+          "title": "Products release while catalyst regenerates intact",
+          "body": "Products settle at the exact same thermodynamic energy level while the catalyst emerges unaltered for continuous turnover."
+        }
+      ],
+      "useCases": [
+        "哈伯-博施法借铁基催化剂在工业条件下将空气氮气转化为氨肥，养活了当今全球近半数人口",
+        "汽车三元催化器（铂/钯/铑）与人体内数千种生物酶在温和体温下驱动每秒百万次精准代谢"
+      ],
+      "useCasesEn": [
+        "The Haber-Bosch iron-catalyzed ammonia synthesis sustaining modern global agriculture and nearly half the world's food supply",
+        "Automotive platinum-rhodium catalytic converters and biological enzymes driving vital metabolic chemistry at gentle body temperature"
+      ],
+      "pitfalls": [
+        "误以为加入强力催化剂可以把原本热力学不能自发进行的反应（ΔG > 0）硬推到高产率平衡——催化剂同等加速正向与逆向反应速率，只能更快抵达平衡，绝不移动最终平衡位置"
+      ],
+      "pitfallsEn": [
+        "Believing a stronger catalyst can force an unfavorable reaction past its equilibrium yield—catalysts speed forward and reverse rates equally, reaching the same equilibrium faster without shifting it."
+      ],
+      "relatedIds": [
+        "ch-le-chatelier",
+        "bi-oxidative-phosphorylation",
+        "ai-gradient-descent"
+      ],
+      "references": [
+        {
+          "title": "Catalysis — OpenStax Chemistry 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Activation Energy & Catalysts — Khan Academy",
+          "source": "Khan Academy",
+          "url": "https://www.khanacademy.org/science/chemistry/chem-kinetics/arrhenius-equation/a/activation-energy",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "催化低垒路径与无催化能峰对照",
+          "titleEn": "CATALYZED VS UNCATALYZED BARRIER",
+          "xAxisZh": "反应进程坐标",
+          "xAxisEn": "REACTION COORD.",
+          "yAxisZh": "自由能 G",
+          "yAxisEn": "FREE ENERGY G",
+          "calloutZh": "降垒催化路径",
+          "calloutEn": "LOWERED EA PATH",
+          "secondaryZh": "无催化高能垒",
+          "secondaryEn": "UNCATALYZED EA",
+          "curvePoints": [
+            [0.0, 0.42],
+            [0.14, 0.42],
+            [0.28, 0.56],
+            [0.39, 0.62],
+            [0.5, 0.5],
+            [0.62, 0.58],
+            [0.74, 0.34],
+            [0.86, 0.2],
+            [1.0, 0.2]
+          ],
+          "baselinePoints": [
+            [0.0, 0.42],
+            [0.14, 0.42],
+            [0.28, 0.68],
+            [0.42, 0.88],
+            [0.5, 0.92],
+            [0.58, 0.85],
+            [0.72, 0.5],
+            [0.86, 0.2],
+            [1.0, 0.2]
+          ]
+        },
+        "durationSec": 5.6,
+        "phases": [
+          {
+            "id": "reactant-bind",
+            "start": 0,
+            "end": 0.32,
+            "labelZh": "底物结合活性位",
+            "labelEn": "Substrate Binding"
+          },
+          {
+            "id": "lower-barrier",
+            "start": 0.32,
+            "end": 0.68,
+            "labelZh": "穿越降垒过渡态",
+            "labelEn": "Lowered Ea Peak"
+          },
+          {
+            "id": "product-regen",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "产物脱附与再生",
+            "labelEn": "Release & Regen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch-le-chatelier",
+      "domainId": "chemistry",
+      "subDomainId": "ch-kinetics",
+      "topicId": "ch-equilibrium",
+      "titleZh": "化学平衡与勒夏特列原理",
+      "titleEn": "Le Chatelier's Principle",
+      "intuition": "处于动态平衡的可逆体系一旦遭浓度、压强或温度扰动，便会自发朝削弱该扰动的方向移动至新平衡",
+      "intuitionEn": "When stressed by changes in concentration, pressure, or temperature, a dynamic equilibrium shifts to partially counteract the disturbance.",
+      "difficulty": "beginner",
+      "tags": [
+        "动态平衡",
+        "平衡常数K",
+        "逆向抵消",
+        "化工调控"
+      ],
+      "tagsEn": [
+        "Dynamic Equilibrium",
+        "Equilibrium Constant",
+        "Counter-Shift",
+        "Process Control"
+      ],
+      "definition": "在密闭容器的可逆化学反应中，所谓“平衡”并非反应停止静止，而是正向与逆向反应速率严格相等、宏观浓度保持恒定的“动态平衡”。1884 年法国化学家勒夏特列总结出简洁有力的定性法则：若对平衡体系施加外部扰动（增减反应物/产物浓度、压缩体积升高压强，或改变温度），平衡必然向部分抵消该扰动的方向移动——加压偏往气体分子数更少的一侧，升温偏往吸热方向，抽走产物则驱使正反应源源不断补货，直至反应商 Q 重新追平平衡常数 K。",
+      "definitionEn": "Chemical equilibrium in a reversible system is dynamic rather than static: forward and reverse reactions continue at identical rates so macroscopic concentrations stay steady. Formulated by Henry Louis Le Chatelier in 1884, the principle states that if an equilibrium is disturbed by changing concentration, pressure, or temperature, the system shifts in the direction that partially counteracts the stress—higher pressure favors fewer gas moles, heating favors the endothermic direction, and removing products pulls forward conversion until the reaction quotient Q matches equilibrium constant K again.",
+      "naming": "以 19 世纪末研究矿业与工业热力学的法国化学家亨利·路易·勒夏特列（Henry Louis Le Chatelier）命名。",
+      "namingEn": "Named after French industrial chemist Henry Louis Le Chatelier, who unified empirical thermodynamic responses to stress in 1884.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两座由双向闸机相连的地铁站厅，每分钟进出人数刚好打平（动态平衡）；如果西厅突然涌进一列车乘客导致拥挤（增大反应物浓度），就会有更多乘客自然分流走向东厅（平衡右移），缓解西厅拥堵直到两厅客流重新稳定。不像在哪里：勒夏特列原理只能“部分减弱”而不能完全抹除扰动，且唯独温度改变会真正修改平衡常数 K 本身，而浓度与压强变化只改变反应商 Q、不改变 K。"
+      },
+      "analogyEn": {
+        "audience": "Everyday transit-hall analogy",
+        "content": "Where it fits: Like two subway concourses linked by two-way gates where crossings balance every minute—if a train dumps a crowd into Hall A (concentration stress), net flow shifts toward Hall B to relieve crowding until flow balances anew. Where it breaks down: The shift only partially offsets the stress, and only temperature actually changes the underlying equilibrium constant K itself."
+      },
+      "steps": [
+        {
+          "phaseId": "apply-stress",
+          "title": "外部扰动打破动态相等的反应速率",
+          "body": "投入过量反应物、压缩体系体积或升降温度，瞬间令反应商 Q 偏离当前平衡常数 K。"
+        },
+        {
+          "phaseId": "counter-shift",
+          "title": "体系自发朝削弱扰动的方向净移动",
+          "body": "受扰一侧瞬时速率占优，推动物质向降压、吸热或消耗过量组分的一侧发生净转化。"
+        },
+        {
+          "phaseId": "rate-rebalance",
+          "title": "正逆速率随组分演变渐次拉平收敛",
+          "body": "随着过量一侧逐步消耗、另一侧持续累积，占优速率放缓而逆向速率追赶，抵消趋势趋于收敛。"
+        },
+        {
+          "phaseId": "new-steady",
+          "title": "在新的浓度配比下确立第二动态稳态",
+          "body": "正逆速率再次严格相等（Q = K），体系达成新平衡；工业生产常借持续移走产物维持高转化率。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "apply-stress",
+          "title": "External stress breaks equal forward and reverse rates",
+          "body": "Altering concentration, pressure, or temperature immediately pushes reaction quotient Q away from equilibrium constant K."
+        },
+        {
+          "phaseId": "counter-shift",
+          "title": "Net conversion shifts to partially relieve the stress",
+          "body": "One direction temporarily dominates—consuming added species, reducing gas moles under compression, or absorbing added heat."
+        },
+        {
+          "phaseId": "rate-rebalance",
+          "title": "Changing concentrations pull opposing rates back together",
+          "body": "As reactants deplete and products build, the surging rate slows while the opposing rate catches up toward convergence."
+        },
+        {
+          "phaseId": "new-steady",
+          "title": "New dynamic steady state locks at updated proportions",
+          "body": "Forward and reverse rates match once more (Q = K) at shifted concentrations; industrial plants continuously strip product to drive yield."
+        }
+      ],
+      "useCases": [
+        "合成氨工厂采用高压（偏向分子数减少侧）、适温与不断冷凝抽离液氨，持续把平衡拉向产氨方向",
+        "人体血液碳酸氢盐缓冲体系与血红蛋白在高海拔缺氧时的氧解离曲线调节均严格遵循动态平衡移动"
+      ],
+      "useCasesEn": [
+        "Industrial ammonia plants combining high pressure and continuous condensation removal of NH3 to pull equilibrium relentlessly forward",
+        "Human blood bicarbonate pH buffering and hemoglobin oxygen binding responding dynamically to CO2 and altitude partial pressures"
+      ],
+      "pitfalls": [
+        "误以为在恒容密闭容器中充入惰性气体（如氦气）增加总压就会让平衡移动——恒容加惰气并不改变各反应气体的分压与浓度，平衡丝毫不动"
+      ],
+      "pitfallsEn": [
+        "Assuming pumping inert gas into a rigid constant-volume tank shifts equilibrium—total pressure rises, but reactant partial pressures stay unchanged so equilibrium does not move."
+      ],
+      "relatedIds": [
+        "ch-catalysis-activation",
+        "md-inflammatory-cascade",
+        "fn-amm"
+      ],
+      "references": [
+        {
+          "title": "Shifting Equilibria: Le Chatelier's Principle — OpenStax Chemistry 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Le Chatelier's Principle — Chemistry LibreTexts",
+          "source": "LibreTexts",
+          "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Equilibria/Le_Chateliers_Principle",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "动态平衡扰动与逆向自复环",
+          "titleEn": "STRESS & COUNTER-SHIFT EQUILIBRIUM",
+          "metaZh": "Q -> K 收敛",
+          "metaEn": "Q -> K LOOP",
+          "centerZh": "动态稳态",
+          "centerEn": "STEADY Q=K",
+          "cycleNodes": [
+            { "labelZh": "施加扰动", "labelEn": "Add Stress" },
+            { "labelZh": "逆向抵消", "labelEn": "Counter Shift" },
+            { "labelZh": "速率收敛", "labelEn": "Rates Match" },
+            { "labelZh": "新动态态", "labelEn": "New Balance" }
+          ]
+        },
+        "durationSec": 5.8,
+        "phases": [
+          {
+            "id": "apply-stress",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "外界扰动偏离",
+            "labelEn": "Apply Stress"
+          },
+          {
+            "id": "counter-shift",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "逆向净移动",
+            "labelEn": "Counter Shift"
+          },
+          {
+            "id": "rate-rebalance",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "正逆速率再平衡",
+            "labelEn": "Rate Rebalance"
+          },
+          {
+            "id": "new-steady",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "确立新动态平衡",
+            "labelEn": "New Equilibrium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch-pn-junction",
+      "domainId": "chemistry",
+      "subDomainId": "ch-materials",
+      "topicId": "ch-semiconductor",
+      "titleZh": "能带理论与半导体结",
+      "titleEn": "Band Theory & PN Junction",
+      "intuition": "P 型空穴与 N 型电子交界处形成内建耗尽势垒，正向加压削平势垒导通，反向加压加宽截止",
+      "intuitionEn": "Joining P-type holes and N-type electrons builds a depletion barrier that conducts under forward bias yet blocks under reverse bias.",
+      "difficulty": "advanced",
+      "tags": [
+        "固体物理",
+        "禁带宽度",
+        "耗尽层",
+        "单向导电"
+      ],
+      "tagsEn": [
+        "Solid-State Physics",
+        "Band Gap",
+        "Depletion Zone",
+        "Rectification"
+      ],
+      "definition": "在晶体固体中，海量原子的分立能级重叠展宽为满电子的价带与空旷的导带，两者间的能量鸿沟称为禁带（Band Gap）：金属无禁带自由导电，绝缘体禁带过宽难以跃迁，而硅、氮化镓等半导体具有适中禁带（约 1.1~3.4 eV），可通过微量掺杂精准调控导电性。向硅中掺硼（少电子）得富含正电空穴的 P 型半导体，掺磷（多电子）得富含自由电子的 N 型半导体；两者熔接成 PN 结时，交界处载流子扩散复合留下带电离子区（耗尽层）产生内建电场——外加正向电压削弱势垒实现大电流导通，反向电压则拉宽耗尽层阻断电流，这正是二极管、LED、太阳能电池与芯片晶体管的共同基石。",
+      "definitionEn": "In crystalline solids, overlapping atomic orbitals form continuous valence and conduction bands separated by a band gap. Semiconductors possess a modest gap that allows controlled conductivity through doping: adding boron yields hole-rich P-type silicon, while phosphorus creates electron-rich N-type silicon. Where P and N meet, mobile carriers diffuse and recombine, exposing fixed ions that create an insulating depletion zone with a built-in electric field. Forward bias lowers this barrier to permit exponential current flow, whereas reverse bias widens it to block conduction—powering diodes, LEDs, solar cells, and transistors.",
+      "naming": "P 取自 Positive（正电空穴占优），N 取自 Negative（负电自由电子占优），Depletion 意为交界区自由载流子被“耗尽”。",
+      "namingEn": "P denotes positive majority holes, N denotes negative majority electrons, and depletion describes the carrier-emptied space-charge zone at the interface.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像装在电路里的自动单向防逆水阀——平时交界处自动升起一道约 0.7 伏高的门槛（硅 PN 结耗尽势垒）；水从正方向推过来只要水压跨过门槛，闸门就彻底伏平畅通无阻（正向偏置）；若从反方向倒灌，水压反而把闸门顶得更厚更紧死死封住（反向截止）。不像在哪里：机械水阀只挡水不发光也不发电，而半导体结中电子跨过禁带与空穴复合时会按禁带宽度精确放出特定颜色的光子（LED），反向照射光子又能拆开电子空穴对外发电（光伏电池）。"
+      },
+      "analogyEn": {
+        "audience": "Everyday one-way valve analogy",
+        "content": "Where it fits: Like a self-sealing hydraulic check valve with a 0.7-volt threshold ridge—forward pressure flattens the barrier for smooth flow, while reverse pressure jams the gate wider and tighter to shut off backflow. Where it breaks down: Beyond rectifying current, carrier recombination across the semiconductor band gap emits pure colored photons in LEDs, and absorbing sunlight splits electron-hole pairs in solar panels."
+      },
+      "steps": [
+        {
+          "phaseId": "carrier-diffuse",
+          "title": "P 区空穴与 N 区电子跨界扩散筑起耗尽层",
+          "body": "P/N 结形成瞬间浓度差驱动载流子向对侧扩散复合，留下固定带电离子形成内建电场阻挡继续扩散。"
+        },
+        {
+          "phaseId": "forward-conduct",
+          "title": "正向偏置削低内建势垒开启指数级导通",
+          "body": "P 接正极、N 接负极的外加电场抵消内建势垒（硅约 0.7 V），载流子源源不断跨结涌动形成正向电流。"
+        },
+        {
+          "phaseId": "reverse-block",
+          "title": "反向偏置拉宽耗尽区实现高阻单向截止",
+          "body": "外加反向电压将多数载流子拉离结面、大幅加宽耗尽绝缘区，仅剩微弱漏电流从而达成单向整流。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "carrier-diffuse",
+          "title": "Diffusion across the P-N border builds a depletion barrier",
+          "body": "Concentration gradients pull electrons and holes together to recombine, leaving charged dopant ions whose field halts further drift."
+        },
+        {
+          "phaseId": "forward-conduct",
+          "title": "Forward bias lowers the barrier for strong conduction",
+          "body": "Applying positive voltage to P and negative to N cancels the built-in potential (~0.7 V in silicon), unlocking rapid carrier flow."
+        },
+        {
+          "phaseId": "reverse-block",
+          "title": "Reverse bias widens the depletion zone to block flow",
+          "body": "Reversing polarity pulls majority carriers away from the interface, thickening the insulating zone so current drops near zero."
+        }
+      ],
+      "useCases": [
+        "电源整流二极管、氮化镓蓝白光 LED 照明以及单晶硅太阳能光伏板的光电能量双向转换",
+        "将两个背靠背结与绝缘栅极微缩至纳米尺度，构建驱动现代算力芯片的数十亿颗 CMOS 场效应晶体管"
+      ],
+      "useCasesEn": [
+        "Power rectifiers, high-efficiency GaN LEDs, and silicon photovoltaic cells converting directly between photons and electrical current",
+        "Scaling junction-gated MOSFETs to nanometer dimensions to pack billions of logic switches onto modern microchips"
+      ],
+      "pitfalls": [
+        "以为反向偏置可以承受无限高电压永不导通——一旦反向电压超过击穿阈值，雪崩倍增或齐纳隧穿会令反向电流陡增（齐纳二极管正是巧用可控击穿实现精准稳压）"
+      ],
+      "pitfallsEn": [
+        "Assuming reverse bias blocks arbitrarily high voltage forever—exceeding breakdown voltage triggers avalanche or Zener tunneling, which Zener diodes harness for voltage regulation."
+      ],
+      "relatedIds": [
+        "ch-orbital-hybridization",
+        "ch-glass-transition",
+        "ph-double-slit"
+      ],
+      "references": [
+        {
+          "title": "Semiconductors and Doping — OpenStax University Physics Vol. 3",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/9-5-semiconductors-and-doping",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Semiconductor Devices — OpenStax University Physics Vol. 3",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductor-devices",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "半导体掺杂结势垒与偏置开关",
+          "titleEn": "DOPED JUNCTION BARRIER & BIAS SWITCH",
+          "stages": [
+            { "zh": "P 型空穴区", "en": "P-Type Holes", "subZh": "受主掺硼", "subEn": "Boron Doped" },
+            { "zh": "耗尽层势垒", "en": "Depletion", "subZh": "内建电场", "subEn": "0.7V Barrier" },
+            { "zh": "N 型电子区", "en": "N-Type e-", "subZh": "施主掺磷", "subEn": "Phos. Doped" }
+          ],
+          "flowLabelZh": "正向偏置削低势垒导通电流",
+          "flowLabelEn": "FORWARD BIAS LOWERS BARRIER",
+          "feedbackZh": "反向偏置拉宽耗尽层截止回流",
+          "feedbackEn": "REVERSE BIAS WIDENS DEPLETION BLOCK"
+        },
+        "durationSec": 5.8,
+        "phases": [
+          {
+            "id": "carrier-diffuse",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "载流子扩散成垒",
+            "labelEn": "Depletion Formation"
+          },
+          {
+            "id": "forward-conduct",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "正偏降垒导通",
+            "labelEn": "Forward Conduction"
+          },
+          {
+            "id": "reverse-block",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "反偏加宽截止",
+            "labelEn": "Reverse Blocking"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch-glass-transition",
+      "domainId": "chemistry",
+      "subDomainId": "ch-materials",
+      "topicId": "ch-polymers",
+      "titleZh": "高分子玻璃化转变",
+      "titleEn": "Polymer Glass Transition",
+      "intuition": "非晶高分子越过玻璃化温度 Tg 时，冻结长链突然解冻蠕动，材料瞬间从硬脆玻璃软化成高弹橡胶",
+      "intuitionEn": "Crossing the glass transition temperature Tg unfreezes tangled polymer chains, plunging stiffness from rigid glass to flexible rubber.",
+      "difficulty": "intermediate",
+      "tags": [
+        "高分子物理",
+        "Tg温度",
+        "储能模量",
+        "黏弹性"
+      ],
+      "tagsEn": [
+        "Polymer Physics",
+        "Tg Threshold",
+        "Storage Modulus",
+        "Viscoelasticity"
+      ],
+      "definition": "玻璃化转变温度（Tg）是非晶态及半结晶态高分子材料最关键的热力学与力学分水岭。在低于 Tg 时，纠缠的聚合物长链因热动能不足而失去宏观链段运动能力，仅剩局部原子振动，材料呈现高模量、坚硬甚至发脆的“玻璃态”；一旦升温跨越 Tg，分子间自由体积扩大，数十个重复单元组成的链段协同解冻滑移，材料储能模量骤降三个数量级，立刻转变为柔软富有回弹性的“高弹橡胶态”。不同于晶体的熔点 Tm，玻璃化转变发生在非晶区、不伴随晶格瓦解吸热峰，且受升温速率与增塑剂强烈影响。",
+      "definitionEn": "The glass transition temperature (Tg) is the defining thermomechanical boundary of amorphous and semi-crystalline polymers. Below Tg, tangled macromolecular chains lack enough thermal energy and free volume for cooperative segmental motion, locking the solid into a stiff, brittle glassy state. Warming across Tg unlocks long-range chain-segment mobility, causing storage modulus to plummet by roughly three orders of magnitude as the material softens into a compliant rubbery state. Unlike crystalline melting (Tm), glass transition is a reversible kinetic softening without latent heat of fusion.",
+      "naming": "Tg 中 T 为 Temperature，下标 g 为 Glass，指高分子链段在无序非晶态下由“硬玻璃”跨入“软橡胶”的临界温度。",
+      "namingEn": "Tg abbreviates Glass Transition Temperature, marking the threshold between rigid glassy locking and rubbery chain mobility.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一碗刚从冰箱冻硬的意大利面（低于 Tg）——面条全都纠缠卡死成一块一敲就碎的硬饼；放到温水里回暖越过临界点（高于 Tg）后，整碗面并未化作汤水（还没到熔融流动），但每根面条彼此之间都能柔软弯折蠕动，整团面立刻变得 Q 弹可揉捏。不像在哪里：面条只是粗细均匀的物理细丝，而高分子 Tg 还取决于分子链主链刚性（如苯环让聚苯乙烯 Tg 达 100°C）以及加入的小分子增塑剂能否撑开自由体积把硬塑料软化。"
+      },
+      "analogyEn": {
+        "audience": "Everyday pasta analogy",
+        "content": "Where it fits: Like frozen tangled spaghetti—cold out of the freezer (below Tg) it snaps like a rigid brick, whereas gently warmed past Tg it has not melted into liquid soup yet its strands flex and wiggle into a bouncy elastic mass. Where it breaks down: Polymer Tg depends sensitively on backbone stiffness (aromatic rings raise polystyrene Tg to 100 C), cross-linking, cooling speed, and small plasticizer molecules that expand free volume."
+      },
+      "steps": [
+        {
+          "phaseId": "glassy-lock",
+          "title": "低温玻璃态下分子链段冻结呈现高刚度",
+          "body": "温度低于 Tg 时自由体积狭小，主链链段无法协同翻转，材料保持吉帕级高储能模量与硬脆特性。"
+        },
+        {
+          "phaseId": "tg-drop",
+          "title": "跨越临界温度 Tg 触发链段解冻与模量断崖",
+          "body": "热膨胀打开分子间自由空间，长链节段同步解锁滑移，材料力学刚度在窄温区内骤降千倍。"
+        },
+        {
+          "phaseId": "rubber-plateau",
+          "title": "进入高弹橡胶平台并随高温继续滑向黏流",
+          "body": "化学交联或物理缠结撑起橡胶弹性平台；若无交联，继续升温越过流动温度便化作可注塑黏流熔体。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "glassy-lock",
+          "title": "Frozen chain segments hold high glassy stiffness",
+          "body": "Below Tg, tight free volume restricts cooperative backbone rotation, keeping storage modulus high in the gigapascal range."
+        },
+        {
+          "phaseId": "tg-drop",
+          "title": "Crossing Tg unlocks mobility and plunges modulus",
+          "body": "Thermal expansion frees segmental wiggling, triggering a steep three-order-of-magnitude stiffness cliff across a narrow band."
+        },
+        {
+          "phaseId": "rubber-plateau",
+          "title": "Entanglements sustain a rubbery plateau before flow",
+          "body": "Chain entanglements or cross-links maintain rubbery elasticity; uncross-linked thermoplastics eventually enter viscous melt flow."
+        }
+      ],
+      "useCases": [
+        "1986 年挑战者号航天飞机失事调查查明低温发射使橡胶 O 形密封圈跌破 Tg 变硬失弹，未能及时封堵燃气泄漏",
+        "塑料与橡胶选材设计：汽车轮胎橡胶 Tg 需低于 -50°C 以保寒冬抓地力，而热饮杯塑料 Tg 需高于 100°C 防遇热塌软"
+      ],
+      "useCasesEn": [
+        "Failure analysis such as the 1986 Challenger disaster, where cold launch temperatures pushed elastomeric O-rings near Tg so they stiffened and failed to seal",
+        "Engineering tire rubbers with sub-zero Tg for winter grip while designing hot-drink cups and 3D-printer filaments with high Tg to resist warping"
+      ],
+      "pitfalls": [
+        "把玻璃化转变温度 Tg 混同为“熔点 Tm”——橡胶轮胎在室温早已高于 Tg 却仍是固体而非液体；熔点 Tm 只存在于结晶区瓦解变为液体时，且恒高于 Tg"
+      ],
+      "pitfallsEn": [
+        "Confusing glass transition temperature Tg with melting point Tm—rubber tires sit far above Tg at room temperature yet remain solid; Tm applies only to crystalline lattice melting and always exceeds Tg."
+      ],
+      "relatedIds": [
+        "ch-pn-junction",
+        "ch-orbital-hybridization",
+        "ar-cantilever-moment"
+      ],
+      "references": [
+        {
+          "title": "Glass Transition Temperature — Polymer Science Learning Center",
+          "source": "PSLC",
+          "url": "https://pslc.ws/macrog/tg.htm",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Polymer Transitions and Viscoelasticity — MIT OpenCourseWare",
+          "source": "MIT OCW",
+          "url": "https://ocw.mit.edu/courses/3-063-polymer-physics-spring-2007/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "升温跨越 Tg 的储能模量断崖",
+          "titleEn": "STORAGE MODULUS DROP ACROSS TG",
+          "xAxisZh": "温度 T",
+          "xAxisEn": "TEMPERATURE T",
+          "yAxisZh": "储能模量 log E'",
+          "yAxisEn": "MODULUS LOG E'",
+          "calloutZh": "Tg 软化陡降",
+          "calloutEn": "TG STIFFNESS CLIFF",
+          "secondaryZh": "半结晶参照曲线",
+          "secondaryEn": "SEMICRYSTALLINE REF",
+          "curvePoints": [
+            [0.0, 0.9],
+            [0.18, 0.89],
+            [0.32, 0.86],
+            [0.42, 0.72],
+            [0.49, 0.44],
+            [0.57, 0.3],
+            [0.72, 0.28],
+            [0.84, 0.24],
+            [0.93, 0.14],
+            [1.0, 0.08]
+          ],
+          "baselinePoints": [
+            [0.0, 0.92],
+            [0.34, 0.9],
+            [0.48, 0.72],
+            [0.64, 0.68],
+            [0.78, 0.64],
+            [0.88, 0.22],
+            [1.0, 0.08]
+          ]
+        },
+        "durationSec": 5.6,
+        "phases": [
+          {
+            "id": "glassy-lock",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "低温硬脆玻璃态",
+            "labelEn": "Glassy Plateau"
+          },
+          {
+            "id": "tg-drop",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "跨 Tg 模量骤降",
+            "labelEn": "Tg Transition Drop"
+          },
+          {
+            "id": "rubber-plateau",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "高弹橡胶与黏流",
+            "labelEn": "Rubbery & Melt Flow"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+release/
+*.local
+
+# Rust / Tauri build artifacts & generated schemas
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Personal data, user imports, backups & logs
+content/imports/
+content/link-report.json
+cogniatlas-backup-*.json
+userdata.json
+*.log
+tauri-smoke-*.log
+
+# Local QA / review artifacts
+screenshots/
+walkthrough.md
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

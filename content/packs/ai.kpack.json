@@ -1,0 +1,911 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-ai",
+  "name": "人工智能",
+  "nameEn": "Artificial Intelligence",
+  "description": "知域官方首批知识包：覆盖 Transformer 自注意力、扩散去噪、向量检索 RAG、梯度下降与 LoRA 微调",
+  "descriptionEn": "Official CogniAtlas launch pack covering Transformer self-attention, diffusion denoising, vector embeddings and RAG, gradient descent, and LoRA fine-tuning.",
+  "cards": [
+    {
+      "id": "ai-self-attention",
+      "domainId": "ai",
+      "subDomainId": "ai-architecture",
+      "topicId": "ai-transformer",
+      "titleZh": "自注意力",
+      "titleEn": "Self-Attention",
+      "intuition": "句中每个词同时与所有其他词算相关度权重，直接拉通远距离语义联系",
+      "intuitionEn": "Every token scores relevance against every other token in parallel, bridging long-range context in a single hop.",
+      "difficulty": "intermediate",
+      "tags": [
+        "Transformer",
+        "QKV",
+        "注意力矩阵",
+        "大语言模型"
+      ],
+      "tagsEn": [
+        "Transformer",
+        "QKV",
+        "Attention Matrix",
+        "Large Language Models"
+      ],
+      "definition": "自注意力机制是 2017 年里程碑论文《Attention Is All You Need》提出的 Transformer 心脏。序列中每个词元都会通过三组可学习线性投影生成查询向量（Query）、键向量（Key）和值向量（Value）。通过计算缩放点积 Softmax(Q·Kᵀ/√d_k)，每个词都能一步直达全句任意位置（路径长度 O(1)），按相关性概率对所有词的 Value 做加权聚合——例如识别“河岸边的 bank”时，模型立刻把高权重连向“河岸”从而消解多义歧义，且全序列可高度并行计算。",
+      "definitionEn": "Self-attention is the core computational engine of the Transformer architecture introduced in the landmark 2017 paper 'Attention Is All You Need'. Each input token is linearly projected into three learned vectors—Query (Q), Key (K), and Value (V). By computing scaled dot-product scores Softmax(Q·K^T / sqrt(d_k)), every token directly attends to any other position in O(1) path length and forms a probability-weighted blend of all Value vectors—resolving ambiguous words like 'bank' via nearby context ('river') while parallelizing across the entire sequence.",
+      "naming": "Self-Attention 强调查询与被查询对象均来自同一条输入序列内部，使文本能够“自我审视”上下文关系。",
+      "namingEn": "'Self-attention' signifies that queries, keys, and values all originate from the same input sequence, letting a text inspect its own internal relationships.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像一次全内存软匹配键值检索（Soft HashMap Lookup）——Query 是查询条件，Key 是每条记录的索引特征，点积加 Softmax 算出相似度权重，不再只取精确命中那 1 条，而是把所有记录的 Value 按相关度加权拼装成新对象。不像在哪里：普通数据库索引时间复杂度是 O(log N)，标准全自注意力两两交叉算得分是 O(N²) 复杂度，因此超长上下文必须依赖 KV-Cache、FlashAttention 或稀疏注意力控制显存与延迟。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Acts like an in-memory soft key-value lookup (a differentiable HashMap)—the Query represents a search criterion, Keys encode record signatures, and dot-product plus Softmax produces similarity weights that blend every record's Value proportionally instead of fetching a single exact match. Where it differs: Standard database indexes scale as O(log N), whereas full pairwise self-attention scales quadratically at O(N^2), requiring KV-caching, FlashAttention, or sparse patterns to tame long-context memory and latency."
+      },
+      "steps": [
+        {
+          "phaseId": "project-qkv",
+          "title": "将每个词元投影为 Q、K、V 向量",
+          "body": "输入词向量乘以三套权重矩阵，分别表征“我要找什么（Q）”、“我有什么标签（K）”与“我承载的信息（V）”。"
+        },
+        {
+          "phaseId": "score-softmax",
+          "title": "计算缩放点积并 Softmax 归一",
+          "body": "所有词两两算 Q·Kᵀ 并除以 √d_k 防止梯度饱和，经 Softmax 化作总和为 1 的注意力概率分布矩阵。"
+        },
+        {
+          "phaseId": "weighted-sum",
+          "title": "多头加权聚合上下文新表征",
+          "body": "用注意力权重对各词的 Value 加权求和，多个注意力头同步捕捉语法结构、指代消解与主题关联。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "project-qkv",
+          "title": "Project Each Token into Q, K, and V Vectors",
+          "body": "Multiply token embeddings by three learned projection matrices encoding what a token seeks (Q), what labels it advertises (K), and what content it carries (V)."
+        },
+        {
+          "phaseId": "score-softmax",
+          "title": "Compute Scaled Dot-Products and Softmax",
+          "body": "Evaluate pairwise Q·K^T scores, divide by sqrt(d_k) to prevent gradient saturation, and apply Softmax to form normalized attention probability distributions."
+        },
+        {
+          "phaseId": "weighted-sum",
+          "title": "Aggregate Context via Multi-Head Weighted Sums",
+          "body": "Sum all Value vectors weighted by their attention scores across parallel heads, capturing syntax, coreference resolution, and semantic intent simultaneously."
+        }
+      ],
+      "useCases": [
+        "现代大语言模型（GPT、Gemini、Claude）与视觉 Transformer（ViT）的核心上下文推理骨干",
+        "通过观察注意力热力图诊断长文档检索中的“大海捞针”关注分布"
+      ],
+      "useCasesEn": [
+        "Forming the core contextual reasoning backbone of modern large language models (GPT, Gemini, Claude) and Vision Transformers (ViT).",
+        "Inspecting attention heatmaps to diagnose needle-in-a-haystack retrieval focus across long-context documents."
+      ],
+      "pitfalls": [
+        "忽略注意力矩阵随上下文长度呈平方级增长（O(N²)）的特性，导致长文本推理显存暴涨、首字延迟剧增"
+      ],
+      "pitfallsEn": [
+        "Overlooking the O(N^2) quadratic growth of the attention matrix with sequence length, causing GPU memory explosions and sluggish time-to-first-token on long prompts."
+      ],
+      "relatedIds": [
+        "ai-embedding-rag",
+        "ai-lora",
+        "ai-gradient-descent"
+      ],
+      "references": [
+        {
+          "title": "Attention Is All You Need (arXiv:1706.03762)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "The Illustrated Transformer — Jay Alammar",
+          "source": "Jay Alammar",
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "self-attention",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "project-qkv",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "词元1 关注矩阵",
+            "labelEn": "Query Token 1"
+          },
+          {
+            "id": "score-softmax",
+            "start": 0.25,
+            "end": 0.75,
+            "labelZh": "跨词语义打分",
+            "labelEn": "Scaled Dot-Product"
+          },
+          {
+            "id": "weighted-sum",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "多义词消歧聚焦",
+            "labelEn": "Context Disambiguate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai-diffusion-denoising",
+      "domainId": "ai",
+      "subDomainId": "ai-architecture",
+      "topicId": "ai-generative",
+      "titleZh": "扩散去噪",
+      "titleEn": "Diffusion Denoising",
+      "intuition": "先学会把清晰画面逐步搅成纯雪花噪点，再反向一步步剥离噪声雕出图像",
+      "intuitionEn": "Learn to corrupt crisp images into pure static noise, then reverse the process step by step to sculpt new images from noise.",
+      "difficulty": "advanced",
+      "tags": [
+        "DDPM",
+        "生成模型",
+        "逆向去噪",
+        "文生图"
+      ],
+      "tagsEn": [
+        "DDPM",
+        "Generative Models",
+        "Reverse Denoising",
+        "Text-to-Image"
+      ],
+      "definition": "去噪扩散概率模型（DDPM）将图像生成转化为一场可控的热力学逆转实验。训练时，前向过程沿既定噪声日程向真实图片分 T 步逐级注入高斯噪声直至化作纯粹白噪声，神经网络（通常为 U-Net 或 DiT）专门学习预测任意时刻被掺入的噪声分量 ε。推理生成时，模型从一团随机高斯雪花出发，在文本条件引导下循环执行几十步预测并减去噪声，先浮现宏观构图轮廓，再逐轮雕刻清晰纹理与光影。",
+      "definitionEn": "Denoising Diffusion Probabilistic Models (DDPMs) cast image synthesis as a controlled thermodynamic reversal. During training, a forward process gradually injects Gaussian noise across T scheduled steps until real images dissolve into pure white static, while a neural network (typically a U-Net or Diffusion Transformer) learns to predict the added noise component epsilon at any timestep. At inference, generation begins from random Gaussian noise and iteratively subtracts predicted noise guided by text conditioning—first emerging broad composition, then refining sharp textures and lighting.",
+      "naming": "Diffusion 源自物理扩散现象（墨滴在清水中均匀散开），而图像生成正是学习它的时间反演过程。",
+      "namingEn": "Inspired by physical diffusion—like ink dispersing evenly through clear water—where generation learns to run that entropy-increasing process backward in time.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：把一步登天的复杂图像生成拆解成 30–50 步小跨度迭代修补，非常像把一个极易失败的超大分布式事务拆成多段可校验的增量状态迁移（Saga / 增量迭代收敛），每步只修正一点点残差，训练稳定性远超早年极易模式坍塌的 GAN。不像在哪里：多步串行去噪意味着每次推理都必须循环跑完几十次神经网络前向计算，因此实时性天然慢于单步推理，需借助潜空间压缩（Latent Diffusion）和蒸馏采样器提速。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Breaking one-shot image creation into 30–50 tiny iterative corrections resembles splitting a fragile monolithic distributed transaction into small verifiable state transitions (a Saga or iterative convergence loop), yielding far greater training stability than mode-collapse-prone GANs. Where it differs: Sequential multi-step denoising runs dozens of full neural forward passes per sample, making raw generation slower unless accelerated via latent compression (Latent Diffusion) and distilled samplers."
+      },
+      "steps": [
+        {
+          "phaseId": "pure-noise",
+          "title": "从纯高斯白噪声 x_T 起步",
+          "body": "在潜空间或像素空间采样一团完全无序的随机标准正态分布噪点，作为一切生成的原始大理石料。"
+        },
+        {
+          "phaseId": "predict-subtract",
+          "title": "神经网络预测并减去噪声残差",
+          "body": "在每个时间步 t，网络观察当前含噪图与提示词条件，精准估计噪声方向 ε_θ 并沿反向迈出一步。"
+        },
+        {
+          "phaseId": "crisp-manifest",
+          "title": "由粗轮廓至微纹理收敛出成图 x₀",
+          "body": "早期高噪步确立构图与主体剪影，末尾低噪步雕琢锐利线条与高光质感，收敛至干净画面。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "pure-noise",
+          "title": "Start from Pure Gaussian White Noise x_T",
+          "body": "Sample an unstructured field of standard normal static in pixel or latent space as the raw marble block for generation."
+        },
+        {
+          "phaseId": "predict-subtract",
+          "title": "Predict and Subtract the Noise Residual",
+          "body": "At each timestep t, feed the noisy canvas and prompt conditioning into the network to estimate noise epsilon_theta and take one clean step backward."
+        },
+        {
+          "phaseId": "crisp-manifest",
+          "title": "Converge from Coarse Structure to Fine Detail",
+          "body": "Early high-noise steps lock in global layout and silhouettes, while final low-noise steps chisel crisp edges and specular highlights into clean output x_0."
+        }
+      ],
+      "useCases": [
+        "Stable Diffusion、Flux 与视频生成模型的高质感文生图、局部重绘（Inpainting）与风格迁移",
+        "蛋白质三维结构生成（RFdiffusion）与机器人连续动作轨迹规划（Diffusion Policy）"
+      ],
+      "useCasesEn": [
+        "Photorealistic text-to-image synthesis, localized inpainting, and style control in Stable Diffusion, Flux, and modern video generators.",
+        "De novo 3D protein structure design (RFdiffusion) and continuous robotic motion trajectory planning (Diffusion Policy)."
+      ],
+      "pitfalls": [
+        "盲目把无分类器引导强度（CFG Scale）拉得过高，会导致画面色彩过饱和烧焦、边缘产生生硬人工伪影"
+      ],
+      "pitfallsEn": [
+        "Cranking Classifier-Free Guidance (CFG scale) too high, which oversaturates colors into a 'fried' look and introduces harsh ringing artifacts along edges."
+      ],
+      "relatedIds": [
+        "ai-gradient-descent",
+        "ai-self-attention",
+        "cg-raytracing-gi"
+      ],
+      "references": [
+        {
+          "title": "Denoising Diffusion Probabilistic Models (arXiv:2006.11239)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2006.11239",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "What are Diffusion Models? — Lil'Log (Lilian Weng)",
+          "source": "Lilian Weng",
+          "url": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "hero",
+        "scene": "diffusion-denoising",
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "pure-noise",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "高斯纯噪声 x_T",
+            "labelEn": "Gaussian x_T"
+          },
+          {
+            "id": "predict-subtract",
+            "start": 0.25,
+            "end": 0.6,
+            "labelZh": "预测残差逐步去噪",
+            "labelEn": "Predict & Denoise"
+          },
+          {
+            "id": "crisp-manifest",
+            "start": 0.6,
+            "end": 1,
+            "labelZh": "结构收敛成型 x_0",
+            "labelEn": "Clean Sample x_0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai-embedding-rag",
+      "domainId": "ai",
+      "subDomainId": "ai-training-app",
+      "topicId": "ai-retrieval",
+      "titleZh": "向量嵌入与 RAG",
+      "titleEn": "Vector Embeddings & RAG",
+      "intuition": "把知识切成语义向量存入外挂索引，回答前先搜出原文塞进提示词减少幻觉",
+      "intuitionEn": "Index chunked knowledge as semantic vectors so an LLM retrieves grounded source passages before answering, curbing hallucinations.",
+      "difficulty": "beginner",
+      "tags": [
+        "RAG",
+        "向量嵌入",
+        "语义检索",
+        "幻觉抑制"
+      ],
+      "tagsEn": [
+        "RAG",
+        "Vector Embeddings",
+        "Semantic Search",
+        "Hallucination Mitigation"
+      ],
+      "definition": "向量嵌入（Embedding）通过编码器把文本、图片映射到高维连续向量空间，使语义相近的段落即使字面措辞不同也在空间距离上紧密相邻。检索增强生成（RAG，源自 2020 年 Lewis 等人论文）将大模型的“参数记忆”与外部可实时更新的“非参数向量知识库”结合：用户提问时先把问题编码为向量，经近似最近邻检索（ANN）召回最相关的 Top-K 文档片段，与原问题拼接送给大模型生成带出处依据的准确回答。",
+      "definitionEn": "Vector embeddings map text or media through an encoder into high-dimensional continuous space where semantically related passages cluster closely even when exact wording differs. Retrieval-Augmented Generation (RAG, introduced by Lewis et al. in 2020) pairs a language model's static parametric memory with a live, updatable non-parametric vector store: each user question is embedded, matched via approximate nearest-neighbor (ANN) search to fetch Top-K relevant passages, and injected alongside the prompt so the LLM synthesizes cited, factual answers.",
+      "naming": "Retrieval-Augmented Generation（检索增强生成）简称 RAG，形象概括“先检索查资料、再增强生成答案”的范式。",
+      "namingEn": "Short for 'Retrieval-Augmented Generation', directly describing the two-stage workflow of retrieving external evidence before generating an answer.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它完全就像给大模型套上了一层“只读语义搜索引擎 + 实时数据库旁路缓存”，知识变更只需增量更新外部向量索引（热数据），不用动辄耗资数百万重新预训练模型权重（冷二进制）。不像在哪里：传统 SQL 或倒排索引讲究精确字段匹配，而向量检索依赖余弦相似度模糊召回，切片过大、上下文割裂或检索漏召回都会导致下游大模型一本正经地基于错误片段作答。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Acts like equipping an LLM with a read-only semantic search engine and real-time sidecar cache—updating facts only requires incrementally indexing hot vector records rather than spending millions retraining frozen model binaries. Where it differs: Unlike exact SQL predicates or inverted keyword lookups, cosine-similarity retrieval is probabilistic; clumsy chunk boundaries, severed context, or missed recall still cause the model to answer confidently from incomplete evidence."
+      },
+      "steps": [
+        {
+          "phaseId": "chunk-embed",
+          "title": "文档切片编码并构建向量索引",
+          "body": "将私有手册按语义边界切片，用 Embedding 模型转为高维稠密向量写入 HNSW 等近邻索引。"
+        },
+        {
+          "phaseId": "ann-retrieve",
+          "title": "问题向量化召回 Top-K 证据",
+          "body": "用户提问同样映射至同一向量空间，按余弦相似度（常配合 BM25 混合检索与重排）捞出最贴近原文。"
+        },
+        {
+          "phaseId": "grounded-gen",
+          "title": "拼接上下文生成有据可查的回复",
+          "body": "将召回证据注入系统提示词，约束大模型严格基于外挂原文综合回答并附带来源链接。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "chunk-embed",
+          "title": "Chunk Documents and Build a Vector Index",
+          "body": "Split private manuals along semantic boundaries, encode each chunk into dense high-dimensional vectors, and index them in an ANN structure such as HNSW."
+        },
+        {
+          "phaseId": "ann-retrieve",
+          "title": "Embed the Query and Retrieve Top-K Evidence",
+          "body": "Map the user's question into the same vector space and pull the closest passages by cosine similarity, often blended with BM25 hybrid search and reranking."
+        },
+        {
+          "phaseId": "grounded-gen",
+          "title": "Augment the Prompt for Grounded Generation",
+          "body": "Inject retrieved passages into the system context, instructing the LLM to synthesize its response strictly from supplied evidence with source citations."
+        }
+      ],
+      "useCases": [
+        "企业内部知识库问答、最新法规/财报实时查询与客服工单辅助，突破模型训练截止日期限制",
+        "按用户权限在检索阶段隔离敏感文档，保障多租户知识访问安全"
+      ],
+      "useCasesEn": [
+        "Enterprise knowledge-base QA, live regulatory or financial document lookup, and support copilot tools that bypass static training cutoffs.",
+        "Enforcing per-user access controls at retrieval time to isolate confidential documents safely across multi-tenant environments."
+      ],
+      "pitfalls": [
+        "按固定字符数生硬截断文档把表格或因果句拦腰斩断，会导致向量语义残缺、关键条款始终召回失败"
+      ],
+      "pitfallsEn": [
+        "Splitting documents blindly by fixed character counts, slicing tables or cause-and-effect clauses in half so crucial facts fail to match semantic search."
+      ],
+      "relatedIds": [
+        "ai-self-attention",
+        "ai-lora",
+        "be-lsm-tree"
+      ],
+      "references": [
+        {
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Retrieval-Augmented Generation for Large Language Models: A Survey (arXiv:2312.10997)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2312.10997",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "向量嵌入与 RAG 检索增强流水线",
+          "titleEn": "EMBEDDING & RAG PIPELINE",
+          "nodes": [
+            {
+              "id": "q",
+              "x": 0.14,
+              "y": 0.34,
+              "w": 0.16,
+              "h": 0.18,
+              "zh": "用户提问",
+              "en": "Query",
+              "subZh": "Embedding",
+              "subEn": "VECTOR",
+              "highlightPhase": [
+                0,
+                0.32
+              ]
+            },
+            {
+              "id": "vdb",
+              "x": 0.45,
+              "y": 0.68,
+              "w": 0.2,
+              "h": 0.2,
+              "zh": "向量知识库",
+              "en": "Vector DB",
+              "subZh": "ANN Top-K",
+              "subEn": "COSINE SIM",
+              "highlightPhase": [
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "id": "ctx",
+              "x": 0.52,
+              "y": 0.3,
+              "w": 0.21,
+              "h": 0.18,
+              "zh": "增强提示词",
+              "en": "Prompt+Docs",
+              "subZh": "注入原文证据",
+              "subEn": "AUGMENT",
+              "highlightPhase": [
+                0.55,
+                0.85
+              ]
+            },
+            {
+              "id": "llm",
+              "x": 0.84,
+              "y": 0.48,
+              "w": 0.18,
+              "h": 0.24,
+              "zh": "大语言模型",
+              "en": "LLM Output",
+              "subZh": "有据生成",
+              "subEn": "GROUNDED",
+              "highlightPhase": [
+                0.72,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "q",
+              "to": "vdb",
+              "start": 0.08,
+              "end": 0.38,
+              "labelZh": "向量检索",
+              "labelEn": "SEARCH",
+              "accent": true
+            },
+            {
+              "from": "vdb",
+              "to": "ctx",
+              "start": 0.38,
+              "end": 0.68,
+              "labelZh": "Top-K",
+              "labelEn": "TOP-K",
+              "accent": true
+            },
+            {
+              "from": "q",
+              "to": "ctx",
+              "start": 0.42,
+              "end": 0.68,
+              "dashed": true
+            },
+            {
+              "from": "ctx",
+              "to": "llm",
+              "start": 0.7,
+              "end": 0.96,
+              "labelZh": "推理",
+              "labelEn": "GENERATE",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "chunk-embed",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "提问向量化",
+            "labelEn": "Embed Query"
+          },
+          {
+            "id": "ann-retrieve",
+            "start": 0.33,
+            "end": 0.68,
+            "labelZh": "召回 Top-K 原文",
+            "labelEn": "ANN Retrieve"
+          },
+          {
+            "id": "grounded-gen",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "融合生成答案",
+            "labelEn": "Grounded Gen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai-gradient-descent",
+      "domainId": "ai",
+      "subDomainId": "ai-training-app",
+      "topicId": "ai-optimization",
+      "titleZh": "梯度下降",
+      "titleEn": "Gradient Descent",
+      "intuition": "蒙眼沿山坡最陡下坡方向迈小步，借导数一步步走入损失函数的最低谷",
+      "intuitionEn": "Take measured steps downhill along the steepest negative slope of the loss surface to guide model weights into a low-error valley.",
+      "difficulty": "beginner",
+      "tags": [
+        "优化算法",
+        "反向传播",
+        "学习率",
+        "Adam"
+      ],
+      "tagsEn": [
+        "Optimization",
+        "Backpropagation",
+        "Learning Rate",
+        "Adam"
+      ],
+      "definition": "梯度下降是训练绝大多数机器学习与深度学习模型的核心优化引擎。损失函数衡量当前参数预测有多离谱，反向传播则计算出损失对每个权重参数的偏导数向量（梯度，指向最陡上坡方向）。优化器只需沿负梯度方向按“学习率（Learning Rate）”步长迭代更新权重 w ← w − α∇L，便能持续压低误差；工程上广泛采用小批量随机梯度（Mini-batch SGD）以及融合动量与自适应步长的 Adam 优化器来跨越峡谷与鞍点。",
+      "definitionEn": "Gradient descent is the foundational optimization algorithm driving nearly all machine learning and deep learning training. A loss function quantifies how far predictions deviate from truth, while backpropagation computes the gradient vector—the partial derivative of loss with respect to every weight, pointing steeply uphill. By iteratively stepping opposite the gradient scaled by a learning rate (w <- w - alpha * grad L), weights descend toward low error; production pipelines rely on mini-batch SGD and adaptive momentum optimizers like Adam to navigate ravines and saddle points.",
+      "naming": "Gradient 是多元微积分中的“梯度向量”，Descent 意为沿着最速下降方向迭代寻优。",
+      "namingEn": "'Gradient' refers to the multivariable vector of partial derivatives pointing steepest uphill, and 'descent' denotes stepping iteratively downhill to minimize error.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它就像给一套有数亿个旋钮的分布式系统做自动化线上压测调参——每轮小批量流量压测算出一份各旋钮对错误率的灵敏度报表（梯度），然后按步长统一微调所有旋钮把错误率压低。不像在哪里：高维非凸损失地形布满狭长峡谷与鞍点，步长（学习率）过大直接震荡发散，过小又收敛极慢，通常需要配合预热（Warmup）和余弦退火调度动态缩减步长。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Resembles automated load-test tuning across a distributed system with millions of knobs—each mini-batch run produces a sensitivity report showing how every knob affects error rate (the gradient), and all knobs nudge slightly downward in unison. Where it differs: High-dimensional non-convex loss landscapes are riddled with narrow ravines and saddle points; an oversized learning rate overshoots into divergence while a tiny one crawls, typically requiring warmup and cosine decay schedules."
+      },
+      "steps": [
+        {
+          "phaseId": "compute-grad",
+          "title": "前向计算误差并反向求梯度",
+          "body": "抽取一小批训练样本计算当前预测损失，沿计算图链式法则反向求出每个权重的局部斜率。"
+        },
+        {
+          "phaseId": "step-lr",
+          "title": "按学习率沿负梯度迈出一步",
+          "body": "依据设定的步长与动量（如 Adam 的一二阶矩估计）向误差更低处挪动参数坐标。"
+        },
+        {
+          "phaseId": "converge-valley",
+          "title": "衰减步长稳步落入极小值谷底",
+          "body": "随着迭代推进逐步调低学习率消除谷底来回过冲，令参数平稳收敛于泛化良好的低损失平坦谷。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "compute-grad",
+          "title": "Compute Loss Forward and Gradients Backward",
+          "body": "Evaluate prediction error on a mini-batch of samples, then apply the chain rule backward through the computation graph to obtain each weight's local slope."
+        },
+        {
+          "phaseId": "step-lr",
+          "title": "Step Opposite the Gradient by Learning Rate",
+          "body": "Update parameter coordinates downhill using the configured step size and momentum estimates (such as Adam's first and second moments)."
+        },
+        {
+          "phaseId": "converge-valley",
+          "title": "Decay Step Size to Settle in a Flat Valley",
+          "body": "Gradually anneal the learning rate over training to damp oscillation and settle parameters smoothly inside a wide, well-generalizing low-loss minimum."
+        }
+      ],
+      "useCases": [
+        "从简单线性回归到万亿参数大模型预训练与微调的底层通用参数寻优算法",
+        "通过观察训练损失曲线的震荡或停滞快速诊断学习率过大、过小或梯度爆炸问题"
+      ],
+      "useCasesEn": [
+        "Powering parameter optimization across everything from simple linear regression to trillion-parameter foundation model pretraining and fine-tuning.",
+        "Inspecting loss curves for spikes, plateaus, or oscillation to rapidly diagnose oversized learning rates, vanishing updates, or exploding gradients."
+      ],
+      "pitfalls": [
+        "学习率设得过大导致每步跨越山谷来回反弹、损失直接飙升为 NaN，或在未做输入归一化时让不同维度尺度相差悬殊拖垮收敛"
+      ],
+      "pitfallsEn": [
+        "Setting the learning rate too high so updates bounce wildly across canyon walls until loss explodes to NaN, or skipping feature normalization so mismatched scales stall convergence."
+      ],
+      "relatedIds": [
+        "ai-lora",
+        "ai-diffusion-denoising",
+        "ai-self-attention"
+      ],
+      "references": [
+        {
+          "title": "CS231n: Optimization & Gradient Descent Notes",
+          "source": "Stanford CS231n",
+          "url": "https://cs231n.github.io/optimization-1/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "An Overview of Gradient Descent Optimization Algorithms (arXiv:1609.04747)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/1609.04747",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "gradient-descent",
+          "titleZh": "损失地形与梯度下降收敛",
+          "titleEn": "LOSS LANDSCAPE & GRADIENT DESCENT",
+          "xAxisZh": "参数权重 w",
+          "xAxisEn": "WEIGHT w",
+          "yAxisZh": "损失 L(w)",
+          "yAxisEn": "LOSS L(w)",
+          "calloutZh": "沿 −α∇L 逼近谷底",
+          "calloutEn": "STEP -α∇L"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "compute-grad",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "陡坡计算斜率",
+            "labelEn": "Compute Slope"
+          },
+          {
+            "id": "step-lr",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "沿负梯度下探",
+            "labelEn": "Descend Step"
+          },
+          {
+            "id": "converge-valley",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "平稳收敛谷底",
+            "labelEn": "Converge Valley"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai-lora",
+      "domainId": "ai",
+      "subDomainId": "ai-training-app",
+      "topicId": "ai-finetuning",
+      "titleZh": "LoRA",
+      "titleEn": "Low-Rank Adaptation",
+      "intuition": "冻结庞大的原模型权重，只旁挂两张极瘦的低秩小矩阵就能高效微调",
+      "intuitionEn": "Freeze massive base model weights and train only a pair of slim low-rank side matrices for fast, zero-overhead fine-tuning.",
+      "difficulty": "advanced",
+      "tags": [
+        "PEFT",
+        "低秩分解",
+        "模型微调",
+        "零推理开销"
+      ],
+      "tagsEn": [
+        "PEFT",
+        "Low-Rank Decomposition",
+        "Fine-Tuning",
+        "Zero Inference Overhead"
+      ],
+      "definition": "低秩自适应（LoRA，微软 2021 年提出）是当前大模型领域最普及的参数高效微调技术。全量微调百亿级模型需存储海量梯度与优化器状态，成本极高；LoRA 基于“任务适配的权重增量位于极低内在维度”的发现，完全冻结预训练基座矩阵 W₀，仅在旁路注入两个秩极小（如 r=8 或 16）的瘦长矩阵 A 与 B，令增量 ΔW = B·A。训练参数量锐减上千倍，部署时还可把 B·A 直接加回 W₀，实现真正零额外推理延迟与热插拔多业务皮肤。",
+      "definitionEn": "Low-Rank Adaptation (LoRA, introduced by Microsoft in 2021) is the dominant parameter-efficient fine-tuning method for large foundation models. Full fine-tuning of multi-billion-parameter networks demands vast memory for gradients and optimizer states; exploiting the insight that task-specific weight updates live in a low intrinsic rank, LoRA freezes the pretrained weight matrix W0 and injects a trainable bypass factored into two skinny rank-r matrices A and B (typically r = 8 or 16) so Delta W = B·A. Trainable parameters shrink by orders of magnitude, and B·A merges linearly back into W0 for zero extra inference latency.",
+      "naming": "Low-Rank Adaptation 缩写为 LoRA，取自线性代数“低秩矩阵分解”概念。",
+      "namingEn": "Abbreviation for 'Low-Rank Adaptation', grounded in the linear-algebra technique of decomposing large update matrices into low-rank factors.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：它非常像 Docker 容器的只读基础镜像层（冻结的几十 GB 基座权重 W₀）叠加上一层仅几 MB 的可写增量补丁层（LoRA 适配器 B·A）——多个不同业务租户共享内存里同一份只读基座，只需按请求动态挂载轻量化插件即可切换能力。不像在哪里：如果目标任务需要给模型注入与预训练分布完全迥异的海量全新世界知识，过低的秩 r 容量有限，表现仍会弱于持续预训练或 RAG。"
+      },
+      "analogyEn": {
+        "audience": "Backend Engineer's Lens",
+        "content": "Where it fits: Mirrors Docker's read-only base image layer (tens of gigabytes of frozen weights W0) paired with a tiny writable overlay patch (a few-megabyte LoRA adapter B·A)—multiple tenants share one base image in GPU memory and hot-swap lightweight task skins per request. Where it differs: If a task requires injecting massive volumes of brand-new factual knowledge distant from pretraining, a low rank r has limited capacity and trails continued pretraining or RAG."
+      },
+      "steps": [
+        {
+          "phaseId": "freeze-base",
+          "title": "彻底冻结庞大的预训练基座 W₀",
+          "body": "保持原本几十亿级注意力权重只读不计算梯度，立刻省去约 2/3 训练显存占用。"
+        },
+        {
+          "phaseId": "low-rank-branch",
+          "title": "旁路训练极瘦降维与升维双矩阵",
+          "body": "输入先经 A 矩阵压到极低秩维度 r，再经 B 矩阵还原回原维度（初始化 B=0 保证起步行为与基座一致）。"
+        },
+        {
+          "phaseId": "merge-zero-cost",
+          "title": "推理前线性合并实现零延迟开销",
+          "body": "训练完成后直接令 W_final = W₀ + B·A，线上推理矩阵尺寸与速度与原基座丝毫不差。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "freeze-base",
+          "title": "Freeze the Pretrained Base Matrix W0",
+          "body": "Lock billions of original attention weights as read-only with no gradient tracking, immediately slashing roughly two-thirds of training memory overhead."
+        },
+        {
+          "phaseId": "low-rank-branch",
+          "title": "Train Slim Down- and Up-Projection Matrices",
+          "body": "Route activations through matrix A down to bottleneck rank r and back out through B (initialized to zero so training starts identically to the base model)."
+        },
+        {
+          "phaseId": "merge-zero-cost",
+          "title": "Merge Linearly for Zero Inference Overhead",
+          "body": "After training, fold W_final = W0 + B·A directly into base weights so serving keeps identical matrix shapes and latency to the untouched model."
+        }
+      ],
+      "useCases": [
+        "在单张消费级显卡上结合 4-bit 量化（QLoRA）微调专属领域对话、代码或画风适配器",
+        "多租户推理服务在共享同一基座显存的前提下，毫秒级热切换不同客户的数十 MB 级 LoRA 插件"
+      ],
+      "useCasesEn": [
+        "Fine-tuning custom domain dialogue, coding, or image-style adapters on a single consumer GPU when combined with 4-bit quantization (QLoRA).",
+        "Multi-tenant serving engines holding one shared base model in VRAM while hot-swapping dozens of compact megabyte-scale customer LoRA plugins in milliseconds."
+      ],
+      "pitfalls": [
+        "把 LoRA 当作塞入海量动态事实知识的数据库使用（容易遗忘且更新麻烦），实际上事实知识更适合用 RAG，风格与格式对齐才最契合 LoRA"
+      ],
+      "pitfallsEn": [
+        "Treating LoRA like a mutable database for fast-changing factual knowledge—facts belong in RAG, while LoRA excels at adapting tone, structure, and domain reasoning style."
+      ],
+      "relatedIds": [
+        "ai-self-attention",
+        "ai-gradient-descent",
+        "ai-embedding-rag"
+      ],
+      "references": [
+        {
+          "title": "LoRA: Low-Rank Adaptation of Large Language Models (arXiv:2106.09685)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2106.09685",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "QLoRA: Efficient Finetuning of Quantized LLMs (arXiv:2305.14314)",
+          "source": "arXiv",
+          "url": "https://arxiv.org/abs/2305.14314",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "LORA 冻结基座与低秩旁路合并",
+          "titleEn": "LORA LOW-RANK ADAPTATION",
+          "nodes": [
+            {
+              "id": "in",
+              "x": 0.12,
+              "y": 0.52,
+              "w": 0.14,
+              "h": 0.18,
+              "zh": "输入 x",
+              "en": "Input x",
+              "highlightPhase": [
+                0,
+                0.3
+              ]
+            },
+            {
+              "id": "w0",
+              "x": 0.46,
+              "y": 0.28,
+              "w": 0.26,
+              "h": 0.2,
+              "zh": "冻结基座 W₀",
+              "en": "Frozen W0 (d×d)",
+              "subZh": "只读零梯度",
+              "subEn": "FROZEN",
+              "dimmed": true
+            },
+            {
+              "id": "a",
+              "x": 0.38,
+              "y": 0.72,
+              "w": 0.16,
+              "h": 0.17,
+              "zh": "降秩 A",
+              "en": "A (d×r)",
+              "subZh": "r=8 可训练",
+              "subEn": "TRAIN",
+              "highlightPhase": [
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "id": "b",
+              "x": 0.62,
+              "y": 0.72,
+              "w": 0.16,
+              "h": 0.17,
+              "zh": "升秩 B",
+              "en": "B (r×d)",
+              "subZh": "初始 0",
+              "subEn": "TRAIN",
+              "highlightPhase": [
+                0.4,
+                0.78
+              ]
+            },
+            {
+              "id": "sum",
+              "x": 0.86,
+              "y": 0.52,
+              "w": 0.17,
+              "h": 0.22,
+              "zh": "合并输出",
+              "en": "W0 + B·A",
+              "subZh": "零推理延迟",
+              "subEn": "ZERO LATENCY",
+              "highlightPhase": [
+                0.7,
+                1
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "in",
+              "to": "w0",
+              "start": 0.05,
+              "end": 0.4,
+              "dashed": true
+            },
+            {
+              "from": "in",
+              "to": "a",
+              "start": 0.1,
+              "end": 0.38,
+              "accent": true
+            },
+            {
+              "from": "a",
+              "to": "b",
+              "start": 0.38,
+              "end": 0.66,
+              "labelZh": "低秩瓶颈 r",
+              "labelEn": "RANK r",
+              "accent": true
+            },
+            {
+              "from": "w0",
+              "to": "sum",
+              "start": 0.65,
+              "end": 0.94,
+              "dashed": true
+            },
+            {
+              "from": "b",
+              "to": "sum",
+              "start": 0.66,
+              "end": 0.95,
+              "labelZh": "+ΔW",
+              "labelEn": "+ΔW",
+              "accent": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "freeze-base",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "冻结原权重 W₀",
+            "labelEn": "Freeze W0"
+          },
+          {
+            "id": "low-rank-branch",
+            "start": 0.33,
+            "end": 0.68,
+            "labelZh": "训练低秩旁路 A·B",
+            "labelEn": "Train A & B"
+          },
+          {
+            "id": "merge-zero-cost",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "线性合并零延迟",
+            "labelEn": "Merge W0+BA"
+          }
+        ]
+      }
+    }
+  ]
+}

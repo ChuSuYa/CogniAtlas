@@ -1,0 +1,935 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-law",
+  "name": "法律与制度",
+  "nameEn": "Law & Institutions",
+  "description": "知域官方知识包：涵盖要约承诺与对价、侵权因果链、举证责任与证明标准、非法证据排除、版权合理使用与开源协议传导",
+  "descriptionEn": "Official CogniAtlas pack covering contract formation, tort causation, burden and standards of proof, the exclusionary rule, copyright fair use, and open-source copyleft licensing",
+  "cards": [
+    {
+      "id": "lw-contract-formation",
+      "domainId": "law",
+      "subDomainId": "lw-private",
+      "topicId": "lw-contract",
+      "titleZh": "要约、承诺与对价",
+      "titleEn": "Offer, Acceptance & Consideration",
+      "intuition": "明确要约遇上无条件镜像承诺并辅以双向对价交换，口头或书面约定才跃升为受法庭强制执行的契约",
+      "intuitionEn": "A definite offer, an unconditional mirror acceptance, and bargained-for consideration turn a promise into a court-enforceable contract.",
+      "difficulty": "beginner",
+      "tags": [
+        "合同法",
+        "意思表示一致",
+        "镜像规则",
+        "反要约"
+      ],
+      "tagsEn": [
+        "Contract Law",
+        "Mutual Assent",
+        "Mirror Image Rule",
+        "Counter-Offer"
+      ],
+      "definition": "并非生活中所有“我答应你”都具备法律强制力；现代契约法借要约（Offer）、承诺（Acceptance）与英美法特有的对价（Consideration）三道门槛筛选真正受国家强制力保护的交易合意。要约须内容具体确定且流露受约束意图，区别于仅作邀约的商场价签或广告；受要约人必须完全认同原条件作出承诺——若改动价格或交货期，依镜像规则（Mirror Image Rule）便立即消灭原要约而转化为一纸新的“反要约”；同时双方须存在互为代价的价值交换（对价），从而把商业双务交易与单方无偿赠与区分开来。",
+      "definitionEn": "Not every casual promise commands courtroom enforcement; contract doctrine filters legally binding agreements through offer, acceptance, and—in common law—consideration. An offer must state definite terms and manifest intent to be bound, unlike mere invitations to treat such as store displays. Acceptance must match those terms unconditionally under the mirror image rule, because modifying price or delivery rejects the original offer and fires a fresh counter-offer. Finally, bargained-for consideration ensures mutual value exchange rather than an unenforceable gratuitous gift promise.",
+      "naming": "Consideration 在法律英语中并非日常“体贴考虑”，而是指促使双方缔约的“互惠对价”或法律上的利益交换。",
+      "namingEn": "In legal usage, consideration means bargained-for value exchanged between parties rather than everyday thoughtfulness.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两艘宇宙飞船在轨道上完成硬对接——主动发出精确对接参数的是“要约”，飞船各自向对方舱室传输等值补给的是“对价”，对方一字不差锁定接口并回传确认信号的是“承诺”，锁扣咔哒闭合瞬间契约即告生效；一旦对方擅自改了坐标再回发，对接中止并重启一轮“反要约”。不像在哪里：日常谈判常以为签字盖章才算合同成立，其实在绝大多数法域里，只要三要素齐备，微信聊天记录、电子邮件甚至口头合意同样可以构成生效合同。"
+      },
+      "analogyEn": {
+        "audience": "Everyday docking analogy",
+        "content": "Where it fits: Like two spacecraft executing orbital docking—one broadcasts exact coordinates (offer), both commit reciprocal cargo transfer (consideration), and the other locks onto those exact coordinates without altering them (acceptance); tweaking any parameter aborts docking and initiates a counter-offer. Where it breaks down: Contrary to popular belief, binding contracts rarely require stamped paper—emails, chat messages, and oral bargains can bind once all legal elements align."
+      },
+      "steps": [
+        {
+          "phaseId": "definite-offer",
+          "title": "要约方发出内容确定的受约束邀约",
+          "body": "明确标的、数量与核心价款并传达“一经同意即受约束”的意图，与无约束力的商业广告划清界限。"
+        },
+        {
+          "phaseId": "bargained-value",
+          "title": "确认双方互换法律上有效的双向对价",
+          "body": "各方均付出金钱、劳务或放弃某项合法权利作为交换，排除缺乏拘束力的单方空头赠与许诺。"
+        },
+        {
+          "phaseId": "mirror-accept",
+          "title": "无条件镜像承诺或因改动条款触发反要约",
+          "body": "受要约人原样同意即达成合意生效；若实质修改条款则终止原要约，倒转身份发起新一轮反要约循环。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "definite-offer",
+          "title": "Offeror extends definite terms with intent to bind",
+          "body": "Clear subject matter, quantity, and price distinguish a binding offer from non-binding advertisements or price quotes."
+        },
+        {
+          "phaseId": "bargained-value",
+          "title": "Parties commit bargained-for mutual consideration",
+          "body": "Each side exchanges money, performance, or legal forbearance, separating enforceable bargains from bare gratuitous promises."
+        },
+        {
+          "phaseId": "mirror-accept",
+          "title": "Mirror acceptance binds deal or edits trigger counter-offer",
+          "body": "Unconditional agreement seals mutual assent into a contract; changing material terms kills the original offer and loops back as a counter-offer."
+        }
+      ],
+      "useCases": [
+        "商业采购订单、软件 SaaS 订阅点击协议（Clickwrap）以及跨境贸易中防范“格式条款之战（Battle of the Forms）”",
+        "电商平台在用户下单页明确标注“下单为要约、发货确认方为承诺”，以防止系统标错天价乌龙引发大规模履约纠纷"
+      ],
+      "useCasesEn": [
+        "Commercial purchase orders, clickwrap SaaS terms, and managing conflicting fine print in the 'battle of the forms'",
+        "E-commerce checkout clauses specifying that customer orders are offers accepted only upon dispatch to guard against pricing glitches"
+      ],
+      "pitfalls": [
+        "把“沉默不回复”误当作默认同意承诺——除极少数既有交易习惯或法律特例外，法律原则上绝不允许单方面发函声明“三日内不回复即视为签约”"
+      ],
+      "pitfallsEn": [
+        "Treating silence as automatic acceptance—outside rare prior course-of-dealing exceptions, one party cannot legally bind another by declaring 'if you do not reply, you agree.'"
+      ],
+      "relatedIds": [
+        "lw-tort-causation",
+        "lw-oss-copyleft",
+        "be-raft-consensus"
+      ],
+      "references": [
+        {
+          "title": "Contract Formation: Offer, Acceptance & Consideration — Cornell Law School LII",
+          "source": "Cornell LII",
+          "url": "https://www.law.cornell.edu/wex/contract",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Business Law I Essentials: Contract Elements — OpenStax",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/business-law-i-essentials/pages/7-1-definition-and-types-of-contracts",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "契约成立三阶合意与反要约循环",
+          "titleEn": "MUTUAL ASSENT PIPELINE & COUNTER-OFFER",
+          "stages": [
+            { "zh": "明确要约", "en": "Clear Offer", "subZh": "确定条款", "subEn": "Definite Terms" },
+            { "zh": "双向对价", "en": "Mutual Value", "subZh": "利益交换", "subEn": "Bargained" },
+            { "zh": "镜像承诺", "en": "Mirror Accept", "subZh": "无改合意", "subEn": "Exact Match" },
+            { "zh": "生效契约", "en": "Binding Deal", "subZh": "法庭可执", "subEn": "Enforceable" }
+          ],
+          "flowLabelZh": "合意要素顺次锁定生效",
+          "flowLabelEn": "ASSENT ELEMENTS LOCK INTO FORCE",
+          "feedbackZh": "修改实质条款 -> 触发反要约重开协商",
+          "feedbackEn": "EDITED TERMS -> COUNTER-OFFER LOOP"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "definite-offer",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "发出确定要约",
+            "labelEn": "Definite Offer"
+          },
+          {
+            "id": "bargained-value",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "确认双向对价",
+            "labelEn": "Consideration Check"
+          },
+          {
+            "id": "mirror-accept",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "镜像承诺或反要约",
+            "labelEn": "Acceptance / Counter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lw-tort-causation",
+      "domainId": "law",
+      "subDomainId": "lw-private",
+      "topicId": "lw-tort",
+      "titleZh": "侵权归责与因果链",
+      "titleEn": "Tort Liability & Causation",
+      "intuition": "过失侵权须依次扣紧义务、违约失职、事实与可预见近因及真实损害四环，任一环断裂即不负赔偿责",
+      "intuitionEn": "Negligence liability links duty, breach, factual and foreseeable proximate causation, and actual damages—breaking any link defeats recovery.",
+      "difficulty": "intermediate",
+      "tags": [
+        "侵权责任法",
+        "若无则不检验",
+        "法律近因",
+        "合理预见性"
+      ],
+      "tagsEn": [
+        "Tort Law",
+        "But-For Test",
+        "Proximate Cause",
+        "Foreseeability"
+      ],
+      "definition": "侵权法旨在救济契约之外因不当行为引发的人身或财产侵害，其核心过失归责逻辑像一条环环相扣的四步检验链：被告须对原告负有合理注意义务（Duty），行为偏离理性人标准构成违反义务（Breach），该违失与结果之间具备双层因果关系（Causation），并造成了可量化的实际损害（Damages）。其中因果链最具法理精妙之处——先以“若无则不（But-For）”检定物理事实因果，再以“法律近因（Proximate Cause）”划定合理可预见边界，用异常介入因素截断荒谬的蝴蝶效应无限连坐。",
+      "definitionEn": "Negligence tort law compensates non-contractual harm through a disciplined four-element chain: the defendant owed a legal duty of care, breached the reasonable-person standard, caused the injury, and inflicted measurable damages. Causation itself applies a two-stage filter: factual causation asks whether the harm would not have occurred 'but for' the breach, while proximate (legal) causation limits liability to reasonably foreseeable consequences so freak intervening events sever endless butterfly-effect blame.",
+      "naming": "Tort 源自古法语 tort（扭曲、不法侵害）；Proximate Cause（近因）并非单纯指时间或空间最近，而是指法律政策上足够紧密且可合理预见的归责联系。",
+      "namingEn": "Tort derives from Old French tort (a wrong or twist); proximate cause denotes legally foreseeable responsibility rather than mere physical closeness.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像追查一桩多米诺骨牌事故——首先看你是否本该稳稳扶住牌桌（注意义务）却粗心撞倒了第一张牌（违约过失）；再用“若你不撞，后面还会倒吗”排查真实推手（事实因果）；但假如骨牌滑落半路被一只突然闯入的野猫踢进高压变电站烧了整座城，野猫就是打破可预见范围的“异常介入因素”，法律近因阀门在此立刻截断，不让你赔偿整座城市。不像在哪里：在高度危险作业（如核设施、剧毒化学品）中，法律常跳过过失审查改用“无过错严格责任”，确保受害人获得迅速兜底救济。"
+      },
+      "analogyEn": {
+        "audience": "Everyday domino-chain analogy",
+        "content": "Where it fits: Like investigating a knocked-over domino line—first verify duty to be careful and careless bumping (breach), then check whether the crash would have happened anyway (but-for test); if a stray meteor or bizarre intruder hijacks the chain halfway to blow up a distant power plant, proximate cause cuts off freak unforeseeable liability. Where it breaks down: Ultra-hazardous activities such as explosives or defective mass products often bypass negligence fault altogether via strict liability."
+      },
+      "steps": [
+        {
+          "phaseId": "duty-breach",
+          "title": "确立合理注意义务并认定偏离标准构成过失",
+          "body": "参照“客观理性人”在相同处境下的应尽审慎，判断行为人是否未尽合理防护或警示义务。"
+        },
+        {
+          "phaseId": "causal-filter",
+          "title": "双重检验事实因果与可预见法律近因",
+          "body": "先过“若无则不”事实因果筛，再检视损害是否落入合理可预见风险圈，排除异常第三人中断链条。"
+        },
+        {
+          "phaseId": "damages-award",
+          "title": "核算实际可救济损害并分配比较过失比例",
+          "body": "无实际损害即无侵权赔偿；若受害人自身亦有过错，按比较过失规则按比例扣减赔偿数额。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "duty-breach",
+          "title": "Establish duty of care and breach of reasonable standard",
+          "body": "Measure conduct against what an ordinarily prudent person would do under similar risk to determine whether a legal breach occurred."
+        },
+        {
+          "phaseId": "causal-filter",
+          "title": "Pass both factual but-for and foreseeable proximate tests",
+          "body": "Confirm the breach actually triggered the injury and that the type of harm fell within foreseeable risk rather than a superseding freak event."
+        },
+        {
+          "phaseId": "damages-award",
+          "title": "Quantify actual damages and apportion comparative fault",
+          "body": "Calculate proven medical, property, or economic losses, reducing recovery proportionally where the plaintiff also contributed negligence."
+        }
+      ],
+      "useCases": [
+        "自动驾驶车辆碰撞责任划分：在车企算法缺陷、车主接管义务与第三方违章之间厘清过错与因果比例",
+        "医疗损害鉴定与产品责任诉讼中区分“基础疾病自然恶化”与“诊疗失误造成的额外增量损害”"
+      ],
+      "useCasesEn": [
+        "Apportioning autonomous-vehicle collision liability across software manufacturers, distracted operators, and negligent third-party motorists",
+        "Medical malpractice and product-liability litigation distinguishing pre-existing illness progression from additional harm caused by negligent care"
+      ],
+      "pitfalls": [
+        "把“时间先后发生（先 A 后 B）”直接等同于“法律因果关系（A 导致 B）”——经典判例 Palsgraf 案清晰表明，即便行为确有轻率过失，对完全不可预见的遥远原告仍不构成法律近因"
+      ],
+      "pitfallsEn": [
+        "Equating chronological sequence ('after this, therefore because of this') with legal causation—classic precedent like Palsgraf shows careless acts do not create liability to wholly unforeseeable distant victims."
+      ],
+      "relatedIds": [
+        "lw-contract-formation",
+        "lw-burden-of-proof",
+        "md-rct-double-blind"
+      ],
+      "references": [
+        {
+          "title": "Negligence & Proximate Cause — Cornell Law School LII",
+          "source": "Cornell LII",
+          "url": "https://www.law.cornell.edu/wex/negligence",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Tort Law Overview — OpenStax Business Law I Essentials",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/business-law-i-essentials/pages/6-1-the-nature-of-torts",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "过失侵权四环检验与近因截断",
+          "titleEn": "FOUR-ELEMENT NEGLIGENCE & PROXIMATE CUT",
+          "nodes": [
+            { "id": "duty", "x": 0.14, "y": 0.6, "w": 0.16, "zh": "注意义务", "en": "Duty of Care", "subZh": "理性人标准", "subEn": "Prudent Std", "highlightPhase": [0, 0.28] },
+            { "id": "breach", "x": 0.37, "y": 0.6, "w": 0.16, "zh": "违反义务", "en": "Breach", "subZh": "偏离审慎", "subEn": "Fault Act", "highlightPhase": [0.18, 0.48] },
+            { "id": "cause", "x": 0.61, "y": 0.6, "w": 0.17, "zh": "事实与近因", "en": "Causation", "subZh": "若无则不", "subEn": "But-For + Prox", "highlightPhase": [0.42, 0.76] },
+            { "id": "intervene", "x": 0.61, "y": 0.26, "w": 0.19, "zh": "异常介入中断", "en": "Superseding Act", "subZh": "截断远因", "subEn": "Cuts Remote", "highlightPhase": [0.46, 0.72], "dimmed": true },
+            { "id": "dmg", "x": 0.85, "y": 0.6, "w": 0.16, "zh": "实际损害", "en": "Damages", "subZh": "填平赔偿", "subEn": "Recovery", "highlightPhase": [0.72, 1] }
+          ],
+          "edges": [
+            { "from": "duty", "to": "breach", "start": 0.04, "end": 0.3, "labelZh": "失职", "labelEn": "Fail", "accent": true },
+            { "from": "breach", "to": "cause", "start": 0.3, "end": 0.58, "labelZh": "触发", "labelEn": "Trigger", "accent": true },
+            { "from": "cause", "to": "intervene", "start": 0.48, "end": 0.72, "labelZh": "不可预见", "labelEn": "Freak Event", "dashed": true },
+            { "from": "cause", "to": "dmg", "start": 0.64, "end": 0.96, "labelZh": "近因成立", "labelEn": "Foreseeable", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "duty-breach",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "义务与过失认定",
+            "labelEn": "Duty & Breach"
+          },
+          {
+            "id": "causal-filter",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "双层因果筛查",
+            "labelEn": "Causation Filter"
+          },
+          {
+            "id": "damages-award",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "实际损害填平",
+            "labelEn": "Damages Recovery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lw-burden-of-proof",
+      "domainId": "law",
+      "subDomainId": "lw-procedure",
+      "topicId": "lw-burden",
+      "titleZh": "举证责任与证明标准",
+      "titleEn": "Burden & Standard of Proof",
+      "intuition": "谁主张谁举证决定败诉风险归属，而证明标准随错判代价从民事 50%+ 一路跃升至刑事排除合理怀疑",
+      "intuitionEn": "Burden of proof assigns who loses under uncertainty, while proof thresholds climb from >50% civil balance to beyond reasonable doubt.",
+      "difficulty": "beginner",
+      "tags": [
+        "诉讼程序",
+        "无罪推定",
+        "优势证据",
+        "排除合理怀疑"
+      ],
+      "tagsEn": [
+        "Legal Procedure",
+        "Presumption of Innocence",
+        "Preponderance",
+        "Beyond Reasonable Doubt"
+      ],
+      "definition": "法庭面对的往往是残缺模糊的过往事实，举证责任与证明标准正是法律用来定量分配“错判风险”的精密制度。举证责任回答“谁必须拿出证据、拿不出时由谁承担败诉后果”（如刑事案件由控方承担、贯彻无罪推定）；证明标准则规定证据说服力必须跨越多高的确信门槛：普通民事纠纷以“优势证据（Preponderance of Evidence，>50%）”平分双方误判成本；涉及欺诈、剥夺亲权等重大民事权益升级至“清晰且令人信服（~75%）”；而关乎剥夺人身自由乃至生命的刑事定罪则筑起最高壁垒——“排除合理怀疑（Beyond a Reasonable Doubt）”。",
+      "definitionEn": "Because courts judge disputed past events under imperfect information, burden and standard of proof allocate the risk of factual error. The burden of proof determines which party must produce evidence and loses if facts remain unresolved—resting firmly on the prosecution under the presumption of innocence. The standard of proof sets how convincing that evidence must be: civil disputes use preponderance of the evidence (>50% more likely than not); heightened civil stakes require clear and convincing evidence; and criminal conviction demands proof beyond a reasonable doubt to guard against wrongful imprisonment.",
+      "naming": "Burden of Proof 拆分为提供证据责任（Burden of Production）与说服责任（Burden of Persuasion），Standard of Proof 则度量确信门槛高度。",
+      "namingEn": "Burden of proof splits into production and persuasion duties, while standard of proof calibrates the required threshold of judicial certainty.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像三把灵敏度截然不同的天平与警报器——民事纠纷像借钱算账，只要你这边筹码比对方哪怕重出 1%（51% 对 49%）天平就向你倾斜；剥夺重大权利像高价值金库双人核验，要求显著压倒性把握；而刑事定罪像发射核按钮前的终极防误触闸门，社会宁可承受少量漏网风险，也要把“冤枉无辜者”的概率压缩到趋近于零。不像在哪里：法律中的百分比只是帮助直观理解相对高度的哲学比喻，陪审团与法官在庭审中并不会用计算器硬算“今天确信度是 74% 还是 76%”。"
+      },
+      "analogyEn": {
+        "audience": "Everyday scale analogy",
+        "content": "Where it fits: Like three differently calibrated safety gates—a civil lawsuit tips like a balance scale whenever one side edges past 50%; weighty civil rights require decisive margins; and criminal conviction behaves like a nuclear launch interlock engineered so wrongful conviction stays near zero even if some guilty parties escape. Where it breaks down: Percentages are illustrative heuristics—judges and juries weigh holistic credibility rather than typing numbers into a probability calculator."
+      },
+      "steps": [
+        {
+          "phaseId": "civil-prepond",
+          "title": "普通民事适用优势证据（>50%）均衡双方风险",
+          "body": "合同与侵权赔偿纠纷中双方金钱错判代价大致对称，只要原告证据可信度超过一半即可胜诉。"
+        },
+        {
+          "phaseId": "clear-convince",
+          "title": "重大民事与欺诈争议抬升至清晰且令人信服",
+          "body": "涉及民事欺诈、专利无效或撤销监护权等高后果裁决时，要求证据高度可能为真、显著高于五五开。"
+        },
+        {
+          "phaseId": "beyond-doubt",
+          "title": "刑事定罪筑起排除合理怀疑的最高防御高墙",
+          "body": "控方必须彻底推翻无罪推定直至理性人不再存有合理疑虑，防止国家公权力误伤无辜公民自由。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "civil-prepond",
+          "title": "Civil disputes apply >50% preponderance balance",
+          "body": "Where financial error costs are roughly symmetric, tipping the evidentiary scale slightly past half suffices to prevail."
+        },
+        {
+          "phaseId": "clear-convince",
+          "title": "High-stakes civil claims require clear and convincing proof",
+          "body": "Fraud, patent invalidation, or terminating parental rights raise the bar to high probability well above a slim majority."
+        },
+        {
+          "phaseId": "beyond-doubt",
+          "title": "Criminal conviction demands proof beyond reasonable doubt",
+          "body": "Prosecutors must overcome the presumption of innocence until no reasoned doubt remains, shielding liberty against false conviction."
+        }
+      ],
+      "useCases": [
+        "著名的辛普森案在刑事法庭因未达“排除合理怀疑”获判无罪，随后却在仅需“优势证据”的民事法庭被判承担巨额民事赔偿",
+        "机器学习二分类器依据假阳性与假阴性代价不对称调节分类置信度阈值（ROC 决策点），与法律三级标准逻辑同构"
+      ],
+      "useCasesEn": [
+        "Explaining why the same event can yield a criminal acquittal (failing beyond reasonable doubt) yet civil liability (passing >50% preponderance)",
+        "Setting asymmetric classification thresholds in medical screening or fraud ML models when false positives and false negatives carry unequal costs"
+      ],
+      "pitfalls": [
+        "把“排除合理怀疑”曲解为“排除任何天马行空的万分之一可能性”——法律只要求排除基于常识与证据产生的“合理”怀疑，而非要求达到数学公理般的 100% 绝对确定"
+      ],
+      "pitfallsEn": [
+        "Mistaking 'beyond a reasonable doubt' for 'beyond any conceivable shadow of a doubt'—courts require ruling out evidence-based reasonable doubts, not 100% mathematical impossibility."
+      ],
+      "relatedIds": [
+        "lw-exclusionary-rule",
+        "lw-tort-causation",
+        "md-rct-double-blind"
+      ],
+      "references": [
+        {
+          "title": "Burden of Proof — Cornell Law School LII",
+          "source": "Cornell LII",
+          "url": "https://www.law.cornell.edu/wex/burden_of_proof",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "In re Winship (397 U.S. 358) — Justia U.S. Supreme Court",
+          "source": "Justia",
+          "url": "https://supreme.justia.com/cases/federal/us/397/358/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "三档司法确信门槛高度对比",
+          "titleEn": "THREE LEGAL CERTAINTY THRESHOLDS",
+          "tracks": [
+            {
+              "labelZh": "民事优势",
+              "labelEn": "Civil >50%",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.5, "labelZh": ">50% 盖然占优", "labelEn": ">50% Prepond.", "accent": true },
+                { "t": 0.54, "dur": 0.44, "labelZh": "允许存疑区", "labelEn": "Residual Margin", "dim": true }
+              ]
+            },
+            {
+              "labelZh": "清晰确信",
+              "labelEn": "Clear ~75%",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.73, "labelZh": "~75% 高度确信", "labelEn": "~75% Clear & Conv.", "accent": true },
+                { "t": 0.77, "dur": 0.21, "labelZh": "余量", "labelEn": "Gap", "dim": true }
+              ]
+            },
+            {
+              "labelZh": "刑事定罪",
+              "labelEn": "Crim. ~95%",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.02, "dur": 0.93, "labelZh": "排除合理怀疑 (极严)", "labelEn": "Beyond Reas. Doubt", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5.8,
+        "phases": [
+          {
+            "id": "civil-prepond",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "优势证据 (>50%)",
+            "labelEn": "Preponderance"
+          },
+          {
+            "id": "clear-convince",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "清晰令人信服",
+            "labelEn": "Clear & Convincing"
+          },
+          {
+            "id": "beyond-doubt",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "排除合理怀疑",
+            "labelEn": "Beyond Reas. Doubt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lw-exclusionary-rule",
+      "domainId": "law",
+      "subDomainId": "lw-procedure",
+      "topicId": "lw-exclusionary",
+      "titleZh": "非法证据排除规则",
+      "titleEn": "Exclusionary Rule",
+      "intuition": "通过非法搜查或刑讯逼供取得的证据及其派生线索均属毒树之果，须被法庭挡在门外以威慑滥权",
+      "intuitionEn": "Evidence seized via unlawful search or coercion—and its derivative fruit—is barred from trial to deter state misconduct.",
+      "difficulty": "intermediate",
+      "tags": [
+        "程序正义",
+        "毒树之果",
+        "宪法权利",
+        "证据压制"
+      ],
+      "tagsEn": [
+        "Procedural Justice",
+        "Fruit of Poisonous Tree",
+        "Constitutional Rights",
+        "Evidence Suppression"
+      ],
+      "definition": "非法证据排除规则是现代刑事诉讼捍卫程序正义与公民宪法权利的核心防线：凡侦查机关违反法定程序——例如无令状非法闯入搜查、违规监听或刑讯逼供——所获取的原始证据，即便内容客观真实，也不得作为定罪依据采信；而且由该非法行为进一步顺藤摸瓜挖出的衍生线索，同样依“毒树之果（Fruit of the Poisonous Tree）”理论一并污染排除。该规则的终极立法意图并非包庇嫌犯，而是抽干违法侦查的收益动机，以威慑公权力恪守法治底线，同时保留“独立合法来源”与“必然发现”等审慎例外。",
+      "definitionEn": "The exclusionary rule safeguards procedural justice and constitutional liberties by barring prosecutors from using evidence obtained through unlawful searches, illegal wiretaps, or coerced confessions—even when that evidence is factually accurate. Under the accompanying 'fruit of the poisonous tree' doctrine, secondary leads derived directly from an initial constitutional violation are likewise tainted and suppressed. Rather than rewarding defendants, the rule strips away any incentive for police misconduct, while carefully crafted exceptions such as independent source and inevitable discovery preserve untainted evidence.",
+      "naming": "Exclusionary 意为“逐出法庭证据门槛之外”；毒树之果（Fruit of the Poisonous Tree）由美国最高法院弗兰克福特大法官于 1939 年定名。",
+      "namingEn": "Exclusionary refers to excluding tainted proof at trial; Justice Felix Frankfurter coined 'fruit of the poisonous tree' in 1939 for derivative leads.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像体育比赛里的“犯规进球无效”规则——哪怕前锋一脚世界波确确实实踢进了球门（证据内容客观属实），但只要慢动作回放显示他在起脚前故意推倒了守门员（违法取证），裁判就必须吹罚进球作废，因为一旦允许“先犯规再进球算分”，整场球赛很快就会沦为拳击乱斗。不像在哪里：规则并非绝对一刀切——若警方能证明另一组毫不知情的警员正沿完全独立的合法线索拿到同一份证物（独立来源例外），那份干净的“树果”仍可依法呈堂。"
+      },
+      "analogyEn": {
+        "audience": "Everyday sports-foul analogy",
+        "content": "Where it fits: Like disallowing a goal after a clear foul—even though the ball undeniably crossed the line (factually true evidence), counting goals scored by tripping the goalkeeper would destroy the integrity of the entire sport. Where it breaks down: The bar is not absolute; if an unrelated lawful investigation independently uncovered the exact same item (independent source exception), that clean evidence remains admissible."
+      },
+      "steps": [
+        {
+          "phaseId": "unlawful-act",
+          "title": "违法取证行为污染原始证据与衍生线索",
+          "body": "无证强行搜查或刑讯逼供等违宪违规手段不仅污染第一手证物，也顺链条染指后续派生线索。"
+        },
+        {
+          "phaseId": "court-filter",
+          "title": "庭前压制听证审查因果污染与独立例外",
+          "body": "辩方提起排除动议，法官审核取证是否严重违法、衍生线索是否被毒树污染或存在独立合法来源。"
+        },
+        {
+          "phaseId": "taint-exclude",
+          "title": "将污染证据挡在法庭之外而仅采信洁净来源",
+          "body": "被认定违法的证物与派生果实在定罪阶段彻底禁用，借此在制度上根除执法人员抄近道的诱因。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "unlawful-act",
+          "title": "Unlawful search or coercion taints primary and derived proof",
+          "body": "A warrantless intrusion or coerced statement contaminates both immediate physical items and secondary clues traced from them."
+        },
+        {
+          "phaseId": "court-filter",
+          "title": "Suppression hearing audits taint and lawful exceptions",
+          "body": "During pretrial review, the judge evaluates constitutional violation severity and checks whether an untainted independent path existed."
+        },
+        {
+          "phaseId": "taint-exclude",
+          "title": "Tainted fruit is barred while clean independent proof passes",
+          "body": "Suppressed items cannot be weighed toward guilt, removing institutional payoff for unlawful shortcuts while admitting clean leads."
+        }
+      ],
+      "useCases": [
+        "美国 Mapp v. Ohio 案确立各州普遍适用第四修正案排除规则，大幅推动现代警务搜查令标准化与执法记录仪普及",
+        "中国刑事诉讼法确立非法言词证据绝对排除与瑕疵物证补正审查制度，防范冤假错案"
+      ],
+      "useCasesEn": [
+        "Landmark rulings like Mapp v. Ohio driving standardized judicial warrants, Miranda safeguards, and body-worn accountability in policing",
+        "Modern criminal procedure codes worldwide mandating automatic exclusion of tortured confessions to prevent wrongful convictions"
+      ],
+      "pitfalls": [
+        "以为非法证据被排除后被告就必然当庭无罪释放——检方依然可以依靠其余未受污染的独立人证、监控录像或合法扣押物证继续起诉定罪"
+      ],
+      "pitfallsEn": [
+        "Assuming evidence suppression automatically sets a defendant free—prosecutors may still convict using remaining untainted witnesses, records, or lawfully seized proof."
+      ],
+      "relatedIds": [
+        "lw-burden-of-proof",
+        "lw-tort-causation",
+        "fe-cors-preflight"
+      ],
+      "references": [
+        {
+          "title": "Exclusionary Rule & Fruit of the Poisonous Tree — Cornell Law School LII",
+          "source": "Cornell LII",
+          "url": "https://www.law.cornell.edu/wex/exclusionary_rule",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Mapp v. Ohio (367 U.S. 643) — Justia U.S. Supreme Court",
+          "source": "Justia",
+          "url": "https://supreme.justia.com/cases/federal/us/367/643/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "毒树之果污染传导与法庭排除过滤",
+          "titleEn": "TAINTED FRUIT VS LAWFUL FILTER",
+          "nodes": [
+            { "id": "search", "x": 0.14, "y": 0.34, "w": 0.17, "zh": "违法搜查", "en": "Bad Search", "subZh": "越权取证", "subEn": "No Warrant", "highlightPhase": [0, 0.3] },
+            { "id": "fruit", "x": 0.39, "y": 0.34, "w": 0.17, "zh": "毒树之果", "en": "Tainted Fruit", "subZh": "衍生线索", "subEn": "Derived Lead", "highlightPhase": [0.18, 0.52] },
+            { "id": "clean", "x": 0.39, "y": 0.77, "w": 0.17, "zh": "独立合法源", "en": "Clean Source", "subZh": "无污染线索", "subEn": "Independent", "highlightPhase": [0.22, 0.56] },
+            { "id": "court", "x": 0.64, "y": 0.54, "w": 0.16, "zh": "法庭筛查", "en": "Court Filter", "subZh": "压制听证", "subEn": "Audit Taint", "highlightPhase": [0.46, 0.76] },
+            { "id": "bar", "x": 0.87, "y": 0.31, "w": 0.16, "zh": "裁定压制", "en": "Suppressed", "subZh": "禁止采信", "subEn": "Barred", "highlightPhase": [0.7, 1], "dimmed": true },
+            { "id": "admit", "x": 0.87, "y": 0.77, "w": 0.16, "zh": "合法采信", "en": "Admitted", "subZh": "进入庭审", "subEn": "Into Trial", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "search", "to": "fruit", "start": 0.04, "end": 0.32, "labelZh": "污染", "labelEn": "Taints", "dashed": true },
+            { "from": "fruit", "to": "court", "start": 0.34, "end": 0.62, "labelZh": "送审", "labelEn": "Motion", "dashed": true },
+            { "from": "clean", "to": "court", "start": 0.36, "end": 0.64, "labelZh": "独立证", "labelEn": "Lawful", "accent": true },
+            { "from": "court", "to": "bar", "start": 0.66, "end": 0.94, "labelZh": "拦截", "labelEn": "Block", "dashed": true },
+            { "from": "court", "to": "admit", "start": 0.68, "end": 0.96, "labelZh": "放行", "labelEn": "Allow", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "unlawful-act",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "违法取证与毒果",
+            "labelEn": "Unlawful Taint"
+          },
+          {
+            "id": "court-filter",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "法庭压制听证",
+            "labelEn": "Judicial Filtering"
+          },
+          {
+            "id": "taint-exclude",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "拦截脏证放洁证",
+            "labelEn": "Suppress vs Admit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lw-fair-use",
+      "domainId": "law",
+      "subDomainId": "lw-ip",
+      "topicId": "lw-fair-use",
+      "titleZh": "版权与合理使用边界",
+      "titleEn": "Copyright & Fair Use",
+      "intuition": "版权只保护具体表达不垄断思想，合理使用则靠四要素动态权衡在创作者激励与公共评论间架桥",
+      "intuitionEn": "Copyright protects expression rather than ideas, while four-factor balancing carves safe breathing room for criticism, parody, and learning.",
+      "difficulty": "intermediate",
+      "tags": [
+        "知识产权",
+        "转化性使用",
+        "思想表达二分",
+        "市场替代"
+      ],
+      "tagsEn": [
+        "Intellectual Property",
+        "Transformative Use",
+        "Idea-Expression",
+        "Market Substitution"
+      ],
+      "definition": "版权法在私人垄断激励与公共文化繁荣之间走钢丝：它自动保护文字、图像、音乐与代码的原创“表达”，却明确将抽象“思想与事实”留给全人类公有领域；同时设立合理使用（Fair Use）安全阀，允许在批评、新闻报道、戏仿、学术研究与教学中未经授权适度引用受保护作品。以美国《版权法》第 107 条为典范，法院并非机械查表，而是动态综合权衡四大法定要素：使用目的与是否具高度“转化性”、原作品性质、引用数量与实质核心比例，以及是否对原作品潜在市场形成直接替代损害。",
+      "definitionEn": "Copyright law balances creator incentives against free cultural exchange: it grants exclusive rights over original expression while leaving ideas, methods, and facts free for all. Fair use acts as an essential safety valve permitting unlicensed quotation for commentary, parody, news, teaching, or scholarship. Rather than applying rigid word-count rules, courts holistically weigh four statutory factors: the purpose and transformative character of the use, the nature of the original work, the amount and substantiality taken, and the effect on the original work's potential market.",
+      "naming": "Fair Use 在英联邦法域对应更偏列举式的 Fair Dealing，中国著作权法对应“合理使用”法定情形加三步检验法。",
+      "namingEn": "Fair use is a flexible common-law balancing doctrine, paralleling narrower statutory fair dealing regimes and the international Berne three-step test.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一位影评人在深度拉片视频里截取 15 秒电影片段逐帧点评镜头调度——观众看完拉片依然会买票去看原片（未替代原市场），且影评赋予了全新的批判教育价值（高度转化性），这就稳稳站在合理使用绿灯区；反过来，若把整部电影浓缩成“三分钟看完剧情”直接让观众省下电影票，哪怕剪得很短也触碰了市场替代红线。不像在哪里：并不存在坊间流传的“引用不超过 30 秒或 10% 就绝对合法”的机械免死金牌——即便是极短片段，只要抽走了全书最核心的“心脏”且直接抢占商业市场，依然可能构成侵权。"
+      },
+      "analogyEn": {
+        "audience": "Everyday film-review analogy",
+        "content": "Where it fits: Like a film critic embedding brief 15-second clips to dissect cinematography—the commentary adds new transformative insight and does not replace buying a movie ticket, sitting safely in fair use; by contrast, a 'whole movie in 3 minutes' plot replacement competes directly with the original market. Where it breaks down: No mythical '30-second or 10% safe rule' exists—taking even a tiny slice can infringe if it lifts the 'heart of the work' and substitutes commercially."
+      },
+      "steps": [
+        {
+          "phaseId": "four-factors",
+          "title": "拆解使用目的、作品性质、比例与市场四维度",
+          "body": "逐一检视是否赋予新含义（转化性）、原作为虚构或事实、截取是否触及核心精华以及是否抢占原市场。"
+        },
+        {
+          "phaseId": "holistic-weigh",
+          "title": "四要素并非算术加减而是互动权衡",
+          "body": "转化性越高、越偏评论或戏仿，对引用篇幅的容忍度越高；反之商业照搬替代原商品将触发一票否决。"
+        },
+        {
+          "phaseId": "boundary-rule",
+          "title": "划定公共言论豁免与商业侵权法律边界",
+          "body": "落入豁免区免责保障二次创作与知识传播，越界者须获授权许可或承担停止侵害与赔偿责任。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "four-factors",
+          "title": "Evaluate purpose, nature, amount, and market impact",
+          "body": "Examine transformative purpose, creative vs factual nature, quantitative and qualitative portion used, and commercial substitution risk."
+        },
+        {
+          "phaseId": "holistic-weigh",
+          "title": "Balance factors holistically rather than by rigid quotas",
+          "body": "Strong transformative critique widens permissible quotation, whereas direct commercial substitution heavily tilts the scale against exemption."
+        },
+        {
+          "phaseId": "boundary-rule",
+          "title": "Separate protected cultural dialogue from infringement",
+          "body": "Balanced uses proceed without licensing to protect speech and research; market-replacing copies require permission or face liability."
+        }
+      ],
+      "useCases": [
+        "Google LLC v. Oracle America 案认定重用 Java SE API 声明代码构建新移动平台具高度转化性，构成合理使用",
+        "搜索引擎生成低分辨率缩略图索引、学术论文引注以及生成式 AI 训练数据的全球版权合规边界争议"
+      ],
+      "useCasesEn": [
+        "Google LLC v. Oracle America finding transformative fair use in reimplementing Java API declarations for a new smartphone ecosystem",
+        "Search-engine thumbnails, scholarly quotation, documentary archival clearance, and ongoing legal debates over generative AI training data"
+      ],
+      "pitfalls": [
+        "以为只要“注明原作者出处”或“声明非商用免费分享”就自动免于侵权——署名并不能替代授权，免费向公众大面积分发完整受版权保护电影或电子书照样因严重破坏正版市场而构成侵权"
+      ],
+      "pitfallsEn": [
+        "Believing 'credit given' or 'non-commercial free sharing' automatically grants immunity—attribution never replaces permission, and freely distributing full copyrighted works destroys the creator's market."
+      ],
+      "relatedIds": [
+        "lw-oss-copyleft",
+        "lw-contract-formation",
+        "film-montage"
+      ],
+      "references": [
+        {
+          "title": "U.S. Copyright Office Fair Use Index (17 U.S.C. § 107)",
+          "source": "U.S. Copyright Office",
+          "url": "https://www.copyright.gov/fair-use/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Fair Use — Stanford University Libraries Copyright & Fair Use Center",
+          "source": "Stanford Libraries",
+          "url": "https://fairuse.stanford.edu/overview/fair-use/four-factors/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "四要素动态权衡与豁免边界",
+          "titleEn": "FOUR-FACTOR BALANCING FRAMEWORK",
+          "nodes": [
+            { "id": "f1", "x": 0.17, "y": 0.23, "w": 0.19, "zh": "1. 转化目的", "en": "1. Purpose", "subZh": "评论 / 戏仿", "subEn": "Transformative", "highlightPhase": [0, 0.36] },
+            { "id": "f2", "x": 0.17, "y": 0.44, "w": 0.19, "zh": "2. 作品性质", "en": "2. Nature", "subZh": "事实 vs 虚构", "subEn": "Fact vs Art", "highlightPhase": [0.06, 0.4] },
+            { "id": "f3", "x": 0.17, "y": 0.65, "w": 0.19, "zh": "3. 引用比例", "en": "3. Amount", "subZh": "质与量核心", "subEn": "Heart Check", "highlightPhase": [0.12, 0.44] },
+            { "id": "f4", "x": 0.17, "y": 0.85, "w": 0.19, "zh": "4. 市场影响", "en": "4. Market", "subZh": "是否替代", "subEn": "Substitution", "highlightPhase": [0.18, 0.48] },
+            { "id": "weigh", "x": 0.54, "y": 0.54, "w": 0.2, "zh": "综合天平权衡", "en": "Holistic Weigh", "subZh": "非机械阈值", "subEn": "Case-by-Case", "highlightPhase": [0.36, 0.72] },
+            { "id": "verdict", "x": 0.85, "y": 0.54, "w": 0.18, "zh": "豁免 / 授权", "en": "Exempt / Lic.", "subZh": "动态边界", "subEn": "Legal Line", "highlightPhase": [0.68, 1] }
+          ],
+          "edges": [
+            { "from": "f1", "to": "weigh", "start": 0.04, "end": 0.42, "accent": true },
+            { "from": "f2", "to": "weigh", "start": 0.1, "end": 0.46 },
+            { "from": "f3", "to": "weigh", "start": 0.16, "end": 0.5 },
+            { "from": "f4", "to": "weigh", "start": 0.22, "end": 0.54, "accent": true },
+            { "from": "weigh", "to": "verdict", "start": 0.58, "end": 0.95, "labelZh": "平衡裁断", "labelEn": "Ruling", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "four-factors",
+            "start": 0,
+            "end": 0.36,
+            "labelZh": "审视法定四要素",
+            "labelEn": "Four Statutory Factors"
+          },
+          {
+            "id": "holistic-weigh",
+            "start": 0.36,
+            "end": 0.7,
+            "labelZh": "动态综合权衡",
+            "labelEn": "Holistic Balancing"
+          },
+          {
+            "id": "boundary-rule",
+            "start": 0.7,
+            "end": 1,
+            "labelZh": "界定豁免与侵权",
+            "labelEn": "Exemption Boundary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lw-oss-copyleft",
+      "domainId": "law",
+      "subDomainId": "lw-ip",
+      "topicId": "lw-oss-license",
+      "titleZh": "开源协议传导机制",
+      "titleEn": "Open Source License Copyleft",
+      "intuition": "宽松协议允许改后闭源商用，而 Copyleft 巧妙借版权法反锁自由，强制衍生分发作品同等开源",
+      "intuitionEn": "Permissive licenses allow proprietary forks, whereas copyleft leverages copyright to require derivative distributions to stay open source.",
+      "difficulty": "intermediate",
+      "tags": [
+        "MIT与Apache",
+        "GPL传染性",
+        "著佐权",
+        "合规治理"
+      ],
+      "tagsEn": [
+        "MIT & Apache",
+        "GPL Reciprocity",
+        "Software Compliance",
+        "Derivative Works"
+      ],
+      "definition": "开源软件绝非“放弃版权的公共无主物”，恰恰相反，它是站在版权法基石上通过精巧许可条款实现的协作治理工程。开源协议按传导强度形成鲜明光谱：一端是以 MIT、BSD、Apache-2.0 为代表的“宽松型协议（Permissive）”，允许商业公司自由修改、整合进闭源专有软件出售，只需保留版权声明与免责条款（Apache 还附带明确专利授权）；另一端是以 GPL、LGPL、AGPL 为代表的“著佐权/互惠协议（Copyleft）”，规定只要你对外分发基于该代码修改或静态链接的衍生作品，就必须以同等开源协议向用户公开完整源码，保障公共代码库永远自由滚雪球而非被单向圈地。",
+      "definitionEn": "Open-source software is not copyright-free public domain; it uses copyright law itself to enforce collaborative terms across a spectrum of obligations. Permissive licenses such as MIT, BSD, and Apache 2.0 allow commercial products to modify and ship proprietary closed binaries so long as attribution and notices stay intact (with Apache adding explicit patent grants). Copyleft licenses such as GPL and AGPL enforce reciprocity: distributing modified or linked derivative software triggers an obligation to disclose full corresponding source code under the same open terms, preventing private enclosure of shared commons.",
+      "naming": "Copyleft 是理查德·斯托曼在 1980 年代创造的巧妙双关词，将 Copyright（版权/右）翻转为左（Left），中文常译“著佐权”或“反版权”。",
+      "namingEn": "Coined by Richard Stallman as a wordplay flipping 'copyright' into 'copyleft'—using copyright mechanics to keep code perpetually free.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：宽松协议（MIT）像把一份免费开源蛋糕配方贴在广场上，烘焙店拿去改良出独家秘方卖钱时只需在包装盒写一句“灵感源自原作者”即可保密；强传染协议（GPL）则像一条共享契约——“你可以免费用我的顶级发酵母种做大生意，但只要你对外出售用这团母种烤出的新面包，就必须把你的改良配方同样免费公开给所有买面包的人”。不像在哪里：传统 GPL 的源码公开义务只在“对外分发软件”时触发，企业只在自己云端服务器内部跑改版代码不分发二进制并不触发 GPL（这正是后来催生针对 SaaS 网络交互的 AGPL 协议的原因）。"
+      },
+      "analogyEn": {
+        "audience": "Everyday recipe analogy",
+        "content": "Where it fits: A permissive license (MIT) is a free recipe requiring only a credit line even if a bakery locks its upgraded recipe in a vault; copyleft (GPL) says you may freely commercialize the starter dough, provided anyone receiving your baked product also receives your modified recipe on identical open terms. Where it breaks down: Classic GPL obligations fire upon distribution, not purely private internal server use—which prompted AGPL to cover remote SaaS network access."
+      },
+      "steps": [
+        {
+          "phaseId": "license-split",
+          "title": "引入依赖时识别宽松型与互惠传染型协议",
+          "body": "排查第三方库许可证：MIT/Apache 仅要求署名与专利和平条款，GPL/AGPL 则自带衍生传导条款。"
+        },
+        {
+          "phaseId": "deriv-build",
+          "title": "修改源码或静态链接形成法律意义上的衍生作品",
+          "body": "将上游代码改写或紧密链接整合进新软件产品，决定该产品是否落入上游许可证的边界传导范围。"
+        },
+        {
+          "phaseId": "dist-disclose",
+          "title": "对外分发触发差异化义务：署名闭源或同等开源",
+          "body": "宽松路径附带许可声明后可闭源发布；强互惠路径一旦分发即须按同等协议向接收者提供完整源码。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "license-split",
+          "title": "Classify upstream dependencies as permissive or reciprocal",
+          "body": "Audit third-party packages to distinguish MIT/Apache attribution rules from GPL/LGPL/AGPL reciprocal sharing clauses."
+        },
+        {
+          "phaseId": "deriv-build",
+          "title": "Modify or link code into a derivative software product",
+          "body": "Integrating or modifying upstream modules determines whether the combined artifact crosses the license's derivative-work boundary."
+        },
+        {
+          "phaseId": "dist-disclose",
+          "title": "Distribution triggers attribution-only vs full source release",
+          "body": "Permissive builds ship closed binaries with notices; distributed copyleft derivatives must provide complete source under matching terms."
+        }
+      ],
+      "useCases": [
+        "Linux 内核依托 GPLv2 的强互惠机制迫使全球硬件巨头反哺驱动补丁，成就地球上最庞大的协同基础设施",
+        "企业研发流水线引入 SBOM（软件物料清单）与自动化许可证扫描，防范误将 GPL/AGPL 组件静态链接进闭源商业软件"
+      ],
+      "useCasesEn": [
+        "The Linux kernel leveraging GPLv2 reciprocity so global hardware vendors contribute drivers and improvements back to the commons",
+        "Automated SBOM and license compliance scanners in CI/CD pipelines preventing accidental GPL or AGPL mixing inside proprietary binaries"
+      ],
+      "pitfalls": [
+        "以为 GitHub 上“没写任何 LICENSE 文件”的公开仓库就可以免费拿去商用——依据伯尔尼公约，无许可证声明的公开代码默认归作者“保留所有权利（All Rights Reserved）”，未经授权复制使用反而构成直接侵权"
+      ],
+      "pitfallsEn": [
+        "Assuming a public GitHub repository with no LICENSE file is free to reuse—under default copyright law, unlicensed public code remains 'All Rights Reserved' and cannot legally be copied or modified without permission."
+      ],
+      "relatedIds": [
+        "lw-fair-use",
+        "lw-contract-formation",
+        "fe-tree-shaking"
+      ],
+      "references": [
+        {
+          "title": "What is Copyleft? — GNU Project / Free Software Foundation",
+          "source": "GNU / FSF",
+          "url": "https://www.gnu.org/licenses/copyleft.en.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Open Source Licenses Overview — Open Source Initiative (OSI)",
+          "source": "OSI",
+          "url": "https://opensource.org/licenses",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "宽松许可与互惠传染双轨传导",
+          "titleEn": "PERMISSIVE VS RECIPROCAL CODE FLOW",
+          "nodes": [
+            { "id": "mit", "x": 0.16, "y": 0.31, "w": 0.19, "zh": "宽松许可", "en": "Permissive", "subZh": "MIT / Apache", "subEn": "MIT / Apache", "highlightPhase": [0, 0.34] },
+            { "id": "gpl", "x": 0.16, "y": 0.75, "w": 0.19, "zh": "强互惠许可", "en": "Reciprocal", "subZh": "GPL / AGPL", "subEn": "GPL / AGPL", "highlightPhase": [0, 0.34] },
+            { "id": "d1", "x": 0.5, "y": 0.31, "w": 0.19, "zh": "衍生整合", "en": "App Fork", "subZh": "可闭源封装", "subEn": "Closed OK", "highlightPhase": [0.3, 0.68] },
+            { "id": "d2", "x": 0.5, "y": 0.75, "w": 0.19, "zh": "衍生链接", "en": "Linked Build", "subZh": "继承同协议", "subEn": "Inherits GPL", "highlightPhase": [0.3, 0.68] },
+            { "id": "o1", "x": 0.84, "y": 0.31, "w": 0.19, "zh": "署名发布", "en": "Notice Only", "subZh": "允许专有", "subEn": "Proprietary", "highlightPhase": [0.66, 1] },
+            { "id": "o2", "x": 0.84, "y": 0.75, "w": 0.19, "zh": "强制公开源码", "en": "Open Source", "subZh": "共享反哺", "subEn": "Must Disclose", "highlightPhase": [0.66, 1] }
+          ],
+          "edges": [
+            { "from": "mit", "to": "d1", "start": 0.04, "end": 0.36, "labelZh": "复用", "labelEn": "Reuse" },
+            { "from": "gpl", "to": "d2", "start": 0.04, "end": 0.36, "labelZh": "强传导", "labelEn": "Viral", "accent": true },
+            { "from": "d1", "to": "o1", "start": 0.52, "end": 0.92, "labelZh": "附声明", "labelEn": "Credit", "dashed": true },
+            { "from": "d2", "to": "o2", "start": 0.52, "end": 0.92, "labelZh": "同协议开源", "labelEn": "Share Alike", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "license-split",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "协议类型分轨",
+            "labelEn": "License Spectrum"
+          },
+          {
+            "id": "deriv-build",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "衍生修改与链接",
+            "labelEn": "Derivative Linking"
+          },
+          {
+            "id": "dist-disclose",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "分发与开源义务",
+            "labelEn": "Disclosure Duty"
+          }
+        ]
+      }
+    }
+  ]
+}

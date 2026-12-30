@@ -1,0 +1,593 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-psychology",
+  "name": "心理与认知科学",
+  "nameEn": "Psychology & Cognitive Science",
+  "description": "知域官方首批知识包：覆盖达克效应、心流通道、锚定效应与间隔重复遗忘曲线",
+  "descriptionEn": "CogniAtlas official starter pack: covers the Dunning-Kruger effect, flow channel, anchoring bias, and spaced repetition with the forgetting curve.",
+  "cards": [
+    {
+      "id": "ps-dunning-kruger",
+      "domainId": "psychology",
+      "subDomainId": "ps-bias",
+      "topicId": "ps-metacognition",
+      "titleZh": "达克效应",
+      "titleEn": "Dunning-Kruger Effect",
+      "intuition": "在陌生领域能力越欠缺，越缺乏衡量自己有多外行的标尺，反而容易过度自信",
+      "intuitionEn": "The less skill you hold in an unfamiliar domain, the less you can judge your own gaps—often fueling inflated confidence.",
+      "difficulty": "beginner",
+      "tags": [
+        "元认知",
+        "认知偏差",
+        "自我评估",
+        "学习曲线"
+      ],
+      "tagsEn": [
+        "Metacognition",
+        "Cognitive Bias",
+        "Self-Assessment",
+        "Learning Curve"
+      ],
+      "definition": "达克效应由康奈尔大学心理学家大卫·邓宁与贾斯汀·克鲁格于 1999 年通过实证研究提出，揭示能力欠缺者背负的“双重负担”：不仅容易在特定领域做出错误判断，还恰恰因为缺乏该领域的专业知识而失去评估自己表现的元认知标尺，进而高估自身水平。反之，高水平专家因为觉得任务轻而易举，常误以为别人也同样轻松（虚假共识偏差），从而倾向于低估自己相对他人的领先优势。该效应针对具体领域而非笼统智商，任何聪明人跨入陌生行业都可能中招。",
+      "definitionEn": "Proposed by Cornell psychologists David Dunning and Justin Kruger in 1999, the Dunning-Kruger effect highlights a 'dual burden' carried by novices: lacking expertise in a specific domain not only leads to poor decisions, it also deprives them of the metacognitive yardstick needed to recognize their own errors, causing systematic overestimation of ability. Conversely, top experts find tasks effortless and often assume others do too (false consensus), subtly underestimating how far ahead they stand. The effect is strictly domain-specific rather than about general intelligence—even brilliant experts fall prey when entering unfamiliar fields.",
+      "naming": "以 1999 年论文《Unskilled and Unaware of It》两位作者 Dunning 与 Kruger 的姓氏合称命名。",
+      "namingEn": "Named after Justin Kruger and David Dunning, authors of the landmark 1999 paper 'Unskilled and Unaware of It.'",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像刚学了两天吉他只会弹《小星星》的新手，因为耳朵还听不出节奏拖拍、按弦打品与音色单薄（缺少鉴赏标尺），自信满满觉得自己离登台不远了；反倒苦练十年的吉他手能敏锐挑出自己半拍微瑕，总觉得还差得远。不像在哪里：网络流行图常把达克效应画成先冲上夸张“愚昧之山”再暴跌“绝望之谷”，其实原论文测量的是相对百分位估算偏差——随着真实训练提升，新手的元认知精度会稳步校准，并不必然经历戏剧化崩塌。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: A beginner who learned three guitar chords two days ago lacks the trained ear to notice rushed tempo, fret buzz, and thin tone (no diagnostic yardstick), feeling stage-ready; a ten-year guitarist hears every subtle micro-flaw and still feels miles from mastery. Where it differs: Popular internet charts exaggerate a dramatic 'Mount Stupid' spike followed by a 'Valley of Despair' crash, whereas the original data measured percentile miscalibration—genuine training steadily calibrates self-assessment without requiring a theatrical collapse."
+      },
+      "steps": [
+        {
+          "phaseId": "naive-peak",
+          "title": "初窥门径却误以为掌握全貌",
+          "body": "刚接触新领域只看到冰山一角，因缺少识别盲区的元认知能力而自我感觉远高于真实水平。"
+        },
+        {
+          "phaseId": "reality-dip",
+          "title": "深入实战看清复杂度进入校准谷",
+          "body": "经历真实反馈与专业训练后终于获得衡量标尺，意识到未知疆域之广阔，自信心回落重估。"
+        },
+        {
+          "phaseId": "calibrated-mastery",
+          "title": "真实能力与自我判断逐步对齐",
+          "body": "持续刻意练习让实力稳步攀升，同时建立客观克制的元认知校准，既能胜任复杂任务也知敬畏边界。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "naive-peak",
+          "title": "Early exposure breeds inflated estimates of mastery",
+          "body": "Seeing only the tip of an unfamiliar field without metacognitive benchmarks leads beginners to overestimate their real competence."
+        },
+        {
+          "phaseId": "reality-dip",
+          "title": "Real feedback reveals complexity and recalibrates confidence",
+          "body": "Hands-on practice and expert standards supply an honest yardstick, exposing vast unknowns and pulling confidence back down to earth."
+        },
+        {
+          "phaseId": "calibrated-mastery",
+          "title": "Actual competence and self-judgment steadily align",
+          "body": "Deliberate practice raises real capability alongside grounded metacognition—capable of tackling hard work while respecting blind spots."
+        }
+      ],
+      "useCases": [
+        "跨界学习陌生学科前主动引入客观基准测试、同行评审与外部反馈，校正自我盲区",
+        "管理者辨别团队中过度乐观的新手评估与过于谦逊的资深专家自评"
+      ],
+      "useCasesEn": [
+        "Introducing objective benchmarks, peer reviews, and external rubrics early when learning an unfamiliar discipline to expose blind spots",
+        "Helping managers distinguish overly optimistic novice self-ratings from overly modest evaluations by seasoned specialists"
+      ],
+      "pitfalls": [
+        "把达克效应当作嘲讽他人“笨”的标签——实际上它是一种普遍的领域特定元认知盲区，专家跨行时同样极易陷入"
+      ],
+      "pitfallsEn": [
+        "Weaponizing the Dunning-Kruger label to mock others as unintelligent—it is a universal domain-specific metacognitive blind spot that traps experts whenever they cross disciplines"
+      ],
+      "relatedIds": [
+        "ps-anchoring-effect",
+        "ps-flow-channel",
+        "ps-spaced-repetition"
+      ],
+      "references": [
+        {
+          "title": "Dunning-Kruger effect — Encyclopaedia Britannica",
+          "source": "Britannica",
+          "url": "https://www.britannica.com/science/Dunning-Kruger-effect",
+          "kind": "guide",
+          "status": "manual-check",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Unskilled and Unaware of It (Kruger & Dunning, 1999) — PubMed / NIH",
+          "source": "PubMed / NIH",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10626367/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "dunning-kruger",
+          "titleZh": "达克效应 · 信心与真实能力校准",
+          "titleEn": "DUNNING-KRUGER METACOGNITION",
+          "xAxisZh": "真实领域能力",
+          "xAxisEn": "COMPETENCE",
+          "yAxisZh": "主观信心估计",
+          "yAxisEn": "CONFIDENCE",
+          "calloutZh": "元认知逐步校准",
+          "calloutEn": "METACOGNITIVE SHIFT"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "naive-peak",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "盲目自信峰",
+            "labelEn": "Inflated Estimate"
+          },
+          {
+            "id": "reality-dip",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "觉察盲区谷",
+            "labelEn": "Reality Dip"
+          },
+          {
+            "id": "calibrated-mastery",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "稳健校准攀升",
+            "labelEn": "Calibrated Mastery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ps-flow-channel",
+      "domainId": "psychology",
+      "subDomainId": "ps-learning",
+      "topicId": "ps-attention",
+      "titleZh": "心流通道",
+      "titleEn": "Flow Channel",
+      "intuition": "当任务难度刚好比当前技能高出一小截，人便落入忘我专注的最优体验通道",
+      "intuitionEn": "When a challenge sits just slightly above your current skill, you slip into effortless, time-dissolving deep focus.",
+      "difficulty": "beginner",
+      "tags": [
+        "心流",
+        "积极心理学",
+        "挑战与技能",
+        "深度专注"
+      ],
+      "tagsEn": [
+        "Flow State",
+        "Positive Psychology",
+        "Challenge & Skill",
+        "Deep Focus"
+      ],
+      "definition": "心流（Flow）由积极心理学奠基人米哈里·契克森米哈赖于 1975 年系统提出，描述个体全身心沉浸于当下活动、时间感消融、自我怀疑退场且活动本身即带来强烈内在愉悦（自成目的体验）的巅峰意识状态。心流并非碰运气降临，而是精准出现在“挑战难度—个人技能”二维坐标的对角带状通道中：挑战远超技能会滑入焦虑挫败，技能远超挑战则跌进无聊倦怠；唯有两个维度动态同步攀升，才能持久留在心流通道内。",
+      "definitionEn": "Formulated by positive-psychology pioneer Mihaly Csikszentmihalyi in 1975, flow describes an optimal state of consciousness in which complete immersion dissolves self-consciousness and clock time, making the activity intrinsically rewarding (autotelic). Flow does not arrive by luck—it occupies a diagonal corridor on the Challenge-vs.-Skill plane. When challenge vastly outstrips skill, anxiety takes over; when skill far exceeds challenge, boredom sets in. Sustaining flow requires continuously raising both skill and difficulty in tandem along the diagonal channel.",
+      "naming": "因受访画家、棋手与登山者不约而同形容巅峰专注时“像被一股清澈水流自然托着向前漂行”，遂定名 Flow。",
+      "namingEn": "Named Flow because painters, chess masters, and climbers independently described peak immersion as being carried effortlessly forward like a clear stream.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像打羽毛球挑对手——跟刚拿拍的新手打你三分钟就哈欠连天（倦怠区），跟省队专业选手打你一分都接不住满头大汗想摔拍（焦虑区），只有遇上比自己略强半筹、每球都要拼尽全力救回来的势均力敌对手，才会不知不觉打满两小时畅快淋漓。不像在哪里：心流不仅需要难度匹配，还要求目标清晰、反馈即时以及至少 15 分钟不受消息弹窗打断的纯净注意力环境。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Think of choosing a badminton partner—playing a complete novice makes you yawn in three minutes (boredom zone), facing a national champion leaves you frustrated without scoring a point (anxiety zone), while a rival half a step stronger keeps you diving for every shuttlecock for two exhilarating hours. Where it differs: Matching difficulty alone is not enough—flow also demands clear goals, immediate feedback, and at least 15 minutes of uninterrupted attention free from notification pings."
+      },
+      "steps": [
+        {
+          "phaseId": "anxiety-boredom",
+          "title": "失衡区间滑向焦虑或倦怠",
+          "body": "左上高难度低技能区诱发紧张畏难，右下高技能低难度区则导致分心乏味，两者均难进入深度状态。"
+        },
+        {
+          "phaseId": "enter-channel",
+          "title": "对齐挑战与技能踏入心流走廊",
+          "body": "将宏大目标拆解成比当前能力略高 5%–15% 的明确子挑战，配合即时反馈迅速锁定专注。"
+        },
+        {
+          "phaseId": "dynamic-climb",
+          "title": "随能力成长同步抬升挑战阶梯",
+          "body": "旧任务变得熟练后会滑出通道，主动升级任务难度才能沿斜对角线螺旋上升，实现能力复利成长。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "anxiety-boredom",
+          "title": "Mismatched challenge and skill drift into anxiety or boredom",
+          "body": "High difficulty with low skill triggers overwhelm in the upper left, while high skill on trivial work breeds apathy in the lower right."
+        },
+        {
+          "phaseId": "enter-channel",
+          "title": "Align challenge slightly above skill to enter the flow corridor",
+          "body": "Break ambitious goals into concrete sub-tasks roughly 5%–15% above current ability paired with immediate feedback to lock in focus."
+        },
+        {
+          "phaseId": "dynamic-climb",
+          "title": "Escalate challenge as mastery grows to stay in flow",
+          "body": "Once mastered, yesterday's stretch task turns routine; deliberately raising difficulty keeps you climbing diagonally in compounding growth."
+        }
+      ],
+      "useCases": [
+        "优秀游戏关卡难度曲线设计：循序渐进引入新机制与 Boss 挑战，令玩家始终贴合心流通道",
+        "个人深度工作与跨界学习：关闭通知，将大项目切片成具备明确验证标准的进阶里程碑"
+      ],
+      "useCasesEn": [
+        "Video game level pacing that introduces fresh mechanics and boss tests progressively to keep players inside the engagement corridor",
+        "Structuring deep work and cross-domain study by silencing notifications and slicing big projects into verifiable stretch milestones"
+      ],
+      "pitfalls": [
+        "长期停留在已完全熟练的舒适区重复机械操作，或一口气硬啃超出自身基础数个量级的天书，都会迅速把大脑赶出心流通道"
+      ],
+      "pitfallsEn": [
+        "Repeating comfortable autopilot tasks indefinitely or jumping straight into material orders of magnitude beyond your foundation—both push the brain straight out of flow"
+      ],
+      "relatedIds": [
+        "ps-spaced-repetition",
+        "ps-dunning-kruger",
+        "fn-compound-rule-72"
+      ],
+      "references": [
+        {
+          "title": "Investigating the 'Flow' Experience: Key Conceptual and Operational Issues — PubMed / NIH",
+          "source": "PubMed / NIH",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32047473/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Flow — APA Dictionary of Psychology",
+          "source": "APA Dictionary",
+          "url": "https://dictionary.apa.org/flow",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "flow-channel",
+          "titleZh": "心流通道 · 挑战与技能动态平衡",
+          "titleEn": "FLOW CHANNEL · CHALLENGE VS SKILL",
+          "xAxisZh": "个人技能 Skill",
+          "xAxisEn": "SKILL",
+          "yAxisZh": "任务挑战 Challenge",
+          "yAxisEn": "CHALLENGE",
+          "calloutZh": "沿最优心流走廊攀升",
+          "calloutEn": "OPTIMAL FLOW ZONE"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "anxiety-boredom",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "起步校准区间",
+            "labelEn": "Calibrate Start"
+          },
+          {
+            "id": "enter-channel",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "进入忘我心流",
+            "labelEn": "In Flow Zone"
+          },
+          {
+            "id": "dynamic-climb",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "高阶同步跃升",
+            "labelEn": "Escalating Mastery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ps-anchoring-effect",
+      "domainId": "psychology",
+      "subDomainId": "ps-bias",
+      "topicId": "ps-heuristics",
+      "titleZh": "锚定效应",
+      "titleEn": "Anchoring Effect",
+      "intuition": "大脑做估算时会死死抓住最先听到的参考数字，哪怕明知毫无关联也调整不足",
+      "intuitionEn": "When estimating unknowns, the brain clings to the first number it hears and adjusts insufficiently—even when it is random.",
+      "difficulty": "beginner",
+      "tags": [
+        "启发式",
+        "判断偏差",
+        "卡尼曼",
+        "行为经济学"
+      ],
+      "tagsEn": [
+        "Heuristics",
+        "Judgment Bias",
+        "Kahneman",
+        "Behavioral Economics"
+      ],
+      "definition": "锚定效应由行为经济学先驱阿莫斯·特沃斯基与丹尼尔·卡尼曼于 1974 年在《Science》经典论文中系统揭示。当人们面对不确定数值需要估算或定价时，大脑会自动把最先接触到的某个数字当作心理“锚点”，随后仅在其周围做幅度严重不足的微调——经典实验中，即便受试者亲眼看见数字是靠作弊幸运转盘随机停在 10 或 65，两组人对非洲国家占联合国席位比例的最终估算依然被顽强拽向各自刚看到的随机数字。",
+      "definitionEn": "Systematically demonstrated by Amos Tversky and Daniel Kahneman in their landmark 1974 Science paper, the anchoring effect shows that when estimating uncertain values or prices, people latch onto the first reference number encountered and then adjust insufficiently away from it. In their classic experiment, participants watched a rigged wheel of fortune land randomly on 10 or 65; despite knowing the spin was meaningless, their subsequent estimates of African nations in the UN remained powerfully pulled toward whichever arbitrary number they had just seen.",
+      "naming": "Anchoring 借用船只抛锚意象，比喻先入为主的参照点像沉重铁锚一样把后续思考牢牢拴在附近水域。",
+      "namingEn": "Anchoring borrows the nautical metaphor of dropping a heavy iron anchor that keeps subsequent thought tethered to nearby waters.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：逛商场看到一件标价“原价 2999、限时特惠 999”的外套，哪怕衣服真实成本和心理价位本来只值 600 元，2999 这个刺眼高锚点一抛下去，999 立刻显得像天大便宜；反过来如果先看到隔壁 399 的同款，999 就会显得离谱昂贵。不像在哪里：锚定效应并不仅发生在无防备的日常购物里，研究表明连资深法官量刑、专业房产评估师甚至已经明确被警告“不要受干扰”的受试者，依然难以仅靠意志力彻底免疫。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Seeing a jacket tagged 'Was $299, Today $99' makes $99 feel like a steal even if you would normally value it at $60—once $299 drops as a high anchor, your perception shifts; seeing a $39 neighbor first makes the exact same $99 feel outrageous. Where it differs: Anchoring isn't limited to casual shopping—studies show experienced judges setting sentences, real-estate appraisers, and even people explicitly warned to ignore the anchor still fail to neutralize it by willpower alone."
+      },
+      "steps": [
+        {
+          "phaseId": "drop-anchor",
+          "title": "先入为主抛出高锚点或低锚点",
+          "body": "面对未知真实值，两组决策者分别先接触一个明显偏高或偏低的初始参考数字。"
+        },
+        {
+          "phaseId": "insufficient-adjust",
+          "title": "大脑从锚点出发但调整幅度严重不足",
+          "body": "双方都试图向合理区间修正，但一进入“听起来还算 plausibly 合理”的边缘便过早停手。"
+        },
+        {
+          "phaseId": "divergent-judgment",
+          "title": "最终估算系统性地偏离客观真实值",
+          "body": "高锚组结论显著偏高、低锚组显著偏低，两条曲线中间留下难以弥合的认知偏差鸿沟。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "drop-anchor",
+          "title": "Introduce a high or low initial reference anchor",
+          "body": "Facing an unknown true value, two decision-makers are first exposed to either an unusually high or unusually low starting number."
+        },
+        {
+          "phaseId": "insufficient-adjust",
+          "title": "Mental adjustment stops short at the edge of plausibility",
+          "body": "Both sides try to move toward a sensible estimate, but halt prematurely the moment a number feels merely plausible."
+        },
+        {
+          "phaseId": "divergent-judgment",
+          "title": "Final estimates split systematically from objective truth",
+          "body": "The high-anchor group finishes noticeably too high and the low-anchor group too low, leaving a persistent cognitive bias gap."
+        }
+      ],
+      "useCases": [
+        "商务谈判与薪资协商中，在掌握充分市场基准的前提下率先给出有理有据的锚定报价，或主动识别并彻底重置对方离谱锚点",
+        "SaaS 套餐定价页用高配旗舰档作为锚点衬托中档主力方案的性价比"
+      ],
+      "useCasesEn": [
+        "Leading salary or business negotiations with a well-researched opening anchor, or explicitly resetting an opponent's extreme anchor before countering",
+        "SaaS pricing tables positioning a flagship enterprise tier as a high anchor to frame the middle plan as standout value"
+      ],
+      "pitfalls": [
+        "买股票时死死锚定自己的“历史买入成本价”或“昔日最高点”，拒绝根据当前基本面止损或重估，导致长期深套"
+      ],
+      "pitfallsEn": [
+        "Anchoring stock decisions to your historical purchase price or past all-time highs instead of current fundamentals, refusing to cut losses or re-evaluate objectively"
+      ],
+      "relatedIds": [
+        "ps-dunning-kruger",
+        "film-kuleshov-effect",
+        "fn-yield-curve-inversion"
+      ],
+      "references": [
+        {
+          "title": "Judgment under Uncertainty: Heuristics and Biases (Tversky & Kahneman, 1974) — PubMed / NIH",
+          "source": "PubMed / NIH",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17835457/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Anchoring Bias — APA Dictionary of Psychology",
+          "source": "APA Dictionary",
+          "url": "https://dictionary.apa.org/anchoring-bias",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "anchoring",
+          "titleZh": "高锚点 VS 低锚点判断偏移",
+          "titleEn": "ANCHORING & INSUFFICIENT ADJUSTMENT",
+          "xAxisZh": "思考调整进程",
+          "xAxisEn": "ADJUSTMENT",
+          "yAxisZh": "主观估值",
+          "yAxisEn": "ESTIMATE",
+          "calloutZh": "调整不足 · 偏离真实值",
+          "calloutEn": "BIASED ESTIMATE"
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "drop-anchor",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "抛下高低锚点",
+            "labelEn": "Drop Anchors"
+          },
+          {
+            "id": "insufficient-adjust",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "向中值调整不足",
+            "labelEn": "Insufficient Adjust"
+          },
+          {
+            "id": "divergent-judgment",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "系统性估值分裂",
+            "labelEn": "Divergent Bias"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ps-spaced-repetition",
+      "domainId": "psychology",
+      "subDomainId": "ps-learning",
+      "topicId": "ps-memory",
+      "titleZh": "间隔重复与遗忘曲线",
+      "titleEn": "Spaced Repetition & Forgetting Curve",
+      "intuition": "趁记忆刚要滑落遗忘悬崖前主动提取一次，就能把遗忘斜率越拉越平缓",
+      "intuitionEn": "Actively recalling a memory right before it fades flattens the forgetting curve and stretches intervals into long-term retention.",
+      "difficulty": "beginner",
+      "tags": [
+        "艾宾浩斯",
+        "SM-2 算法",
+        "主动回忆",
+        "长期记忆"
+      ],
+      "tagsEn": [
+        "Ebbinghaus",
+        "SM-2 Algorithm",
+        "Active Recall",
+        "Long-Term Memory"
+      ],
+      "definition": "19 世纪德国心理学家艾宾浩斯发现，新学知识若不加复习，记忆保留率会呈陡峭指数衰减（遗忘曲线），头几天便流失大半。间隔重复（Spaced Repetition）结合“提取练习效应”，利用 SM-2 等调度算法（Anki 与 SuperMemo 核心，亦内置于本应用“我的认知”闪卡模块）在记忆即将模糊的临界点安排主动回忆：每成功回忆一次，记忆稳定性成倍增长，下一次复习间隔从 1 天、3 天拉长至数周与数月，以极少总耗时将知识焊进长期记忆。",
+      "definitionEn": "In the 19th century, German psychologist Hermann Ebbinghaus showed that unreviewed memories decay steeply along an exponential forgetting curve, losing most detail within days. Spaced repetition pairs this insight with the testing effect: scheduling algorithms like SM-2 (powering Anki, SuperMemo, and CogniAtlas's built-in flashcard deck) prompt active recall just as a memory nears the threshold of forgetting. Each successful retrieval boosts memory stability and expands the next interval—from 1 day to 3 days, weeks, and months—cementing durable recall with minimal total study time.",
+      "naming": "Spaced Repetition 直译“间隔重复”，强调把复习分散拉长而非考前突击填鸭（Massed Practice）。",
+      "namingEn": "Spaced Repetition highlights distributing reviews over widening gaps rather than cramming everything in one marathon session (massed practice).",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像给院子里的树苗浇水——一天内连浇十桶水只会把根泡烂（通宵死记硬背），不如等土壤表层刚发干时再精准浇透一次，且随着树根越扎越深，耐旱间隔越来越长，终成参天大树。不像在哪里：光靠把笔记反复默读十遍（被动重读）几乎无法把曲线拉平，必须合上书本费力从脑海“提取回忆”（如闪卡先看动图猜术语）才能真正刺激突触巩固。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Think of watering a young sapling—dumping ten buckets in one night only waterlogs the roots (all-night cramming), whereas watering right as the topsoil dries lets roots grow deeper each cycle so the tree withstands longer and longer dry spells. Where it differs: Passively rereading highlighted notes ten times barely bends the curve; you must close the book and exert effort to retrieve the answer (like guessing a term from its motion diagram first) to truly strengthen synaptic consolidation."
+      },
+      "steps": [
+        {
+          "phaseId": "steep-decay",
+          "title": "无复习时记忆沿指数曲线急速跌落",
+          "body": "对照下方虚线：单次死记后 24–72 小时内突触痕迹迅速淡化，绝大部分细节滑向遗忘。"
+        },
+        {
+          "phaseId": "active-recall",
+          "title": "在临界点主动回忆触发记忆拉升",
+          "body": "刚出现“有点模糊但努力能想起”的合意困难时进行提取测试，记忆强度瞬间重回高位。"
+        },
+        {
+          "phaseId": "expand-interval",
+          "title": "SM-2 动态拉长复习间隔趋于稳固",
+          "body": "算法依据每次自评（忘记/模糊/记得）更新难度系数，每次巩固都令遗忘曲线显著变缓直至长久留存。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "steep-decay",
+          "title": "Without review, retention drops sharply along an exponential curve",
+          "body": "Following the dashed baseline, single-session cramming fades rapidly within 24–72 hours as fresh synaptic traces weaken."
+        },
+        {
+          "phaseId": "active-recall",
+          "title": "Timed active recall at desirable difficulty boosts retention",
+          "body": "Retrieving an answer right when it feels slightly hazy—yet still reachable—snaps memory strength back to peak levels."
+        },
+        {
+          "phaseId": "expand-interval",
+          "title": "SM-2 widens review spacing until memories stabilize long-term",
+          "body": "Updating ease factors from each rating (Forgot / Fuzzy / Got It) stretches intervals progressively until the decay slope flattens."
+        }
+      ],
+      "useCases": [
+        "外语词汇、医学解剖与跨行业专业术语库（使用 Anki 或知域内置 SM-2 动图闪卡复习）",
+        "备考与技术体系梳理：用“合上书复述核心直觉”取代划荧光笔被动重读"
+      ],
+      "useCasesEn": [
+        "Mastering foreign vocabulary, medical anatomy, and cross-domain terminology using Anki or CogniAtlas's built-in SM-2 visual flashcards",
+        "Exam prep and technical mastery: replacing passive highlighting with closed-book explanation of core intuitions"
+      ],
+      "pitfalls": [
+        "一次性制作上千张过于庞杂冗长的卡片，导致几天后待复习队列雪崩堆积、心理抗拒彻底弃坑——每张闪卡应只聚焦单一原子直觉"
+      ],
+      "pitfallsEn": [
+        "Creating thousands of bloated, multi-part flashcards at once, triggering an overwhelming review backlog that causes burnout—keep every card focused on one atomic intuition"
+      ],
+      "relatedIds": [
+        "ps-flow-channel",
+        "fn-compound-rule-72",
+        "ps-dunning-kruger"
+      ],
+      "references": [
+        {
+          "title": "Distributed Practice — APA Dictionary of Psychology",
+          "source": "APA Dictionary",
+          "url": "https://dictionary.apa.org/distributed-practice",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "title": "Distributed Practice in Verbal Recall Tasks: Meta-Analysis (Cepeda et al., 2006) — PubMed / NIH",
+          "source": "PubMed / NIH",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "forgetting-curve",
+          "titleZh": "艾宾浩斯遗忘曲线与 SM-2 间隔巩固",
+          "titleEn": "EBBINGHAUS & SPACED REPETITION",
+          "xAxisZh": "天数 Time",
+          "xAxisEn": "DAYS",
+          "yAxisZh": "记忆留存率 %",
+          "yAxisEn": "RETENTION %",
+          "calloutZh": "临界提取 · 衰减变缓",
+          "calloutEn": "RECALL BOOST",
+          "secondaryZh": "无复习指数遗忘",
+          "secondaryEn": "NO REVIEW DECAY"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "steep-decay",
+            "start": 0,
+            "end": 0.28,
+            "labelZh": "首次学习与衰减",
+            "labelEn": "Initial Decay"
+          },
+          {
+            "id": "active-recall",
+            "start": 0.28,
+            "end": 0.65,
+            "labelZh": "间隔提取拉升",
+            "labelEn": "Spaced Recall"
+          },
+          {
+            "id": "expand-interval",
+            "start": 0.65,
+            "end": 1,
+            "labelZh": "曲线趋平长留",
+            "labelEn": "Long-Term Hold"
+          }
+        ]
+      }
+    }
+  ]
+}

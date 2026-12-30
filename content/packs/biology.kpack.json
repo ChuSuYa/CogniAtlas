@@ -1,0 +1,947 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-biology",
+  "name": "生物与遗传",
+  "nameEn": "Biology & Genetics",
+  "description": "知域官方知识包：涵盖中心法则、CRISPR-Cas9 基因编辑、氧化磷酸化、细胞周期检查点、自然选择与遗传漂变及营养级联",
+  "descriptionEn": "Official CogniAtlas pack covering the central dogma, CRISPR-Cas9 gene editing, oxidative phosphorylation, cell cycle checkpoints, natural selection, and trophic cascades",
+  "cards": [
+    {
+      "id": "bi-central-dogma",
+      "domainId": "biology",
+      "subDomainId": "bi-molecular",
+      "topicId": "bi-central-dogma",
+      "titleZh": "分子生物学中心法则",
+      "titleEn": "Central Dogma of Molecular Biology",
+      "intuition": "遗传指令从 DNA 转录为信使 RNA 再由核糖体翻译成蛋白质，序列信息绝不从蛋白质逆流回核酸",
+      "intuitionEn": "Genetic instructions flow from DNA to mRNA to folded proteins, and sequence information never flows backward from protein to nucleic acid.",
+      "difficulty": "beginner",
+      "tags": [
+        "DNA转录",
+        "mRNA翻译",
+        "遗传密码",
+        "基因表达"
+      ],
+      "tagsEn": [
+        "Transcription",
+        "Translation",
+        "Genetic Code",
+        "Gene Expression"
+      ],
+      "definition": "分子生物学中心法则由弗朗西斯·克里克在 1958 年提出，阐明了生命体系中序列信息传递的根本方向：细胞核内的 DNA 既能通过自我复制把蓝图传给子代，也由 RNA 聚合酶转录出单链信使 RNA（mRNA）；随后 mRNA 穿出核孔，在核糖体上以每三个碱基构成一个密码子（Codon）的规则，经转运 RNA（tRNA）逐一配对拼接氨基酸链，折叠成承担催化、结构与信号功能的蛋白质。法则最严格的禁令在于：一旦序列信息进入蛋白质，就无法再被逆向解码回写进 DNA 或 RNA 序列。",
+      "definitionEn": "Formulated by Francis Crick in 1958, the central dogma defines the directional flow of sequential genetic information inside living cells. Nuclear DNA replicates itself for inheritance and is transcribed by RNA polymerase into messenger RNA (mRNA). Ribosomes then translate mRNA triplets—codons—via transfer RNA adapters into polypeptide chains that fold into functional proteins. Crucially, while RNA can copy itself or reverse-transcribe back into DNA in retroviruses, sequence information never flows backward from an assembled protein into nucleic acid sequences.",
+      "naming": "Crick 事后笑称自己误以为 Dogma 是“未经完全证实但极具统摄力的宏大假说”，没想到词典里它本义指“教条”，却阴差阳错成为生物学最著名的术语。",
+      "namingEn": "Francis Crick later joked he thought dogma meant a grand unifying hypothesis, unaware of its strict ecclesiastical sense—yet the name stuck permanently.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：DNA 是锁在总部档案室绝不外借的镇馆总菜谱，转录就像把今天要做的那道菜抄成一张临时厨房工单（mRNA），核糖体则是流水线大厨照着工单三字一句读出配料表、把各种食材（氨基酸）炒成热腾腾的菜肴（蛋白质）；吃完菜可以反馈“下次少放盐”（调控表达量），却不可能把炒好的菜逆向还原成菜谱文字。不像在哪里：真核生物抄好的工单还要经历“剪接（Splicing）”，同一段 DNA 可以通过不同剪切组合拼出多种功能迥异的蛋白质。"
+      },
+      "analogyEn": {
+        "audience": "Everyday kitchen analogy",
+        "content": "Where it fits: Nuclear DNA is the master cookbook locked in the vault, transcription copies one recipe onto a disposable kitchen ticket (mRNA), and ribosomes are chefs reading three-letter codes to assemble ingredients (amino acids) into finished dishes (proteins)—you can adjust how often a dish is ordered, but you cannot uncook a meal back into written ink. Where it breaks down: Eukaryotic transcripts undergo alternative splicing, allowing a single DNA gene to generate multiple distinct protein isoforms."
+      },
+      "steps": [
+        {
+          "phaseId": "dna-transcribe",
+          "title": "RNA 聚合酶解旋双链并转录出信使 RNA",
+          "body": "调控因子结合启动子后，RNA 聚合酶沿模板链互补合成前体 mRNA，并经加帽、加尾与剪接成熟。"
+        },
+        {
+          "phaseId": "ribosome-translate",
+          "title": "核糖体按三联体密码子逐一拼接多肽链",
+          "body": "成熟 mRNA 进入胞质与核糖体结合，tRNA 携带对应氨基酸借反密码子精确配对，连成线性肽链。"
+        },
+        {
+          "phaseId": "fold-regulate",
+          "title": "多肽折叠为功能蛋白并闭环调控表达",
+          "body": "氨基酸链依亲疏水与二硫键折叠成三维活性构象，部分转录因子蛋白回返细胞核动态开关上游基因。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "dna-transcribe",
+          "title": "RNA polymerase transcribes DNA into mature mRNA",
+          "body": "Transcription factors recruit RNA polymerase to unwind the promoter, synthesize precursor RNA, and splice out introns into mature mRNA."
+        },
+        {
+          "phaseId": "ribosome-translate",
+          "title": "Ribosomes decode codons into growing polypeptides",
+          "body": "In the cytoplasm, ribosomes read mRNA three nucleotides at a time while matched tRNAs deliver specific amino acids to extend the peptide chain."
+        },
+        {
+          "phaseId": "fold-regulate",
+          "title": "Polypeptides fold into proteins and regulate transcription",
+          "body": "Chains fold into active 3D structures via chemical interactions; regulatory proteins can feed back to modulate future transcription rates."
+        }
+      ],
+      "useCases": [
+        "mRNA 疫苗直接将编码病毒刺突蛋白的合成 mRNA 送入细胞质，借宿主自身核糖体临时翻译抗原触发免疫",
+        "临床基因检测通过比对 DNA 测序变异与密码子表，预判无义突变或移码突变是否导致致病蛋白截短失活"
+      ],
+      "useCasesEn": [
+        "mRNA vaccines bypass DNA entirely by delivering synthetic transcripts directly to host ribosomes to transiently synthesize safe antigens",
+        "Clinical genomics maps patient DNA mutations against the codon table to predict missense, nonsense, or frameshift protein defects"
+      ],
+      "pitfalls": [
+        "误认为逆转录病毒（如 HIV 把 RNA 逆转录为 DNA）“推翻了中心法则”——克里克早在 1970 年论文中就将 RNA->DNA 列为允许的特殊通路，真正被禁止的是蛋白质->核酸的逆向序列回写"
+      ],
+      "pitfallsEn": [
+        "Claiming retroviruses like HIV broke the central dogma—RNA-to-DNA reverse transcription was explicitly permitted in Crick's 1970 formulation; only protein-to-nucleic-acid sequence transfer is forbidden."
+      ],
+      "relatedIds": [
+        "bi-crispr-cas9",
+        "bi-cell-cycle-checkpoints",
+        "md-adaptive-immunity"
+      ],
+      "references": [
+        {
+          "title": "From DNA to Protein — OpenStax Biology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Central Dogma of Molecular Biology (Crick, 1970) — Nature",
+          "source": "Nature",
+          "url": "https://www.nature.com/articles/227561a0",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "遗传序列转录翻译单向主干",
+          "titleEn": "GENETIC INFORMATION FLOW PIPELINE",
+          "stages": [
+            { "zh": "DNA 蓝图", "en": "DNA Vault", "subZh": "双链模板", "subEn": "Template" },
+            { "zh": "mRNA 信使", "en": "mRNA Copy", "subZh": "转录剪接", "subEn": "Transcribed" },
+            { "zh": "核糖体译码", "en": "Ribosome", "subZh": "三联密码", "subEn": "Codon Read" },
+            { "zh": "折叠蛋白", "en": "3D Protein", "subZh": "催化结构", "subEn": "Functional" }
+          ],
+          "flowLabelZh": "序列信息单向解码传递",
+          "flowLabelEn": "ONE-WAY SEQUENCE DECODING",
+          "feedbackZh": "转录因子调控表达速率（不改写序列）",
+          "feedbackEn": "EXPRESSION RATE CONTROL (NO SEQ REWRITE)"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "dna-transcribe",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "DNA 转录剪接",
+            "labelEn": "Transcription"
+          },
+          {
+            "id": "ribosome-translate",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "核糖体密码翻译",
+            "labelEn": "Ribosome Translation"
+          },
+          {
+            "id": "fold-regulate",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "蛋白折叠与调控",
+            "labelEn": "Folding & Control"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi-crispr-cas9",
+      "domainId": "biology",
+      "subDomainId": "bi-molecular",
+      "topicId": "bi-crispr",
+      "titleZh": "基因靶向编辑",
+      "titleEn": "CRISPR-Cas9 Gene Editing",
+      "intuition": "给分子剪刀 Cas9 装上 20 碱基向导 RNA，沿基因组精准锁定 PAM 位点下剪并借细胞自修改写序列",
+      "intuitionEn": "A customizable 20-base guide RNA steers Cas9 to a matching PAM-flanked locus to cut DNA and harness cellular repair pathways.",
+      "difficulty": "intermediate",
+      "tags": [
+        "向导RNA",
+        "双链断裂",
+        "同源重组HDR",
+        "分子剪刀"
+      ],
+      "tagsEn": [
+        "Guide RNA",
+        "Double-Strand Break",
+        "Homology Repair",
+        "Genome Engineering"
+      ],
+      "definition": "CRISPR-Cas9 源于细菌抵御噬菌体入侵的适应性免疫系统，被改造为可编程的基因组定点编辑工具。人工设计的单链向导 RNA（sgRNA）携带约 20 个与目标基因互补的核苷酸序列，与 Cas9 核酸内切酶组装成核糖核蛋白复合体；该复合体沿 DNA 扫描识别短保守基序（如 5'-NGG-3' 的 PAM 序列），确认碱基配对后由 Cas9 两个催化结构域同步切开双链 DNA 形成双链断裂（DSB）。细胞随后启动修复：非同源末端连接（NHEJ）易引入插入/缺失实现基因敲除，而在外源模板存在时同源定向修复（HDR）可精准写入预设序列。",
+      "definitionEn": "Repurposed from bacterial adaptive defense against bacteriophages, CRISPR-Cas9 is a programmable genome-editing system. An engineered single-guide RNA (sgRNA) carries a 20-nucleotide spacer that directs the Cas9 endonuclease along chromosomal DNA until it detects a short protospacer adjacent motif (PAM, such as NGG) and unwinds matching target bases. Cas9 then cleaves both strands to create a double-strand break (DSB), prompting cellular repair either via error-prone non-homologous end joining (NHEJ) for gene knockout or homology-directed repair (HDR) using a donor template for precise sequence rewriting.",
+      "naming": "CRISPR 为成簇规律间隔短回文重复序列的英文首字母缩写，Cas9 是第 9 号 CRISPR 相关核酸酶蛋白。",
+      "namingEn": "CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeats; Cas9 is CRISPR-associated endonuclease 9.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像在一部 30 亿字的百科全书里使用“Ctrl+F 查找并替换”——向导 RNA 是你输入的 20 字精准搜索词，Cas9 是定位光标后剪断那一行的剪刀；剪断后若任由装订工仓促粘回（NHEJ）就会缺字删段令该词条失效，若顺手递上一张订正纸条（供体模板 HDR）就能把错别字精准替换。不像在哪里：文字编辑器不会认错相似段落，而 Cas9 对 20 碱基尾部 1~2 处错配存在容忍度，因此存在“脱靶效应（Off-target）”误剪非目标基因的风险。"
+      },
+      "analogyEn": {
+        "audience": "Everyday text-editor analogy",
+        "content": "Where it fits: Like running Find-and-Replace inside a three-billion-letter encyclopedia—the guide RNA supplies the search query, Cas9 snips the exact line, rapid patching (NHEJ) disables the passage with typos, and supplying a replacement slip (HDR template) inserts exact corrected wording. Where it breaks down: Unlike deterministic text search, Cas9 tolerates occasional sequence mismatches, risking unintended off-target cuts elsewhere in the genome."
+      },
+      "steps": [
+        {
+          "phaseId": "pam-scan",
+          "title": "向导 RNA 装载 Cas9 并扫描靶标 PAM 基序",
+          "body": "sgRNA 与 Cas9 结合后沿染色质高速滑行，率先锁定 NGG 等 PAM 锚点再解链校验 20 nt 靶序列。"
+        },
+        {
+          "phaseId": "dsb-cleave",
+          "title": "精确配对触发双链 DNA 定点剪切",
+          "body": "R-loop 碱基完全互补后构象翻转，Cas9 的 HNH 与 RuvC 结构域在 PAM 上游 3 bp 处剪断两条 DNA 链。"
+        },
+        {
+          "phaseId": "repair-fork",
+          "title": "细胞分流走 NHEJ 敲除或 HDR 精准写入",
+          "body": "断裂警报激活内源修复：无模板时走易错 NHEJ 造成移码敲除，提供同源模板则借 HDR 精确改写碱基。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "pam-scan",
+          "title": "sgRNA-Cas9 complex scans DNA for PAM sites",
+          "body": "Cas9 loaded with a 20-nt guide RNA interrogates DNA for a matching PAM anchor before unwinding adjacent bases to verify complementarity."
+        },
+        {
+          "phaseId": "dsb-cleave",
+          "title": "Confirmed match triggers dual-strand Cas9 cleavage",
+          "body": "Full base pairing flips Cas9 into its active conformation so HNH and RuvC nuclease domains sever both strands three bases upstream of PAM."
+        },
+        {
+          "phaseId": "repair-fork",
+          "title": "Repair forks into NHEJ knockout or HDR insertion",
+          "body": "Cellular repair machinery seals the break via error-prone NHEJ to knock out genes, or copies a supplied donor template via HDR for precision edits."
+        }
+      ],
+      "useCases": [
+        "获批临床治疗镰状细胞贫血与重型 β-地中海贫血（如 Casgevy 疗法重启胎儿血红蛋白表达）",
+        "作物分子育种定向敲除感病基因以培育抗白粉病小麦与抗褐变蘑菇，大幅缩短育种周期"
+      ],
+      "useCasesEn": [
+        "Approved ex vivo clinical gene therapies treating sickle cell disease and beta-thalassemia by reactivating fetal hemoglobin",
+        "Accelerating agricultural breeding by precisely knocking out pathogen-susceptibility loci without introducing foreign transgenes"
+      ],
+      "pitfalls": [
+        "误以为 Cas9 酶本身完成了“改写字母”的全部工作——经典 Cas9 只负责“剪断”，真正删改或拼接碱基的是细胞自己的 DNA 损伤修复系统（这也是为何单碱基编辑与先导编辑会改用切口酶避免双链断裂风险）"
+      ],
+      "pitfallsEn": [
+        "Assuming Cas9 directly rewrites DNA letters—classic Cas9 only makes the cut, while the host cell's own repair machinery performs the deletion or insertion."
+      ],
+      "relatedIds": [
+        "bi-central-dogma",
+        "bi-cell-cycle-checkpoints",
+        "bi-natural-selection"
+      ],
+      "references": [
+        {
+          "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity — Science",
+          "source": "Science",
+          "url": "https://www.science.org/doi/10.1126/science.1225829",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "CRISPR-Cas9 Mechanism & Applications — Broad Institute",
+          "source": "Broad Institute",
+          "url": "https://www.broadinstitute.org/what-broad/areas-focus/project-spotlight/questions-and-answers-about-crispr",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "向导定位、双链剪切与双路修复",
+          "titleEn": "GUIDE SCAN, DSB CUT & REPAIR FORK",
+          "nodes": [
+            { "id": "sgrna", "x": 0.14, "y": 0.54, "w": 0.16, "zh": "向导 RNA", "en": "sgRNA", "subZh": "20nt 导航", "subEn": "20nt Spacer", "highlightPhase": [0, 0.28] },
+            { "id": "pam", "x": 0.37, "y": 0.54, "w": 0.16, "zh": "PAM 扫描", "en": "PAM Scan", "subZh": "识别 NGG", "subEn": "Find NGG", "highlightPhase": [0.18, 0.48] },
+            { "id": "cut", "x": 0.6, "y": 0.54, "w": 0.16, "zh": "双链剪切", "en": "Cas9 Cut", "subZh": "形成 DSB", "subEn": "DSB Cleave", "highlightPhase": [0.42, 0.72] },
+            { "id": "nhej", "x": 0.85, "y": 0.31, "w": 0.17, "zh": "NHEJ 敲除", "en": "NHEJ Edit", "subZh": "移码失活", "subEn": "Knockout", "highlightPhase": [0.68, 1] },
+            { "id": "hdr", "x": 0.85, "y": 0.76, "w": 0.17, "zh": "HDR 精准修", "en": "HDR Repair", "subZh": "模板写入", "subEn": "Template In", "highlightPhase": [0.68, 1] }
+          ],
+          "edges": [
+            { "from": "sgrna", "to": "pam", "start": 0.04, "end": 0.3, "labelZh": "装配", "labelEn": "Load", "accent": true },
+            { "from": "pam", "to": "cut", "start": 0.32, "end": 0.58, "labelZh": "配对", "labelEn": "Match", "accent": true },
+            { "from": "cut", "to": "nhej", "start": 0.62, "end": 0.94, "labelZh": "无模板", "labelEn": "No Donor", "dashed": true },
+            { "from": "cut", "to": "hdr", "start": 0.62, "end": 0.94, "labelZh": "供体模板", "labelEn": "Donor DNA", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "pam-scan",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "向导扫描 PAM",
+            "labelEn": "Guide & PAM Scan"
+          },
+          {
+            "id": "dsb-cleave",
+            "start": 0.34,
+            "end": 0.66,
+            "labelZh": "Cas9 双链切割",
+            "labelEn": "Double-Strand Cut"
+          },
+          {
+            "id": "repair-fork",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "NHEJ / HDR 修复",
+            "labelEn": "NHEJ / HDR Repair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi-oxidative-phosphorylation",
+      "domainId": "biology",
+      "subDomainId": "bi-cell",
+      "topicId": "bi-mitochondria",
+      "titleZh": "氧化磷酸化与能量合成",
+      "titleEn": "Oxidative Phosphorylation",
+      "intuition": "电子沿线粒体内膜呼吸链逐级落坡泵出质子蓄水，再靠质子回流冲转 ATP 合酶涡轮铸造能量货币",
+      "intuitionEn": "Electrons descend the mitochondrial chain to pump a proton dam, whose backflow spins ATP synthase turbines to mint cellular ATP.",
+      "difficulty": "intermediate",
+      "tags": [
+        "线粒体",
+        "电子传递链",
+        "化学渗透",
+        "ATP合酶"
+      ],
+      "tagsEn": [
+        "Mitochondria",
+        "Electron Transport Chain",
+        "Chemiosmosis",
+        "ATP Synthase"
+      ],
+      "definition": "氧化磷酸化是真核细胞有氧呼吸产能效率最高的终极阶段，贡献了人体约 90% 的三磷酸腺苷（ATP）。在线粒体内膜上，糖酵解与三羧酸循环收获的高能电子载体 NADH 与 FADH2 将电子交给复合体 I–IV 组成的电子传递链，电子逐级跌向终极受体氧气生成水；释放的自由能并不直接粘合 ATP，而是驱动质子泵将基质中的 H+ 泵入膜间隙，筑起陡峭的跨膜电化学质子梯度（质子动力）。随后 H+ 顺梯度涌回基质时驱动纳米级旋转马达——ATP 合酶（F0F1）高速旋转，将 ADP 与无机磷酸机械挤压合成为 ATP。",
+      "definitionEn": "Oxidative phosphorylation is the high-yield finale of aerobic respiration, supplying roughly 90% of cellular ATP. Along the inner mitochondrial membrane, NADH and FADH2 feed high-energy electrons through respiratory complexes I–IV toward molecular oxygen, forming water. Rather than synthesizing ATP directly, redox energy pumps protons (H+) across the impermeable membrane to build an electrochemical proton-motive gradient. Chemiosmotic backflow of H+ through the rotary nanomachine ATP synthase then mechanically forces ADP and inorganic phosphate together into ATP.",
+      "naming": "“氧化”指 NADH/FADH2 失去电子最终被氧气氧化成水，“磷酸化”指 ADP 接上磷酸基团变成 ATP，两者借质子梯度精妙偶联。",
+      "namingEn": "Oxidative refers to electron oxidation of NADH/FADH2 by oxygen, coupled via chemiosmosis to phosphorylation of ADP into ATP.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一座微型抽水蓄能水电站——食物分解释放的高能电子是驱动抽水泵的电力，把低处的河水（H+ 质子）猛抽上高坝水库（线粒体膜间隙）蓄积势能；待蓄满水压后开闸放水，奔涌而下的质子流冲击水轮发电机（ATP 合酶）每分钟旋转数千圈，把能量压制成通用的标准化电池（ATP）。不像在哪里：水电站有巨型水泥大坝，而线粒体的“大坝”厚度仅约 5 纳米的脂质双分子层，其跨膜电场强度换算到宏观高达每米数千万伏特。"
+      },
+      "analogyEn": {
+        "audience": "Everyday hydroelectric analogy",
+        "content": "Where it fits: Like a pumped-storage hydroelectric dam—redox energy from food electrons powers pumps that lift protons uphill into the intermembrane reservoir, and controlled backflow spins molecular turbines (ATP synthase) thousands of revolutions per minute to charge universal ATP batteries. Where it breaks down: Instead of a concrete dam, this membrane barrier is just 5 nanometers thick yet sustains an electric field equivalent to tens of millions of volts per meter."
+      },
+      "steps": [
+        {
+          "phaseId": "electron-chain",
+          "title": "NADH 供电子沿复合体逐级流向氧气",
+          "body": "高能电子从 NADH/FADH2 进入呼吸链复合体 I–IV 释放氧化还原能，最终与氧气和质子结合生成水。"
+        },
+        {
+          "phaseId": "proton-gradient",
+          "title": "复合体泵出质子筑起跨膜电化学势垒",
+          "body": "复合体 I、III、IV 借电子跌落能量将 H+ 从基质泵入膜间隙，建立显著的 pH 差与跨膜电位差。"
+        },
+        {
+          "phaseId": "atp-turbine",
+          "title": "质子回流旋转 ATP 合酶并受 ADP 呼吸调控",
+          "body": "H+ 穿行 ATP 合酶转子驱动构象变化合成 ATP；细胞耗能升高产生更多 ADP 时自动加速整条呼吸链。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "electron-chain",
+          "title": "NADH feeds electrons down respiratory complexes to oxygen",
+          "body": "High-energy electrons move down complexes I–IV toward terminal acceptor O2, releasing free energy step by step while forming water."
+        },
+        {
+          "phaseId": "proton-gradient",
+          "title": "Proton pumps establish a steep chemiosmotic gradient",
+          "body": "Complexes I, III, and IV expel H+ ions across the inner membrane, creating both a pH difference and an electrical potential."
+        },
+        {
+          "phaseId": "atp-turbine",
+          "title": "Proton backflow spins ATP synthase under ADP feedback",
+          "body": "Protons rushing back through ATP synthase rotate its catalytic shaft to forge ATP, while rising cellular ADP accelerates respiration."
+        }
+      ],
+      "useCases": [
+        "新生儿与冬眠动物棕色脂肪细胞利用解偶联蛋白（UCP1）让质子短路回流，不产 ATP 而直接放热维持体温",
+        "氰化物与一氧化碳毒理机制正是强结合复合体 IV 阻断电子传给氧气，令细胞瞬间断电窒息"
+      ],
+      "useCasesEn": [
+        "Brown adipose tissue expresses uncoupling protein UCP1 to short-circuit the proton gradient into pure heat for non-shivering thermogenesis",
+        "Explaining cyanide and carbon monoxide toxicity, which arrest complex IV so electron flow and ATP synthesis collapse within minutes"
+      ],
+      "pitfalls": [
+        "误以为氧气直接参与了糖酵解切开葡萄糖的化学键——氧气只在整条有氧呼吸的最后一步扮演“电子垃圾桶”接收末端电子，但一旦缺氧整条电子链便全线堵车停摆"
+      ],
+      "pitfallsEn": [
+        "Thinking oxygen directly breaks down glucose during glycolysis—oxygen acts solely at the very end of the chain as the terminal electron sink, yet without it the entire chain backs up."
+      ],
+      "relatedIds": [
+        "md-cardiac-cycle",
+        "ch-catalysis-activation",
+        "be-backpressure"
+      ],
+      "references": [
+        {
+          "title": "Oxidative Phosphorylation — OpenStax Biology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Biochemistry, Electron Transport Chain — StatPearls / NCBI Bookshelf",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "线粒体电子链与质子涡轮合成",
+          "titleEn": "ELECTRON CHAIN TO PROTON TURBINE",
+          "stages": [
+            { "zh": "NADH 供能", "en": "NADH Donor", "subZh": "高能电子", "subEn": "High-E e-" },
+            { "zh": "电子传递链", "en": "Complex I-IV", "subZh": "终极受氧", "subEn": "To O2 -> H2O" },
+            { "zh": "跨膜质子势", "en": "H+ Gradient", "subZh": "膜间蓄能", "subEn": "Proton Dam" },
+            { "zh": "ATP 合酶", "en": "ATP Synthase", "subZh": "旋转铸能", "subEn": "Rotary Mint" }
+          ],
+          "flowLabelZh": "电子流驱动化学渗透偶联",
+          "flowLabelEn": "REDOX TO CHEMIOSMOTIC COUPLING",
+          "feedbackZh": "ADP / ATP 比例调节呼吸速率",
+          "feedbackEn": "ADP / ATP RESPIRATORY RATE CONTROL"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "electron-chain",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "电子沿呼吸链传递",
+            "labelEn": "Electron Transport"
+          },
+          {
+            "id": "proton-gradient",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "泵出质子建势垒",
+            "labelEn": "Proton Gradient"
+          },
+          {
+            "id": "atp-turbine",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "旋转合酶造 ATP",
+            "labelEn": "ATP Synthase"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi-cell-cycle-checkpoints",
+      "domainId": "biology",
+      "subDomainId": "bi-cell",
+      "topicId": "bi-mitosis",
+      "titleZh": "细胞周期与检查点",
+      "titleEn": "Cell Cycle Checkpoints",
+      "intuition": "细胞按 G1-S-G2-M 节拍有序复制分裂，关键卡口严查 DNA 损伤与纺锤体对齐，失控即诱发癌变",
+      "intuitionEn": "Cells cycle through G1, S, G2, and M phases gated by molecular checkpoints that halt division upon DNA damage or misaligned chromosomes.",
+      "difficulty": "beginner",
+      "tags": [
+        "有丝分裂",
+        "周期蛋白CDK",
+        "p53抑癌基因",
+        "基因组稳定"
+      ],
+      "tagsEn": [
+        "Mitosis",
+        "Cyclin-CDK",
+        "p53 Tumor Suppressor",
+        "Genome Stability"
+      ],
+      "definition": "真核细胞增殖并非盲目一分为二，而是沿着 G1（生长期）、S（DNA 合成复制期）、G2（分裂准备期）与 M（有丝分裂期）四个有序阶段周而复始运转，由周期蛋白（Cyclin）与周期蛋白依赖性激酶（CDK）的升降波形严格定时。为防止带着断裂 DNA 或残缺染色体仓促分裂，周期关键节点布设了三道分子质检关卡：G1/S 检查点由 p53 与 Rb 蛋白把关细胞营养与 DNA 完整性；G2/M 检查点核验全基因组是否完整复制；M 期纺锤体检查点则确保每条染色单体都牢固挂上纺锤丝才放行分离。",
+      "definitionEn": "Eukaryotic cell proliferation follows a tightly timed four-phase loop—G1 growth, S-phase DNA replication, G2 preparation, and M-phase mitosis—driven by oscillating cyclin-CDK complexes. Three molecular checkpoints safeguard genomic fidelity: the G1/S restriction checkpoint (governed by p53 and Rb) verifies growth signals and undamaged DNA before commitment; the G2/M checkpoint confirms complete replication; and the spindle assembly checkpoint during mitosis pauses anaphase until every sister chromatid attaches cleanly to opposite spindle poles. Failure of these brakes underpins oncogenesis.",
+      "naming": "G 代表 Gap（间歇生长期），S 代表 Synthesis（DNA 合成），M 代表 Mitosis（有丝分裂），Checkpoint 借自流水线质检卡口。",
+      "namingEn": "G denotes growth gaps, S marks DNA synthesis, M stands for mitosis, and checkpoints borrow the metaphor of factory quality-control gates.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一台带安全互锁的全自动滚筒洗衣机——必须先确认进水达标且舱门锁死（G1 检查点），才启动注水浸泡（S 期复制）；洗完必须确认漂清无报错（G2 检查点）且衣物配重平衡（纺锤体检查点），才允许高速甩干分离（M 期）；若安全传感器 p53 坏掉，机器带着歪斜内筒照常疯狂甩干就会酿成事故（肿瘤失控增殖）。不像在哪里：洗衣机一旦发现故障只能停机报修，而细胞若发现 DNA 损伤过于严重无法修复，会由 p53 主动启动“细胞凋亡”自我销毁以保全整个生命体。"
+      },
+      "analogyEn": {
+        "audience": "Everyday washing-machine analogy",
+        "content": "Where it fits: Like a washing machine with strict safety interlocks—it will not fill unless the door latches (G1 gate), will not spin unless rinsing completed cleanly (G2 gate), and halts if the load is unbalanced (spindle checkpoint); breaking those sensors lets a damaged drum spin wildly out of control (cancer). Where it breaks down: Unlike an appliance that merely stops, a severely damaged cell activates p53-mediated apoptosis to self-destruct for the organism's survival."
+      },
+      "steps": [
+        {
+          "phaseId": "g1-gate",
+          "title": "G1 生长期与限制点校验生长信号及 DNA",
+          "body": "细胞增大体积并合成酶系，p53 与 Rb 蛋白审查 DNA 无损伤且外界有分裂信号后方跨越限制点。"
+        },
+        {
+          "phaseId": "s-replicate",
+          "title": "S 期半保留精确复制全套双链基因组",
+          "body": "复制叉沿全部染色体推进，将每条染色体精确复制为两条连于着丝粒的姐妹染色单体。"
+        },
+        {
+          "phaseId": "g2-verify",
+          "title": "G2 期复核复制完整性并蓄积分裂激酶",
+          "body": "检查点核对是否存在未复制区段或双链断裂，待修复完毕后激活 Cyclin B-CDK1 推入分裂期。"
+        },
+        {
+          "phaseId": "m-spindle",
+          "title": "M 期纺锤体对齐检查后均分染色体成双",
+          "body": "纺锤体检查点确认全部着丝粒双向受力对齐赤道板，方才解除抑制令染色单体分离并完成胞质分裂。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "g1-gate",
+          "title": "G1 growth and restriction gate audit DNA integrity",
+          "body": "The cell grows and inspects nutrients and DNA integrity via p53 and Rb before committing irreversibly to division."
+        },
+        {
+          "phaseId": "s-replicate",
+          "title": "S phase duplicates the entire genome once",
+          "body": "Replication forks copy every chromosome semi-conservatively into paired sister chromatids joined at centromeres."
+        },
+        {
+          "phaseId": "g2-verify",
+          "title": "G2 gate verifies replication before mitotic entry",
+          "body": "Repair enzymes resolve remaining nicks or incomplete strands before active Cyclin B-CDK1 triggers chromosome condensation."
+        },
+        {
+          "phaseId": "m-spindle",
+          "title": "M phase spindle gate ensures equal chromosome split",
+          "body": "Anaphase waits until every kinetochore attaches to opposing spindle poles, ensuring each daughter receives an exact genome."
+        }
+      ],
+      "useCases": [
+        "抗癌靶向药 CDK4/6 抑制剂（如帕博西尼）专门重建激素受体阳性乳腺癌失灵的 G1/S 刹车闸门",
+        "紫杉醇等化疗药物冻结微管解聚，将高速增殖的肿瘤细胞永久卡死在 M 期纺锤体检查点并诱导凋亡"
+      ],
+      "useCasesEn": [
+        "Targeted cancer therapies like CDK4/6 inhibitors restore broken G1/S braking in hormone-receptor-positive breast cancer",
+        "Antimitotic agents such as paclitaxel stabilize microtubules to trap rapidly dividing tumor cells at the M-phase spindle checkpoint"
+      ],
+      "pitfalls": [
+        "误以为癌细胞之所以危险是因为它们“单次分裂速度比正常细胞快十倍”——很多肿瘤细胞单轮分裂并不比肠道上皮快，真正致命的是检查点失守、无视停止信号且逃避凋亡导致无限净增殖"
+      ],
+      "pitfallsEn": [
+        "Assuming cancer cells are dangerous merely because each mitosis runs ten times faster—many divide no faster than gut lining cells, but broken checkpoints let them divide relentlessly without halting or undergoing apoptosis."
+      ],
+      "relatedIds": [
+        "bi-central-dogma",
+        "bi-crispr-cas9",
+        "md-cardiac-cycle"
+      ],
+      "references": [
+        {
+          "title": "Control of the Cell Cycle — OpenStax Biology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/10-3-control-of-the-cell-cycle",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "The Cell Cycle Control System — Molecular Biology of the Cell (NCBI Bookshelf)",
+          "source": "NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK26824/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "真核细胞增殖四期与质检环",
+          "titleEn": "EUKARYOTIC DIVISION & GATE CYCLE",
+          "metaZh": "质检门控",
+          "metaEn": "GATED LOOP",
+          "centerZh": "CDK 定时",
+          "centerEn": "CDK CLOCK",
+          "cycleNodes": [
+            { "labelZh": "G1 生长检", "labelEn": "G1 Gate" },
+            { "labelZh": "S 期复制", "labelEn": "S Replicate" },
+            { "labelZh": "G2 校验", "labelEn": "G2 Audit" },
+            { "labelZh": "M 期分裂", "labelEn": "M Mitosis" }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "g1-gate",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "G1 限制检查点",
+            "labelEn": "G1 Checkpoint"
+          },
+          {
+            "id": "s-replicate",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "S 期基因组复制",
+            "labelEn": "S-Phase Replication"
+          },
+          {
+            "id": "g2-verify",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "G2 完整性复核",
+            "labelEn": "G2 Checkpoint"
+          },
+          {
+            "id": "m-spindle",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "M 期纺锤体分选",
+            "labelEn": "M Spindle Check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi-natural-selection",
+      "domainId": "biology",
+      "subDomainId": "bi-evolution",
+      "topicId": "bi-selection",
+      "titleZh": "自然选择与遗传漂变",
+      "titleEn": "Natural Selection & Genetic Drift",
+      "intuition": "自然选择借适应度定向推移群体性状峰值，遗传漂变则在小种群里凭随机抽样改写基因频率",
+      "intuitionEn": "Natural selection shifts trait distributions directionally by fitness, whereas genetic drift randomly alters allele frequencies in finite populations.",
+      "difficulty": "beginner",
+      "tags": [
+        "演化生物学",
+        "等位基因频率",
+        "适应度",
+        "瓶颈效应"
+      ],
+      "tagsEn": [
+        "Evolutionary Biology",
+        "Allele Frequency",
+        "Fitness",
+        "Bottleneck Effect"
+      ],
+      "definition": "现代演化综合论指出，种群基因库频率的跨代改变主要受两大核心引擎驱动：自然选择是非随机的适应性筛选——当可遗传变异带来存活与繁衍后代数量（适应度）差异时，有利等位基因在世代累积中定向抬升，将群体性状分布曲线整体推向最适峰值（定向、稳定或分裂选择）；而遗传漂变是有限种群中的纯随机抽样误差，类似反复抛硬币出现连正的统计波动，群体越小（如经历灾难瓶颈或孤岛奠基者效应）漂变威力越强，甚至可能随机固定中性乃至轻微有害的基因。",
+      "definitionEn": "Modern evolutionary genetics identifies two major engines driving allele-frequency change across generations. Natural selection is non-random filtering: heritable traits conferring higher survival and reproductive success (fitness) systematically expand, shifting population trait curves via directional, stabilizing, or disruptive selection. Genetic drift, by contrast, is stochastic sampling error inherent to finite populations—strongest during severe bottlenecks or founder events—which can randomly eliminate advantageous alleles or fix neutral and mildly deleterious ones regardless of adaptation.",
+      "naming": "Natural Selection 由达尔文类比育种家的“人工选择”命名；Genetic Drift（漂变）形象描绘基因频率在没有外力推动下的随机游走。",
+      "namingEn": "Darwin coined natural selection by analogy with breeders' artificial selection; genetic drift pictures allele frequencies wandering stochastically without adaptive push.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：袋子里装着红蓝各半的弹珠——自然选择像一只偏爱光滑红珠的机械筛子，每轮都更容易留住红珠，久而久之红珠占比稳定攀升；遗传漂变则像闭着眼只抓 4 颗珠子传给下一代，哪怕红蓝毫无优劣，光靠手气也可能某代碰巧全抓到蓝珠导致红珠永久灭绝。不像在哪里：自然选择并没有长远的“设计蓝图”或预设终点，它只对当下环境的即时繁殖收益负责，一旦气候剧变，昨日的最优性状明天可能沦为致命累赘。"
+      },
+      "analogyEn": {
+        "audience": "Everyday marble-sampling analogy",
+        "content": "Where it fits: Imagine a jar of equal red and blue marbles—selection is a sieve favoring red marbles so their share reliably climbs, whereas drift is blindly grabbing just four marbles to seed the next jar, where pure luck can wipe out red forever. Where it breaks down: Natural selection has no foresight or teleological goal; it optimizes purely for current reproductive output, so an environmental shift can turn yesterday's adaptation into tomorrow's liability."
+      },
+      "steps": [
+        {
+          "phaseId": "ancestral-var",
+          "title": "突变与重组在祖先群体中铺开连续变异",
+          "body": "随机突变与有性重组令群体性状呈钟形分布，为后续环境筛选或随机抽样提供遗传原材料。"
+        },
+        {
+          "phaseId": "fitness-filter",
+          "title": "环境压力或小种群抽样重塑繁殖占比",
+          "body": "一侧极值个体获得更高存活繁衍率，或在种群瓶颈中受随机抽样起伏左右基因传递概率。"
+        },
+        {
+          "phaseId": "trait-shift",
+          "title": "多代累积令群体均值曲线整体迁移重塑",
+          "body": "有利等位基因占比攀升使性状分布峰值相对祖先基线显著右移，群体展现高度局域适应性。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "ancestral-var",
+          "title": "Mutation and recombination build ancestral trait spread",
+          "body": "Heritable variation distributes phenotypes along an ancestral bell curve, supplying raw material for evolutionary change."
+        },
+        {
+          "phaseId": "fitness-filter",
+          "title": "Selection pressure or sampling noise skews reproduction",
+          "body": "Differential survival favors one end of the trait range, while small population bottlenecks amplify random allele fluctuations."
+        },
+        {
+          "phaseId": "trait-shift",
+          "title": "Cumulative generations shift the population distribution",
+          "body": "Across generations, the phenotype frequency peak migrates decisively away from the ancestral baseline curve."
+        }
+      ],
+      "useCases": [
+        "医院滥用抗生素筛选出耐药超级细菌（定向选择）与流感/新冠病毒表面抗原快速演化追踪",
+        "濒危物种保育通过建立生态廊道扩大有效种群规模，遏制遗传漂变导致的近交衰退与多样性流失"
+      ],
+      "useCasesEn": [
+        "Explaining antibiotic resistance in hospital bacteria via intense directional selection and tracking viral immune-escape mutations",
+        "Wildlife conservation corridors that expand effective population size to counteract diversity loss from genetic drift"
+      ],
+      "pitfalls": [
+        "误把演化理解成“生物为了适应环境而主动努力变出某种基因”（拉马克式目的论）——突变相对环境需求基本随机产生，环境只是事后对既有变异做残酷的概率筛选"
+      ],
+      "pitfallsEn": [
+        "Treating evolution as organisms willfully inventing helpful mutations on demand—mutations arise largely randomly with respect to need, and environments filter existing variation after the fact."
+      ],
+      "relatedIds": [
+        "bi-trophic-cascade",
+        "bi-crispr-cas9",
+        "ai-gradient-descent"
+      ],
+      "references": [
+        {
+          "title": "Population Evolution — OpenStax Biology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Understanding Evolution: Natural Selection & Genetic Drift — UC Berkeley",
+          "source": "UC Museum of Paleontology",
+          "url": "https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/genetic-drift/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "定向选择下的群体性状分布偏移",
+          "titleEn": "DIRECTIONAL TRAIT DISTRIBUTION SHIFT",
+          "xAxisZh": "表型性状值",
+          "xAxisEn": "PHENOTYPE TRAIT",
+          "yAxisZh": "群体频率",
+          "yAxisEn": "POP. FREQUENCY",
+          "calloutZh": "演化后新峰",
+          "calloutEn": "SHIFTED PEAK",
+          "secondaryZh": "祖先初始分布",
+          "secondaryEn": "ANCESTRAL CURVE",
+          "curvePoints": [
+            [0.0, 0.08],
+            [0.18, 0.09],
+            [0.32, 0.14],
+            [0.44, 0.28],
+            [0.54, 0.56],
+            [0.64, 0.84],
+            [0.7, 0.91],
+            [0.76, 0.82],
+            [0.85, 0.46],
+            [0.93, 0.18],
+            [1.0, 0.09]
+          ],
+          "baselinePoints": [
+            [0.0, 0.1],
+            [0.1, 0.2],
+            [0.2, 0.48],
+            [0.3, 0.84],
+            [0.36, 0.9],
+            [0.44, 0.72],
+            [0.54, 0.36],
+            [0.66, 0.14],
+            [0.82, 0.08],
+            [1.0, 0.08]
+          ]
+        },
+        "durationSec": 5.6,
+        "phases": [
+          {
+            "id": "ancestral-var",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "祖先钟形变异",
+            "labelEn": "Ancestral Spread"
+          },
+          {
+            "id": "fitness-filter",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "适应度定向筛选",
+            "labelEn": "Fitness Filtering"
+          },
+          {
+            "id": "trait-shift",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "新性状峰值确立",
+            "labelEn": "Shifted Trait Peak"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi-trophic-cascade",
+      "domainId": "biology",
+      "subDomainId": "bi-evolution",
+      "topicId": "bi-trophic",
+      "titleZh": "营养级联与生态位",
+      "titleEn": "Trophic Cascade",
+      "intuition": "顶级捕食者的存废会沿食物链隔级翻转放大，经由“敌人的敌人是朋友”重塑整片森林与河道",
+      "intuitionEn": "Adding or removing an apex predator sends alternating top-down waves through herbivores and plants, reshaping entire ecosystems.",
+      "difficulty": "beginner",
+      "tags": [
+        "食物网",
+        "关键种",
+        "自上而下调控",
+        "生态稳态"
+      ],
+      "tagsEn": [
+        "Food Web",
+        "Keystone Species",
+        "Top-Down Control",
+        "Ecosystem Stability"
+      ],
+      "definition": "营养级联描述生态系统中处于高营养级的顶级捕食者（或其行为威慑）通过逐级抑制相邻下层，进而对跨级营养层产生强间接正负交替影响的“自上而下（Top-Down）”连锁效应。经典例证是海獭—海胆—巨藻林与黄石公园狼群—马鹿—河岸柳林：顶级捕食者数量哪怕仅占生物总量的极小比例（关键种），却能压制食草动物过度啃食并改变其觅食行为（恐惧景观），从而间接解放底层植物繁茂生长，甚至进一步稳固河岸土壤、改变河道曲率与鱼鸟栖息地。",
+      "definitionEn": "A trophic cascade occurs when apex predators exert powerful top-down control that ripples through alternating trophic levels of a food web. By suppressing herbivore abundance and reshaping grazing behavior through a landscape of fear, even low-biomass keystone predators—such as sea otters over sea urchins or wolves over elk—indirectly release primary producers like kelp forests and riverside willows from overgrazing. The resulting surge in vegetation stabilizes banks, stores carbon, and reconstructs physical habitat for dozens of other species.",
+      "naming": "Trophic 源自希腊语 trophe（营养、食物），Cascade 意为“阶梯瀑布”，形象描绘高阶捕食者的波动如瀑布般逐级撞击整个食物链。",
+      "namingEn": "From Greek trophe (nourishment) plus cascade, picturing predator changes tumbling step by step down every rung of a food web.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一条遵守“负负得正”的跷跷板链条——狼群压下马鹿数量与胆量（负效应），马鹿不再啃秃河边树苗（负效应），两个负号相乘便让河岸森林奇迹般复活（正效应），进而给河狸和候鸟搭起家园。不像在哪里：真实大自然并非单线食物链，而是盘根错节的食物网，还同时叠加气候降水、土壤肥力驱动的“自下而上（Bottom-Up）”力量，因此放归单一捕食者并不能总能立刻复制教科书式的单因逆转。"
+      },
+      "analogyEn": {
+        "audience": "Everyday sign-flipping analogy",
+        "content": "Where it fits: Like a chain of alternating minus signs—predators suppress herbivores (-), which reduces herbivore pressure on plants (-), and two negatives multiply into a flourishing forest (+) that shelters birds and beavers. Where it breaks down: Real ecosystems are tangled food webs co-governed by bottom-up nutrients, rainfall, and human land use, so reintroducing one predator does not always single-handedly reverse decades of degradation."
+      },
+      "steps": [
+        {
+          "phaseId": "apex-control",
+          "title": "顶级捕食者压制食草种群并制造恐惧景观",
+          "body": "关键捕食者通过直接捕猎与行为威慑双管齐下，限制中层食草动物在脆弱河谷区的无节制啃食。"
+        },
+        {
+          "phaseId": "producer-release",
+          "title": "初级生产者摆脱过度啃食实现生物量回升",
+          "body": "食草压力缓释后，柳树、白杨或海底巨藻等植物迅速更新成林，跨级呈现出显著的间接正向增益。"
+        },
+        {
+          "phaseId": "habitat-rebound",
+          "title": "植被重塑物理地貌并托起多物种生态位",
+          "body": "茂密根系稳固河岸减少水土流失，吸引河狸筑坝、鸣禽筑巢与水生昆虫回归，恢复完整生态稳态。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "apex-control",
+          "title": "Apex predators curb herbivores directly and behaviorally",
+          "body": "Keystone predators trim herbivore density and create a landscape of fear that deters relentless grazing in vulnerable valleys."
+        },
+        {
+          "phaseId": "producer-release",
+          "title": "Primary producers rebound via alternating indirect gain",
+          "body": "With grazing pressure lifted, kelp forests or riparian saplings recover rapidly—an indirect positive cascade across two trophic jumps."
+        },
+        {
+          "phaseId": "habitat-rebound",
+          "title": "Vegetation engineers resilient multi-species niches",
+          "body": "Restored roots anchor soil, cool streams, store carbon, and reopen physical habitats for beavers, fish, and songbirds."
+        }
+      ],
+      "useCases": [
+        "北美太平洋海岸保护海獭种群以遏制海胆荒漠、恢复具有极强固碳能力的海底巨藻林生态系统",
+        "湖泊富营养化治理采用“生物操纵”投放肉食鱼控制食浮游动物鱼类，借大型浮游动物吞食蓝藻水华"
+      ],
+      "useCasesEn": [
+        "Restoring Pacific sea otter populations to curb urchin barrens and revive carbon-sequestering giant kelp forests",
+        "Freshwater biomanipulation stocking piscivorous fish so zooplankton recover and graze down toxic algal blooms"
+      ],
+      "pitfalls": [
+        "把生态保护简化为“消灭一切凶猛肉食动物好让食草动物安居乐业”——抽走顶级捕食者往往导致食草动物爆发式啃光植被、最终引发整个生态系统的连环坍塌"
+      ],
+      "pitfallsEn": [
+        "Assuming removing predators helps prey flourish peacefully—eradicating apex predators often triggers herbivore booms that strip vegetation and collapse the entire habitat."
+      ],
+      "relatedIds": [
+        "bi-natural-selection",
+        "md-inflammatory-cascade",
+        "ar-transit-oriented"
+      ],
+      "references": [
+        {
+          "title": "Trophic Downgrading of Planet Earth — Science (Estes et al.)",
+          "source": "Science",
+          "url": "https://www.science.org/doi/10.1126/science.1205106",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Community Ecology & Trophic Structure — OpenStax Biology 2e",
+          "source": "OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "自上而下隔级交替生态调控网",
+          "titleEn": "TOP-DOWN ALTERNATING FOOD WEB",
+          "nodes": [
+            { "id": "apex", "x": 0.22, "y": 0.28, "w": 0.2, "zh": "顶级捕食者", "en": "Apex Predator", "subZh": "关键种威慑", "subEn": "Keystone", "highlightPhase": [0, 0.34] },
+            { "id": "herb", "x": 0.56, "y": 0.34, "w": 0.19, "zh": "植食动物", "en": "Herbivores", "subZh": "种群受控 (-)", "subEn": "Curbed (-)", "highlightPhase": [0.24, 0.56], "dimmed": true },
+            { "id": "prod", "x": 0.34, "y": 0.74, "w": 0.2, "zh": "初级生产者", "en": "Producers", "subZh": "植被繁茂 (+)", "subEn": "Bloom (+)", "highlightPhase": [0.48, 0.8] },
+            { "id": "eco", "x": 0.78, "y": 0.74, "w": 0.2, "zh": "完整生态位", "en": "Habitat Web", "subZh": "固土与多样", "subEn": "Resilient", "highlightPhase": [0.72, 1] }
+          ],
+          "edges": [
+            { "from": "apex", "to": "herb", "start": 0.05, "end": 0.34, "labelZh": "捕食抑制(-)", "labelEn": "Suppress (-)", "accent": true },
+            { "from": "herb", "to": "prod", "start": 0.3, "end": 0.6, "labelZh": "啃食减缓(-)", "labelEn": "Less Graze", "dashed": true },
+            { "from": "apex", "to": "prod", "start": 0.38, "end": 0.7, "labelZh": "隔级释放(+)", "labelEn": "Indirect (+)", "accent": true },
+            { "from": "prod", "to": "eco", "start": 0.66, "end": 0.95, "labelZh": "重塑栖息", "labelEn": "Build Niche", "accent": true }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "apex-control",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "顶级捕食压制",
+            "labelEn": "Predator Control"
+          },
+          {
+            "id": "producer-release",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "植物隔级释放",
+            "labelEn": "Producer Release"
+          },
+          {
+            "id": "habitat-rebound",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "地貌与生态位恢复",
+            "labelEn": "Habitat Recovery"
+          }
+        ]
+      }
+    }
+  ]
+}

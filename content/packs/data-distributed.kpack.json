@@ -1,0 +1,1436 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-data-distributed",
+  "name": "流计算、数据库内核与云原生协议",
+  "nameEn": "Streaming, Database Internals & Cloud Protocols",
+  "description": "覆盖 Apache Kafka 内核、Apache Flink 实时计算、InnoDB B+ 树/MVCC/WAL、Redis、分布式事务、QUIC/HTTP3、TCP 拥塞与 Kubernetes 控制器",
+  "descriptionEn": "Deep technical pack covering Apache Kafka, Apache Flink, InnoDB B+Tree/MVCC/WAL, Redis, 2PC/Saga, QUIC/HTTP3, TCP congestion control, and Kubernetes reconciliation.",
+  "cards": [
+    {
+      "id": "kafka-rebalance",
+      "nodeId": "be-mq-stream",
+      "titleZh": "消费者组增量再均衡",
+      "titleEn": "Incremental Cooperative Rebalancing",
+      "intuition": "成员上下线时只温和移交少数受影响的分区，让绝大部分分区照常消费不停机",
+      "intuitionEn": "Reassign only the partitions affected by consumer membership changes so unaffected lanes keep processing without a global pause.",
+      "difficulty": "intermediate",
+      "tags": ["Apache Kafka", "再均衡", "KIP-848", "高可用消费"],
+      "tagsEn": ["Apache Kafka", "Rebalance", "KIP-848", "Cooperative Protocol"],
+      "definition": "当 Kafka 消费者组中有实例扩容、重启或心跳超时，集群需要重新计算分区归属。传统 Eager 协议会要求全组所有消费者先集体交回全部自分区导致“全局消费停顿（Stop-The-World）”。现代协作增量协议与 KIP-848 服务端协调协议将重平衡拆成增量步骤：协调器只通知需要让出的消费者撤销极少数待迁移分区，其余未变动分区全程不中断拉取与提交，大幅抑制抖动与重复消费。",
+      "definitionEn": "When consumers join, restart, or miss heartbeats in a Kafka group, partition ownership must be recomputed. Legacy eager protocols forced every consumer to revoke all partitions simultaneously, causing a group-wide Stop-The-World pause. Incremental Cooperative Rebalancing and KIP-848's server-side coordinator eliminate global pauses by revoking only the small subset of partitions that actually need to move while all other partitions keep flowing smoothly.",
+      "naming": "Cooperative（协作增量）指成员仅释放需要迁走的局部份额，而非“先全清零再重分”。",
+      "namingEn": "Cooperative indicates partial, phased handoffs instead of revoking every partition before reassignment.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像超市原本 3 条收银通道满员运作，新开了第 4 号收银台——老办法是广播让 3 条通道全部暂停结账重排队；增量再均衡则只把 1 号通道队尾的 3 位顾客引导去 4 号台，2 号和 3 号通道全程照常扫码收款。不像在哪里：如果消费者在两次 poll() 之间处理单批消息耗时超过 max.poll.interval.ms，协调器仍会误判其假死并踢出组引发连环抖动。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like opening checkout lane 4 while lanes 1–3 are busy—eager rebalancing halts every cashier to reshuffle everyone, whereas cooperative rebalancing quietly shifts a few shoppers from lane 1 to lane 4 while lanes 2 and 3 keep scanning uninterrupted. Where it differs: Taking longer than max.poll.interval.ms between poll() calls still makes the broker evict a slow consumer."
+      },
+      "steps": [
+        { "phaseId": "detect", "title": "协调器感知成员拓扑变化", "body": "新消费者加入组或已有实例失联，Group Coordinator 对比目标分配方案计算出最小迁移分区集合。" },
+        { "phaseId": "revoke", "title": "局部撤销待迁移分区并提交位点", "body": "仅需让出分区的消费者提交已消费 Offset 并优雅释放目标分区，其余未变动分区保持全速消费。" },
+        { "phaseId": "assign", "title": "目标成员无缝接管增量分区", "body": "新成员获取移交后的分区并从已提交位点继续拉取，全组在无全局停顿下达成新均衡。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "detect", "title": "Detect Membership Change & Compute Diff", "body": "When a consumer joins or drops, the Group Coordinator calculates the minimal set of partitions needing reassignment." },
+        { "phaseId": "revoke", "title": "Revoke Only Moving Partitions", "body": "Affected owners commit offsets and release only the migrating partitions while untouched partitions continue consuming." },
+        { "phaseId": "assign", "title": "Hand Over to Target Member", "body": "The receiving consumer attaches the released partitions and resumes cleanly from committed offsets with zero global stall." }
+      ],
+      "useCases": [
+        "Kubernetes 滚动发布拥有数百个分区的消费服务，避免发布期间消费延迟雪崩",
+        "配合静态成员标识 group.instance.id 避免短暂重启触发不必要的分区搬迁"
+      ],
+      "useCasesEn": [
+        "Rolling out hundreds of Kafka consumer pods on Kubernetes without triggering consumer lag spikes.",
+        "Combining static group.instance.id with cooperative rebalancing to ignore brief container restarts."
+      ],
+      "pitfalls": [
+        "单条消息同步调慢接口导致心跳或轮询间隔超时，反复触发“再均衡风暴”让整个组长期无法推进位点"
+      ],
+      "pitfallsEn": [
+        "Slow per-record processing exceeding max.poll.interval.ms triggers endless rebalance storms that freeze group progress."
+      ],
+      "relatedIds": ["be-kafka-partition", "kafka-isr-replication", "be-consistent-hashing"],
+      "references": [
+        {
+          "title": "KIP-848: The Next Generation of the Consumer Rebalance Protocol",
+          "source": "Apache Kafka Wiki",
+          "url": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-848%3A+The+Next+Generation+of+the+Consumer+Rebalance+Protocol",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Apache Kafka Documentation — Consumer Group Protocol",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#consumerconfigs",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "局部增量移交 VS 全局零停顿",
+          "titleEn": "INCREMENTAL HANDOFF TIMELINE",
+          "tracks": [
+            {
+              "labelZh": "分区 P0 (稳定)",
+              "labelEn": "PART P0",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.04, "dur": 0.92, "labelZh": "C1 全程不中断持续消费", "labelEn": "C1 Uninterrupted Flow", "accent": true }
+              ]
+            },
+            {
+              "labelZh": "分区 P1 (迁移)",
+              "labelEn": "PART P1",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.04, "dur": 0.34, "labelZh": "C1 消费", "labelEn": "C1 Read" },
+                { "t": 0.4, "dur": 0.16, "labelZh": "交接", "labelEn": "Revoke", "dim": true },
+                { "t": 0.58, "dur": 0.38, "labelZh": "C2 无缝接管", "labelEn": "C2 Takeover", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "detect", "start": 0, "end": 0.36, "labelZh": "感知扩容计算差集", "labelEn": "Detect Topology Diff" },
+          { "id": "revoke", "start": 0.36, "end": 0.58, "labelZh": "仅撤销受影响分区", "labelEn": "Partial Revoke" },
+          { "id": "assign", "start": 0.58, "end": 1, "labelZh": "新成员无缝接管", "labelEn": "Seamless Takeover" }
+        ]
+      }
+    },
+    {
+      "id": "kafka-isr-replication",
+      "nodeId": "be-mq-stream",
+      "titleZh": "ISR 同步副本与高水位 HW",
+      "titleEn": "In-Sync Replicas & High Watermark",
+      "intuition": "只有紧跟主副本节奏的备机才留在同步名单里，消费者绝不能读到尚未全员备妥的消息",
+      "intuitionEn": "Only replicas keeping pace stay inside the In-Sync set, and consumers can only read up to the watermark replicated by all of them.",
+      "difficulty": "advanced",
+      "tags": ["Apache Kafka", "ISR 副本", "高水位 HW", "数据持久性"],
+      "tagsEn": ["Apache Kafka", "ISR", "High Watermark", "Durability"],
+      "definition": "Kafka 为每个分区维护一个 Leader 副本和若干 Follower 副本。所有在超时阈值（replica.lag.time.max.ms）内持续拉取并紧跟 Leader 的副本组成同步副本集（ISR, In-Sync Replicas）。每个分区的末端偏移量称 LEO，而 ISR 中所有副本共同追平的最小偏移量称高水位（High Watermark, HW）——只有 HW 之前的消息才被视作已提交并对消费者可见。配合生产者 acks=all 与 min.insync.replicas>=2，即使主节点突然宕机也能保证零数据丢失。",
+      "definitionEn": "Each Kafka partition elects one Leader and multiple Follower replicas. Followers that stay caught up within replica.lag.time.max.ms belong to the In-Sync Replicas (ISR) set. While each replica tracks its own Log End Offset (LEO), the High Watermark (HW) marks the lowest offset replicated across every member of the ISR—consumers may only read messages below HW. Pairing acks=all with min.insync.replicas >= 2 guarantees zero committed data loss on leader failure.",
+      "naming": "ISR（In-Sync Replicas）动态踢出掉队节点以兼顾低延迟与强一致；HW（High Watermark）划定外部可见的安全提交水位线。",
+      "namingEn": "ISR dynamically evicts lagging brokers to balance latency and safety; High Watermark defines the committed visibility boundary.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像新闻发布会主讲人（Leader）和两位同步速记员（ISR 副本）——虽然主讲人已经讲到第 10 句（LEO），但只有两位速记员都已落笔确认到第 8 句（HW），第 1~8 句才允许正式对外发稿（消费者可见）；若某速记员昏迷掉队，立刻移出同步组不拖慢全场。不像在哪里：现代 Kafka 还引入 Leader Epoch 纪元号修复早年截断日志时偶发的副本日记分叉缺陷。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a speaker (Leader) and two live stenographers (ISR)—even if the speaker reaches sentence 10 (LEO), press releases (consumers) only publish through sentence 8 (HW) once every active stenographer has recorded it; a stalled stenographer leaves the ISR rather than stalling everyone. Where it differs: Kafka adds Leader Epochs to prevent subtle log divergence across rapid failovers."
+      },
+      "steps": [
+        { "phaseId": "append", "title": "Leader 写入本地日志推进 LEO", "body": "生产者消息抵达分区主副本并追加落盘，主副本自身末端位移 LEO 向前推进，但此时尚不可被消费。" },
+        { "phaseId": "fetch", "title": "ISR 副本并发拉取并回报进度", "body": "同步名单内的 Follower 主动发起 Fetch 拉取新批次并写盘，随后在下次拉取请求中上报最新 LEO。" },
+        { "phaseId": "advance", "title": "推进高水位 HW 并开放消费可见", "body": "Leader 计算全部 ISR 副本的最小 LEO 推进 HW，向 acks=all 生产者返回成功并放行消费者读取。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "append", "title": "Append on Leader & Advance LEO", "body": "The partition leader appends incoming batches to its local log segment, advancing its LEO while keeping them uncommitted." },
+        { "phaseId": "fetch", "title": "Replicate Across ISR Followers", "body": "In-sync followers pull batches from the leader, flush to their logs, and acknowledge progress on subsequent fetch calls." },
+        { "phaseId": "advance", "title": "Advance High Watermark & Commit", "body": "Once all ISR members catch up, the leader raises HW, acknowledges acks=all producers, and exposes records to consumers." }
+      ],
+      "useCases": [
+        "金融支付与账单流水配置三副本 + acks=all + min.insync.replicas=2 防止单机宕机丢账",
+        "监控 UnderReplicatedPartitions 指标及时发现网络拥塞或慢盘导致的副本掉队"
+      ],
+      "useCasesEn": [
+        "Running 3x replication with acks=all and min.insync.replicas=2 for zero-loss payment event streams.",
+        "Alerting on UnderReplicatedPartitions to catch degraded disks or network links early."
+      ],
+      "pitfalls": [
+        "开启 unclean.leader.election.enable=true 会允许落后副本强行升主，直接造成已确认消息永久丢失"
+      ],
+      "pitfallsEn": [
+        "Enabling unclean.leader.election allows out-of-sync brokers to take over, permanently truncating committed messages."
+      ],
+      "relatedIds": ["be-kafka-partition", "be-raft-consensus", "kafka-log-segment"],
+      "references": [
+        {
+          "title": "Apache Kafka Documentation — Replication Design & ISR",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#replication",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "KIP-101: Alter Replication Protocol to Use Leader Epoch Rather Than High Watermark",
+          "source": "Apache Kafka Wiki",
+          "url": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-101+-+Alter+Replication+Protocol+to+use+Leader+Epoch+rather+than+High+Watermark+for+Truncation",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "主从副本同步与高水位推进",
+          "titleEn": "LEADER-FOLLOWER SYNC & HW ADVANCE",
+          "nodes": [
+            { "id": "prod", "x": 0.14, "y": 0.5, "zh": "生产者", "en": "Producer", "subZh": "acks=all", "subEn": "acks=all", "highlightPhase": [0, 0.3] },
+            { "id": "ldr", "x": 0.44, "y": 0.5, "zh": "主副本", "en": "Leader", "subZh": "LEO = 10", "subEn": "LEO = 10", "highlightPhase": [0.16, 0.72] },
+            { "id": "f1", "x": 0.76, "y": 0.25, "zh": "副本 F1", "en": "Follower 1", "subZh": "同步追平", "subEn": "In-Sync", "highlightPhase": [0.35, 0.78] },
+            { "id": "f2", "x": 0.76, "y": 0.52, "zh": "副本 F2", "en": "Follower 2", "subZh": "推高 HW=10", "subEn": "HW -> 10", "highlightPhase": [0.42, 0.88] },
+            { "id": "lag", "x": 0.76, "y": 0.8, "zh": "掉队 F3", "en": "Lagging F3", "subZh": "移出名单", "subEn": "Evicted", "dimmed": true }
+          ],
+          "edges": [
+            { "from": "prod", "to": "ldr", "start": 0.04, "end": 0.28, "labelZh": "追加日志", "labelEn": "Append", "accent": true },
+            { "from": "ldr", "to": "f1", "start": 0.3, "end": 0.62, "labelZh": "拉取同步", "labelEn": "Fetch", "accent": true },
+            { "from": "ldr", "to": "f2", "start": 0.36, "end": 0.72, "labelZh": "确认追平", "labelEn": "Ack", "accent": true },
+            { "from": "ldr", "to": "lag", "start": 0.4, "end": 0.65, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "append", "start": 0, "end": 0.32, "labelZh": "主副本追加 LEO", "labelEn": "Leader Append" },
+          { "id": "fetch", "start": 0.32, "end": 0.7, "labelZh": "同步副本拉取确认", "labelEn": "ISR Replication" },
+          { "id": "advance", "start": 0.7, "end": 1, "labelZh": "推进 HW 开放消费", "labelEn": "HW Commit" }
+        ]
+      }
+    },
+    {
+      "id": "kafka-log-segment",
+      "nodeId": "be-mq-stream",
+      "titleZh": "顺序日志段与稀疏索引",
+      "titleEn": "Kafka Log Segments & Sparse Indexing",
+      "intuition": "把无限增长的分区切成定长段文件，用极小的稀疏目录页二分定位再顺序扫描磁盘",
+      "intuitionEn": "Slice growing partitions into rolling segment files paired with compact sparse indexes for O(log N) lookup and sequential disk speed.",
+      "difficulty": "intermediate",
+      "tags": ["Apache Kafka", "日志段", "稀疏索引", "顺序磁盘 I/O"],
+      "tagsEn": ["Apache Kafka", "Log Segment", "Sparse Index", "Sequential I/O"],
+      "definition": "Kafka 单机之所以能跑到每秒数百万吞吐，核心奥秘在于将分区日志切分为一系列滚动的定长段文件（默认 1GB），每个段由 .log 数据文件、.index 偏移量稀疏索引和 .timeindex 时间索引三件套组成。写操作永远只追加到最新活跃段末尾，充分吃满操作系统 PageCache 与磁盘顺序写带宽；读操作先按起始偏移二分定位目标段，再通过 mmap 映射的稀疏索引跳至邻近物理字节位置顺序扫几条即可命中，且过期旧段只需 O(1) 整文件删除。",
+      "definitionEn": "Kafka achieves millions of messages per second by splitting each partition log into rolling segment files (default 1 GB) composed of a .log payload file, a sparse .index offset map, and a .timeindex file. Writes append strictly sequentially to the active segment using OS PageCache; reads binary-search the right segment, look up the nearest physical position in the mmap-backed sparse index, and scan a tiny sequential slice—while retention deletes expired segments in O(1) file unlinks.",
+      "naming": "稀疏索引（Sparse Index）并非每条消息都建索引，而是每隔几 KB 记录一条路标，以极低内存占用换取毫秒定位。",
+      "namingEn": "Sparse Indexing records one pointer per few kilobytes of data rather than per record, fitting comfortably inside RAM.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像按年份装订成册的日记卷宗（1GB 日志段），每册开头只印“每十页的起始编号”（稀疏索引）——想查第 3685 号记录，先一眼锁定 00003000 卷，翻目录跳到第 3680 号所在页，再顺着往后翻 5 行立刻找到；清理七年前日记只需整册扔掉。不像在哪里：传统数据库修改记录需要原地随机覆写，而 Kafka 日志段严格不可变只追加。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like bound logbooks split by volume (1 GB segments) whose table of contents lists every tenth page (sparse index)—jump straight to the right volume, flip to the nearest landmark page, scan five lines, and shred whole expired volumes cleanly. Where it differs: Segments are strictly append-only and immutable rather than updated in place."
+      },
+      "steps": [
+        { "phaseId": "segment", "title": "按基础偏移量定位目标日志段", "body": "每个段文件以首条消息的 20 位 Offset 命名，检索时先在段列表中二分命中目标段文件。" },
+        { "phaseId": "sparse", "title": "二分查询内存映射稀疏索引", "body": "在 mmap 驻留内存的 .index 文件中二分查找不大于目标 Offset 的最近物理文件字节偏移。" },
+        { "phaseId": "scan", "title": "局部顺序扫描命中精确消息", "body": "跳转到 .log 文件的物理字节处向后顺序扫描极小区间（通常 < 4KB），高效读出目标记录。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "segment", "title": "Locate Segment by Base Offset", "body": "Each segment filename encodes its base offset, allowing instant binary search to pick the right file." },
+        { "phaseId": "sparse", "title": "Binary-Search Mmap Sparse Index", "body": "Query the memory-mapped .index file for the largest indexed offset <= target to obtain a physical byte offset." },
+        { "phaseId": "scan", "title": "Sequential Local Scan in .log", "body": "Seek once to that physical position in the .log file and scan sequentially across at most a few kilobytes to hit the exact record." }
+      ],
+      "useCases": [
+        "消费故障后按时间戳回溯（offsetsForTimes）快速重放过去两小时的事件流",
+        "开启日志压缩（Log Compaction）对旧段按 Key 去重保留最新快照，把 Kafka 当作变更日志存储"
+      ],
+      "useCasesEn": [
+        "Rewinding consumer offsets by timestamp via .timeindex to replay historical streams after bug fixes.",
+        "Enabling Log Compaction on closed segments to retain the latest state per key as a durable changelog."
+      ],
+      "pitfalls": [
+        "把 segment.bytes 设得过小会产生海量小文件，迅速耗尽 Linux 文件描述符句柄与内存映射区域上限"
+      ],
+      "pitfallsEn": [
+        "Setting segment.bytes too small spawns thousands of tiny files that exhaust OS file descriptors and vm.max_map_count limits."
+      ],
+      "relatedIds": ["be-zero-copy", "be-lsm-tree", "kafka-isr-replication"],
+      "references": [
+        {
+          "title": "Apache Kafka Documentation — Persistence & Log Architecture",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#persistence",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Apache Kafka Documentation — Log Compaction",
+          "source": "Apache Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/#compaction",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "三级跳跃定位分区日志消息",
+          "titleEn": "SEGMENT -> SPARSE INDEX -> LOG SCAN",
+          "stages": [
+            { "zh": "段文件表", "en": "Segments", "subZh": "二分定位卷", "subEn": "Base Offset" },
+            { "zh": "稀疏索引", "en": ".index", "subZh": "mmap 跳表", "subEn": "Byte Pos" },
+            { "zh": "数据文件", "en": ".log", "subZh": "顺序扫 4KB", "subEn": "Seq Scan" },
+            { "zh": "精确命中", "en": "Record", "subZh": "零拷输出", "subEn": "Matched" }
+          ],
+          "flowLabelZh": "卷二分 → 稀疏字节跳转 → 局部顺序扫盘",
+          "flowLabelEn": "BINARY SEARCH -> SEEK -> SHORT SCAN"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "segment", "start": 0, "end": 0.32, "labelZh": "二分命中日志段", "labelEn": "Pick Segment" },
+          { "id": "sparse", "start": 0.32, "end": 0.66, "labelZh": "稀疏索引定位字节", "labelEn": "Sparse Index Seek" },
+          { "id": "scan", "start": 0.66, "end": 1, "labelZh": "局部顺序扫盘命中", "labelEn": "Local Scan Hit" }
+        ]
+      }
+    },
+    {
+      "id": "flink-watermark",
+      "nodeId": "be-flink",
+      "titleZh": "事件时间与 Watermark 水位线",
+      "titleEn": "Event Time & Flink Watermarks",
+      "intuition": "在乱序迟到的实时数据流里插进单调递增的虚拟时钟刻度，决定何时关窗结算",
+      "intuitionEn": "Inject monotonically advancing event-time clock markers into out-of-order streams to decide when time windows can safely fire.",
+      "difficulty": "intermediate",
+      "tags": ["Apache Flink", "水位线", "事件时间", "乱序处理"],
+      "tagsEn": ["Apache Flink", "Watermark", "Event Time", "Out-of-Order Streams"],
+      "definition": "分布式网络传输必然导致移动端埋点或物联网传感器事件乱序到达。Apache Flink 区分事件真实发生的 Event Time 与机器收到的 Processing Time，并在数据流中穿插携带时间戳 T 的特殊记录——Watermark（水位线），向后续窗口算子宣告：“事件时间早于 T 的数据理论上已全部抵达”。通常通过设定最大允许乱序宽容度（BoundedOutOfOrderness = maxEventTime - delay），在低延迟与计算准确度之间做出精确权衡，极端迟到数据可路由至侧输出流兜底修正。",
+      "definitionEn": "Network jitter inevitably delivers mobile or IoT events out of chronological order. Apache Flink distinguishes Event Time (when an event occurred) from Processing Time and injects monotonic Watermark(T) markers directly into the stream—asserting that no more events with timestamps < T are expected. BoundedOutOfOrderness strategies (T = maxSeen - delay) trade bounded latency for deterministic window accuracy, while exceptionally late records can be captured via side outputs.",
+      "naming": "Watermark 意为水文刻度标尺：当水位线漫过窗口结束时间时，触发该时间窗口聚合计算。",
+      "namingEn": "Like a tide gauge rising past a threshold, a Watermark crossing a window's end time triggers deterministic evaluation.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像国际长跑比赛终点裁判——虽然选手按起跑枪响时间排名（事件时间），但网络延迟可能让后跑的先报成绩；裁判规定“最晚多等 5 秒容错”（水位线延迟），时间标尺一越过 10:00 关门线就立刻发奖结算，超过 5 秒才补交的成绩单走补录通道（Side Output）。不像在哪里：如果上游某个空闲 Kafka 分区长期无数据，多流汇合取最小水位线规则会卡住全局时钟，必须配置 withIdleness 超时跳过空闲分区。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a marathon judge waiting a fixed 5-second grace period after the cutoff clock before awarding rankings, routing straggling timing chips to an exception desk (side output). Where it differs: Because multi-input operators advance by the minimum incoming watermark, one idle upstream partition can stall the entire job unless idleness detection is configured."
+      },
+      "steps": [
+        { "phaseId": "arrive", "title": "乱序事件携带原始时间戳入流", "body": "来自不同网络链路的数据按乱序抵达源算子，系统提取每条记录内置的业务发生时间戳。" },
+        { "phaseId": "emit", "title": "按最大乱序宽容度生成单调水位线", "body": "算子追踪已见最大事件时间并减去容错窗口生成 Watermark，随数据流单调向下游广播。" },
+        { "phaseId": "trigger", "title": "水位线越过窗尾触发确定性结算", "body": "当 Watermark >= WindowEnd 时窗口闭合输出聚合结果，超期迟到记录转入侧输出流补算。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "arrive", "title": "Ingest Out-of-Order Timestamped Events", "body": "Events arrive out of sequence across network links; Flink extracts each record's intrinsic event timestamp." },
+        { "phaseId": "emit", "title": "Emit Monotonic Watermark Markers", "body": "The watermark generator tracks maxEventTime minus a bounded lag and emits non-decreasing Watermarks downstream." },
+        { "phaseId": "trigger", "title": "Close Window & Route Late Outliers", "body": "Once Watermark >= WindowEnd, the window fires deterministically; late stragglers route cleanly to a side output." }
+      ],
+      "useCases": [
+        "弱网移动 App 断网重连后批量补传点击日志，仍能精确归入真实发生那一分钟的实时大盘",
+        "金融反欺诈滑窗规则基于精确交易发生时刻统计 5 分钟内频次，不因机房抖动误报"
+      ],
+      "useCasesEn": [
+        "Attributing delayed mobile telemetry accurately to the minute it actually occurred on real-time dashboards.",
+        "Running fraud-detection sliding windows on true transaction timestamps immune to ingestion lag spikes."
+      ],
+      "pitfalls": [
+        "忘记配置空闲数据源超时（withIdleness），只要一个上游分区没新流量就会导致全作业窗口永远不触发"
+      ],
+      "pitfallsEn": [
+        "Omitting watermark idleness detection causes a single quiet Kafka partition to freeze window firing across the entire Flink pipeline."
+      ],
+      "relatedIds": ["flink-checkpoint", "flink-state-window", "be-kafka-partition"],
+      "references": [
+        {
+          "title": "Apache Flink Docs — Event Time & Generating Watermarks",
+          "source": "Apache Flink Docs",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Streaming Systems: Event Time & Watermarks",
+          "source": "Tyler Akidau et al. (O'Reilly)",
+          "url": "https://www.oreilly.com/library/view/streaming-systems/9781491983867/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "乱序事件流与单调时钟刻度推进",
+          "titleEn": "OUT-OF-ORDER EVENTS & WATERMARK CLOCK",
+          "tracks": [
+            {
+              "labelZh": "乱序事件",
+              "labelEn": "EVENTS",
+              "kind": "pulses",
+              "events": [
+                { "t": 0.12, "labelZh": "t=10", "labelEn": "t=10" },
+                { "t": 0.24, "labelZh": "t=14", "labelEn": "t=14" },
+                { "t": 0.36, "labelZh": "t=11(迟)", "labelEn": "t=11(late)", "accent": true },
+                { "t": 0.62, "labelZh": "t=18", "labelEn": "t=18" },
+                { "t": 0.84, "labelZh": "t=09(超)", "labelEn": "t=09(side)", "dim": true }
+              ]
+            },
+            {
+              "labelZh": "水位线",
+              "labelEn": "WM CLOCK",
+              "kind": "pulses",
+              "events": [
+                { "t": 0.28, "labelZh": "WM=11", "labelEn": "WM=11" },
+                { "t": 0.56, "labelZh": "WM=15 关窗", "labelEn": "WM=15 FIRE", "accent": true },
+                { "t": 0.86, "labelZh": "WM=18", "labelEn": "WM=18" }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "arrive", "start": 0, "end": 0.36, "labelZh": "乱序事件进入", "labelEn": "Out-of-Order Ingest" },
+          { "id": "emit", "start": 0.36, "end": 0.66, "labelZh": "推进水位线关窗", "labelEn": "Advance & Fire" },
+          { "id": "trigger", "start": 0.66, "end": 1, "labelZh": "超期侧流兜底", "labelEn": "Side-Output Late" }
+        ]
+      }
+    },
+    {
+      "id": "flink-checkpoint",
+      "nodeId": "be-flink",
+      "titleZh": "分布式快照 Checkpoint 与对齐",
+      "titleEn": "Distributed Checkpoints & Barrier Alignment",
+      "intuition": "向所有数据通道注入同步路标屏障，在不停止计算的前提下给整个集群状态拍出精确一致的全家福",
+      "intuitionEn": "Inject lightweight barrier markers through active data streams to capture globally consistent distributed snapshots without stopping computation.",
+      "difficulty": "advanced",
+      "tags": ["Apache Flink", "分布式快照", "Chandy-Lamport", "精确一次"],
+      "tagsEn": ["Apache Flink", "Checkpoint", "Chandy-Lamport", "Exactly-Once"],
+      "definition": "Apache Flink 基于异步屏障快照（ABS，Chandy-Lamport 算法的流式演化）实现低开销分布式容错。JobManager 周期性向所有 Source 注入带有递增编号的 Checkpoint Barrier：Barrier 随普通数据流一路向下游传播；当多输入算子集齐所有上游通道的同号 Barrier（对齐）时，立刻将本地算子状态异步快照持久化到 HDFS/S3，同时连带记录上游 Kafka 消费偏移量。一旦任意节点故障，集群整体回滚到最近一次成功快照重放，从而结合两阶段提交 Sink 达成端到端 Exactly-Once 语义。",
+      "definitionEn": "Apache Flink implements fault tolerance via Asynchronous Barrier Snapshotting (a streaming variant of Chandy-Lamport). The JobManager periodically injects numbered Checkpoint Barriers into all sources. Barriers flow alongside regular records; when a multi-input operator aligns barriers from every upstream channel, it asynchronously snapshots local state to durable storage (S3/HDFS) alongside exact Kafka source offsets. On failure, the job restores the latest consistent snapshot—enabling end-to-end Exactly-Once semantics when paired with two-phase-commit sinks.",
+      "naming": "Checkpoint 由系统自动周期触发用于故障恢复；Savepoint 则由运维手动触发，用于跨版本升级与停机迁徙。",
+      "namingEn": "Checkpoints are automatic lightweight recovery snapshots; Savepoints are manual portable snapshots for upgrades and migrations.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像多条快递分拣传送带同时运行，总控室隔一分钟在每条带子上放一张蓝色分隔牌（Barrier）——汇合分拣台等每条带子的 5 号蓝牌全到齐时，瞬间对记账本拍张照（异步快照）再放行后面的包裹；万一断电重启，所有带子退回 5 号蓝牌处重新分拣，绝不多算漏算。不像在哪里：高反压场景下等待严格对齐会拖慢快照，Flink 允许开启 Unaligned Checkpoint 把在途缓冲数据一并存入快照换取快速完成。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like dropping numbered blue divider cards (Barriers) onto parallel conveyor belts—when every belt's #5 card reaches the merge station, workers snap a photo of the ledger (async snapshot) before resuming; after a blackout, all belts rewind cleanly to card #5. Where it differs: Under heavy backpressure, Flink can enable Unaligned Checkpoints to snapshot in-flight buffers rather than waiting for alignment."
+      },
+      "steps": [
+        { "phaseId": "inject", "title": "源算子记录位移并注入屏障", "body": "协调器触发快照后，所有 Source 记录当前输入流偏移量并将 Barrier #N 插入正常事件流中。" },
+        { "phaseId": "align", "title": "多路输入汇合对齐触发异步快照", "body": "下游算子收到所有上游通道的 Barrier #N 后，后台线程异步将 RocksDB 增量状态上传远端对象存储。" },
+        { "phaseId": "ack", "title": "全图确认完成全局一致快照", "body": "当所有 Sink 均回报确认，JobManager 标记快照 #N 永久生效，作为下次故障恢复的精确还原点。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "inject", "title": "Snapshot Offsets & Inject Barriers", "body": "The coordinator triggers checkpoint #N; sources record current partition offsets and inject Barrier #N into their streams." },
+        { "phaseId": "align", "title": "Align Multi-Input Barriers & Async Upload", "body": "Downstream operators wait for Barrier #N across inputs and asynchronously persist incremental RocksDB state to remote storage." },
+        { "phaseId": "ack", "title": "Acknowledge Globally Consistent Snapshot", "body": "Once every sink acknowledges Barrier #N, the JobManager commits the checkpoint metadata as the active recovery anchor." }
+      ],
+      "useCases": [
+        "实时广告计费、风控统计与湖仓入库（Iceberg/Paimon）保障故障重启不重不漏",
+        "在集群扩缩容或升级业务代码前触发 Savepoint 完整保留数小时累加状态"
+      ],
+      "useCasesEn": [
+        "Guaranteeing zero double-counting in real-time ad billing and lakehouse streaming writes (Iceberg/Paimon).",
+        "Migrating stateful streaming jobs across cluster resizes or code upgrades via portable Savepoints."
+      ],
+      "pitfalls": [
+        "下游反压严重时对齐屏障迟迟无法抵达导致快照频频超时，应优先消除瓶颈或启用非对齐快照"
+      ],
+      "pitfallsEn": [
+        "Severe downstream backpressure delays barrier propagation and causes checkpoint timeouts; resolve bottlenecks or enable unaligned checkpoints."
+      ],
+      "relatedIds": ["flink-watermark", "flink-state-window", "be-backpressure"],
+      "references": [
+        {
+          "title": "Apache Flink Docs — Stateful Stream Processing & Checkpointing",
+          "source": "Apache Flink Docs",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Lightweight Asynchronous Snapshots for Distributed Dataflows (Carbone et al.)",
+          "source": "arXiv Paper",
+          "url": "https://arxiv.org/abs/1506.08603",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "多路屏障对齐与远端状态持久化",
+          "titleEn": "BARRIER ALIGNMENT & ASYNC SNAPSHOT",
+          "nodes": [
+            { "id": "s1", "x": 0.16, "y": 0.28, "zh": "源通道 A", "en": "Source A", "subZh": "注入屏障 #N", "subEn": "Barrier #N", "highlightPhase": [0, 0.34] },
+            { "id": "s2", "x": 0.16, "y": 0.72, "zh": "源通道 B", "en": "Source B", "subZh": "注入屏障 #N", "subEn": "Barrier #N", "highlightPhase": [0.05, 0.4] },
+            { "id": "op", "x": 0.5, "y": 0.5, "zh": "汇合算子", "en": "Operator", "subZh": "双路对齐", "subEn": "Align #N", "highlightPhase": [0.34, 0.72] },
+            { "id": "s3", "x": 0.84, "y": 0.26, "zh": "远端存储", "en": "S3 / HDFS", "subZh": "异步刷快照", "subEn": "State SST", "highlightPhase": [0.64, 1] },
+            { "id": "sink", "x": 0.84, "y": 0.74, "zh": "事务 Sink", "en": "2PC Sink", "subZh": "确认提交", "subEn": "Commit Ack", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "s1", "to": "op", "start": 0.05, "end": 0.36, "labelZh": "屏障流", "labelEn": "Barrier", "accent": true },
+            { "from": "s2", "to": "op", "start": 0.12, "end": 0.44, "labelZh": "屏障流", "labelEn": "Barrier", "accent": true },
+            { "from": "op", "to": "s3", "start": 0.58, "end": 0.9, "labelZh": "异步快照", "labelEn": "Upload", "accent": true },
+            { "from": "op", "to": "sink", "start": 0.64, "end": 0.96, "labelZh": "下游透传", "labelEn": "Forward", "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "inject", "start": 0, "end": 0.36, "labelZh": "源端注入屏障", "labelEn": "Inject Barriers" },
+          { "id": "align", "start": 0.36, "end": 0.7, "labelZh": "多路对齐快照", "labelEn": "Align & Snapshot" },
+          { "id": "ack", "start": 0.7, "end": 1, "labelZh": "持久确认提交", "labelEn": "Durable Commit" }
+        ]
+      }
+    },
+    {
+      "id": "flink-state-window",
+      "nodeId": "be-flink",
+      "titleZh": "键控状态后端与窗口算子",
+      "titleEn": "Keyed State Backends & Stream Windows",
+      "intuition": "把无界数据流按业务主键切进本地状态格，再按滚动、滑动或会话窗口定时折叠成结果",
+      "intuitionEn": "Partition unbounded streams by key into local state backends and fold events across tumbling, sliding, or session windows.",
+      "difficulty": "intermediate",
+      "tags": ["Apache Flink", "键控状态", "RocksDB", "时间窗口"],
+      "tagsEn": ["Apache Flink", "Keyed State", "RocksDB", "Windowing"],
+      "definition": "无界数据流无法等待数据全部到齐再聚合，Flink 通过 keyBy() 将相同业务键（如 userId）的数据路由到固定并行子任务，为其维护本地隔离的键控状态（Keyed State：Value/List/MapState）。针对超大 TB 级状态，嵌入式 RocksDB 状态后端基于 LSM-Tree 将热数据留在内存、冷数据溢写本地 SSD 并支持增量快照。窗口算子（滚动 Tumbling、滑动 Sliding、会话 Session）则持续把每条流记录增量折叠进对应时间桶状态中。",
+      "definitionEn": "Because unbounded streams never end, Flink uses keyBy() to route all records sharing a business key to a single parallel subtask owning local Keyed State (Value, List, or MapState). For terabyte-scale state, the embedded RocksDB backend stores state off-heap and on local SSDs via an LSM-Tree with incremental checkpoints. Tumbling, Sliding, and Session window operators continuously fold arriving records into per-key time buckets.",
+      "naming": "Keyed State 严格按 Key 划分归属，使每个并行算子只需读写本地状态而无需跨网络查远程数据库。",
+      "namingEn": "Keyed State shards ownership strictly by key so subtasks read and update local embedded storage without remote RPC hops.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像快递分拣中心按收件人邮编把包裹分给不同工位（keyBy），每个工位面前摆着几只按时段标号的筐子（滚动/滑动窗口）和一个带超大磁盘抽屉的笔记本（RocksDB 本地状态），包裹随到随累加计件，到点整筐打包发走。不像在哪里：如果未给状态设置过期清理时间（State TTL），再大的本地磁盘也会被沉睡数年的僵尸 Key 逐渐填爆。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like sorting mail by postal code onto dedicated desks (keyBy), where each clerk keeps time-labeled bins (windows) and a deep filing cabinet (RocksDB) to tally items locally before dispatching each bin on schedule. Where it differs: Without configuring State TTL, dormant keys accumulate forever and eventually fill local disks."
+      },
+      "steps": [
+        { "phaseId": "keyby", "title": "按业务主键哈希路由分流", "body": "keyBy() 对主键做 KeyGroup 哈希路由，确保同一用户或订单的所有历史事件必定命中同一计算节点。" },
+        { "phaseId": "fold", "title": "增量折叠写入本地状态后端", "body": "借助 AggregateFunction 边来边算仅存中间累加器，结合 RocksDB 实现低 GC、超内存容量存储。" },
+        { "phaseId": "emit", "title": "窗口到期输出并按 TTL 清理", "body": "水位线触发窗口输出最终聚合指标，随后释放过期窗口与超龄状态条目保持存储平稳。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "keyby", "title": "Hash-Partition Stream via keyBy", "body": "keyBy() hashes business keys into key groups so every event for a given entity hits the same subtask." },
+        { "phaseId": "fold", "title": "Incrementally Fold into Local State", "body": "AggregateFunction maintains compact running accumulators inside the local HashMap or RocksDB state backend." },
+        { "phaseId": "emit", "title": "Emit Window Output & Expire TTL", "body": "Watermarks flush window aggregates downstream and purge expired window buckets and stale TTL keys." }
+      ],
+      "useCases": [
+        "电商大促实时统计各店铺每分钟成交额（滚动窗口）与近 10 分钟热销榜（滑动窗口）",
+        "按用户静默 30 分钟切分活跃会话（Session Window），实时计算留存与转化漏斗"
+      ],
+      "useCasesEn": [
+        "Computing per-merchant 1-minute GMV (tumbling) and rolling 10-minute leaderboards (sliding) during peak sales.",
+        "Grouping user clickstreams separated by 30-minute inactivity gaps via dynamic Session Windows."
+      ],
+      "pitfalls": [
+        "对热点大 Key（如官方默认账号或 null 键）直接 keyBy 会引发严重数据倾斜，应先加随机盐局部预聚合再二次汇总"
+      ],
+      "pitfallsEn": [
+        "Partitioning directly on skewed hot keys (such as null or system IDs) overloads one subtask; apply salted two-stage pre-aggregation."
+      ],
+      "relatedIds": ["flink-watermark", "flink-checkpoint", "be-lsm-tree"],
+      "references": [
+        {
+          "title": "Apache Flink Docs — Working with State & State Backends",
+          "source": "Apache Flink Docs",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/state/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Apache Flink Docs — Windows Operators",
+          "source": "Apache Flink Docs",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "滚动、滑动与会话时间窗口切分",
+          "titleEn": "TUMBLING, SLIDING & SESSION WINDOWS",
+          "tracks": [
+            {
+              "labelZh": "滚动窗口",
+              "labelEn": "TUMBLING",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.05, "dur": 0.28, "labelZh": "W1", "labelEn": "W1", "accent": true },
+                { "t": 0.35, "dur": 0.28, "labelZh": "W2", "labelEn": "W2", "accent": true },
+                { "t": 0.65, "dur": 0.28, "labelZh": "W3", "labelEn": "W3", "accent": true }
+              ]
+            },
+            {
+              "labelZh": "滑动窗口",
+              "labelEn": "SLIDING",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.05, "dur": 0.42, "labelZh": "S1", "labelEn": "S1" },
+                { "t": 0.26, "dur": 0.42, "labelZh": "S2", "labelEn": "S2", "accent": true },
+                { "t": 0.48, "dur": 0.42, "labelZh": "S3", "labelEn": "S3" }
+              ]
+            },
+            {
+              "labelZh": "会话窗口",
+              "labelEn": "SESSION",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.08, "dur": 0.34, "labelZh": "活跃段 A", "labelEn": "Active A", "accent": true },
+                { "t": 0.62, "dur": 0.28, "labelZh": "活跃段 B", "labelEn": "Active B", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "keyby", "start": 0, "end": 0.33, "labelZh": "按键路由入窗", "labelEn": "KeyBy Assign" },
+          { "id": "fold", "start": 0.33, "end": 0.67, "labelZh": "增量折叠状态", "labelEn": "State Fold" },
+          { "id": "emit", "start": 0.67, "end": 1, "labelZh": "关窗输出与过期", "labelEn": "Emit & Expire" }
+        ]
+      }
+    },
+    {
+      "id": "db-bplustree",
+      "nodeId": "be-storage-engine",
+      "titleZh": "B+ 树聚簇索引与页分裂",
+      "titleEn": "B+Tree Clustered Index & Page Splits",
+      "intuition": "把千万行数据压进三层矮胖的 16KB 磁盘页树里，叶子彼此牵手让范围扫描一顺到底",
+      "intuitionEn": "Pack millions of rows into a shallow 3-level tree of 16 KB disk pages whose linked leaves turn range scans into fast sequential reads.",
+      "difficulty": "beginner",
+      "tags": ["MySQL InnoDB", "B+ 树索引", "聚簇页", "页分裂"],
+      "tagsEn": ["MySQL InnoDB", "B+Tree Index", "Clustered Page", "Page Split"],
+      "definition": "MySQL InnoDB 存储引擎以 16KB 固定数据页为单位构建多路平衡 B+ 树。非叶子节点仅存放路由主键与页指针，单页可扇出上千分支，使千万级记录树高仅 3~4 层（至多 3 次磁盘 I/O）；完整行数据直接按主键顺序存放在聚簇索引（Clustered Index）的叶子页中，且叶子页以双向链表相连，极速支撑 BETWEEN 与 ORDER BY 范围扫描。当随机主键插入填满的叶子页时，会触发昂贵的页分裂（Page Split）与空间碎片。",
+      "definitionEn": "MySQL InnoDB organizes tables into 16 KB pages forming a high-fanout balanced B+Tree. Internal nodes store only routing keys and child pointers—giving a fanout of ~1,000 so tens of millions of rows fit within 3–4 levels. Full row payloads reside directly inside the clustered index leaves linked in a doubly linked list for blazing sequential range scans. Inserting random keys into full pages forces expensive page splits and fragmented fill factors.",
+      "naming": "聚簇（Clustered）意为“数据行本身就聚集在主键索引的叶子页里”，而非索引与数据分离存放；辅助索引的叶子只存主键值，回表再查聚簇树。",
+      "namingEn": "Clustered means the actual row tuples live directly inside the primary key's leaf pages; secondary indexes store primary keys and look back up when needed.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像按学号顺序编排的三级字典目录——首页查部首（根页）、二级查页码段（枝页）、翻到正文页直接看到完整学生档案（聚簇叶子），而且相邻两页紧挨着方便连续翻阅；如果硬要在装满的中间页塞进一个随机编号（UUID 主键），整页纸必须一分为二重新装订（页分裂）。不像在哪里：辅助索引若已包含查询所需的全部列（覆盖索引），就无需再二次“回表”翻查聚簇叶子。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a three-level encyclopedia where the final leaf page holds the full entry and adjacent pages flow sequentially; squeezing a random UUID entry into a full middle page forces splitting one sheet into two (page split). Where it differs: Covering secondary indexes satisfy queries directly from their own leaves without jumping back to the clustered table."
+      },
+      "steps": [
+        { "phaseId": "descend", "title": "三层极矮树高快速二分路由", "body": "查询从常驻内存的根页出发，每层在 16KB 页目录内二分定位下一层子页号，仅 2~3 跳抵达叶子。" },
+        { "phaseId": "leaf", "title": "命中聚簇叶子页或顺链范围扫描", "body": "点查直接读出完整行数据；范围查询沿叶子页双向指针顺序向后翻页，避免重复回根遍历。" },
+        { "phaseId": "split", "title": "满页插入触发页分裂与指针调整", "body": "向已满叶子页中间写入无序主键时，引擎分配新页搬走一半记录并更新父页指针；自增主键则始终末尾追加。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "descend", "title": "Binary-Search Down Shallow Tree", "body": "Lookups descend from the memory-cached root across 16 KB internal nodes, reaching the target leaf in just 2–3 hops." },
+        { "phaseId": "leaf", "title": "Read Clustered Row or Scan Linked Leaves", "body": "Point queries read full rows directly; range queries walk the doubly linked leaf chain sequentially." },
+        { "phaseId": "split", "title": "Handle Page Splits on Random Writes", "body": "Mid-page insertions into a full leaf allocate a new page and move half the rows, whereas monotonic keys append cleanly at the tail." }
+      ],
+      "useCases": [
+        "选用趋势递增主键（自增 ID 或 Snowflake/UUIDv7）避免聚簇页频繁分裂与缓冲池碎片化",
+        "设计联合索引遵循最左前缀原则并尽量构成覆盖索引，彻底省去回表随机 I/O"
+      ],
+      "useCasesEn": [
+        "Choosing monotonically increasing primary keys (auto-increment, Snowflake, or UUIDv7) to avoid page splits and write amplification.",
+        "Crafting composite covering indexes along the leftmost prefix to serve queries without table lookups."
+      ],
+      "pitfalls": [
+        "在索引列上套用函数或隐式类型转换会破坏 B+ 树有序性，导致优化器放弃索引退化为全表扫描"
+      ],
+      "pitfallsEn": [
+        "Wrapping indexed columns in functions or causing implicit type casts breaks B+Tree ordering and forces full table scans."
+      ],
+      "relatedIds": ["be-lsm-tree", "db-mvcc-undo", "db-wal-redo"],
+      "references": [
+        {
+          "title": "MySQL 8.4 Reference Manual — Clustered and Secondary Indexes",
+          "source": "MySQL Official Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "MySQL 8.4 Reference Manual — Physical Structure of an InnoDB Index",
+          "source": "MySQL Official Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "三层 16KB 索引页与双向叶子链",
+          "titleEn": "3-LEVEL B+TREE & LINKED LEAVES",
+          "nodes": [
+            { "id": "root", "x": 0.5, "y": 0.22, "zh": "根路由页", "en": "Root Page", "subZh": "常驻内存", "subEn": "In RAM", "highlightPhase": [0, 0.34] },
+            { "id": "b1", "x": 0.3, "y": 0.48, "zh": "枝页 [1-50]", "en": "Branch L", "highlightPhase": [0.24, 0.58] },
+            { "id": "b2", "x": 0.7, "y": 0.48, "zh": "枝页 [51-99]", "en": "Branch R", "highlightPhase": [0.28, 0.6] },
+            { "id": "l1", "x": 0.22, "y": 0.78, "zh": "叶子页 1", "en": "Leaf 1", "subZh": "完整行", "subEn": "Rows", "highlightPhase": [0.55, 0.85] },
+            { "id": "l2", "x": 0.54, "y": 0.78, "zh": "叶子页 2", "en": "Leaf 2", "subZh": "范围顺扫", "subEn": "Range", "highlightPhase": [0.64, 1] },
+            { "id": "l3", "x": 0.82, "y": 0.78, "zh": "分裂新页", "en": "Split Leaf", "subZh": "半数迁移", "subEn": "50% Move", "highlightPhase": [0.76, 1] }
+          ],
+          "edges": [
+            { "from": "root", "to": "b1", "start": 0.04, "end": 0.32, "accent": true },
+            { "from": "root", "to": "b2", "start": 0.08, "end": 0.36, "dashed": true },
+            { "from": "b1", "to": "l1", "start": 0.34, "end": 0.62, "accent": true },
+            { "from": "l1", "to": "l2", "start": 0.62, "end": 0.88, "labelZh": "叶子链表", "labelEn": "Next Leaf", "accent": true },
+            { "from": "l2", "to": "l3", "start": 0.74, "end": 0.96, "labelZh": "页分裂", "labelEn": "Split", "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "descend", "start": 0, "end": 0.38, "labelZh": "根枝快速路由", "labelEn": "Root-Branch Route" },
+          { "id": "leaf", "start": 0.38, "end": 0.74, "labelZh": "命中叶子顺链扫", "labelEn": "Leaf & Range Scan" },
+          { "id": "split", "start": 0.74, "end": 1, "labelZh": "满页分裂维护平衡", "labelEn": "Leaf Page Split" }
+        ]
+      }
+    },
+    {
+      "id": "db-mvcc-undo",
+      "nodeId": "be-storage-engine",
+      "titleZh": "MVCC 多版本读视图与 Undo 链",
+      "titleEn": "MVCC ReadView & Undo Log Chains",
+      "intuition": "给每一行数据挂上历史版本回滚链，让读事务各看各的时间快照、读写互不阻塞",
+      "intuitionEn": "Attach an undo version chain to every modified row so concurrent readers inspect consistent point-in-time snapshots without blocking writers.",
+      "difficulty": "advanced",
+      "tags": ["MySQL InnoDB", "MVCC", "Undo Log", "事务隔离"],
+      "tagsEn": ["MySQL InnoDB", "MVCC", "Undo Log", "Snapshot Isolation"],
+      "definition": "多版本并发控制（MVCC）使数据库在高并发下实现“读不加锁、读写不冲突”。在 MySQL InnoDB 中，每行聚簇记录隐藏着最近修改它的事务号 trx_id 与指向旧版本的回滚指针 roll_ptr；每次更新都会把前镜像写入 Undo Log 并串联成版本链。查询执行快照读时，引擎生成一份 ReadView（记录当前活跃未提交事务列表），沿版本链向历史回溯，直到找到第一个对当前 ReadView 可见的已提交版本返回。",
+      "definitionEn": "Multi-Version Concurrency Control lets readers and writers run concurrently without locking each other out. In InnoDB, every clustered row carries hidden trx_id and roll_ptr columns pointing to prior row images chained inside Undo Logs. When a query performs a snapshot read, InnoDB consults a ReadView containing currently active transaction IDs and walks the undo chain backward until locating the latest committed version visible to that snapshot.",
+      "naming": "Read Committed 每次 SELECT 生成新 ReadView；Repeatable Read 在首次查询固定一份 ReadView 贯穿整个事务。",
+      "namingEn": "Read Committed refreshes the ReadView per statement; Repeatable Read freezes one ReadView for the entire transaction.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像 Git 仓库的历史提交链（Undo 版本链）——同事正在分支上改最新代码（未提交写事务），你打开自己检出的快照标签（ReadView）依然安稳阅读干净的旧版，双方互不卡壳。不像在哪里：如果某个大报表查询拖着古老的 ReadView 几小时不提交，后台 Purge 线程就不敢清理这条巨长 Undo 链，会把磁盘与查询性能双双拖垮。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like reading a tagged Git commit (ReadView) while coworkers edit newer commits on top—readers see clean history without stalling writers. Where it differs: Holding an idle transaction open for hours prevents InnoDB's purge threads from reclaiming old undo chains, bloating storage and slowing lookups."
+      },
+      "steps": [
+        { "phaseId": "chain", "title": "写事务更新行并串联 Undo 旧版本", "body": "事务修改行记录前先把旧值写入 Undo Log，并让新行的 roll_ptr 指向旧快照，形成时间倒序版本链。" },
+        { "phaseId": "view", "title": "读事务生成 ReadView 活跃名单", "body": "普通 SELECT 启动时记录此刻尚未提交的活跃事务集合与高低水位，作为判断版本可见性的标尺。" },
+        { "phaseId": "walk", "title": "沿版本链回溯命中可见快照", "body": "若当前行 trx_id 属于活跃或未来事务则不可见，引擎顺 roll_ptr 回退历史直到取出合法版本。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "chain", "title": "Write New Row & Link Undo Snapshot", "body": "Before mutating a row, InnoDB records the prior image in Undo Log and links roll_ptr to build a historical version chain." },
+        { "phaseId": "view", "title": "Capture ReadView Active Set", "body": "A snapshot SELECT records active uncommitted transaction IDs and watermark bounds to judge visibility." },
+        { "phaseId": "walk", "title": "Traverse Undo Chain to Visible Version", "body": "If the latest trx_id is active or newer, InnoDB follows roll_ptr backward until returning the newest visible committed row." }
+      ],
+      "useCases": [
+        "在线商城高峰期一边持续下单改库存，一边跑无锁对账快照查询而不阻塞交易",
+        "使用 SELECT ... FOR UPDATE 显式切换为“当前读”获取最新提交值并加行锁防超卖"
+      ],
+      "useCasesEn": [
+        "Running consistent analytics snapshots concurrently against live OLTP order updates without blocking writes.",
+        "Switching explicitly to locking current reads (SELECT ... FOR UPDATE) when strict balance checks are needed."
+      ],
+      "pitfalls": [
+        "开启长事务忘记提交会导致 Undo Log 暴涨与版本链过长，拖慢全表所有后续查询"
+      ],
+      "pitfallsEn": [
+        "Long-running idle transactions pin the oldest ReadView, blocking undo purge and degrading performance across the table."
+      ],
+      "relatedIds": ["db-bplustree", "db-wal-redo", "spring-tx-propagation"],
+      "references": [
+        {
+          "title": "MySQL 8.4 Reference Manual — InnoDB Multi-Versioning",
+          "source": "MySQL Official Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "PostgreSQL Documentation — Concurrency Control (MVCC)",
+          "source": "PostgreSQL Official Docs",
+          "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "READVIEW 沿回滚指针穿透历史快照",
+          "titleEn": "READVIEW UNDO VERSION TRAVERSAL",
+          "nodes": [
+            { "id": "rv", "x": 0.16, "y": 0.28, "zh": "读视图", "en": "ReadView", "subZh": "活跃:[205]", "subEn": "Active:[205]", "highlightPhase": [0, 0.36] },
+            { "id": "v3", "x": 0.5, "y": 0.28, "zh": "最新行 v3", "en": "Row v3", "subZh": "trx=205 未提交", "subEn": "Uncommitted", "dimmed": true },
+            { "id": "v2", "x": 0.5, "y": 0.72, "zh": "旧版本 v2", "en": "Undo v2", "subZh": "trx=201 已提交", "subEn": "Committed", "highlightPhase": [0.44, 0.86] },
+            { "id": "v1", "x": 0.84, "y": 0.72, "zh": "更早 v1", "en": "Undo v1", "subZh": "trx=190", "subEn": "Older", "dimmed": true },
+            { "id": "out", "x": 0.84, "y": 0.28, "zh": "无锁返回", "en": "Snapshot", "subZh": "命中 v2", "subEn": "Return v2", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "rv", "to": "v3", "start": 0.06, "end": 0.32, "labelZh": "不可见", "labelEn": "Skip", "dashed": true },
+            { "from": "v3", "to": "v2", "start": 0.34, "end": 0.64, "labelZh": "roll_ptr 回溯", "labelEn": "roll_ptr", "accent": true },
+            { "from": "v2", "to": "v1", "start": 0.4, "end": 0.6, "dashed": true },
+            { "from": "v2", "to": "out", "start": 0.66, "end": 0.96, "labelZh": "可见命中", "labelEn": "Visible", "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "chain", "start": 0, "end": 0.34, "labelZh": "检测最新行不可见", "labelEn": "Skip Uncommitted" },
+          { "id": "view", "start": 0.34, "end": 0.68, "labelZh": "沿回滚指针回溯", "labelEn": "Follow Roll Ptr" },
+          { "id": "walk", "start": 0.68, "end": 1, "labelZh": "命中快照无锁返回", "labelEn": "Return Snapshot" }
+        ]
+      }
+    },
+    {
+      "id": "db-wal-redo",
+      "nodeId": "be-storage-engine",
+      "titleZh": "WAL 预写日志与崩溃恢复",
+      "titleEn": "Write-Ahead Logging (WAL) & Crash Recovery",
+      "intuition": "改数据前先把变更顺序记进防丢日记本再改内存页，断电重启靠重放日记找回每一笔交易",
+      "intuitionEn": "Append every mutation sequentially to a durable log before flushing random data pages so crash recovery replays committed changes intact.",
+      "difficulty": "intermediate",
+      "tags": ["数据库内核", "预写日志", "Redo Log", "持久性 ACID"],
+      "tagsEn": ["Database Internals", "WAL", "Redo Log", "Durability"],
+      "definition": "如果每次数据库提交都把分散在磁盘各处的 16KB 脏数据页随机刷盘，机械与 SSD I/O 性能会断崖式下跌。预写日志（Write-Ahead Logging，如 InnoDB Redo Log 与 PostgreSQL WAL）将随机写转化为极快的顺序追加写：修改内存 Buffer Pool 脏页的同时，先将物理页改动顺序追加并 fsync 至 WAL 日志文件即可安全返回提交成功；脏页则由后台异步批量刷回表空间。万一突然掉电，重启时从最近 Checkpoint 位置重放 WAL 即可完整恢复已提交数据。",
+      "definitionEn": "Flushing random 16 KB dirty pages on every commit would cripple database throughput. Write-Ahead Logging (InnoDB Redo Log, PostgreSQL WAL) converts random page writes into fast sequential log appends: updates modify in-memory Buffer Pool pages while sequentially persisting log records via fsync before acknowledging commit. Background threads flush dirty pages asynchronously; after a sudden power loss, startup recovery replays WAL entries from the latest checkpoint to restore every committed transaction.",
+      "naming": "Write-Ahead 直译“先写日志、再写数据页”；InnoDB 为保证主从复制 Binlog 与本地 Redo 一致还引入内部两阶段提交。",
+      "namingEn": "Write-Ahead mandates logging mutations durably before data pages hit disk; InnoDB pairs Redo and Binlog via internal 2PC.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像繁忙小店掌柜先在粉板（内存页）改账，同时飞快地在流水小本（顺序 WAL）记上一笔就算成交，等打烊空闲时再把流水逐项誊抄进厚重的总分类账本（异步刷脏页）；万一停电粉板擦了，照着流水小本几秒就能复原全部账目。不像在哪里：Redo Log 空间往往是循环复用的固定大小文件，一旦写满追上 Checkpoint 就会强制卡停写入等待刷脏页。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a busy shopkeeper updating a chalk board (RAM) and jotting one fast line in a sequential ledger (WAL) at checkout, copying entries into heavy indexed binders (disk pages) later during quiet hours; if the board wipes in a blackout, the sequential ledger restores everything. Where it differs: Circular redo logs throttle writes if dirty-page flushing falls behind."
+      },
+      "steps": [
+        { "phaseId": "mem", "title": "修改内存缓冲页标记为脏页", "body": "事务在 Buffer Pool 内存页中就地更新记录，避免直接触发昂贵的随机磁盘页写入。" },
+        { "phaseId": "wal", "title": "顺序追加 WAL 日志并刷盘确认", "body": "将页偏移变更顺序追加到 Redo/WAL 文件并执行 fsync 落盘，随后立即向客户端确认事务提交。" },
+        { "phaseId": "recover", "title": "后台异步刷脏与故障重放恢复", "body": "常态下后台线程合并刷新脏页并推进 Checkpoint；若突发宕机则重放未刷脏区间的 WAL 零丢数据。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "mem", "title": "Mutate Page in RAM Buffer Pool", "body": "Transactions update cached pages in memory, marking them dirty without waiting for random disk I/O." },
+        { "phaseId": "wal", "title": "Append & Fsync Sequential WAL", "body": "Changes append sequentially to the WAL/Redo file and fsync to durable storage before acknowledging commit." },
+        { "phaseId": "recover", "title": "Flush Dirty Pages or Replay on Crash", "body": "Background workers batch-flush dirty pages to advance checkpoints; on crash, replaying WAL restores every committed write." }
+      ],
+      "useCases": [
+        "金融核心库严格配置 innodb_flush_log_at_trx_commit = 1（双一配置）确保断电零丢单",
+        "借助 WAL 流式复制向只读从库实时回放日志，构建高可用主从读写分离架构"
+      ],
+      "useCasesEn": [
+        "Configuring innodb_flush_log_at_trx_commit = 1 on financial ledgers for strict zero-loss crash durability.",
+        "Streaming WAL records to read replicas for low-latency physical replication and high availability."
+      ],
+      "pitfalls": [
+        "为了跑分把刷盘参数设为 0 或 2，一旦宿主机内核崩溃或掉电会直接丢失最近一秒内的已确认订单"
+      ],
+      "pitfallsEn": [
+        "Relaxing WAL fsync settings to boost benchmarks risks losing up to a second of acknowledged commits on OS crash."
+      ],
+      "relatedIds": ["db-bplustree", "db-mvcc-undo", "be-lsm-tree"],
+      "references": [
+        {
+          "title": "PostgreSQL Documentation — Write-Ahead Logging (WAL)",
+          "source": "PostgreSQL Official Docs",
+          "url": "https://www.postgresql.org/docs/current/wal-intro.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "MySQL 8.4 Reference Manual — InnoDB Redo Log",
+          "source": "MySQL Official Docs",
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "顺序预写落盘与后台异步刷脏",
+          "titleEn": "SEQUENTIAL WAL & ASYNC CHECKPOINT",
+          "stages": [
+            { "zh": "内存脏页", "en": "RAM Page", "subZh": "极速修改", "subEn": "BufferPool" },
+            { "zh": "顺序日志", "en": "WAL File", "subZh": "fsync 提交", "subEn": "Sequential" },
+            { "zh": "异步刷盘", "en": "Checkpt", "subZh": "合并落表", "subEn": "Flush" },
+            { "zh": "崩溃重放", "en": "Replay", "subZh": "零丢恢复", "subEn": "Recover" }
+          ],
+          "flowLabelZh": "随机改内存 + 顺序刷日志 → 提交确认",
+          "flowLabelEn": "RAM MUTATE + SEQ FSYNC -> COMMIT",
+          "feedbackZh": "断电重启按检查点重放日志",
+          "feedbackEn": "REPLAY FROM CHECKPOINT ON CRASH"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "mem", "start": 0, "end": 0.3, "labelZh": "更新内存缓冲页", "labelEn": "Mutate BufferPool" },
+          { "id": "wal", "start": 0.3, "end": 0.68, "labelZh": "顺序日志落盘提交", "labelEn": "WAL Fsync Commit" },
+          { "id": "recover", "start": 0.68, "end": 1, "labelZh": "异步刷脏与恢复", "labelEn": "Flush & Recovery" }
+        ]
+      }
+    },
+    {
+      "id": "redis-single-thread-io",
+      "nodeId": "be-redis-cache",
+      "titleZh": "Redis 单线程多路复用与渐进 Rehash",
+      "titleEn": "Redis Event Loop & Incremental Rehash",
+      "intuition": "命令全在纯内存单线程无锁飞奔，靠 I/O 多路复用接万客、把大哈希表扩容拆成零碎小步",
+      "intuitionEn": "Run memory commands lock-free on one event loop using I/O multiplexing, while spreading huge hash-table resizes across tiny incremental steps.",
+      "difficulty": "intermediate",
+      "tags": ["Redis", "I/O 多路复用", "渐进式 Rehash", "内存数据库"],
+      "tagsEn": ["Redis", "I/O Multiplexing", "Incremental Rehash", "In-Memory Store"],
+      "definition": "Redis 核心命令执行坚持单线程事件循环，原因在于纯内存数据结构操作仅需纳秒级，性能瓶颈往往在内存带宽与网络 I/O 而非 CPU；单线程彻底免除了锁竞争与上下文切换开销，并借 epoll/kqueue 多路复用同时照看数万连接（Redis 6+ 仅把网络字节读写拆分给后台 I/O 线程）。面对千万 Key 哈希表扩容时的卡顿风险，Redis 维护 ht[0] 与 ht[1] 双表，每次收到普通读写命令顺手迁移一个桶，化整为零实现渐进式 Rehash。",
+      "definitionEn": "Redis executes core commands on a single lock-free event loop because in-memory data structures run in nanoseconds and are typically memory/network bound rather than CPU bound. Multiplexing sockets via epoll/kqueue serves tens of thousands of clients concurrently (with Redis 6+ offloading only socket read/write parsing to I/O threads). To avoid freezing during massive hash-table resizes, Redis keeps two tables (ht[0] and ht[1]) and migrates one bucket per incoming command via Incremental Rehash.",
+      "naming": "渐进式（Incremental / Progressive）Rehash 把原本 O(N) 的单次阻塞搬迁摊薄为无数次 O(1) 顺手搬运。",
+      "namingEn": "Incremental Rehash amortizes an O(N) table resize into tiny O(1) bucket migrations piggybacked on normal requests.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像一位速度极快的金牌出纳员独自掌管现金抽屉（纯内存单线程），省去多人抢钥匙对账的耗时；要换一个更大的大号保险柜（扩容）时，他不贴“盘点停业”告示，而是每来一位客人办业务顺手搬一格钞票过去（渐进式 Rehash）。不像在哪里：只要有一位客人要求执行 KEYS * 全柜清点或删一个百万元素大 Key，这名唯一出纳员就会被卡住，门外万名客人全部超时。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like one lightning-fast cashier handling a cash drawer solo without fighting coworkers over keys—and when upgrading to a larger vault, moving one tray per customer instead of closing shop. Where it differs: One O(N) command like KEYS * stalls that single cashier and times out every waiting client."
+      },
+      "steps": [
+        { "phaseId": "mux", "title": "多路复用批量捕获就绪 Socket", "body": "ae 事件循环调用 epoll 一次收割所有活跃网络事件，I/O 线程并行解包协议后交由主线程顺序执行。" },
+        { "phaseId": "exec", "title": "纯内存数据结构无锁极速执行", "body": "主线程在 RAM 内纳秒级完成跳表、压缩列表或字典操作，零锁开销且天然保证单命令原子性。" },
+        { "phaseId": "rehash", "title": "双哈希表渐进迁移平滑扩容", "body": "扩容期间新写入直落新表 ht[1]，查询兼顾两表，每次命令顺带迁移一桶直至旧表清空无停顿。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "mux", "title": "Multiplex Ready Sockets via Epoll", "body": "The ae event loop collects ready sockets in bulk while optional I/O threads parse network frames in parallel." },
+        { "phaseId": "exec", "title": "Execute Lock-Free in RAM", "body": "The single main thread executes hash, skiplist, or stream ops in nanoseconds with zero mutex overhead." },
+        { "phaseId": "rehash", "title": "Migrate Buckets Incrementally", "body": "During resizing, writes go to ht[1], reads check both tables, and each request moves one bucket from ht[0] smoothly." }
+      ],
+      "useCases": [
+        "高并发秒杀库存扣减与分布式限流器，利用单线程原子性 + Lua 脚本避免竞态条件",
+        "使用 SCAN 游标分批迭代键空间以及 UNLINK 异步懒释放大对象，守护主线程亚毫秒响应"
+      ],
+      "useCasesEn": [
+        "Atomic flash-sale inventory counters and rate limiters powered by single-threaded Lua scripts.",
+        "Using incremental SCAN and asynchronous UNLINK instead of blocking KEYS or DEL on production clusters."
+      ],
+      "pitfalls": [
+        "在生产环境执行 KEYS *、SMEMBERS 超大集合或同步 DEL 百万元素大 Key，瞬间阻塞所有客户端请求"
+      ],
+      "pitfallsEn": [
+        "Running KEYS *, full SMEMBERS on huge sets, or synchronous DEL on big keys stalls the single command thread for everyone."
+      ],
+      "relatedIds": ["redis-cache-problems", "netty-reactor", "fe-event-loop"],
+      "references": [
+        {
+          "title": "Redis Documentation — Redis Internals & Memory Optimization",
+          "source": "Redis Official Docs",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/reference/internals/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Redis Documentation — Latency Diagnostics & Threaded I/O",
+          "source": "Redis Official Docs",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "多路事件循环与双表渐进搬迁",
+          "titleEn": "EPOLL LOOP & DUAL-TABLE REHASH",
+          "nodes": [
+            { "id": "ep", "x": 0.16, "y": 0.5, "zh": "多路复用", "en": "Epoll Mux", "subZh": "万级连接", "subEn": "10k Sockets", "highlightPhase": [0, 0.34] },
+            { "id": "main", "x": 0.48, "y": 0.5, "zh": "无锁主循环", "en": "Main Loop", "subZh": "纳秒执行", "subEn": "Lock-Free", "highlightPhase": [0.28, 0.72] },
+            { "id": "ht0", "x": 0.82, "y": 0.28, "zh": "旧表 ht[0]", "en": "Table ht[0]", "subZh": "按桶迁出", "subEn": "Draining", "highlightPhase": [0.5, 0.85] },
+            { "id": "ht1", "x": 0.82, "y": 0.74, "zh": "新表 ht[1]", "en": "Table ht[1]", "subZh": "2x 平滑扩容", "subEn": "2x Target", "highlightPhase": [0.64, 1] }
+          ],
+          "edges": [
+            { "from": "ep", "to": "main", "start": 0.05, "end": 0.36, "labelZh": "就绪命令", "labelEn": "Ready Ops", "accent": true },
+            { "from": "main", "to": "ht0", "start": 0.36, "end": 0.66, "labelZh": "顺手取桶", "labelEn": "Step", "accent": true },
+            { "from": "ht0", "to": "ht1", "start": 0.62, "end": 0.96, "labelZh": "渐进搬迁", "labelEn": "Migrate", "accent": true },
+            { "from": "main", "to": "ht1", "start": 0.66, "end": 0.94, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "mux", "start": 0, "end": 0.34, "labelZh": "多路事件收割", "labelEn": "Epoll Harvest" },
+          { "id": "exec", "start": 0.34, "end": 0.66, "labelZh": "内存单线程执行", "labelEn": "In-Memory Exec" },
+          { "id": "rehash", "start": 0.66, "end": 1, "labelZh": "按桶渐进扩容", "labelEn": "Incremental Rehash" }
+        ]
+      }
+    },
+    {
+      "id": "redis-cache-problems",
+      "nodeId": "be-redis-cache",
+      "titleZh": "缓存穿透、击穿与雪崩治理",
+      "titleEn": "Cache Penetration, Breakdown & Avalanche",
+      "intuition": "给缓存层布好布隆防空查询、单飞防热点塌方、抖动过期防集体失效三道护城河",
+      "intuitionEn": "Protect databases with three cache shields: Bloom filters for missing keys, singleflight locks for hot keys, and jittered TTLs against mass expiry.",
+      "difficulty": "beginner",
+      "tags": ["缓存架构", "布隆过滤器", "热点击穿", "过期抖动"],
+      "tagsEn": ["Caching", "Bloom Filter", "Singleflight", "TTL Jitter"],
+      "definition": "高并发缓存体系面临三大典型故障模式：缓存穿透指大量请求查询根本不存在的 Key，绕过缓存直击数据库（解法：布隆过滤器前置拦截 + 短 TTL 空值缓存）；缓存击穿指某个超高并发热点 Key 过期瞬间，数万请求同时回源压垮数据库（解法：互斥锁/Singleflight 合并回源或逻辑过期后台异步刷新）；缓存雪崩指成批 Key 在同一秒集体失效或缓存节点宕机引发级联崩溃（解法：TTL 加随机抖动 + 多级缓存与熔断降级）。",
+      "definitionEn": "High-traffic cache architectures face three classic failure modes: Penetration hits nonexistent keys that bypass the cache straight to the database (solved via Bloom filters and short negative caching); Breakdown occurs when a single ultra-hot key expires and thousands of concurrent misses stampede the DB (solved via singleflight coalescing or logical-expiry background refresh); Avalanche happens when masses of keys expire simultaneously or a cluster drops (solved via randomized TTL jitter, multi-tier caching, and circuit breakers).",
+      "naming": "穿透=“查无此人直穿底”；击穿=“单点热点砸穿洞”；雪崩=“整片过期成片塌”。",
+      "namingEn": "Penetration = nonexistent keys; Breakdown = single hot-key stampede; Avalanche = synchronized mass expiration.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：穿透像恶作剧者拿着假票号反复冲进档案库，大门放一台名单校验机（布隆过滤器）秒拒假号；击穿像顶流明星商品刚过缓存期，一万人同时冲向仓库，保安只放 1 位代表（Singleflight）进库拿样回来共享；雪崩像所有商品优惠券定在零点整同时到期引发全站瘫痪，只需把过期时间打散到随机正负 5 分钟内即可平稳过渡。不像在哪里：布隆过滤器存在极低误判率（假阳性）且标准版不支持直接删除。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Penetration is pranksters requesting fake IDs (stopped by a gatekeeper Bloom list); Breakdown is 10,000 shoppers rushing the backroom for one hot item (let 1 singleflight runner fetch and share); Avalanche is every coupon expiring at midnight sharp (spread expiries with random jitter). Where it differs: Standard Bloom filters have a small false-positive rate and do not support deletion."
+      },
+      "steps": [
+        { "phaseId": "bloom", "title": "布隆过滤器与空值挡住穿透", "body": "对肯定不存在于全量集合的非法 ID 在网关或缓存入口直接返回空，绝不透传至底层数据库。" },
+        { "phaseId": "single", "title": "单飞锁合并热点并发回源", "body": "热点 Key 失效瞬间仅放行 1 个请求查库重建缓存，其余并发请求等待共享或先读逻辑过期旧值。" },
+        { "phaseId": "jitter", "title": "随机过期抖动与多级兜底防雪崩", "body": "为每条缓存 TTL 叠加随机扰动打散失效尖峰，并辅以本地内存缓存与限流降级守护数据库。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "bloom", "title": "Block Nonexistent Keys with Bloom Filter", "body": "Reject guaranteed-absent IDs at the edge and cache short-lived null markers so bogus traffic never reaches the database." },
+        { "phaseId": "single", "title": "Coalesce Hot Misses via Singleflight", "body": "Allow only one request per expired hot key to rebuild from DB while concurrent waiters share the result or serve stale-while-revalidate." },
+        { "phaseId": "jitter", "title": "Spread Expiries with Randomized Jitter", "body": "Add random TTL offsets to eliminate synchronized expiry storms, backed by local L1 caches and circuit breakers." }
+      ],
+      "useCases": [
+        "电商商品详情页、热点新闻与社交大 V 主页的高可用多层缓存防护",
+        "面对恶意爬虫遍历随机不存在 ID 时用布隆过滤器将数据库 QPS 压低 99%"
+      ],
+      "useCasesEn": [
+        "Shielding product detail pages and celebrity profiles from thundering-herd DB stampedes.",
+        "Cutting database QPS by 99% during crawler scans against nonexistent resource IDs."
+      ],
+      "pitfalls": [
+        "用分布式互斥锁防击穿却没给锁设过期时间或未防死锁，一旦重建线程异常退出会导致整个热点永久卡死"
+      ],
+      "pitfallsEn": [
+        "Using a distributed mutex without a lease timeout or fallback risks stalling hot-key traffic indefinitely if the rebuilder crashes."
+      ],
+      "relatedIds": ["redis-single-thread-io", "be-consistent-hashing", "be-backpressure"],
+      "references": [
+        {
+          "title": "Scaling Memcache at Facebook (Nishtala et al., NSDI)",
+          "source": "USENIX NSDI Paper",
+          "url": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Redis Documentation — Caching Patterns & Bloom Filters",
+          "source": "Redis Official Docs",
+          "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "TTL 抖动与单飞合并下的数据库压力",
+          "titleEn": "DB QPS: STAMPEDE VS JITTERED SHIELD",
+          "xAxisZh": "缓存过期时刻",
+          "xAxisEn": "EXPIRY TIMELINE",
+          "yAxisZh": "数据库回源压力",
+          "yAxisEn": "DB BACKEND QPS",
+          "calloutZh": "防护后平稳低水位",
+          "calloutEn": "Smooth Protected Load",
+          "secondaryZh": "无防护集体雪崩尖刺",
+          "secondaryEn": "Unprotected Avalanche",
+          "curvePoints": [[0, 0.16], [0.25, 0.22], [0.5, 0.28], [0.75, 0.24], [1, 0.18]],
+          "baselinePoints": [[0, 0.16], [0.35, 0.2], [0.5, 0.94], [0.65, 0.22], [1, 0.18]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "bloom", "start": 0, "end": 0.34, "labelZh": "布隆过滤防穿透", "labelEn": "Bloom Guard" },
+          { "id": "single", "start": 0.34, "end": 0.68, "labelZh": "单飞锁防击穿", "labelEn": "Singleflight Lock" },
+          { "id": "jitter", "start": 0.68, "end": 1, "labelZh": "抖动过期防雪崩", "labelEn": "Jittered TTL" }
+        ]
+      }
+    },
+    {
+      "id": "dist-2pc-saga",
+      "nodeId": "be-consensus",
+      "titleZh": "分布式事务 2PC 与 Saga 补偿",
+      "titleEn": "Distributed Transactions: 2PC vs. Saga",
+      "intuition": "跨库强一致靠两阶段同步举手表决，跨微服务长流程靠逐环本地提交与逆向补偿解耦",
+      "intuitionEn": "Coordinate atomic cross-node commits via synchronized two-phase voting, or decouple long microservice workflows with local commits and compensating rollbacks.",
+      "difficulty": "advanced",
+      "tags": ["分布式事务", "两阶段提交", "Saga 模式", "最终一致性"],
+      "tagsEn": ["Distributed Transactions", "Two-Phase Commit", "Saga Pattern", "Eventual Consistency"],
+      "definition": "当一笔业务跨越订单库、库存库与支付服务三个独立数据源时，单机 ACID 事务失效。两阶段提交（2PC / XA）由协调者先发 Prepare 让所有参与者锁住资源并写好日志，全部投赞成票后再发 Commit 统一提交，强一致但阻塞锁资源久且协调者存在单点停顿风险。微服务高并发场景广泛采用 Saga 模式：将长事务拆成一系列独立本地事务 T1→T2→T3，每一步立即释放锁，若 T3 失败则按逆序执行预设补偿动作 C2→C1 恢复业务最终一致。",
+      "definitionEn": "When one business action spans independent order, inventory, and payment databases, local ACID transactions cannot cover all nodes. Two-Phase Commit (2PC/XA) has a coordinator ask participants to lock resources and vote during Prepare before broadcasting Commit—strong consistency at the cost of blocking locks and coordinator vulnerability. High-scale microservices therefore favor the Saga pattern: break work into local transactions T1->T2->T3 that commit immediately, and if T3 fails, execute inverse compensating transactions C2->C1 for eventual consistency.",
+      "naming": "2PC 追求 CP 强原子同步锁；Saga 源自 1987 年 Hector Garcia-Molina 经典数据库论文，追求高可用最终一致。",
+      "namingEn": "2PC enforces synchronous atomic locks; Saga (Garcia-Molina & Salem, 1987) trades strict isolation for non-blocking availability.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：2PC 像婚礼宣誓——司仪（协调者）必须先问新郎新娘双方都说“我愿意”（Prepare），才宣布礼成（Commit），期间谁也不能离场；Saga 像自由行订机票+订酒店+租车——先订好机票再订酒店，若租车失败无法撤销历史时间，只能依次按退改规则退酒店、退机票（逆向补偿）。不像在哪里：Saga 缺少隔离性，在补偿完成前的短暂窗口内他人可能看见中间态，需要业务设计防悬挂与幂等校验。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: 2PC is a wedding vow where both partners must say 'I do' (Prepare) before the officiant seals it (Commit); Saga is booking flights, hotels, and a rental car sequentially—if the car fails, you issue cancellation refunds (compensations) in reverse. Where it differs: Saga lacks strict isolation, so services must design idempotent handlers and guard against dirty intermediate reads."
+      },
+      "steps": [
+        { "phaseId": "forward", "title": "正向推进本地子事务快速放锁", "body": "编排器或事件总线依次驱动订单创建、库存预扣与资金扣款，每步本地提交不跨服务长持数据库锁。" },
+        { "phaseId": "fail", "title": "下游子事务失败触发异常回退", "body": "若支付网关余额不足或风控拒绝，Saga 立即中止正向链路并转为逆向恢复状态。" },
+        { "phaseId": "comp", "title": "逆序执行幂等补偿达成最终一致", "body": "依次调用归还库存与取消订单两个补偿接口，并借助幂等键与重试队列确保补偿必定成功。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "forward", "title": "Advance Local Transactions Forward", "body": "An orchestrator or event bus drives order, inventory, and payment steps as local commits without holding global locks." },
+        { "phaseId": "fail", "title": "Detect Downstream Failure", "body": "When payment declines or times out, the Saga halts forward execution and flips into recovery mode." },
+        { "phaseId": "comp", "title": "Run Reverse Idempotent Compensations", "body": "Inverse actions release reserved inventory and cancel the order, backed by idempotency keys and retry queues until settled." }
+      ],
+      "useCases": [
+        "跨境电商下单、商旅机酒联动与供应链履约等跨多微服务长周期业务编排",
+        "金融核心内部强一致分库场景（如银行内部转账）采用 XA/2PC 或 TCC 预留冻结模型"
+      ],
+      "useCasesEn": [
+        "Orchestrating multi-service e-commerce fulfillment, travel bookings, and supply-chain workflows.",
+        "Applying 2PC or TCC (Try-Confirm-Cancel) reservation semantics for strict financial balance transfers."
+      ],
+      "pitfalls": [
+        "Saga 补偿接口未实现幂等或未防范“空回滚/悬挂”（补偿请求比正向请求先到），极易导致账实不符"
+      ],
+      "pitfallsEn": [
+        "Compensating endpoints without idempotency or guards against out-of-order cancellation can double-refund or corrupt ledgers."
+      ],
+      "relatedIds": ["be-raft-consensus", "spring-tx-propagation", "db-wal-redo"],
+      "references": [
+        {
+          "title": "Sagas (Hector Garcia-Molina & Kenneth Salem, ACM SIGMOD 1987)",
+          "source": "ACM SIGMOD Paper",
+          "url": "https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Microservices Pattern: Saga",
+          "source": "Chris Richardson (microservices.io)",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "正向本地提交与逆向补偿链路",
+          "titleEn": "FORWARD COMMITS & REVERSE COMPENSATE",
+          "stages": [
+            { "zh": "T1 建订单", "en": "T1 Order", "subZh": "本地提交", "subEn": "Commit" },
+            { "zh": "T2 扣库存", "en": "T2 Stock", "subZh": "本地提交", "subEn": "Commit" },
+            { "zh": "T3 扣款失败", "en": "T3 Pay Fail", "subZh": "触发回退", "subEn": "Abort" }
+          ],
+          "flowLabelZh": "无全局锁逐段本地提交",
+          "flowLabelEn": "LOCK-FREE LOCAL COMMITS",
+          "feedbackZh": "逆序补偿：C2 归还库存 → C1 取消订单",
+          "feedbackEn": "COMPENSATE: C2 RESTORE -> C1 CANCEL"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "forward", "start": 0, "end": 0.4, "labelZh": "正向本地提交", "labelEn": "Forward Commits" },
+          { "id": "fail", "start": 0.4, "end": 0.65, "labelZh": "下游失败中断", "labelEn": "Step Failure" },
+          { "id": "comp", "start": 0.65, "end": 1, "labelZh": "逆序幂等补偿", "labelEn": "Reverse Compensate" }
+        ]
+      }
+    },
+    {
+      "id": "http-quic-h3",
+      "nodeId": "be-cloud-net",
+      "titleZh": "QUIC 与 HTTP/3 多路传输",
+      "titleEn": "QUIC Transport & HTTP/3 Multiplexing",
+      "intuition": "改在 UDP 上自带加密与独立并行流，丢了一个数据包绝不再卡住其他流，连切 Wi-Fi 都不掉线",
+      "intuitionEn": "Run encrypted, independent multiplexed streams over UDP so a single lost packet never blocks sibling streams and connections survive network handoffs.",
+      "difficulty": "intermediate",
+      "tags": ["HTTP/3", "QUIC 协议", "队头阻塞", "连接迁移"],
+      "tagsEn": ["HTTP/3", "QUIC", "Head-of-Line Blocking", "Connection Migration"],
+      "definition": "HTTP/2 虽在应用层复用多条流，但底层仍共享同一条 TCP 字节流——只要网络丢了一个 TCP 包，操作系统内核就会卡住后续所有流等待重传，造成传输层队头阻塞（HOL Blocking）。由 RFC 9000 与 RFC 9114 标准化的 QUIC 与 HTTP/3 彻底绕过 TCP 僵化内核，直接在 UDP 之上用户态实现可靠传输与内置 TLS 1.3 握手（1-RTT/0-RTT 建连）：各独立流彼此隔离丢包不互卡，并以 64 位 Connection ID 取代 IP+端口四元组，让手机从 Wi-Fi 切到 5G 时音视频与下载无缝不断连。",
+      "definitionEn": "Although HTTP/2 multiplexes streams at the application layer, all streams share one ordered TCP byte stream—a single lost packet stalls every stream behind it (transport Head-of-Line Blocking). Standardized in RFC 9000 and RFC 9114, QUIC and HTTP/3 move reliability, congestion control, and TLS 1.3 encryption into user space over UDP: independent streams recover from packet loss without blocking siblings, 1-RTT/0-RTT handshakes slash setup latency, and Connection IDs let mobile sessions migrate seamlessly from Wi-Fi to 5G.",
+      "naming": "QUIC 原指 Quick UDP Internet Connections；如今已是 IETF 正式传输层标准，支撑着 HTTP/3 语义映射。",
+      "namingEn": "QUIC is an IETF transport protocol over UDP carrying HTTP/3 framing with built-in TLS 1.3 encryption.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：HTTP/2 over TCP 像把图片、CSS 和脚本全装在一列单轨火车上，哪怕 2 号车厢抛锚，整列火车都得停在原地等修好；HTTP/3 over QUIC 像给每个资源分派独立快艇（独立流），一艘触礁重发绝不影响旁边快艇全速抵岸，且每艘船凭船号（Connection ID）认主，换了码头（切 5G 网络）照样丝滑续传。不像在哪里：部分老旧企业防火墙会限速或拦截 UDP 443 端口，浏览器因此总会保留 HTTP/2 over TCP 自动降级回退。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: HTTP/2 over TCP puts images, CSS, and APIs on one single-track train where one broken car halts all cars behind it; HTTP/3 over QUIC launches independent speedboats tagged by boat ID (Connection ID) so one loss never stalls siblings and switching docks (Wi-Fi to 5G) keeps trips alive. Where it differs: Legacy firewalls sometimes block UDP 443, so clients race a TCP fallback."
+      },
+      "steps": [
+        { "phaseId": "handshake", "title": "传输与 TLS 1.3 合并 1-RTT 建连", "body": "QUIC 将传输参数与 TLS 1.3 密钥协商打包进同一轮往返，复用会话甚至支持 0-RTT 首包即发业务数据。" },
+        { "phaseId": "streams", "title": "多路独立流隔离丢包不互卡", "body": "流 A 发生丢包时仅流 A 局部重传等待，流 B 与流 C 继续交付应用层彻底根除传输层队头阻塞。" },
+        { "phaseId": "migrate", "title": "Connection ID 支撑无缝切网迁移", "body": "客户端 IP 随移动基站变更后，服务端凭加密连接 ID 直接续接会话无需重新握手断流。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "handshake", "title": "Fuse Transport & TLS 1.3 in 1-RTT", "body": "QUIC combines transport setup and TLS 1.3 key exchange into one round trip, with 0-RTT resumption for repeat visits." },
+        { "phaseId": "streams", "title": "Isolate Loss Across Independent Streams", "body": "Packet loss on Stream A triggers recovery only for Stream A while Streams B and C deliver immediately with zero HOL blocking." },
+        { "phaseId": "migrate", "title": "Migrate Networks via Connection ID", "body": "When a device changes IP between Wi-Fi and cellular, servers recognize the Connection ID and continue uninterrupted." }
+      ],
+      "useCases": [
+        "弱网移动 App、短视频直播与跨洲 CDN 加速（Cloudflare、YouTube 与大型电商广泛部署）",
+        "高频切换电梯 Wi-Fi 与 5G 蜂窝网络场景下保持长连接接口与音视频流畅不重连"
+      ],
+      "useCasesEn": [
+        "Accelerating mobile apps, short-video streams, and global CDN edges on lossy wireless links.",
+        "Preserving active uploads and calls smoothly as users walk between Wi-Fi and 5G networks."
+      ],
+      "pitfalls": [
+        "UDP 协议在部分企业内网防火墙受限，服务端必须通过 Alt-Svc 响应头通告并保留 HTTP/2 平滑回退能力"
+      ],
+      "pitfallsEn": [
+        "Because strict corporate firewalls may block UDP 443, deployments must advertise Alt-Svc and retain seamless TCP/HTTP2 fallback."
+      ],
+      "relatedIds": ["tcp-congestion", "fe-cors-preflight", "netty-reactor"],
+      "references": [
+        {
+          "title": "RFC 9000 — QUIC: A UDP-Based Multiplexed and Secure Transport",
+          "source": "IETF RFC",
+          "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "RFC 9114 — HTTP/3",
+          "source": "IETF RFC",
+          "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "多路独立流隔离丢包与无阻塞交付",
+          "titleEn": "INDEPENDENT STREAMS ISOLATING LOSS",
+          "tracks": [
+            {
+              "labelZh": "流 A (丢包)",
+              "labelEn": "STREAM A",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.05, "dur": 0.2, "labelZh": "包 1", "labelEn": "P1", "accent": true },
+                { "t": 0.28, "dur": 0.26, "labelZh": "丢包重传", "labelEn": "Retry", "dim": true },
+                { "t": 0.58, "dur": 0.34, "labelZh": "恢复交付", "labelEn": "Deliver", "accent": true }
+              ]
+            },
+            {
+              "labelZh": "流 B (畅通)",
+              "labelEn": "STREAM B",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.05, "dur": 0.28, "labelZh": "无阻塞交付", "labelEn": "Deliver 1", "accent": true },
+                { "t": 0.36, "dur": 0.28, "labelZh": "继续交付", "labelEn": "Deliver 2", "accent": true },
+                { "t": 0.67, "dur": 0.26, "labelZh": "零卡顿", "labelEn": "Deliver 3", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "handshake", "start": 0, "end": 0.26, "labelZh": "1-RTT 加密建连", "labelEn": "1-RTT Handshake" },
+          { "id": "streams", "start": 0.26, "end": 0.68, "labelZh": "独立流隔离丢包", "labelEn": "Isolated Recovery" },
+          { "id": "migrate", "start": 0.68, "end": 1, "labelZh": "连接 ID 无缝续传", "labelEn": "CID Migration" }
+        ]
+      }
+    },
+    {
+      "id": "tcp-congestion",
+      "nodeId": "be-cloud-net",
+      "titleZh": "TCP 慢启动与拥塞控制",
+      "titleEn": "TCP Congestion Control & AIMD",
+      "intuition": "像礼貌的司机先试探加速、遇堵车立刻减半退让，让亿万台主机共享全网带宽不塌方",
+      "intuitionEn": "Probe available bandwidth cautiously, grow linearly near capacity, and back off sharply on congestion signals so millions of hosts share links without collapse.",
+      "difficulty": "intermediate",
+      "tags": ["计算机网络", "TCP", "拥塞窗口", "BBR / CUBIC"],
+      "tagsEn": ["Networking", "TCP", "Congestion Window", "CUBIC / BBR"],
+      "definition": "为了防止无数发送端盲目灌满中间路由器缓冲引发全网“拥塞崩溃”，TCP 在发送方维护动态拥塞窗口（cwnd）。经典 AIMD（加性增、乘性减，如 Reno/CUBIC）历经慢启动（指数翻倍探路）、拥塞避免（越过阈值 ssthresh 后线性缓增）、快速重传与快速恢复（收到 3 次重复 ACK 后窗口砍半继续传输）；而 Google 提出的 BBR 算法不再把丢包当作唯一信号，改为主动测量瓶颈带宽（BtlBw）与最小往返时延（RTprop），在高丢包长肥管道上显著提升吞吐并压低排队延迟。",
+      "definitionEn": "To prevent competing senders from saturating router queues into congestion collapse, TCP maintains a dynamic sender congestion window (cwnd). Classic AIMD algorithms (Reno, CUBIC) ramp exponentially during Slow Start, shift to linear Congestion Avoidance past ssthresh, and cut cwnd sharply on loss signals (triple duplicate ACK or timeout). Modern BBR instead models bottleneck bandwidth and minimum RTT directly, boosting throughput while keeping queues shallow on high-BDP or slightly lossy paths.",
+      "naming": "区别于端到端防止接收方爆仓的“流量控制（rwnd）”，拥塞控制（cwnd）守护的是整条公网路由链路的健康。",
+      "namingEn": "Flow control (rwnd) protects the receiver's buffer; congestion control (cwnd) protects the shared network path between endpoints.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像在浓雾高速上试探车速——刚上路每次顺利通过就把车速翻倍试探（慢启动），接近路标限速（ssthresh）后每次只小心加 1 码（拥塞避免），一旦发现前方亮刹车灯（丢包），立刻把车速减半留出安全距（乘性减），避免连环追尾。不像在哪里：现代数据中心极低丢包与移动无线随机丢包特征迥异，把无线误码当拥塞降速正是传统 CUBIC 吃亏而 BBR 胜出的原因。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like accelerating onto a foggy highway—double speed cautiously until nearing the safe limit (ssthresh), edge upward slowly, and halve speed the instant brake lights flash (packet loss) to avoid pileups. Where it differs: Random wireless interference looks like congestion to loss-based algorithms, which is why latency/bandwidth-based BBR shines on mobile links."
+      },
+      "steps": [
+        { "phaseId": "slow", "title": "慢启动指数探测链路容量", "body": "建连初期 cwnd 每经过一个 RTT 翻倍增长，快速爬升逼近网络瓶颈阈值 ssthresh。" },
+        { "phaseId": "avoid", "title": "拥塞避免阶段温和线性爬坡", "body": "越过阈值后改为每 RTT 仅加 1 个分段（MSS），在不撑爆路由器队列的前提下温和榨干剩余带宽。" },
+        { "phaseId": "backoff", "title": "感知拥塞减窗恢复形成锯齿稳态", "body": "捕获丢包或延迟骤升后迅速缩减窗口并更新阈值，多条连接在锯齿波动中公平收敛共享带宽。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "slow", "title": "Probe Capacity via Slow Start", "body": "Starting from initial cwnd, the sender doubles its window every RTT to discover link capacity quickly." },
+        { "phaseId": "avoid", "title": "Grow Linearly in Congestion Avoidance", "body": "Beyond ssthresh, cwnd climbs gently by ~1 MSS per RTT to approach saturation without overflowing router buffers." },
+        { "phaseId": "backoff", "title": "Back Off & Converge Fairly", "body": "On triple-dup ACK or timeout, the sender cuts cwnd and updates ssthresh, creating classic AIMD sawtooth fairness." }
+      ],
+      "useCases": [
+        "跨洋高延迟链路与边缘 CDN 服务器开启 Linux 内核 BBR 拥塞控制，将弱网下载速度提升数倍",
+        "排查短连接 HTTP 接口为何首屏总卡在 10 个包，根源在于初始拥塞窗口（initcwnd=10）与慢启动"
+      ],
+      "useCasesEn": [
+        "Enabling Linux BBR on cross-ocean CDN servers to multiply throughput on high-latency, mildly lossy links.",
+        "Diagnosing why fresh short-lived TCP connections stall on initial payload bursts due to initcwnd=10."
+      ],
+      "pitfalls": [
+        "高并发短连接每次新建 TCP 都要重新走一遍慢启动，应启用连接复用（Keep-Alive / 连接池）避免白白浪费 RTT"
+      ],
+      "pitfallsEn": [
+        "Opening fresh short-lived TCP connections forces every request through Slow Start; reuse persistent connection pools."
+      ],
+      "relatedIds": ["http-quic-h3", "be-backpressure", "netty-reactor"],
+      "references": [
+        {
+          "title": "RFC 5681 — TCP Congestion Control",
+          "source": "IETF RFC",
+          "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "BBR: Congestion-Based Congestion Control (Cardwell et al., ACM Queue)",
+          "source": "ACM Queue / Google",
+          "url": "https://queue.acm.org/detail.cfm?id=3022184",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "AIMD 拥塞窗口锯齿收敛曲线",
+          "titleEn": "AIMD CWND SAWTOOTH DYNAMICS",
+          "xAxisZh": "往返轮次 (RTT)",
+          "xAxisEn": "RTT ROUNDS",
+          "yAxisZh": "拥塞窗口 cwnd",
+          "yAxisEn": "CWND SIZE",
+          "calloutZh": "丢包折半快速恢复",
+          "calloutEn": "Loss Cut -> Recovery",
+          "secondaryZh": "慢启动阈值 ssthresh",
+          "secondaryEn": "ssthresh Baseline",
+          "curvePoints": [[0, 0.12], [0.16, 0.24], [0.28, 0.56], [0.46, 0.88], [0.5, 0.46], [0.76, 0.82], [0.8, 0.44], [1, 0.72]],
+          "baselinePoints": [[0, 0.54], [0.48, 0.54], [0.52, 0.46], [1, 0.46]]
+        },
+        "durationSec": 6,
+        "phases": [
+          { "id": "slow", "start": 0, "end": 0.3, "labelZh": "慢启动指数爬坡", "labelEn": "Slow Start" },
+          { "id": "avoid", "start": 0.3, "end": 0.56, "labelZh": "线性拥塞避免", "labelEn": "Linear Avoid" },
+          { "id": "backoff", "start": 0.56, "end": 1, "labelZh": "丢包减半再收敛", "labelEn": "Backoff & Sawtooth" }
+        ]
+      }
+    },
+    {
+      "id": "k8s-reconcile-loop",
+      "nodeId": "be-cloud-net",
+      "titleZh": "Kubernetes 声明式调谐循环",
+      "titleEn": "Kubernetes Controller Reconcile Loop",
+      "intuition": "永远声明“我要达到什么终态”，控制器像恒温空调一样周而复始把现实拉回理想状态",
+      "intuitionEn": "Declare desired cluster state rather than imperative scripts; controllers loop continuously like a thermostat to drive reality toward the spec.",
+      "difficulty": "intermediate",
+      "tags": ["Kubernetes", "云原生", "调谐循环", "Operator"],
+      "tagsEn": ["Kubernetes", "Cloud Native", "Reconcile Loop", "Operator"],
+      "definition": "Kubernetes 控制平面的灵魂并非命令式脚本，而是声明式控制循环（Control Loop / Reconcile Loop）。用户在 YAML Spec 中声明期望终态（例如“保持 3 个健康副本”），控制器通过 Informer 监听 API Server 的状态变更事件并将其压入去重工作队列；每轮 Reconcile 函数拉取实际集群状态（Status），对比 Spec 差值后执行幂等纠偏动作（拉起缺失 Pod 或驱逐多余实例），即便中间发生网络抖动或节点宕机，也能在后续重试轮次里自动自愈收敛。",
+      "definitionEn": "The core of Kubernetes is its declarative Control Loop (Reconcile Loop) rather than fragile imperative automation. Developers declare desired state in a resource Spec (such as 3 healthy replicas); controllers watch API Server changes via Informers into deduplicated workqueues. On each Reconcile pass, the controller compares actual Status against desired Spec and issues idempotent corrective actions—self-healing automatically across node failures, missed events, or network blips.",
+      "naming": "Reconcile（调谐/对账）强调“水平触发（Level-Triggered）”哲学：不依赖记住每一次历史变动，只盯住当下现实与目标的差距。",
+      "namingEn": "Reconcile embodies level-triggered design: drive toward desired state from current reality rather than relying on fragile event sequences.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像设定为 24°C 的变频恒温空调——你不用遥控器反复喊“制冷三分钟、停两分钟”（命令式），只需声明目标温度 24°C（Spec）；温度传感器一旦测得室温升到 27°C（某 Pod 宕机少了一台），压缩机自动启动补齐直到重回 24°C。不像在哪里：如果控制器代码在一次调谐里重复创建了未检查是否已存在的外部云资源（非幂等），重入循环就会失控造出成百上千台僵尸主机。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a thermostat set to 24°C—instead of shouting imperative start/stop commands, you declare the desired temperature (Spec), and whenever reality drifts (a crashed Pod), the controller corrects it automatically. Where it differs: Non-idempotent reconciliation logic can accidentally duplicate external cloud resources whenever retries fire."
+      },
+      "steps": [
+        { "phaseId": "observe", "title": "Informer 监听事件并观测现状", "body": "控制器从本地缓存与 API Server 读取资源的期望 Spec 与集群当前真实运行的 Status。" },
+        { "phaseId": "diff", "title": "比对期望与现实计算纠偏差集", "body": "Reconcile 函数判断实际副本数、镜像版本或网络配置是否偏离声明目标，若一致则直接幂等结束。" },
+        { "phaseId": "act", "title": "执行幂等动作并回写状态闭环", "body": "发起创建/更新/删除请求修正偏差，异常时按指数退避重新入队直至系统彻底收敛至期望态。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "observe", "title": "Watch Events & Observe Actual State", "body": "Informers watch API Server changes and enqueue object keys; the controller reads both desired Spec and actual Status." },
+        { "phaseId": "diff", "title": "Compute Drift Against Desired Spec", "body": "Reconcile compares running pods, images, or configs against the declared Spec and exits cleanly when already converged." },
+        { "phaseId": "act", "title": "Apply Idempotent Fix & Requeue on Drift", "body": "The controller issues corrective API mutations, updating Status or requeueing with exponential backoff until converged." }
+      ],
+      "useCases": [
+        "Deployment、StatefulSet 与 HPA 自动扩缩容全由各自独立调谐控制器协同驱动",
+        "编写自定义 CRD + Operator 将数据库主从切换、备份恢复等运维知识代码化自动托管"
+      ],
+      "useCasesEn": [
+        "Powering built-in Deployment, StatefulSet, and HorizontalPodAutoscaler self-healing loops.",
+        "Building custom CRD Operators that automate database failover, backups, and TLS certificate rotation."
+      ],
+      "pitfalls": [
+        "Reconcile 逻辑缺乏幂等性或未做指数退避限速，出错时会高频死循环把 API Server 打爆"
+      ],
+      "pitfallsEn": [
+        "Non-idempotent reconcile loops or missing rate-limited backoff can hammer the Kubernetes API Server into outage during errors."
+      ],
+      "relatedIds": ["be-raft-consensus", "me-pid-control", "dist-2pc-saga"],
+      "references": [
+        {
+          "title": "Kubernetes Documentation — Controllers & Control Loop",
+          "source": "Kubernetes Official Docs",
+          "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Kubernetes Documentation — Operator Pattern",
+          "source": "Kubernetes Official Docs",
+          "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "声明式恒温闭环自愈周期",
+          "titleEn": "DECLARATIVE CONTROL LOOP",
+          "metaZh": "水平触发",
+          "metaEn": "LEVEL-TRIGGERED",
+          "centerZh": "终态收敛",
+          "centerEn": "CONVERGE",
+          "cycleNodes": [
+            { "labelZh": "1. 观测现状", "labelEn": "1. Observe" },
+            { "labelZh": "2. 比对差值", "labelEn": "2. Diff Spec" },
+            { "labelZh": "3. 幂等纠偏", "labelEn": "3. Act Fix" },
+            { "labelZh": "4. 回写状态", "labelEn": "4. Update" }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "observe", "start": 0, "end": 0.34, "labelZh": "监听观测实际态", "labelEn": "Observe State" },
+          { "id": "diff", "start": 0.34, "end": 0.67, "labelZh": "比对期望计算差值", "labelEn": "Diff Desired Spec" },
+          { "id": "act", "start": 0.67, "end": 1, "labelZh": "幂等执行闭环收敛", "labelEn": "Act & Converge" }
+        ]
+      }
+    }
+  ]
+}

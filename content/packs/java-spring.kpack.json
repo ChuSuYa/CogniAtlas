@@ -1,0 +1,1419 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-java-spring",
+  "name": "Java 生态、Spring 与 JVM 内核",
+  "nameEn": "Java Ecosystem, Spring & JVM Internals",
+  "description": "深度覆盖 Spring IoC/AOP/自动装配/事务、JVM 垃圾回收/类加载/JMM/AQS/虚拟线程与 Netty Reactor 高性能网络原理",
+  "descriptionEn": "Deep technical pack covering Spring IoC, AOP, Auto-Configuration, Transactions, JVM GC, Classloading, JMM, AQS, Virtual Threads, and Netty Reactor I/O.",
+  "cards": [
+    {
+      "id": "spring-ioc-di",
+      "nodeId": "cs-java-spring",
+      "titleZh": "IoC 控制反转与依赖注入",
+      "titleEn": "IoC Container & Dependency Injection",
+      "intuition": "把对象的创建与组装权交给容器统一托管，代码只声明需要什么合作者",
+      "intuitionEn": "Hand object creation and wiring over to a container so components declare dependencies instead of constructing them.",
+      "difficulty": "beginner",
+      "tags": ["Spring", "控制反转", "依赖注入", "解耦容器"],
+      "tagsEn": ["Spring", "Inversion of Control", "Dependency Injection", "Decoupling"],
+      "definition": "控制反转（Inversion of Control）将传统程序中由业务类主动通过 new 创建并管理协作对象的控制权，反转交给 Spring 容器（BeanFactory 与 ApplicationContext）统一负责。依赖注入（Dependency Injection）是实现控制反转的具体机制：容器读取配置元数据与注解后，按类型或名称自动通过构造器、Setter 或字段将所需依赖实例注入目标对象，从而显著降低模块间硬编码耦合并提升可测试性。",
+      "definitionEn": "Inversion of Control shifts object instantiation and lifecycle authority away from business classes into the Spring container (BeanFactory and ApplicationContext). Dependency Injection is the concrete mechanism that realizes this inversion: after parsing bean metadata and annotations, the container automatically supplies collaborator instances via constructors, setters, or fields, eliminating rigid concrete coupling and enabling clean unit testing with mock implementations.",
+      "naming": "IoC 强调控制权由调用方转移至框架容器；DI 强调协作对象由外部装配器在运行时或启动时注入。",
+      "namingEn": "Inversion of Control highlights the transfer of lifecycle authority to the framework; Dependency Injection highlights external assembly of collaborators.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像酒店主厨（业务服务）只需在配菜清单上写明“需要切好的牛肉与高汤”（构造器参数），后勤配菜中心（IoC 容器）会自动备料并递到手边，主厨无需亲自去菜市场宰牛熬汤。不像在哪里：现实里配菜缺货可以临时改菜谱，而 Spring 容器启动期若找不到匹配的 Bean 定义或存在多个未消除歧义的候选者，会直接快速失败并抛出异常。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a head chef (service class) listing required prepped ingredients on a prep sheet (constructor parameters) while the commissary kitchen (IoC container) sources and delivers them automatically instead of the chef visiting farms personally. Where it differs: Unlike a kitchen improvising when stock is missing, Spring fails fast at startup if a required bean is absent or ambiguous."
+      },
+      "steps": [
+        { "phaseId": "scan", "title": "扫描注解与加载 BeanDefinition", "body": "容器扫描配置类与 @Component 注解，把每个组件的类型、作用域与依赖描述解析成结构化的 BeanDefinition 元数据。" },
+        { "phaseId": "instantiate", "title": "容器反射实例化对象", "body": "按照依赖拓扑顺序，容器通过反射或工厂方法创建目标对象实例，取代业务代码中分散的 new 关键字。" },
+        { "phaseId": "wire", "title": "自动匹配并注入协作依赖", "body": "容器根据类型与限定符查找已注册的协作 Bean，优先通过构造器完成不可变依赖注入，使组件直接就绪运行。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "scan", "title": "Scan Metadata into BeanDefinitions", "body": "The container scans configuration classes and @Component annotations, converting each component's class, scope, and dependencies into BeanDefinition blueprints." },
+        { "phaseId": "instantiate", "title": "Instantiate Objects via Container Factory", "body": "Following dependency topology, the container creates component instances via reflection or factory methods instead of scattered new calls." },
+        { "phaseId": "wire", "title": "Resolve and Inject Collaborators", "body": "Matching registered beans by type and qualifier, the container injects dependencies—ideally via constructors—delivering ready-to-use components." }
+      ],
+      "useCases": [
+        "多数据源或支付渠道切换时，仅修改配置即可替换接口实现类而零改动业务代码",
+        "单元测试中直接向构造器传入 Mock 仓储对象，彻底隔离数据库与外部网络依赖"
+      ],
+      "useCasesEn": [
+        "Swapping storage or payment providers by changing configuration without editing core business logic.",
+        "Injecting lightweight mock repositories directly into constructors during fast isolated unit tests."
+      ],
+      "pitfalls": [
+        "过度使用字段 @Autowired 隐藏真实依赖关系，官方推荐构造器注入以保证不可变性与显式依赖契约"
+      ],
+      "pitfallsEn": [
+        "Overusing field-level @Autowired hides dependency bloat and breaks immutability; constructor injection is strongly preferred."
+      ],
+      "relatedIds": ["spring-bean-lifecycle", "spring-boot-autoconfig", "spring-aop-proxy"],
+      "references": [
+        {
+          "title": "Spring Framework Reference — The IoC Container",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Inversion of Control Containers and the Dependency Injection Pattern",
+          "source": "Martin Fowler",
+          "url": "https://martinfowler.com/articles/injection.html",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "SPRING IOC 容器装配流水线",
+          "titleEn": "SPRING IOC ASSEMBLY FLOW",
+          "nodes": [
+            { "id": "meta", "x": 0.17, "y": 0.5, "zh": "注解元数据", "en": "Metadata", "subZh": "@Component", "subEn": "Definitions", "highlightPhase": [0, 0.34] },
+            { "id": "ctx", "x": 0.5, "y": 0.3, "zh": "应用上下文", "en": "AppContext", "subZh": "注册表", "subEn": "Registry", "highlightPhase": [0.28, 0.72] },
+            { "id": "repo", "x": 0.5, "y": 0.72, "zh": "仓储实例", "en": "Repository", "subZh": "协作对象", "subEn": "Collaborator", "highlightPhase": [0.35, 0.76] },
+            { "id": "svc", "x": 0.83, "y": 0.5, "zh": "业务服务", "en": "Service", "subZh": "就绪运行", "subEn": "Wired Ready", "highlightPhase": [0.66, 1] }
+          ],
+          "edges": [
+            { "from": "meta", "to": "ctx", "start": 0.05, "end": 0.34, "labelZh": "解析定义", "labelEn": "Parse", "accent": true },
+            { "from": "ctx", "to": "repo", "start": 0.32, "end": 0.62, "labelZh": "托管创建", "labelEn": "Create", "accent": true },
+            { "from": "repo", "to": "svc", "start": 0.6, "end": 0.92, "labelZh": "构造注入", "labelEn": "Inject", "accent": true },
+            { "from": "ctx", "to": "svc", "start": 0.52, "end": 0.85, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "scan", "start": 0, "end": 0.33, "labelZh": "元数据扫描", "labelEn": "Metadata Scan" },
+          { "id": "instantiate", "start": 0.33, "end": 0.66, "labelZh": "容器实例化", "labelEn": "Instantiation" },
+          { "id": "wire", "start": 0.66, "end": 1, "labelZh": "依赖注入", "labelEn": "Dependency Wiring" }
+        ]
+      }
+    },
+    {
+      "id": "spring-aop-proxy",
+      "nodeId": "cs-java-spring",
+      "titleZh": "AOP 切面与动态代理",
+      "titleEn": "Aspect-Oriented Programming & Proxies",
+      "intuition": "在目标对象外包一层智能代理壳，把日志、鉴权和事务像拦截网一样无侵入织入",
+      "intuitionEn": "Wrap target objects in dynamic proxies so logging, security, and transactions weave cleanly across methods.",
+      "difficulty": "intermediate",
+      "tags": ["Spring", "面向切面", "动态代理", "CGLIB"],
+      "tagsEn": ["Spring", "AOP", "Dynamic Proxy", "CGLIB"],
+      "definition": "面向切面编程（AOP）通过将横切多个业务模块的通用关注点（如审计日志、性能监控、权限校验、事务边界）抽离为独立的切面（Aspect），避免模板代码四处散落。Spring AOP 在运行时借助 JDK 动态代理（基于接口）或 CGLIB 字节码子类增强，为目标 Bean 生成代理包装对象；当外部调用进入时，代理按责任链顺序执行前置、环绕、后置通知再转发给真实目标方法。",
+      "definitionEn": "Aspect-Oriented Programming extracts cross-cutting concerns—such as auditing, metrics, authorization, and transaction boundaries—into modular aspects instead of duplicating boilerplate across business methods. Spring AOP achieves this at runtime using JDK dynamic proxies (interface-based) or CGLIB bytecode subclasses: callers invoke the proxy wrapper, which executes an interceptor chain of before, around, and after advice around the real target invocation.",
+      "naming": "Aspect（切面）= Pointcut（切点匹配规则）+ Advice（横切增强逻辑），在 Join Point（方法执行连接点）处织入。",
+      "namingEn": "An Aspect pairs a Pointcut expression (where to intercept) with Advice logic (what to run) at runtime method Join Points.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像机场登机口外的安检通道（代理拦截链）——不管旅客是头等舱还是经济舱（不同业务方法），都无需把安检仪背在自己身上，而是统一先经过安检门（前置通知）、登机（目标方法）、再记录出港日志（后置通知）。不像在哪里：如果目标类内部用 this.otherMethod() 自调用，相当于旅客直接从候机厅内部抄近道走侧门，彻底绕开了外层安检代理壳。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like an airport security checkpoint (interceptor chain) standing outside boarding gates—passengers (business methods) do not carry X-ray machines themselves; everyone passes through screening before boarding and logging afterward. Where it differs: Internal self-invocation via this.otherMethod() acts like slipping through a staff side door, bypassing the outer proxy checkpoint altogether."
+      },
+      "steps": [
+        { "phaseId": "match", "title": "切点表达式匹配目标方法", "body": "容器初始化代理增强器，依据 Pointcut 规则筛选出需要拦截的类与方法签名，生成 JDK 或 CGLIB 代理对象。" },
+        { "phaseId": "before", "title": "代理拦截并执行前置环绕通知", "body": "外部调用者命中代理壳后，责任链依次运行鉴权、开启计时器或开启事务等前置逻辑。" },
+        { "phaseId": "target", "title": "委派执行真实业务并后置收尾", "body": "通知放行后调用真实目标对象方法，返回结果或抛出异常时再触发后置/异常通知完成收尾。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "match", "title": "Match Targets & Generate Proxy", "body": "During bean post-processing, Spring evaluates pointcut rules and wraps matching beans in a JDK interface proxy or CGLIB subclass." },
+        { "phaseId": "before", "title": "Intercept Call in Advice Chain", "body": "Incoming calls hit the proxy shell first, executing ordered interceptors for authorization, timing, or transaction setup." },
+        { "phaseId": "target", "title": "Delegate to Target & Run After Advice", "body": "The chain invokes the underlying target method, then runs after-returning or after-throwing hooks before returning to the caller." }
+      ],
+      "useCases": [
+        "通过自定义注解统一记录接口耗时、操作人审计日志与限流熔断",
+        "驱动 @Transactional 声明式事务与 @Cacheable 方法级结果缓存"
+      ],
+      "useCasesEn": [
+        "Centralizing latency tracing, audit logging, and rate limiting via custom method annotations.",
+        "Powering declarative @Transactional boundaries and @Cacheable method-level caching."
+      ],
+      "pitfalls": [
+        "同类内部直接自调用方法不会经过外部代理对象，导致切面逻辑与声明式事务静默失效",
+        "CGLIB 无法覆盖 final 类或 final 方法，会导致代理增强跳过目标方法"
+      ],
+      "pitfallsEn": [
+        "Self-invocation within the same class bypasses the proxy wrapper, silently skipping aspects and transactions.",
+        "CGLIB cannot subclass final classes or override final methods, leaving them unintercepted."
+      ],
+      "relatedIds": ["spring-ioc-di", "spring-tx-propagation", "spring-bean-lifecycle"],
+      "references": [
+        {
+          "title": "Spring Framework Reference — Aspect Oriented Programming with Spring",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/core/aop.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Spring AOP Proxying Mechanisms (JDK vs CGLIB)",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "代理拦截链与横切织入流程",
+          "titleEn": "PROXY INTERCEPTOR CHAIN",
+          "stages": [
+            { "zh": "外部调用", "en": "Caller", "subZh": "方法请求", "subEn": "Invoke" },
+            { "zh": "代理前置", "en": "Before", "subZh": "鉴权/计时", "subEn": "Advice" },
+            { "zh": "目标实例", "en": "Target", "subZh": "核心业务", "subEn": "Method" },
+            { "zh": "后置收尾", "en": "After", "subZh": "日志/提交", "subEn": "Finalize" }
+          ],
+          "flowLabelZh": "代理壳拦截 → 责任链逐级透传",
+          "flowLabelEn": "PROXY SHELL -> ADVICE CHAIN",
+          "feedbackZh": "异常回滚 / 环绕返回结果",
+          "feedbackEn": "AROUND RETURN / ROLLBACK"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "match", "start": 0, "end": 0.3, "labelZh": "代理入口拦截", "labelEn": "Proxy Intercept" },
+          { "id": "before", "start": 0.3, "end": 0.65, "labelZh": "前置环绕增强", "labelEn": "Before Advice" },
+          { "id": "target", "start": 0.65, "end": 1, "labelZh": "目标执行收尾", "labelEn": "Target & After" }
+        ]
+      }
+    },
+    {
+      "id": "spring-boot-autoconfig",
+      "nodeId": "cs-java-spring",
+      "titleZh": "Spring Boot 自动装配机制",
+      "titleEn": "Spring Boot Auto-Configuration",
+      "intuition": "根据类路径里引入了哪些依赖包与用户配置，按条件清单自动帮你装好默认组件",
+      "intuitionEn": "Inspect classpath libraries and properties through conditional guards to wire sensible default beans automatically.",
+      "difficulty": "intermediate",
+      "tags": ["Spring Boot", "自动装配", "条件注解", "约定优于配置"],
+      "tagsEn": ["Spring Boot", "Auto-Configuration", "Conditional Guards", "Convention"],
+      "definition": "Spring Boot 自动装配以“约定优于配置”为原则，在应用启动执行 @EnableAutoConfiguration 时，自动扫描所有依赖 JAR 包中 META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 清单声明的候选配置类。随后借助 @ConditionalOnClass、@ConditionalOnMissingBean、@ConditionalOnProperty 等条件评估器逐项过滤，只有满足类路径条件且用户未自定义覆盖时，才注册对应默认 Bean。",
+      "definitionEn": "Spring Boot auto-configuration implements convention-over-configuration via @EnableAutoConfiguration. At startup, Boot loads candidate configuration classes declared in META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports across classpath JARs, then filters them with conditional evaluators such as @ConditionalOnClass, @ConditionalOnMissingBean, and @ConditionalOnProperty—registering default infrastructure beans only when matching libraries exist and user-defined beans do not override them.",
+      "naming": "Auto-Configuration 强调基于运行时类路径证据的条件化推断装配，而非僵化的静态 XML 模板。",
+      "namingEn": "Auto-configuration emphasizes evidence-driven conditional assembly from the active classpath rather than static XML wiring.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像智能精装房的电力配电箱——只要检测到你搬进了洗碗机（Classpath 存在 HikariCP 与 MySQL 驱动）且墙角没自己拉专用线（MissingBean），系统自动合闸接通标准水电；如果你自己定制了独立电路（自定义 @Bean），默认方案立刻礼貌退让。不像在哪里：自动装配全在应用冷启动阶段一次性评估落定，不会在每次业务请求时反复重新扫描 JAR 包。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a smart home breaker panel—when it detects a dishwasher on the floor (JDBC driver on the classpath) and no custom wiring (MissingBean), it automatically routes standard power; if you install your own custom breaker (user @Bean), the default politely backs off. Where it differs: Evaluation happens once during application startup rather than on every request."
+      },
+      "steps": [
+        { "phaseId": "imports", "title": "加载各 Starter 的自动配置清单", "body": "@SpringBootApplication 激活导入选择器，从全部依赖包读取 AutoConfiguration.imports 候选列表。" },
+        { "phaseId": "condition", "title": "条件注解逐项过滤评估", "body": "评估器检查目标类是否在类路径存在、配置属性是否开启，以及用户是否已自行声明同类型 Bean。" },
+        { "phaseId": "register", "title": "注册默认基础设施并允许随时覆盖", "body": "通过检验的配置类将 DataSource、Jackson、内嵌 Tomcat 等组件注入容器，应用零样板代码即可启动。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "imports", "title": "Load Starter Auto-Configuration Imports", "body": "@SpringBootApplication triggers the import selector to read candidate lists from every starter's AutoConfiguration.imports file." },
+        { "phaseId": "condition", "title": "Evaluate Conditional Guards", "body": "Condition evaluators verify classpath classes, active properties, and whether the developer already provided a custom bean." },
+        { "phaseId": "register", "title": "Register Defaults with Clean User Override", "body": "Passing configurations register DataSource, Jackson, or embedded web server beans automatically while deferring to user overrides." }
+      ],
+      "useCases": [
+        "引入 spring-boot-starter-web 或 data-redis 后开箱即用内嵌服务器与连接池",
+        "企业内部封装统一的审计、链路追踪或鉴权 Starter，跨百个微服务一键复用"
+      ],
+      "useCasesEn": [
+        "Bootstrapping embedded web servers, JSON codecs, and database pools simply by adding a starter dependency.",
+        "Packaging company-wide telemetry, authentication, or messaging starters shared across hundreds of microservices."
+      ],
+      "pitfalls": [
+        "依赖传递悄悄引入了意外 JAR 触发不需要的自动装配，可用启动参数 --debug 查看完整条件评估报告定位原因"
+      ],
+      "pitfallsEn": [
+        "Transitive dependencies can silently trigger unexpected auto-configurations; launch with --debug to inspect the condition evaluation report."
+      ],
+      "relatedIds": ["spring-ioc-di", "spring-bean-lifecycle", "spring-mvc-dispatch"],
+      "references": [
+        {
+          "title": "Spring Boot Reference — Auto-configuration",
+          "source": "Spring Boot Official Docs",
+          "url": "https://docs.spring.io/spring-boot/reference/using/auto-configuration.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Spring Boot Reference — Creating Your Own Auto-configuration",
+          "source": "Spring Boot Official Docs",
+          "url": "https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "STARTER 清单与条件守卫过滤",
+          "titleEn": "STARTER IMPORTS & CONDITION FILTER",
+          "nodes": [
+            { "id": "jar", "x": 0.16, "y": 0.3, "zh": "依赖清单", "en": "Imports File", "subZh": "Starter JAR", "subEn": "Candidates", "highlightPhase": [0, 0.34] },
+            { "id": "prop", "x": 0.16, "y": 0.72, "zh": "应用配置", "en": "Properties", "subZh": "YAML / Env", "subEn": "Overrides", "highlightPhase": [0.1, 0.45] },
+            { "id": "guard", "x": 0.5, "y": 0.5, "zh": "条件评估器", "en": "Cond Guard", "subZh": "@Conditional", "subEn": "OnClass/Bean", "highlightPhase": [0.32, 0.7] },
+            { "id": "ok", "x": 0.84, "y": 0.3, "zh": "注册默认件", "en": "Register", "subZh": "装配生效", "subEn": "Active Bean", "highlightPhase": [0.66, 1] },
+            { "id": "skip", "x": 0.84, "y": 0.74, "zh": "条件跳过", "en": "Skipped", "subZh": "用户已覆盖", "subEn": "Back Off", "dimmed": true }
+          ],
+          "edges": [
+            { "from": "jar", "to": "guard", "start": 0.06, "end": 0.36, "labelZh": "候选类", "labelEn": "Scan", "accent": true },
+            { "from": "prop", "to": "guard", "start": 0.14, "end": 0.44, "labelZh": "环境参数", "labelEn": "Props", "accent": true },
+            { "from": "guard", "to": "ok", "start": 0.62, "end": 0.94, "labelZh": "匹配通过", "labelEn": "Match", "accent": true },
+            { "from": "guard", "to": "skip", "start": 0.58, "end": 0.86, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "imports", "start": 0, "end": 0.33, "labelZh": "读取候选清单", "labelEn": "Load Imports" },
+          { "id": "condition", "start": 0.33, "end": 0.67, "labelZh": "条件守卫评估", "labelEn": "Evaluate Guards" },
+          { "id": "register", "start": 0.67, "end": 1, "labelZh": "按需装配生效", "labelEn": "Register Beans" }
+        ]
+      }
+    },
+    {
+      "id": "spring-bean-lifecycle",
+      "nodeId": "cs-java-spring",
+      "titleZh": "Bean 生命周期与三级缓存",
+      "titleEn": "Spring Bean Lifecycle & 3-Level Cache",
+      "intuition": "对象从出生、属性填充、后置增强到销毁按严谨流水线推进，并靠提前暴露引用破解循环依赖",
+      "intuitionEn": "Beans travel through strict creation, population, post-processing, and teardown stages, using early factory caches to resolve setter cycles.",
+      "difficulty": "advanced",
+      "tags": ["Spring", "Bean 生命周期", "三级缓存", "循环依赖"],
+      "tagsEn": ["Spring", "Bean Lifecycle", "3-Level Cache", "Circular Dependency"],
+      "definition": "Spring 单例 Bean 历经实例化、属性填充（populateBean）、Aware 回调、BeanPostProcessor 前置处理、初始化方法（@PostConstruct / afterPropertiesSet）、BeanPostProcessor 后置处理（AOP 代理生成点）直至容器关闭时的销毁回调。针对属性注入引发的 A 依赖 B 且 B 依赖 A 的循环依赖，DefaultSingletonBeanRegistry 使用成品池（一级）、早期半成品池（二级）与对象工厂池（三级）协同，确保即使涉及 AOP 代理也能提前暴露正确引用。",
+      "definitionEn": "A Spring singleton bean progresses through instantiation, property population, Aware callbacks, BeanPostProcessor before-init hooks, initialization callbacks (@PostConstruct / afterPropertiesSet), after-init post-processing (where AOP proxies are wrapped), and eventual destruction. To break setter/field circular dependencies between A and B—even when proxied—DefaultSingletonBeanRegistry coordinates three caches: complete singletons, early singletons, and singleton ObjectFactories.",
+      "naming": "三级缓存分别对应 singletonObjects、earlySingletonObjects 与 singletonFactories，核心职责是把代理创建时机延迟到真正发生循环引用之时。",
+      "namingEn": "The three maps—singletonObjects, earlySingletonObjects, and singletonFactories—defer proxy creation until an actual cycle requests an early reference.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两栋相邻大楼（A 与 B）在封顶前要互相搭连廊——施工方先在图纸工厂（三级缓存）登记 A 的接口凭证，等 B 建到一半需要接驳时提前拿到 A 的代理门牌（升入二级缓存），等 B 彻底竣工后再回头给 A 装完，最后双双挂牌验收（入一级缓存）。不像在哪里：如果连地基都还没打好就需要对方成品（构造器循环依赖），三级缓存也无能为力，必须打破循环或使用 @Lazy。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like two neighboring towers (A and B) needing a skybridge before completion—builder A registers a blueprint voucher (L3 factory) so B can connect to A's early proxy doorway (L2 cache), finish construction, and let A complete into the finished registry (L1 cache). Where it differs: Constructor cycles demand finished buildings before laying foundations, which no cache can solve without refactoring or @Lazy."
+      },
+      "steps": [
+        { "phaseId": "alloc", "title": "实例化并登记对象工厂", "body": "反射创建原始空壳对象，立即向三级缓存登记 ObjectFactory 以便遇到循环依赖时按需生成早期代理引用。" },
+        { "phaseId": "populate", "title": "属性填充与生命周期初始化", "body": "递归解析并注入依赖属性，随后执行 Aware 接口、@PostConstruct 及自定义初始化逻辑。" },
+        { "phaseId": "post", "title": "后置增强织入并迁入成品池", "body": "BeanPostProcessor 后置方法完成 AOP 代理封装，最终将完全就绪的单例迁入一级缓存并清理过渡缓存。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "alloc", "title": "Instantiate & Register L3 ObjectFactory", "body": "Spring allocates the raw instance and registers a lazy ObjectFactory in L3 cache so any cyclic collaborator can obtain a proxy-aware early reference." },
+        { "phaseId": "populate", "title": "Populate Dependencies & Run Init Hooks", "body": "Properties are wired recursively, followed by Aware interfaces, @PostConstruct, and custom initialization methods." },
+        { "phaseId": "post", "title": "Wrap Proxies & Promote to L1 Registry", "body": "After-initialization BeanPostProcessors apply AOP proxies if not already created early, promoting the ready singleton to L1 cache." }
+      ],
+      "useCases": [
+        "通过实现 BeanPostProcessor 在容器启动阶段批量增强自定义注解或注入动态代理",
+        "利用 @PostConstruct 预热本地缓存，并通过 @PreDestroy 优雅释放连接与线程池"
+      ],
+      "useCasesEn": [
+        "Writing custom BeanPostProcessors to wrap annotated services with instrumentation or proxies during boot.",
+        "Warming local caches in @PostConstruct and gracefully draining pools inside @PreDestroy."
+      ],
+      "pitfalls": [
+        "Spring Boot 2.6+ 默认关闭循环依赖容忍以暴露糟糕的模块耦合，应优先抽离公共第三层而非盲目开启允许开关"
+      ],
+      "pitfallsEn": [
+        "Spring Boot 2.6+ disables circular references by default to surface architectural tangles; extract a shared service rather than toggling the escape hatch."
+      ],
+      "relatedIds": ["spring-ioc-di", "spring-aop-proxy", "jvm-classloader"],
+      "references": [
+        {
+          "title": "Spring Framework Reference — Bean Lifecycle Callbacks",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Spring Framework Reference — Container Extension Points (BeanPostProcessor)",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/factory-extension.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "SPRING 单例生命周期闭环",
+          "titleEn": "SINGLETON LIFECYCLE STAGES",
+          "metaZh": "5 阶段状态",
+          "metaEn": "5 STAGES",
+          "centerZh": "托管容器",
+          "centerEn": "CONTAINER",
+          "cycleNodes": [
+            { "labelZh": "1. 实例化", "labelEn": "1. Alloc" },
+            { "labelZh": "2. 属性注入", "labelEn": "2. Wire" },
+            { "labelZh": "3. 初始化", "labelEn": "3. Init" },
+            { "labelZh": "4. 代理增强", "labelEn": "4. Proxy" },
+            { "labelZh": "5. 优雅销毁", "labelEn": "5. Destroy" }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          { "id": "alloc", "start": 0, "end": 0.34, "labelZh": "实例化与曝光", "labelEn": "Alloc & L3 Cache" },
+          { "id": "populate", "start": 0.34, "end": 0.68, "labelZh": "注入与初始化", "labelEn": "Wire & Init" },
+          { "id": "post", "start": 0.68, "end": 1, "labelZh": "后置增强与销毁", "labelEn": "Proxy & Destroy" }
+        ]
+      }
+    },
+    {
+      "id": "spring-tx-propagation",
+      "nodeId": "cs-java-spring",
+      "titleZh": "声明式事务传播与失效",
+      "titleEn": "Declarative Transaction Propagation",
+      "intuition": "决定嵌套调用的方法是共乘同一趟事务列车，还是独立开新车互不连累回滚",
+      "intuitionEn": "Control whether nested method calls share an active database transaction or launch an isolated transaction of their own.",
+      "difficulty": "intermediate",
+      "tags": ["Spring", "事务传播", "数据一致性", "回滚边界"],
+      "tagsEn": ["Spring", "Transactions", "Propagation", "Rollback Rules"],
+      "definition": "Spring 声明式事务通过 @Transactional 借助 AOP 代理与 ThreadLocal 绑定数据库连接，自动管理开启、提交与异常回滚。事务传播行为（Propagation）定义了当一个事务方法调用另一个事务方法时的边界协作规则：例如 REQUIRED 会加入当前事务同生共死；REQUIRES_NEW 会挂起外层连接并开启独立新事务（即使外层回滚，内层审计日志依然落盘）；NESTED 则基于数据库 Savepoint 实现局部回滚。",
+      "definitionEn": "Spring declarative transactions use @Transactional with AOP proxies and ThreadLocal connection holders to manage commit and rollback boundaries automatically. Propagation semantics govern nested calls: REQUIRED joins the existing transaction so both commit or roll back together; REQUIRES_NEW suspends the outer connection and opens an independent transaction (ideal for audit logs that must persist even if the parent fails); NESTED creates a database Savepoint for partial rollback.",
+      "naming": "Propagation 描述事务上下文沿调用栈向下传播时的合并、挂起或嵌套策略。",
+      "namingEn": "Propagation specifies how a transaction context merges, suspends, or nests across service call boundaries.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像电商下单时“扣库存”和“记风控日志”——扣库存走 REQUIRED，跟主订单绑在一根绳上，支付失败全部撤销；而风控审计走 REQUIRES_NEW，哪怕主订单失败回滚，这条可疑操作记录也要独立归档。不像在哪里：如果外层用 ThreadLocal 持有连接而内层新开异步子线程，子线程拿不到原连接，根本不在同一个数据库事务里。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like checkout calling 'reserve inventory' (REQUIRED—tied to the main order so payment failure cancels both) alongside 'write fraud audit log' (REQUIRES_NEW—committed independently even when the order rolls back). Where it differs: Because connections bind to ThreadLocal, spawning an async thread inside a transactional method escapes the transaction entirely."
+      },
+      "steps": [
+        { "phaseId": "outer", "title": "外层事务绑定线程连接", "body": "代理拦截器从数据源借出连接并关闭自动提交，通过 ThreadLocal 同步管理器绑定到当前执行线程。" },
+        { "phaseId": "prop", "title": "内层调用触发传播策略分支", "body": "遇到 REQUIRED 直接复用外层连接；遇到 REQUIRES_NEW 则挂起外层上下文并借出第二条连接独立提交。" },
+        { "phaseId": "commit", "title": "按异常规则统一提交或回滚", "body": "若抛出未捕获的 RuntimeException 或 Error，外层事务回滚释放锁，但已独立提交的内层新事务保留生效。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "outer", "title": "Bind Outer Connection to ThreadLocal", "body": "The transaction interceptor checks out a JDBC connection, disables auto-commit, and binds it to the current thread." },
+        { "phaseId": "prop", "title": "Branch According to Propagation Mode", "body": "REQUIRED reuses the active connection; REQUIRES_NEW suspends the outer holder and opens a separate connection that commits independently." },
+        { "phaseId": "commit", "title": "Commit or Rollback on Exception Rules", "body": "Unhandled RuntimeExceptions roll back the outer unit of work while leaving already-committed REQUIRES_NEW logs intact." }
+      ],
+      "useCases": [
+        "核心账务扣减与订单写入采用 REQUIRED 保证原子一致，操作日志与告警落库采用 REQUIRES_NEW 保留证据",
+        "批处理导入单条失败仅回滚该条 Savepoint（NESTED），避免整批数千条数据重跑"
+      ],
+      "useCasesEn": [
+        "Using REQUIRED for ledger + order atomicity while recording failure audit entries in REQUIRES_NEW.",
+        "Isolating per-row batch import failures with NESTED Savepoints without aborting thousands of valid rows."
+      ],
+      "pitfalls": [
+        "默认仅对 RuntimeException 和 Error 回滚，受检异常（Checked Exception）需显式配置 rollbackFor = Exception.class",
+        "事务中嵌套调用远程 HTTP 接口会长时间霸占数据库连接池，极易拖垮整个微服务"
+      ],
+      "pitfallsEn": [
+        "Checked exceptions do not trigger rollback by default unless rollbackFor = Exception.class is specified.",
+        "Holding a database transaction open across remote RPC/HTTP calls exhausts the connection pool under traffic spikes."
+      ],
+      "relatedIds": ["spring-aop-proxy", "db-mvcc-undo", "dist-2pc-saga"],
+      "references": [
+        {
+          "title": "Spring Framework Reference — Transaction Propagation",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Spring Framework Reference — Rolling Back a Declarative Transaction",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "外层事务与 REQUIRES_NEW 隔离轨",
+          "titleEn": "OUTER TX VS REQUIRES_NEW TRACKS",
+          "tracks": [
+            {
+              "labelZh": "外层 TX-A",
+              "labelEn": "OUTER TX-A",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.06, "dur": 0.24, "labelZh": "开启写单", "labelEn": "Order", "accent": true },
+                { "t": 0.32, "dur": 0.32, "labelZh": "挂起等待", "labelEn": "Suspended", "dim": true },
+                { "t": 0.66, "dur": 0.28, "labelZh": "异常回滚", "labelEn": "Rollback" }
+              ]
+            },
+            {
+              "labelZh": "内层 TX-B",
+              "labelEn": "NEW TX-B",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.32, "dur": 0.32, "labelZh": "独立提交审计", "labelEn": "Commit Audit", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "outer", "start": 0, "end": 0.32, "labelZh": "开启外层事务", "labelEn": "Start Outer TX" },
+          { "id": "prop", "start": 0.32, "end": 0.66, "labelZh": "挂起与独立提交", "labelEn": "Suspend & Commit" },
+          { "id": "commit", "start": 0.66, "end": 1, "labelZh": "外层回滚隔离", "labelEn": "Isolated Rollback" }
+        ]
+      }
+    },
+    {
+      "id": "spring-mvc-dispatch",
+      "nodeId": "cs-java-spring",
+      "titleZh": "DispatcherServlet 请求分发管线",
+      "titleEn": "Spring MVC Dispatch Pipeline",
+      "intuition": "所有 HTTP 请求先汇入单一前门总控台，再依次经过路由匹配、参数解析与序列化返回",
+      "intuitionEn": "Route every HTTP request through a single front controller that coordinates mapping, argument binding, controller execution, and response serialization.",
+      "difficulty": "beginner",
+      "tags": ["Spring MVC", "前端控制器", "路由分发", "消息转换器"],
+      "tagsEn": ["Spring MVC", "Front Controller", "Request Mapping", "MessageConverter"],
+      "definition": "Spring Web MVC 采用经典的前端控制器（Front Controller）模式，由 DispatcherServlet 统一承接所有进入的 HTTP 请求。它本身不写业务逻辑，而是像指挥家一样依次协调 HandlerMapping（根据 URL/方法查找控制器与拦截器链）、HandlerAdapter（借助参数解析器与 HttpMessageConverter 反序列化 JSON 并反射执行控制器）、异常解析器与视图/响应写出组件，实现高度可插拔的 Web 处理管线。",
+      "definitionEn": "Spring Web MVC implements the Front Controller pattern through DispatcherServlet, which acts as the single entry point for incoming HTTP requests. Rather than hardcoding business handling, it orchestrates pluggable strategies: HandlerMapping locates the controller and interceptor chain, HandlerAdapter binds path/query/JSON arguments via HttpMessageConverters and invokes the handler, and ExceptionResolvers or view/body writers serialize the final HTTP response.",
+      "naming": "DispatcherServlet 直译“调度分发小服务”，体现了将路由、适配、拦截与序列化彻底解耦的设计哲学。",
+      "namingEn": "DispatcherServlet embodies separation of concerns by delegating routing, adaptation, interception, and serialization to independent strategies.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像大型三甲医院的分诊总台（DispatcherServlet）——患者进门先查挂号导诊表（HandlerMapping），通过预检分诊护士（HandlerInterceptor），进入对应专科医生诊室（Controller），最后由药房按处方打包发药（HttpMessageConverter 写出 JSON）。不像在哪里：Servlet Filter 站在医院大门最外侧，连尚未进入 Spring 容器的静态资源和跨域预检也能提前拦截。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a hospital triage desk (DispatcherServlet)—patients check the directory (HandlerMapping), pass nurse screening (HandlerInterceptor), meet the specialist (Controller), and receive packaged prescriptions (HttpMessageConverter writing JSON). Where it differs: Servlet Filters stand even farther outside the main gate, intercepting requests before Spring MVC ever sees them."
+      },
+      "steps": [
+        { "phaseId": "route", "title": "查询 HandlerMapping 定位执行链", "body": "根据请求路径、HTTP 动词与内容类型匹配目标 Controller 方法，并组装对应的 HandlerInterceptor 拦截器链。" },
+        { "phaseId": "adapt", "title": "参数绑定与业务控制器执行", "body": "HandlerAdapter 解析路径变量、表单与 JSON 请求体，执行参数校验后调用目标控制器方法获取返回对象。" },
+        { "phaseId": "write", "title": "内容协商与响应序列化输出", "body": "HttpMessageConverter（如 Jackson）根据 Accept 头将返回对象序列化为 JSON 字节流写回客户端。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "route", "title": "Resolve Handler & Interceptor Chain", "body": "HandlerMapping matches the URL, HTTP verb, and headers to the target controller method and builds its HandlerExecutionChain." },
+        { "phaseId": "adapt", "title": "Bind Arguments & Invoke Handler", "body": "HandlerAdapter deserializes JSON/query/path inputs, validates constraints, and executes the controller method." },
+        { "phaseId": "write", "title": "Negotiate Content & Serialize Response", "body": "HttpMessageConverters (such as Jackson) serialize the return value into JSON or another negotiated media type on the HTTP response." }
+      ],
+      "useCases": [
+        "通过自定义 HandlerMethodArgumentResolver 将 JWT 解析后的当前登录用户自动注入控制器参数",
+        "结合 @RestControllerAdvice 统一捕获全局业务异常并格式化标准错误 JSON 结构"
+      ],
+      "useCasesEn": [
+        "Injecting authenticated user principals cleanly into controller signatures via custom HandlerMethodArgumentResolvers.",
+        "Standardizing API error envelopes across every endpoint with @RestControllerAdvice."
+      ],
+      "pitfalls": [
+        "混淆 Servlet Filter 与 Spring HandlerInterceptor 的执行层级，导致在 Filter 里抛出的异常无法被 @ControllerAdvice 捕获"
+      ],
+      "pitfallsEn": [
+        "Confusing Servlet Filters with Spring HandlerInterceptors—exceptions thrown inside a Filter occur outside DispatcherServlet and bypass @ControllerAdvice."
+      ],
+      "relatedIds": ["spring-boot-autoconfig", "fe-cors-preflight", "netty-reactor"],
+      "references": [
+        {
+          "title": "Spring Framework Reference — DispatcherServlet Processing",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Spring Framework Reference — Interception & Message Converters",
+          "source": "Spring Official Docs",
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "WEB 前端控制器调度管线",
+          "titleEn": "FRONT CONTROLLER DISPATCH",
+          "nodes": [
+            { "id": "req", "x": 0.14, "y": 0.5, "zh": "HTTP 请求", "en": "HTTP Req", "highlightPhase": [0, 0.28] },
+            { "id": "map", "x": 0.4, "y": 0.26, "zh": "路由映射", "en": "Mapping", "subZh": "定位处理器", "subEn": "Lookup", "highlightPhase": [0.18, 0.48] },
+            { "id": "ctrl", "x": 0.64, "y": 0.5, "zh": "业务控制器", "en": "Controller", "subZh": "参数绑定", "subEn": "Invoke", "highlightPhase": [0.42, 0.76] },
+            { "id": "conv", "x": 0.86, "y": 0.5, "zh": "响应写出", "en": "Converter", "subZh": "JSON 序列化", "subEn": "Serialize", "highlightPhase": [0.72, 1] },
+            { "id": "adv", "x": 0.4, "y": 0.76, "zh": "拦截与异常", "en": "Interceptor", "subZh": "统一兜底", "subEn": "Advice", "highlightPhase": [0.26, 0.58] }
+          ],
+          "edges": [
+            { "from": "req", "to": "map", "start": 0.04, "end": 0.3, "accent": true },
+            { "from": "req", "to": "adv", "start": 0.12, "end": 0.36, "dashed": true },
+            { "from": "map", "to": "ctrl", "start": 0.34, "end": 0.62, "labelZh": "适配执行", "labelEn": "Adapt", "accent": true },
+            { "from": "ctrl", "to": "conv", "start": 0.64, "end": 0.94, "labelZh": "写回响应", "labelEn": "Write", "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "route", "start": 0, "end": 0.34, "labelZh": "路由与拦截匹配", "labelEn": "Route & Intercept" },
+          { "id": "adapt", "start": 0.34, "end": 0.68, "labelZh": "适配与执行业务", "labelEn": "Adapt & Invoke" },
+          { "id": "write", "start": 0.68, "end": 1, "labelZh": "消息转换输出", "labelEn": "Serialize Output" }
+        ]
+      }
+    },
+    {
+      "id": "jvm-memory-gc",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "JVM 堆分区与 G1/ZGC 回收",
+      "titleEn": "JVM Heap Regions & G1/ZGC Collectors",
+      "intuition": "把大内存切成可独立清扫的小格子，并靠并发染色指针把停顿压缩到毫秒以内",
+      "intuitionEn": "Partition huge heaps into independent regions and leverage concurrent colored pointers to shrink GC pauses below a millisecond.",
+      "difficulty": "intermediate",
+      "tags": ["JVM", "垃圾回收", "G1 GC", "ZGC"],
+      "tagsEn": ["JVM", "Garbage Collection", "G1 GC", "ZGC"],
+      "definition": "基于“绝大多数对象朝生夕死”的弱分代假说，HotSpot JVM 将对象分配在年轻代与老年代以降低扫描开销。现代 G1 收集器把整个堆划分为数千个等大逻辑 Region，优先回收垃圾占比最高的区域以逼近目标停顿时间（MaxGCPauseMillis）；而新一代分代 ZGC（JEP 439）进一步采用指针着色元数据与读屏障（Load Barrier），让标记与对象重定位几乎全程与应用线程并发执行，无论堆大至数十 GB 还是数 TB，STW 停顿都能控制在亚毫秒级。",
+      "definitionEn": "Guided by the weak generational hypothesis—that most objects die shortly after allocation—HotSpot JVM segregates young and old lifetimes to curb scan work. G1 divides the heap into thousands of equal-sized regions and evacuates the highest-garbage regions first to meet pause-time goals. Generational ZGC (JEP 439) goes further by encoding state inside colored pointers and intercepting heap reads with load barriers, performing marking and relocation concurrently so Stop-The-World pauses stay sub-millisecond even on multi-terabyte heaps.",
+      "naming": "G1 全称 Garbage-First（垃圾优先回收）；ZGC 强调可扩展超低延迟（Scalable Low-Latency）且停顿不随堆体积增长。",
+      "namingEn": "G1 stands for Garbage-First region evacuation; ZGC targets sub-millisecond pauses that do not scale with heap size.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：传统整堆 GC 像为了扫地让整个商场全员立正停业十分钟；G1 像把商场划成两千个网格，每次只拉警戒线快速清扫最脏的几个格子；而 ZGC 像给每件货品贴荧光状态签（染色指针），保洁员边营业边把货架搬到新位置，顾客伸手拿货时自动指向新货架（读屏障）。不像在哪里：并发读屏障会带来轻微 CPU 吞吐开销，因此追求极限批处理吞吐的离线任务仍常优先选 Parallel 或 G1。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Legacy full GC is like freezing an entire mall to sweep; G1 ropes off only the messiest floor tiles; ZGC attaches glowing status tags (colored pointers) and relocates shelves while shoppers browse, redirecting hands on the fly via load barriers. Where it differs: Concurrent barriers cost a small throughput tax, so offline batch jobs still favor Parallel or G1."
+      },
+      "steps": [
+        { "phaseId": "alloc", "title": "线程本地缓冲快速分配新对象", "body": "应用线程在 Eden Region 的 TLAB 中仅通过指针碰撞即可纳秒级分配短命对象，避免全局锁竞争。" },
+        { "phaseId": "mark", "title": "从 GC Roots 并发三色标记存活图", "body": "收集器从栈帧、静态变量等根集合出发并发遍历对象引用图，利用写/读屏障避免漏标并发修改。" },
+        { "phaseId": "relocate", "title": "区域疏散整理并消除内存碎片", "body": "将高价值区内的存活对象复制到空闲 Region 并修正引用，成片释放旧区域同时杜绝外部碎片。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "alloc", "title": "Allocate Fast via Thread-Local Buffers", "body": "Threads bump-allocate young objects inside Eden TLABs in nanoseconds without contending on a global heap lock." },
+        { "phaseId": "mark", "title": "Trace Reachability Concurrently", "body": "Starting from stack and static GC Roots, background threads trace live object graphs while barriers protect concurrent mutations." },
+        { "phaseId": "relocate", "title": "Evacuate Regions & Compact Free Space", "body": "Live objects copy out of selected regions into clean space, updating references and reclaiming contiguous regions without fragmentation." }
+      ],
+      "useCases": [
+        "金融撮合、实时风控与在线游戏服务端启用分代 ZGC 消除长尾毛刺（P999 延迟）",
+        "大内存微服务配置 G1 GC 并监控晋升速率与 Humongous 大对象分配防止 Full GC"
+      ],
+      "useCasesEn": [
+        "Enabling Generational ZGC in trading, risk, and real-time gaming services to eliminate P999 pause spikes.",
+        "Tuning G1 region size and promotion thresholds in large microservices to avoid Humongous allocation pressure."
+      ],
+      "pitfalls": [
+        "盲目把堆内存调大却不控制对象分配速率，仍会导致并发回收追不上分配速度而退化为阻塞停顿"
+      ],
+      "pitfallsEn": [
+        "Expanding heap size blindly without curbing allocation rate can still trigger allocation stalls when mutators outpace concurrent GC."
+      ],
+      "relatedIds": ["jvm-jit-inline", "c-virtual-memory-mmu", "rust-ownership-borrow"],
+      "references": [
+        {
+          "title": "HotSpot Virtual Machine Garbage Collection Tuning Guide (Java 21)",
+          "source": "Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/javase/21/gctuning/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "JEP 439: Generational ZGC",
+          "source": "OpenJDK JEP",
+          "url": "https://openjdk.org/jeps/439",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "堆规模增长下的停顿时间对比",
+          "titleEn": "GC PAUSE TIME VS HEAP SCALE",
+          "xAxisZh": "堆内存容量 (GB)",
+          "xAxisEn": "HEAP SIZE (GB)",
+          "yAxisZh": "STW 停顿延迟",
+          "yAxisEn": "STW PAUSE",
+          "calloutZh": "ZGC 恒定亚毫秒停顿",
+          "calloutEn": "Sub-ms ZGC Ceiling",
+          "secondaryZh": "传统整堆停顿线性飙升",
+          "secondaryEn": "Legacy Full-GC Growth",
+          "curvePoints": [[0, 0.14], [0.25, 0.15], [0.5, 0.16], [0.75, 0.17], [1, 0.18]],
+          "baselinePoints": [[0, 0.18], [0.25, 0.34], [0.5, 0.54], [0.75, 0.75], [1, 0.92]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "alloc", "start": 0, "end": 0.33, "labelZh": "区域对象分配", "labelEn": "Region Allocation" },
+          { "id": "mark", "start": 0.33, "end": 0.67, "labelZh": "并发引用标记", "labelEn": "Concurrent Mark" },
+          { "id": "relocate", "start": 0.67, "end": 1, "labelZh": "并发重定位回收", "labelEn": "Concurrent Relocate" }
+        ]
+      }
+    },
+    {
+      "id": "jvm-classloader",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "类加载机制与双亲委派",
+      "titleEn": "JVM Classloading & Parent Delegation",
+      "intuition": "加载任何类先层层向上请示父加载器，守住核心标准库绝不被恶意篡改或重复定义",
+      "intuitionEn": "Delegate class lookup upward to parent loaders first so core platform classes remain unique and tamper-proof.",
+      "difficulty": "intermediate",
+      "tags": ["JVM", "类加载器", "双亲委派", "沙箱隔离"],
+      "tagsEn": ["JVM", "ClassLoader", "Parent Delegation", "Isolation"],
+      "definition": "JVM 按需将 .class 字节码动态载入内存，经历加载、链接（验证、准备、解析）与初始化阶段。为保证核心库安全与类唯一性，类加载器采用双亲委派模型（Parent Delegation）：收到加载请求后先委托父加载器逐级上报至 Bootstrap 启动类加载器；只有当所有父级在各自搜索路径均未找到时，子加载器才尝试自行加载。此外，Tomcat、SPI（ServiceLoader）等框架会按需打破委派以实现多应用隔离或加载第三方实现类。",
+      "definitionEn": "The JVM loads .class bytecode dynamically through Loading, Linking (Verification, Preparation, Resolution), and Initialization. Under Parent Delegation, a classloader first forwards every lookup request up the hierarchy toward the Bootstrap ClassLoader; only if every ancestor fails to locate the class does the child attempt to load it. Containers like Tomcat and Java SPI selectively invert delegation to isolate webapps or load provider implementations.",
+      "naming": "“双亲”源于对 Parent 的早期直译，实际是单线树状父级委托链（App -> Platform -> Bootstrap）。",
+      "namingEn": "Parent Delegation forms a single upward chain (Application -> Platform -> Bootstrap), ensuring core APIs load exactly once.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像跨国公司的审批红线——分公司收到一份叫“公司宪章”（java.lang.String）的草案，绝不能自己盖章生效，必须层层上报总部（Bootstrap）核验，总部早已有官方正版便直接退回正本，杜绝冒牌货顶替。不像在哪里：两个互无父子关系的自定义加载器可以加载字节码完全相同的同名类，但 JVM 仍视它们为互不兼容的两种类型。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like corporate bylaw governance—a regional branch cannot ratify its own 'Company Charter' (java.lang.String); requests escalate to headquarters (Bootstrap), which returns the authoritative copy so counterfeit definitions never take over. Where it differs: Two sibling custom classloaders can load identical bytecode yet produce mutually incompatible runtime types."
+      },
+      "steps": [
+        { "phaseId": "delegate", "title": "自底向上逐级委派查询", "body": "应用类加载器收到请求后不急于查本地目录，先委托平台加载器直至顶层启动类加载器检查缓存。" },
+        { "phaseId": "load", "title": "定位字节码并校验链接", "body": "在首个拥有该类文件的层级读取字节流，执行字节码安全验证、为静态字段分配零值并解析符号引用。" },
+        { "phaseId": "init", "title": "执行静态块完成类初始化", "body": "按严格触发条件执行 <clinit> 静态初始化代码块，正式将类元数据注册进方法区供实例化使用。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "delegate", "title": "Delegate Lookup Upward", "body": "The application loader defers to the platform loader and finally the bootstrap loader before inspecting its own classpath." },
+        { "phaseId": "load", "title": "Load, Verify & Link Bytecode", "body": "The responsible loader reads the .class stream, verifies bytecode safety, zeroes static fields, and resolves symbolic links." },
+        { "phaseId": "init", "title": "Run Static Initializer", "body": "On first active use, the JVM runs <clinit> static initializers and publishes the ready class metadata." }
+      ],
+      "useCases": [
+        "Tomcat 为每个部署的 Web 应用分配独立 WebAppClassLoader，隔离不同版本的第三方依赖库",
+        "JDBC DriverManager 借线程上下文类加载器（TCCL）打破委派，让核心接口发现厂商驱动实现"
+      ],
+      "useCasesEn": [
+        "Isolating conflicting dependency versions across separate web apps inside a single servlet container.",
+        "Using Thread Context ClassLoaders so core JDBC APIs discover third-party database drivers via SPI."
+      ],
+      "pitfalls": [
+        "热部署或插件卸载后若线程上下文或静态集合仍持有自定义类加载器引用，会造成 Metaspace 永久泄露"
+      ],
+      "pitfallsEn": [
+        "Leaking references to a custom ClassLoader in ThreadLocals or static registries prevents class unloading and triggers Metaspace OOM."
+      ],
+      "relatedIds": ["jvm-memory-gc", "spring-bean-lifecycle", "jvm-jit-inline"],
+      "references": [
+        {
+          "title": "The Java Virtual Machine Specification — Loading, Linking, and Initializing",
+          "source": "Oracle JVM Spec",
+          "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Java SE 21 API — ClassLoader Documentation",
+          "source": "Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "自底向上委派与安全加载链",
+          "titleEn": "UPWARD DELEGATION HIERARCHY",
+          "nodes": [
+            { "id": "boot", "x": 0.5, "y": 0.22, "zh": "启动加载器", "en": "Bootstrap", "subZh": "核心标准库", "subEn": "java.base", "highlightPhase": [0.35, 0.72] },
+            { "id": "plat", "x": 0.5, "y": 0.5, "zh": "平台加载器", "en": "Platform", "subZh": "扩展模块", "subEn": "JDK Modules", "highlightPhase": [0.18, 0.85] },
+            { "id": "app", "x": 0.22, "y": 0.78, "zh": "应用加载器", "en": "AppLoader", "subZh": "业务代码", "subEn": "Classpath", "highlightPhase": [0, 0.35] },
+            { "id": "ok", "x": 0.8, "y": 0.78, "zh": "链接初始化", "en": "Link & Init", "subZh": "方法区就绪", "subEn": "Ready Class", "highlightPhase": [0.7, 1] }
+          ],
+          "edges": [
+            { "from": "app", "to": "plat", "start": 0.04, "end": 0.24, "labelZh": "向上请示", "labelEn": "Ask Up", "accent": true },
+            { "from": "plat", "to": "boot", "start": 0.24, "end": 0.48, "labelZh": "顶层核验", "labelEn": "Verify", "accent": true },
+            { "from": "boot", "to": "ok", "start": 0.56, "end": 0.86, "labelZh": "命中返回", "labelEn": "Resolve", "accent": true },
+            { "from": "plat", "to": "ok", "start": 0.64, "end": 0.94, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "delegate", "start": 0, "end": 0.38, "labelZh": "向上逐级委派", "labelEn": "Upward Delegation" },
+          { "id": "load", "start": 0.38, "end": 0.72, "labelZh": "加载与安全校验", "labelEn": "Load & Verify" },
+          { "id": "init", "start": 0.72, "end": 1, "labelZh": "静态初始化就绪", "labelEn": "Static Init" }
+        ]
+      }
+    },
+    {
+      "id": "jmm-happens-before",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "JMM 内存模型与先行发生",
+      "titleEn": "Java Memory Model & Happens-Before",
+      "intuition": "在多核 CPU 缓存与指令重排的混沌里，用内存屏障立下跨线程可见性的严格契约",
+      "intuitionEn": "Establish strict cross-thread visibility and ordering guarantees across CPU caches and compiler reorderings using memory barriers.",
+      "difficulty": "advanced",
+      "tags": ["JMM", "volatile", "内存屏障", "并发可见性"],
+      "tagsEn": ["JMM", "volatile", "Memory Barrier", "Visibility"],
+      "definition": "Java 内存模型（JMM，由 JSR-133 正式规范）屏蔽了不同 CPU 架构（x86/ARM）的缓存一致性与指令乱序差异，抽象出主内存与线程本地工作内存的交互规则。其核心是 Happens-Before（先行发生）偏序关系：如果操作 A 先行发生于操作 B，则 A 的写入结果必定对 B 可见且不会被乱序越界。volatile 读写、synchronized 锁释放与获取、线程启动与 join 均在底层插入内存屏障，强制刷出缓存行并禁止危险重排。",
+      "definitionEn": "Formalized in JSR-133, the Java Memory Model abstracts away hardware differences across x86 and ARM cache hierarchies and out-of-order pipelines. Its cornerstone is the Happens-Before partial order: whenever action A happens-before action B, A's memory writes are guaranteed visible to B without violating ordering. Volatile accesses, monitor unlock/lock pairs, and thread start/join emit hardware memory fences that flush store buffers and restrict unsafe compiler or CPU reordering.",
+      "naming": "Happens-Before 并非指物理墙钟时间的绝对先后，而是指“前者的结果在语义上必定对后者可见”。",
+      "namingEn": "Happens-Before denotes a formal visibility guarantee rather than mere wall-clock chronological order.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像两位在不同办公室写稿的同事各自在便签纸（CPU 缓存）上改数据，不把便签抄回公共白板（主内存）对方就永远看见旧值；给变量加 volatile 就像在交接处设一道铁闸（内存屏障），写完必须立刻抄上白板，读之前必须撕掉旧便签去白板看最新内容。不像在哪里：volatile 只保可见性与有序性，不保证 count++ 这类“读-改-写”复合操作的原子性。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like two teammates editing private sticky notes (CPU caches) without syncing to the shared whiteboard (main memory); marking a flag volatile installs a synchronization gate forcing writes onto the whiteboard and forcing readers to refresh. Where it differs: Visibility alone does not make compound read-modify-write operations like count++ atomic."
+      },
+      "steps": [
+        { "phaseId": "local", "title": "工作内存写入暂存缓存行", "body": "无同步保护时，线程修改共享变量可能滞留在 CPU 写缓冲或 L1 缓存中，另一核心持续读取陈旧副本。" },
+        { "phaseId": "fence", "title": "内存屏障禁止重排并刷新主存", "body": "执行 volatile 写或锁释放时插入 StoreLoad/StoreStore 屏障，禁止前置指令下沉并立即使其他核缓存行失效。" },
+        { "phaseId": "visible", "title": "后继线程建立先行发生可见性", "body": "另一线程执行 volatile 读或获取同一锁时穿透缓存加载最新值，确保之前所有相关写入完整可见。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "local", "title": "Writes Buffer in Core-Local Cache", "body": "Without synchronization, a thread's update may remain inside a CPU store buffer or L1 cache while other cores read stale copies." },
+        { "phaseId": "fence", "title": "Emit Memory Barrier & Flush", "body": "A volatile write or monitor unlock inserts hardware fences preventing reordering and invalidating remote cache lines." },
+        { "phaseId": "visible", "title": "Establish Happens-Before Read", "body": "The reading thread's volatile load or lock acquisition fetches the fresh value and observes all prior writes transitively." }
+      ],
+      "useCases": [
+        "双重检查锁定（DCL）单例模式必须用 volatile 修饰实例引用，防止半初始化对象逸出",
+        "无锁状态机标志位与 Atomic 原子类借助 CAS + volatile 实现高吞吐跨线程协调"
+      ],
+      "useCasesEn": [
+        "Preventing partially constructed singleton publication in Double-Checked Locking via a volatile instance field.",
+        "Coordinating lock-free state flags and Atomic CAS primitives safely across multi-core servers."
+      ],
+      "pitfalls": [
+        "误把 volatile 当作轻量级锁用来做自增计数，高并发下仍会出现大量写丢失，应改用 AtomicLong 或 LongAdder"
+      ],
+      "pitfallsEn": [
+        "Treating volatile as an atomic lock for counters loses concurrent increments; use AtomicLong or LongAdder instead."
+      ],
+      "relatedIds": ["java-aqs-lock", "c-virtual-memory-mmu", "jvm-jit-inline"],
+      "references": [
+        {
+          "title": "JSR-133: Java Memory Model and Thread Specification",
+          "source": "Java Community Process",
+          "url": "https://jcp.org/en/jsr/detail?id=133",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "The Java Language Specification — Chapter 17: Threads and Locks",
+          "source": "Oracle JLS",
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "多核缓存刷新与内存屏障传递",
+          "titleEn": "CACHE FLUSH & MEMORY FENCE",
+          "stages": [
+            { "zh": "核心 A 缓存", "en": "Core A L1", "subZh": "写入新值", "subEn": "Store" },
+            { "zh": "写内存屏障", "en": "StoreFence", "subZh": "禁止乱序", "subEn": "Flush" },
+            { "zh": "共享主内存", "en": "Main RAM", "subZh": "一致视图", "subEn": "Coherent" },
+            { "zh": "核心 B 缓存", "en": "Core B L1", "subZh": "读最新值", "subEn": "Load" }
+          ],
+          "flowLabelZh": "Volatile 写 → 屏障刷存 → 跨核可见",
+          "flowLabelEn": "VOLATILE WRITE -> FENCE -> VISIBLE",
+          "feedbackZh": "缓存行失效通知 (MESI)",
+          "feedbackEn": "CACHE INVALIDATION SIGNAL"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "local", "start": 0, "end": 0.3, "labelZh": "核心本地写入", "labelEn": "Local Core Write" },
+          { "id": "fence", "start": 0.3, "end": 0.68, "labelZh": "屏障强制刷存", "labelEn": "Barrier Flush" },
+          { "id": "visible", "start": 0.68, "end": 1, "labelZh": "对端读取可见", "labelEn": "Visible Load" }
+        ]
+      }
+    },
+    {
+      "id": "java-aqs-lock",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "AQS 队列同步器与锁机制",
+      "titleEn": "AbstractQueuedSynchronizer (AQS) Locks",
+      "intuition": "用一个原子整数状态加双向等待队列，撑起整个 Java 并发包的锁、信号量与栅栏",
+      "intuitionEn": "Combine one volatile atomic integer state with a FIFO wait queue to power Java's locks, semaphores, and latches.",
+      "difficulty": "advanced",
+      "tags": ["Java 并发", "AQS", "CAS 原子操作", "ReentrantLock"],
+      "tagsEn": ["Java Concurrency", "AQS", "CAS", "ReentrantLock"],
+      "definition": "由 Doug Lea 设计的 AbstractQueuedSynchronizer（AQS）是 java.util.concurrent 同步工具的统一抽象基座，ReentrantLock、Semaphore、CountDownLatch 与 ReadWriteLock 均基于其构建。AQS 内部仅维护一个 volatile int state 同步状态和一条 CLH 变体双向 FIFO 同步队列：线程先通过硬件 CAS 原子指令尝试抢占 state；竞争失败则封装成 Node 入队并调用 LockSupport.park 挂起，待持有者释放资源后精准唤醒后继节点。",
+      "definitionEn": "Designed by Doug Lea, AbstractQueuedSynchronizer (AQS) is the shared foundation behind ReentrantLock, Semaphore, CountDownLatch, and ReadWriteLock. It pairs a single volatile int state with a FIFO CLH-variant doubly linked wait queue: threads first attempt lock-free acquisition via atomic CAS on state; failing threads enqueue as Node records and park cleanly via LockSupport until the releasing owner unparks the next eligible waiter.",
+      "naming": "AQS 运用模板方法模式：父类包揽排队、阻塞、中断与超时调度，子类只需实现 tryAcquire / tryRelease 语义。",
+      "namingEn": "AQS applies the Template Method pattern: the base manages queueing and parking while subclasses simply define tryAcquire and tryRelease.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像银行只有一个叫号牌计数器（volatile state）和一台取号机队列（CLH 链表）——有人先冲到柜台如果刚好空闲直接办业务（非公平 CAS 抢锁），若已被占用就领号坐下休息（park 挂起释放 CPU），当前一位办完起身时叫号屏精准叫醒下一号（unpark）。不像在哪里：ReentrantLock 同一人可以反复重入多次（state 累加 1,2,3），必须释放相同次数才算真正交还柜台。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a bank counter backed by an availability tally (volatile state) and a numbered lounge queue (CLH list)—if the teller is free you step right up via CAS; if busy you take a ticket and rest (park) without burning CPU until called (unpark). Where it differs: Reentrant owners increment the tally on nested entries and must release the exact same number of times."
+      },
+      "steps": [
+        { "phaseId": "cas", "title": "CAS 原子抢占核心 state 状态", "body": "到达线程通过无锁 Compare-And-Swap 尝试修改 state（如 0 改 1），成功则立即获得独占或共享许可。" },
+        { "phaseId": "queue", "title": "竞争失败封装入队并挂起休眠", "body": "未抢到资源的线程经自旋重试失败后安全追加至 CLH 队尾，调用 park 让出 CPU 等待唤醒。" },
+        { "phaseId": "unpark", "title": "释放资源并唤醒队首后继节点", "body": "持有线程归还 state 至 0 时触发 unpark 唤醒首节点竞争接棒，支持公平排队与多条件队列等待。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "cas", "title": "Attempt Lock-Free CAS on State", "body": "Arriving threads attempt an atomic Compare-And-Swap on the volatile state integer, succeeding immediately under low contention." },
+        { "phaseId": "queue", "title": "Enqueue Node & Park Thread", "body": "Contending threads append themselves to the FIFO wait queue and invoke LockSupport.park to sleep without busy-spinning." },
+        { "phaseId": "unpark", "title": "Release State & Unpark Successor", "body": "When the owner resets state to zero, AQS unparks the head successor to claim ownership, supporting fair ordering and multiple Conditions." }
+      ],
+      "useCases": [
+        "ReentrantLock 配合多个 Condition 条件队列实现生产/消费精准分组唤醒",
+        "使用 Semaphore 限制并发数据库连接数，或用 CountDownLatch 等待多线程初始化汇合"
+      ],
+      "useCasesEn": [
+        "Separating producer and consumer wakeups cleanly using multiple Condition queues on a single ReentrantLock.",
+        "Bounding concurrent resource access with Semaphore or coordinating parallel startup tasks with CountDownLatch."
+      ],
+      "pitfalls": [
+        "忘记在 finally 块中调用 unlock() 会导致异常发生后锁永久不释放，引发整个队列线程死等"
+      ],
+      "pitfallsEn": [
+        "Forgetting to release an explicit lock inside a finally block leaves the state permanently held on exceptions, deadlocking all queued waiters."
+      ],
+      "relatedIds": ["jmm-happens-before", "java-threadpool", "java-virtual-threads"],
+      "references": [
+        {
+          "title": "The java.util.concurrent Synchronizer Framework (Doug Lea)",
+          "source": "Doug Lea Paper",
+          "url": "https://gee.cs.oswego.edu/dl/papers/aqs.pdf",
+          "kind": "paper",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Java SE 21 API — AbstractQueuedSynchronizer",
+          "source": "Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/AbstractQueuedSynchronizer.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "CAS 状态抢占与 CLH 等待队列",
+          "titleEn": "CAS STATE & CLH WAIT QUEUE",
+          "nodes": [
+            { "id": "t1", "x": 0.16, "y": 0.3, "zh": "线程 T1", "en": "Thread T1", "subZh": "CAS 成功", "subEn": "Acquire", "highlightPhase": [0, 0.36] },
+            { "id": "state", "x": 0.5, "y": 0.28, "zh": "State = 1", "en": "State = 1", "subZh": "原子状态字", "subEn": "Volatile Int", "highlightPhase": [0.15, 0.85] },
+            { "id": "q", "x": 0.5, "y": 0.72, "zh": "CLH 等待队", "en": "CLH Queue", "subZh": "T2 → T3 休眠", "subEn": "Parked Nodes", "highlightPhase": [0.34, 0.74] },
+            { "id": "next", "x": 0.84, "y": 0.5, "zh": "唤醒接棒", "en": "Unpark T2", "subZh": "State 归零", "subEn": "Hand Off", "highlightPhase": [0.68, 1] }
+          ],
+          "edges": [
+            { "from": "t1", "to": "state", "start": 0.04, "end": 0.32, "labelZh": "CAS 0→1", "labelEn": "CAS 0->1", "accent": true },
+            { "from": "state", "to": "q", "start": 0.34, "end": 0.64, "labelZh": "竞争入队", "labelEn": "Park", "dashed": true },
+            { "from": "q", "to": "next", "start": 0.66, "end": 0.94, "labelZh": "精准唤醒", "labelEn": "Unpark", "accent": true },
+            { "from": "state", "to": "next", "start": 0.64, "end": 0.92, "labelZh": "释放锁", "labelEn": "Release", "accent": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "cas", "start": 0, "end": 0.34, "labelZh": "CAS 抢占状态", "labelEn": "CAS Acquire" },
+          { "id": "queue", "start": 0.34, "end": 0.68, "labelZh": "入队挂起休眠", "labelEn": "Enqueue & Park" },
+          { "id": "unpark", "start": 0.68, "end": 1, "labelZh": "释放唤醒后继", "labelEn": "Release & Unpark" }
+        ]
+      }
+    },
+    {
+      "id": "java-threadpool",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "线程池调度与拒绝策略",
+      "titleEn": "Java ThreadPoolExecutor Scheduling",
+      "intuition": "先用核心常驻工位，满了进缓冲队列，队列溢满再扩临时工位，超载则果断限流拒绝",
+      "intuitionEn": "Fill core worker slots first, buffer overflow in a bounded queue, expand up to max threads when full, then apply backpressure rejection.",
+      "difficulty": "beginner",
+      "tags": ["Java 并发", "线程池", "有界队列", "拒绝策略"],
+      "tagsEn": ["Java Concurrency", "ThreadPool", "Bounded Queue", "Rejection Policy"],
+      "definition": "ThreadPoolExecutor 通过复用固定或弹性工作线程，消除高并发下频繁创建销毁内核线程的昂贵开销，并防止线程暴涨拖垮内存。其提交决策严格遵循四阶漏斗：任务到达时先创建至 corePoolSize 核心线程；核心全忙则进入有界 BlockingQueue 排队；仅当队列也填满后才扩容至 maximumPoolSize 临时线程；若全部满载，则执行 RejectedExecutionHandler 拒绝策略（如抛异常或由调用线程自行执行以形成天然反压）。",
+      "definitionEn": "ThreadPoolExecutor pools reusable worker threads to eliminate costly OS thread creation overhead and prevent unbounded memory exhaustion. Task submission follows a strict four-stage funnel: allocate workers up to corePoolSize, enqueue excess tasks into a bounded BlockingQueue, spawn extra workers up to maximumPoolSize only when the queue fills completely, and finally invoke a RejectedExecutionHandler (such as AbortPolicy or CallerRunsPolicy) when fully saturated.",
+      "naming": "核心参数七元组：corePoolSize、maximumPoolSize、keepAliveTime、unit、workQueue、threadFactory 与 handler。",
+      "namingEn": "Defined by seven parameters: core size, max size, keep-alive duration/unit, work queue, thread factory, and rejection handler.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像餐厅 4 名正式厨师（corePoolSize）和 10 个候餐凳（有界队列）——来客先由正式厨师做，满员就坐候餐凳；只有连候餐凳都坐满时，经理才叫 4 名兼职厨师顶班（扩至 maximumPoolSize）；若连兼职也爆满，门口挂牌劝退或让点单员自己上手（CallerRunsPolicy 反压）。不像在哪里：很多人误以为核心线程满就立刻扩最大线程，实际上必须先填满队列才会触发扩容。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a kitchen with 4 full-time chefs (core), 10 waiting chairs (bounded queue), and 4 on-call helpers (max)—guests wait in chairs once core chefs are busy, helpers join only when every chair fills, and beyond that the host turns guests away or pitches in directly (CallerRunsPolicy). Where it differs: Developers often wrongly assume max threads spin up before the queue fills."
+      },
+      "steps": [
+        { "phaseId": "core", "title": "优先启动常驻核心工作线程", "body": "任务提交时若运行线程少于 corePoolSize，直接新建核心线程执行，避免无谓入队延迟。" },
+        { "phaseId": "queue", "title": "核心满载转入有界队列削峰", "body": "所有核心线程忙碌时将任务压入有界 BlockingQueue，平滑吸收瞬时流量尖峰。" },
+        { "phaseId": "reject", "title": "队满扩容或触发拒绝反压", "body": "队列填满后弹性扩充至 maximumPoolSize；若仍溢出则执行拒绝策略保护系统不雪崩。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "core", "title": "Dispatch to Core Workers First", "body": "If active workers are below corePoolSize, a new core worker spawns immediately to run the submitted task." },
+        { "phaseId": "queue", "title": "Buffer Spikes in Bounded Queue", "body": "Once core workers are saturated, tasks enter the bounded BlockingQueue to absorb bursty arrival rates." },
+        { "phaseId": "reject", "title": "Scale to Max or Trigger Rejection", "body": "Only after the queue fills do temporary threads scale up to maximumPoolSize; further overload invokes the rejection handler." }
+      ],
+      "useCases": [
+        "区分 CPU 密集型（约核数 + 1）与 I/O 密集型业务分别配置隔离线程池，避免慢接口拖垮全局",
+        "结合动态配置中心与监控埋点实时调节队列水位与最大线程数"
+      ],
+      "useCasesEn": [
+        "Bulkheading CPU-bound tasks separately from slow downstream I/O pools so one stalled service never starves the app.",
+        "Monitoring queue depth and active thread ratios to tune capacities dynamically without redeployment."
+      ],
+      "pitfalls": [
+        "使用 Executors.newFixedThreadPool 或 newCachedThreadPool 会暗藏无界队列或无限线程，流量突发时直接引发 OOM"
+      ],
+      "pitfallsEn": [
+        "Executors.newFixedThreadPool uses an unbounded queue and newCachedThreadPool spawns unlimited threads—both risk OOM under surges."
+      ],
+      "relatedIds": ["java-aqs-lock", "java-virtual-threads", "be-backpressure"],
+      "references": [
+        {
+          "title": "Java SE 21 API — ThreadPoolExecutor",
+          "source": "Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Java Concurrency in Practice — Chapter 8: Applying Thread Pools",
+          "source": "Brian Goetz et al.",
+          "url": "https://jcip.net/",
+          "kind": "book",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "任务提交四阶调度漏斗",
+          "titleEn": "4-STAGE TASK DISPATCH FUNNEL",
+          "stages": [
+            { "zh": "核心线程", "en": "Core Pool", "subZh": "优先执行", "subEn": "Primary" },
+            { "zh": "有界队列", "en": "Work Queue", "subZh": "削峰缓冲", "subEn": "Bounded" },
+            { "zh": "弹性扩容", "en": "Max Pool", "subZh": "队满增援", "subEn": "Burst" },
+            { "zh": "拒绝反压", "en": "Reject", "subZh": "保护底线", "subEn": "Guard" }
+          ],
+          "flowLabelZh": "核心满 → 入队 → 队满扩容 → 过载拒接",
+          "flowLabelEn": "CORE -> QUEUE -> MAX -> REJECT",
+          "feedbackZh": "CallerRuns 回压上游降速",
+          "feedbackEn": "CALLER-RUNS BACKPRESSURE"
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "core", "start": 0, "end": 0.3, "labelZh": "核心线程承接", "labelEn": "Core Workers" },
+          { "id": "queue", "start": 0.3, "end": 0.65, "labelZh": "有界队列缓冲", "labelEn": "Bounded Queue" },
+          { "id": "reject", "start": 0.65, "end": 1, "labelZh": "扩容与拒绝保护", "labelEn": "Scale & Reject" }
+        ]
+      }
+    },
+    {
+      "id": "java-virtual-threads",
+      "nodeId": "cs-java-jvm",
+      "titleZh": "Java 虚拟线程与载体挂载",
+      "titleEn": "Java Virtual Threads & Carrier Mounting",
+      "intuition": "把百万级轻量协程多路复用到少量操作系统载体线程上，一遇阻塞立刻卸载让位",
+      "intuitionEn": "Multiplex millions of lightweight JVM threads onto a handful of OS carrier threads, unmounting automatically whenever blocking I/O occurs.",
+      "difficulty": "intermediate",
+      "tags": ["Java 21", "虚拟线程", "Project Loom", "高并发 I/O"],
+      "tagsEn": ["Java 21", "Virtual Threads", "Project Loom", "High-Concurrency I/O"],
+      "definition": "在 Java 21（JEP 444）正式落地的虚拟线程是由 JVM 调度而非操作系统内核管理的 M:N 轻量线程，其栈帧按需存放在 Java 堆中仅占几百字节。虚拟线程挂载（Mount）在底层 ForkJoinPool 的少量操作系统载体线程（Carrier Thread）上执行；一旦调用数据库、Socket 或休眠等阻塞 I/O，JVM 自动将其栈帧快照卸载回堆并立即调度下一个就绪虚拟线程，从而用最直观的同步阻塞编码风格跑出接近响应式异步框架的百万级并发吞吐。",
+      "definitionEn": "Finalized in Java 21 via JEP 444, Virtual Threads are JVM-managed M:N lightweight threads whose continuations live as compact heap chunks rather than megabyte OS stacks. Each virtual thread mounts onto a small ForkJoinPool of OS carrier threads; the instant it hits blocking I/O or sleep, the JVM unmounts its stack back to the heap and mounts another ready virtual thread—delivering massive I/O throughput using clean synchronous thread-per-request code.",
+      "naming": "Carrier Thread 指真正运行在 OS 内核上的载体平台线程，Mount/Unmount 描绘虚拟线程在载体上的秒级热插拔。",
+      "namingEn": "Carrier Threads are the underlying OS platform threads onto which virtual threads rapidly mount and unmount.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像少林寺 8 位大师（OS 载体线程）同时下 10 万盘车轮战棋局（虚拟线程）——对手低头长考（等待网络 I/O）时，大师绝不傻等，立刻转身去下一盘落子，等对方落子后再无缝切回。不像在哪里：如果在老版本 JDK 中把耗时 I/O 裹在 synchronized 块里，会造成载体线程“钉死（Pinning）”，相当于大师被锁在棋桌前动弹不得，需优先改用 ReentrantLock 或升级 Java 24+。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like 8 chess grandmasters (OS carriers) playing 100,000 simultaneous games (virtual threads)—whenever an opponent ponders (network I/O wait), the master immediately moves to the next ready board instead of sitting idle. Where it differs: Blocking inside synchronized blocks on Java 21 pins the master to one table; use ReentrantLock or Java 24+ to avoid carrier pinning."
+      },
+      "steps": [
+        { "phaseId": "mount", "title": "挂载至载体平台线程运行", "body": "ForkJoinPool 调度器选取就绪的虚拟线程，将其 Continuation 栈挂载到空闲 OS 载体线程上执行业务代码。" },
+        { "phaseId": "unmount", "title": "遇阻塞 I/O 自动卸载回堆", "body": "发起 Socket 读写或 JDBC 查询等待响应时，JVM 捕获当前调用栈帧冻结到堆内存，载体线程瞬间释放。" },
+        { "phaseId": "resume", "title": "I/O 就绪后重新排队恢复执行", "body": "操作系统 poller 通知数据抵达后，虚拟线程重新进入就绪队列，可由任意空闲载体线程无缝接续运行。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "mount", "title": "Mount onto an OS Carrier Thread", "body": "The ForkJoinPool scheduler mounts a runnable virtual thread's continuation onto an available OS carrier thread." },
+        { "phaseId": "unmount", "title": "Unmount to Heap on Blocking I/O", "body": "On a blocking socket or JDBC wait, the JVM copies the continuation frames to the heap, freeing the OS carrier instantly." },
+        { "phaseId": "resume", "title": "Reschedule Seamlessly Once I/O Completes", "body": "When the OS poller signals readiness, the virtual thread re-enters the run queue and resumes on any free carrier." }
+      ],
+      "useCases": [
+        "Spring Boot 3.2+ 开启 spring.threads.virtual.enabled=true，轻松支撑高并发聚合网关与微服务 I/O",
+        "用清晰可调试的同步代码替代嵌套复杂、堆栈难以追踪的 Reactor / Callback 异步链"
+      ],
+      "useCasesEn": [
+        "Enabling spring.threads.virtual.enabled=true in Spring Boot 3.2+ to scale I/O-heavy microservices effortlessly.",
+        "Replacing deeply nested reactive pipelines with readable, debuggable synchronous thread-per-request handlers."
+      ],
+      "pitfalls": [
+        "切勿像池化平台线程那样池化虚拟线程——虚拟线程本就是廉价一次性资源，应用 Semaphore 限流下游资源",
+        "虚拟线程不能加速纯 CPU 密集型计算，其威力在于消除大量并发等待 I/O 的线程阻塞浪费"
+      ],
+      "pitfallsEn": [
+        "Never pool virtual threads—create one per task and throttle scarce downstream services with a Semaphore instead.",
+        "Virtual threads boost I/O concurrency, not raw CPU-bound computation throughput."
+      ],
+      "relatedIds": ["java-threadpool", "go-gmp-scheduler", "java-aqs-lock"],
+      "references": [
+        {
+          "title": "JEP 444: Virtual Threads",
+          "source": "OpenJDK JEP",
+          "url": "https://openjdk.org/jeps/444",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Java SE 21 Core Libraries — Virtual Threads Guide",
+          "source": "Oracle Java Docs",
+          "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "单载体线程上多虚拟线程快速切换",
+          "titleEn": "CARRIER THREAD MOUNT / UNMOUNT",
+          "tracks": [
+            {
+              "labelZh": "载体 OS 线程",
+              "labelEn": "CARRIER OS",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.04, "dur": 0.22, "labelZh": "执行 VT-1", "labelEn": "Run VT-1", "accent": true },
+                { "t": 0.28, "dur": 0.26, "labelZh": "切跑 VT-2", "labelEn": "Run VT-2", "accent": true },
+                { "t": 0.56, "dur": 0.2, "labelZh": "切跑 VT-3", "labelEn": "Run VT-3" },
+                { "t": 0.78, "dur": 0.18, "labelZh": "恢复 VT-1", "labelEn": "Resume VT-1", "accent": true }
+              ]
+            },
+            {
+              "labelZh": "VT-1 堆快照",
+              "labelEn": "VT-1 HEAP",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.26, "dur": 0.5, "labelZh": "等待 I/O · 已卸载至堆", "labelEn": "Unmounted Waiting I/O", "dim": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "mount", "start": 0, "end": 0.28, "labelZh": "载体挂载执行", "labelEn": "Mount & Run" },
+          { "id": "unmount", "start": 0.28, "end": 0.74, "labelZh": "遇阻卸载切换", "labelEn": "Unmount & Yield" },
+          { "id": "resume", "start": 0.74, "end": 1, "labelZh": "I/O 唤醒恢复", "labelEn": "Resume Execution" }
+        ]
+      }
+    },
+    {
+      "id": "netty-reactor",
+      "nodeId": "cs-java-netty-io",
+      "titleZh": "Netty 主从 Reactor 线程模型",
+      "titleEn": "Netty Multi-Reactor Event Loop",
+      "intuition": "接待组专管建立海量连接，工作组各自守着无锁事件循环把读写事件一气呵成",
+      "intuitionEn": "Dedicate a Boss group to accept connections and bind each socket to one lock-free Worker EventLoop for all reads and writes.",
+      "difficulty": "intermediate",
+      "tags": ["Netty", "Reactor 模型", "I/O 多路复用", "EventLoop"],
+      "tagsEn": ["Netty", "Reactor Pattern", "Epoll Multiplexing", "EventLoop"],
+      "definition": "Netty 是 Java 生态事实标准的高性能异步网络框架（支撑 Dubbo、RocketMQ、Elasticsearch 与 Spring WebFlux）。其核心采用主从多线程 Reactor 模型：Boss EventLoopGroup 专责基于 epoll/kqueue 多路复用监听新连接 Accept，随后将已建立的 Channel 永久绑定给 Worker EventLoopGroup 中的某一条单线程 EventLoop；该连接后续的解码、编排与写出始终在同一线程串行流过 ChannelPipeline，彻底消除单连接内的并发锁竞争。",
+      "definitionEn": "Netty is the de facto high-performance asynchronous networking engine behind Dubbo, RocketMQ, Elasticsearch, and Spring WebFlux. Its Multi-Reactor architecture splits responsibilities: a Boss EventLoopGroup accepts incoming sockets via OS multiplexing (epoll/kqueue) and permanently assigns each Channel to one Worker EventLoop thread. Every subsequent read, decode, and write for that Channel runs serially through its ChannelPipeline on that exact thread, eliminating per-connection locking and context switching.",
+      "naming": "Reactor（反应器）指由操作系统就绪事件反向驱动回调分发，而非为每条连接阻塞占用一条线程。",
+      "namingEn": "The Reactor pattern reacts to OS readiness notifications via event loops instead of dedicating a blocking thread per socket.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像繁忙餐厅里门口的迎宾领位员（Boss Group）只管闪电迎客并把每桌固定分给某位熟手服务员（Worker EventLoop），这位服务员手脚麻利地循环照看分给他的 20 桌点单与上菜，互不抢单也无需开会协调。不像在哪里：如果某桌客人在服务员面前慢吞吞查半小时外部数据库（在 EventLoop 里做阻塞调用），这名服务员管辖的其余 19 桌全都会卡死停摆，必须把耗时业务转交独立业务线程池。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a restaurant host (Boss) rapidly seating guests and assigning each table permanently to one agile waiter (Worker EventLoop) who loops smoothly across twenty tables without stepping on coworkers' toes. Where it differs: Blocking that waiter with a slow database call freezes all nineteen other tables—blocking logic must offload to a separate business executor."
+      },
+      "steps": [
+        { "phaseId": "accept", "title": "Boss 组监听连接接入", "body": "Boss EventLoop 通过操作系统 Selector 批量感知 TCP 三次握手完成事件，非阻塞完成 Accept 接入。" },
+        { "phaseId": "bind", "title": "连接永久绑定单一 Worker 线程", "body": "新 Channel 注册至某条 Worker EventLoop 的 Selector，此后生命周期内的所有网络事件均归属该线程无锁处理。" },
+        { "phaseId": "pipeline", "title": "双向责任链完成编解码与写出", "body": "字节流依次穿过 ChannelPipeline 的入站解码器、业务处理器与出站编码器，最终异步刷新回 Socket。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "accept", "title": "Accept Sockets in Boss EventLoop", "body": "The Boss EventLoop polls OS readiness events to accept new TCP handshakes non-blockingly at high rates." },
+        { "phaseId": "bind", "title": "Pin Channel to One Worker EventLoop", "body": "Each accepted Channel registers permanently on one Worker EventLoop selector so all its I/O executes thread-safely without locks." },
+        { "phaseId": "pipeline", "title": "Stream Through Bidirectional ChannelPipeline", "body": "Bytes flow through inbound decoders, application handlers, and outbound encoders before flushing asynchronously to the socket." }
+      ],
+      "useCases": [
+        "构建百万长连接即时通讯网关、物联网 MQTT Broker 与高性能 RPC 框架底层通信引擎",
+        "结合心跳检测 IdleStateHandler 与拆包解码器解决 TCP 粘包与半包问题"
+      ],
+      "useCasesEn": [
+        "Powering million-connection IM gateways, IoT MQTT brokers, and low-latency RPC transports.",
+        "Handling TCP stream framing, idle heartbeats, and TLS handshakes cleanly inside composable pipelines."
+      ],
+      "pitfalls": [
+        "在 Worker EventLoop 线程内直接执行同步 JDBC 查询或重计算会饿死同线程上的数千条活跃连接"
+      ],
+      "pitfallsEn": [
+        "Executing synchronous database calls directly inside a Worker EventLoop stalls thousands of multiplexed sockets sharing that thread."
+      ],
+      "relatedIds": ["netty-bytebuf-zerocopy", "fe-event-loop", "redis-single-thread-io"],
+      "references": [
+        {
+          "title": "Netty 4.x User Guide & Architecture",
+          "source": "Netty Official Docs",
+          "url": "https://netty.io/wiki/user-guide-for-4.x.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Scalable IO in Java (Doug Lea)",
+          "source": "Doug Lea Slides",
+          "url": "https://gee.cs.oswego.edu/dl/cpjslides/nio.pdf",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "BOSS 接入与 WORKER 管道绑定",
+          "titleEn": "BOSS ACCEPT & WORKER PIPELINE",
+          "nodes": [
+            { "id": "boss", "x": 0.16, "y": 0.5, "zh": "Boss 接待组", "en": "Boss Loop", "subZh": "Accept 连接", "subEn": "Accept", "highlightPhase": [0, 0.34] },
+            { "id": "w1", "x": 0.48, "y": 0.28, "zh": "Worker 1", "en": "Worker 1", "subZh": "无锁单线程", "subEn": "Selector", "highlightPhase": [0.3, 0.72] },
+            { "id": "w2", "x": 0.48, "y": 0.72, "zh": "Worker 2", "en": "Worker 2", "subZh": "无锁单线程", "subEn": "Selector", "highlightPhase": [0.35, 0.75] },
+            { "id": "pipe", "x": 0.84, "y": 0.5, "zh": "编解码管道", "en": "Pipeline", "subZh": "入站/出站", "subEn": "Codec", "highlightPhase": [0.66, 1] }
+          ],
+          "edges": [
+            { "from": "boss", "to": "w1", "start": 0.06, "end": 0.38, "labelZh": "注册通道", "labelEn": "Bind", "accent": true },
+            { "from": "boss", "to": "w2", "start": 0.14, "end": 0.44, "accent": true },
+            { "from": "w1", "to": "pipe", "start": 0.58, "end": 0.92, "labelZh": "串行事件", "labelEn": "Events", "accent": true },
+            { "from": "w2", "to": "pipe", "start": 0.64, "end": 0.96, "dashed": true }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "accept", "start": 0, "end": 0.34, "labelZh": "Boss 非阻塞接入", "labelEn": "Boss Accept" },
+          { "id": "bind", "start": 0.34, "end": 0.68, "labelZh": "绑定 Worker 线程", "labelEn": "Worker Pinning" },
+          { "id": "pipeline", "start": 0.68, "end": 1, "labelZh": "管道编解码写出", "labelEn": "Pipeline Codec" }
+        ]
+      }
+    },
+    {
+      "id": "netty-bytebuf-zerocopy",
+      "nodeId": "cs-java-netty-io",
+      "titleZh": "ByteBuf 内存池与切片零拷贝",
+      "titleEn": "Netty Pooled ByteBuf & Zero-Copy Slicing",
+      "intuition": "用堆外池化缓冲区加读写双指针，合并与切分网络数据包时只挪索引不搬运字节",
+      "intuitionEn": "Combine pooled off-heap buffers with independent read/write indices so packet slicing and merging move pointers instead of copying bytes.",
+      "difficulty": "advanced",
+      "tags": ["Netty", "堆外内存", "引用计数", "应用层零拷贝"],
+      "tagsEn": ["Netty", "Off-Heap Memory", "Reference Counting", "Zero-Copy"],
+      "definition": "传统 JDK ByteBuffer 只有一个 position 指针需要反复 flip()，且每次堆内存读写都要在 JVM 堆与内核 Socket 之间多拷贝一次。Netty 的 ByteBuf 引入分离的 readerIndex 与 writerIndex，并采用类 jemalloc 思想的 PooledByteBufAllocator 复用堆外直接内存（Direct Memory）以减轻 GC 压力；更通过 CompositeByteBuf 逻辑拼接与 slice() 视图切分，在应用层协议拆包组包阶段实现零字节拷贝。",
+      "definitionEn": "Unlike JDK ByteBuffer's single position cursor requiring manual flip(), Netty's ByteBuf separates readerIndex and writerIndex while pooling off-heap Direct Memory through a jemalloc-inspired allocator to shield the GC. Using CompositeByteBuf to logically join headers with payloads and slice() to carve frame views, Netty performs protocol framing and reassembly with zero byte array copying.",
+      "naming": "区别于操作系统内核 sendfile 零拷贝，ByteBuf 侧重 JVM 用户态减少内存复制与堆外 Direct Buffer 复用。",
+      "namingEn": "Distinct from kernel sendfile(), Netty's zero-copy centers on direct buffers and pointer-only logical buffer views.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像把一卷长纸带（底层内存块）贴上“协议头”和“正文”两张书签（slice 指针视图），无需拿剪刀剪开再重新誊抄到新纸上；用完之后把整卷纸带擦干净还回库房（池化回收）供下一批复用。不像在哪里：堆外直接内存不受垃圾回收器即时托底，一旦忘了手动调用 release() 递减引用计数，就会造成隐蔽的堆外内存泄漏。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like placing bookmark clips (slice views) on a single paper tape to mark header and payload sections instead of rewriting them onto fresh sheets, then returning the tape to the supply pool. Where it differs: Off-heap direct memory sits outside standard GC sweeps, so forgetting release() causes silent native memory leaks."
+      },
+      "steps": [
+        { "phaseId": "pool", "title": "从堆外内存池借用分段 Chunk", "body": "分配器从线程本地缓存与内存 Arena 切出堆外 DirectByteBuf，避免频繁向操作系统申请与触发 GC。" },
+        { "phaseId": "slice", "title": "双指针推进与逻辑视图零拷贝", "body": "读写索引独立前进，利用 slice() 切分报文体或 CompositeByteBuf 逻辑拼接包头，全程零内存搬运。" },
+        { "phaseId": "release", "title": "引用计数归零归还内存池", "body": "数据包写出完成后调用 ReferenceCountUtil.release() 将 refCnt 减至 0，缓冲区块立即归还池中复用。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "pool", "title": "Borrow Pooled Direct Chunk", "body": "PooledByteBufAllocator hands out off-heap DirectByteBuf chunks from thread-local caches to eliminate GC churn." },
+        { "phaseId": "slice", "title": "Slice & Composite Without Copying", "body": "Independent reader/writer indices, slice(), and CompositeByteBuf assemble or split protocol frames by manipulating pointers only." },
+        { "phaseId": "release", "title": "Release Reference Count to Pool", "body": "Once written to the socket, decrementing refCnt to zero recycles the memory slab cleanly back into the allocator arena." }
+      ],
+      "useCases": [
+        "自定义二进制 RPC 协议把定长报文头与大载荷正文逻辑合并发送，省去整包内存拷贝",
+        "高吞吐消息中间件与代理网关借助 Pooled DirectByteBuf 显著降低 Young GC 频率"
+      ],
+      "useCasesEn": [
+        "Combining binary RPC headers with large payloads via CompositeByteBuf without allocating a merged byte array.",
+        "Slashing GC pressure in high-throughput proxies and message brokers via pooled direct buffers."
+      ],
+      "pitfalls": [
+        "忘记释放 ByteBuf 引发堆外泄漏，压测阶段务必开启 -Dio.netty.leakDetection.level=PARANOID 排查定位"
+      ],
+      "pitfallsEn": [
+        "Forgetting to release buffers leaks native memory; enable PARANOID leak detection during staging load tests."
+      ],
+      "relatedIds": ["netty-reactor", "be-zero-copy", "jvm-memory-gc"],
+      "references": [
+        {
+          "title": "Netty Reference Counted Objects Guide",
+          "source": "Netty Official Docs",
+          "url": "https://netty.io/wiki/reference-counted-objects.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Netty ByteBuf Javadoc Specification",
+          "source": "Netty Official Docs",
+          "url": "https://netty.io/4.1/api/io/netty/buffer/ByteBuf.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "堆外共享内存块与零拷贝视图切片",
+          "titleEn": "SHARED OFF-HEAP SLAB & ZERO-COPY VIEWS",
+          "tracks": [
+            {
+              "labelZh": "底层内存段",
+              "labelEn": "DIRECT SLAB",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.05, "dur": 0.16, "labelZh": "已读弃用", "labelEn": "Discard", "dim": true },
+                { "t": 0.22, "dur": 0.44, "labelZh": "可读载荷区", "labelEn": "Readable Bytes", "accent": true },
+                { "t": 0.67, "dur": 0.28, "labelZh": "可写空闲区", "labelEn": "Writable" }
+              ]
+            },
+            {
+              "labelZh": "逻辑视图",
+              "labelEn": "SLICE VIEWS",
+              "kind": "blocks",
+              "events": [
+                { "t": 0.22, "dur": 0.15, "labelZh": "帧头指针", "labelEn": "Header Ref", "accent": true },
+                { "t": 0.38, "dur": 0.28, "labelZh": "正文切片", "labelEn": "Body Slice", "accent": true }
+              ]
+            }
+          ]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "pool", "start": 0, "end": 0.3, "labelZh": "借用堆外池化块", "labelEn": "Pool Allocate" },
+          { "id": "slice", "start": 0.3, "end": 0.72, "labelZh": "指针切片零拷贝", "labelEn": "Pointer Slice" },
+          { "id": "release", "start": 0.72, "end": 1, "labelZh": "计数归零归还", "labelEn": "RefCnt Recycle" }
+        ]
+      }
+    },
+    {
+      "id": "jvm-jit-inline",
+      "nodeId": "cs-java-netty-io",
+      "titleZh": "HotSpot JIT 编译与逃逸分析",
+      "titleEn": "HotSpot JIT Compilation & Escape Analysis",
+      "intuition": "先解释运行边采集热点画像，再把高频代码编译成原生机器码并消掉短命小对象分配",
+      "intuitionEn": "Profile hot code during interpretation, compile it into native machine instructions, and eliminate heap allocations via escape analysis.",
+      "difficulty": "advanced",
+      "tags": ["JVM", "JIT 即时编译", "方法内联", "逃逸分析"],
+      "tagsEn": ["JVM", "JIT Compiler", "Method Inlining", "Escape Analysis"],
+      "definition": "HotSpot JVM 采用分层编译（Tiered Compilation）：冷启动时先用解释器秒级运行字节码并采集分支跳转与类型画像；当方法调用或循环回边达到热点阈值后，C1 与 C2 即时编译器（JIT）将其编译为高度优化的原生 CPU 机器码。其中方法内联消除虚调用开销，并进一步解锁逃逸分析（Escape Analysis）——若编译器证实某对象绝不会逃出当前方法作用域，可直接拆散成栈上局部变量（标量替换）并消除无意义同步锁，实现接近 C++ 的峰值执行效率。",
+      "definitionEn": "HotSpot JVM pairs fast startup interpretation with Tiered Compilation (C1 and C2 JIT compilers). While interpreting, the VM collects live branch probabilities and runtime type profiles; hot methods and loops compile directly into optimized native machine code. Method inlining collapses call overhead and unlocks Escape Analysis: when the compiler proves an allocated object never escapes its method scope, it performs scalar replacement onto CPU registers/stack and eliminates unnecessary locks, approaching native C++ speed.",
+      "naming": "JIT（Just-In-Time）意为“即时编译”；标量替换（Scalar Replacement）指把对象字段打散成独立基本类型寄存器变量，根本不在堆上分配。",
+      "namingEn": "Just-In-Time compiles hot bytecode at runtime; Scalar Replacement decomposes non-escaping objects into stack/register primitives.",
+      "analogy": {
+        "audience": "日常生活类比",
+        "content": "像在哪里：就像翻译官先拿着词典逐句口译（解释执行），发现客户反复讲同一段核心产品介绍（热点方法）后，干脆熟背成脱口而出的母语（C2 原生机器码），还把里头多余的客套拆开简化（内联与标量替换）。不像在哪里：如果线上突然出现从未见过的子类打破了原本的单态假设，JIT 会触发“逆优化（Deoptimization）”安全退回解释执行再重新编译。"
+      },
+      "analogyEn": {
+        "audience": "Everyday Analogy",
+        "content": "Where it fits: Like a translator checking a dictionary line by line (interpreter) until noticing the speaker repeats one core pitch (hot loop), memorizing it into fluent muscle memory (C2 native code) and trimming redundant phrasing (inlining). Where it differs: If a rare new subclass invalidates a speculative assumption, HotSpot safely deoptimizes back to interpretation and recompiles."
+      },
+      "steps": [
+        { "phaseId": "profile", "title": "解释执行并采集运行期热点画像", "body": "方法冷启动由解释器快速执行，同时统计调用次数、循环回边数与真实运行时的类型分布。" },
+        { "phaseId": "compile", "title": "分层晋升 C1/C2 编译与方法内联", "body": "热点代码经 C1 轻量优化后再交由 C2 执行激进内联，把细碎小方法合并为连续机器指令流。" },
+        { "phaseId": "scalar", "title": "逃逸分析拆解短命对象为零堆分配", "body": "证明对象不逃逸当前作用域后直接进行标量替换与锁消除，对象彻底消失于寄存器中，零 GC 负担。" }
+      ],
+      "stepsEn": [
+        { "phaseId": "profile", "title": "Interpret & Gather Runtime Profiles", "body": "Cold methods start in the interpreter while recording invocation counts, loop backedges, and concrete runtime types." },
+        { "phaseId": "compile", "title": "Promote Through C1/C2 & Inline Calls", "body": "Hot bytecode compiles via C1 and then aggressive C2, inlining small helper calls into tight straight-line machine code." },
+        { "phaseId": "scalar", "title": "Apply Escape Analysis & Scalar Replacement", "body": "Non-escaping objects decompose into registers or stack slots with lock elision, avoiding heap allocation and GC overhead entirely." }
+      ],
+      "useCases": [
+        "高吞吐微服务上线或扩容前执行流量预热（Warm-up），等 C2 编译完成后再切入全量生产流量",
+        "保持核心热路径方法短小清晰以利于 JIT 自动内联，而非为了微优化手动写冗长巨型函数"
+      ],
+      "useCasesEn": [
+        "Running warm-up traffic before shifting full load onto newly scaled JVM pods so C2 compiles critical paths first.",
+        "Keeping hot methods concise and modular so HotSpot's inlining budget triggers automatically."
+      ],
+      "pitfalls": [
+        "在微基准测试中不先预热直接计时（未用 JMH），测出来的只是解释器冷启动耗时，结论完全失真"
+      ],
+      "pitfallsEn": [
+        "Benchmarking Java without proper warm-up (instead of using JMH) measures cold interpretation rather than steady-state JIT performance."
+      ],
+      "relatedIds": ["jvm-memory-gc", "jvm-classloader", "jmm-happens-before"],
+      "references": [
+        {
+          "title": "OpenJDK HotSpot Compiler Overview & Tiered Compilation",
+          "source": "OpenJDK Wiki",
+          "url": "https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Java Microbenchmark Harness (JMH)",
+          "source": "OpenJDK Code Tools",
+          "url": "https://openjdk.org/projects/code-tools/jmh/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "分层预热编译吞吐跃升曲线",
+          "titleEn": "TIERED JIT WARM-UP THROUGHPUT",
+          "xAxisZh": "方法调用次数",
+          "xAxisEn": "INVOCATIONS",
+          "yAxisZh": "执行吞吐速率",
+          "yAxisEn": "THROUGHPUT",
+          "calloutZh": "C2 内联+标量替换达峰",
+          "calloutEn": "C2 Native Peak",
+          "secondaryZh": "纯解释执行基准线",
+          "secondaryEn": "Pure Interpreter",
+          "curvePoints": [[0, 0.16], [0.22, 0.2], [0.35, 0.52], [0.58, 0.56], [0.72, 0.88], [1, 0.92]],
+          "baselinePoints": [[0, 0.16], [0.5, 0.17], [1, 0.18]]
+        },
+        "durationSec": 5,
+        "phases": [
+          { "id": "profile", "start": 0, "end": 0.34, "labelZh": "解释采集画像", "labelEn": "Interpret & Profile" },
+          { "id": "compile", "start": 0.34, "end": 0.68, "labelZh": "C1/C2 分层编译", "labelEn": "Tiered Compile" },
+          { "id": "scalar", "start": 0.68, "end": 1, "labelZh": "逃逸标量替换", "labelEn": "Scalar Replace" }
+        ]
+      }
+    }
+  ]
+}

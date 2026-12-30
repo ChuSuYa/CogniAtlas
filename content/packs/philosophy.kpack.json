@@ -1,0 +1,1237 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-philosophy",
+  "name": "形式逻辑、科学哲学与伦理框架",
+  "nameEn": "Formal Logic, Epistemology & Ethical Frameworks",
+  "description": "知域官方哲学与逻辑知识包：覆盖演绎归纳与溯因推理、稻草人与逻辑谬误、可证伪性与范式转移、奥卡姆剃刀原则、功利主义与义务论以及无知之幕与分配正义",
+  "descriptionEn": "Official CogniAtlas pack for philosophy and logic: deduction, induction and abduction, strawman and logical fallacies, falsifiability and paradigm shifts, Occam's razor, utilitarianism vs deontology, and the veil of ignorance.",
+  "cards": [
+    {
+      "id": "pl-deduction-abduction",
+      "domainId": "philosophy",
+      "subDomainId": "pl-logic",
+      "topicId": "pl-deduction",
+      "titleZh": "演绎、归纳与溯因推理",
+      "titleEn": "Deduction, Induction & Abduction",
+      "intuition": "演绎保真推演必然结果，归纳从样本泛化规律，溯因由异常现象反推最佳解释",
+      "intuitionEn": "Deduction guarantees valid conclusions, induction generalizes rules from samples, and abduction infers the best cause from clues.",
+      "difficulty": "beginner",
+      "tags": [
+        "形式逻辑",
+        "演绎推理",
+        "归纳泛化",
+        "溯因假说"
+      ],
+      "tagsEn": [
+        "Formal Logic",
+        "Deduction",
+        "Induction",
+        "Abductive Reasoning"
+      ],
+      "definition": "美国逻辑学家查尔斯·皮尔士将人类获取与验证知识的三条推理路径清晰区分在“规律、案例、结果”三角之中。演绎推理（Deduction）由普遍规律和特定案例导出必然结果——只要前提为真，结论具有百分之百的逻辑保真性，但不会产生超越前提的新经验知识；归纳推理（Induction）反复观察多个具体案例及其结果，从而概化出具有概率性的普遍规律，却永远面临下一只“黑天鹅”的反例风险；溯因推理（Abduction，又称最佳解释推理）则从令人意外的观察结果出发，反向猜想最能合理解释该现象的隐藏原因，是临床诊断、故障排查与科学假说诞生的创意引擎。",
+      "definitionEn": "Logician Charles Sanders Peirce distinguished three complementary modes of reasoning across a triad of Rule, Case, and Result. Deduction applies a general rule to a specific case to yield a guaranteed conclusion—truth-preserving yet incapable of generating new empirical facts. Induction observes repeated cases and results to generalize a probable rule, always vulnerable to future counterexamples. Abduction (inference to the best explanation) works backward from a surprising observation to hypothesize the likeliest hidden cause, powering medical diagnosis, software debugging, and scientific discovery.",
+      "naming": "Deduction（向下导出）、Induction（向内归纳）与 Abduction（横向引出假说）均源自拉丁语词根 ducere（引导），由皮尔士在 19 世纪末系统并置。",
+      "namingEn": "Deduction (leading down), Induction (leading into a generalization), and Abduction (leading toward an explanatory hypothesis) all derive from Latin ducere ('to lead'), systematized by C. S. Peirce.",
+      "analogy": {
+        "audience": "软件工程与线上排障视角",
+        "content": "像在哪里：类型检查器按既定签名严格证明代码必不会触发空指针，这是纯粹的演绎；监控大盘发现过去十次周五大促数据库都超时，据此预测本周五还会超时，这是归纳；凌晨三点服务突然 502 报错，工程师扫一眼慢查询和连接池曲线，直觉锁定“刚上线的缓存穿透把连接池打满了”，正是溯因推理。不像在哪里：代码世界往往可以靠回放日志迅速把溯因假说验证成确定事实，而现实宏观历史或宇宙起源中很多溯因假说永远无法完整复现。"
+      },
+      "analogyEn": {
+        "audience": "Software & Debugging Engineer",
+        "content": "Where it fits: A static type-checker proving a function cannot dereference null is pure deduction; observing ten straight Friday-night traffic spikes and forecasting an eleventh is induction; waking up to a 502 outage and hypothesizing a cache stampede from sudden latency metrics is abduction. Where it breaks down: Production incidents can usually be reproduced in staging to confirm an abductive hunch, whereas historical or cosmological abductions can rarely be re-run in a lab."
+      },
+      "steps": [
+        {
+          "phaseId": "deductive-path",
+          "title": "演绎：规律 + 案例 → 必然结果",
+          "body": "已知“这袋豆子全是白的”（规律）与“手里的豆子取自这袋”（案例），无需睁眼即可必然推出“手里是白豆”。"
+        },
+        {
+          "phaseId": "inductive-path",
+          "title": "归纳：反复案例 + 结果 → 概化规律",
+          "body": "连续从盲袋里抓出二十把白豆，由此归纳猜测整袋大概率全是白豆，结论具有扩展性但不具备绝对必然性。"
+        },
+        {
+          "phaseId": "abductive-path",
+          "title": "溯因：意外结果 + 规律 → 最佳原因假说",
+          "body": "看见桌上散落白豆且墙角摆着白豆袋，反向推举“这些豆子很可能洒自该袋”作为最简明解释，随即展开验证。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "deductive-path",
+          "title": "Deduction: Rule + Case -> Guaranteed Result",
+          "body": "Knowing all beans in this bag are white (Rule) and this handful came from the bag (Case) guarantees with certainty that the beans are white."
+        },
+        {
+          "phaseId": "inductive-path",
+          "title": "Induction: Cases + Results -> General Rule",
+          "body": "Drawing twenty consecutive handfuls of white beans from an opaque sack generalizes into the probable—though fallible—rule that all beans inside are white."
+        },
+        {
+          "phaseId": "abductive-path",
+          "title": "Abduction: Clue + Rule -> Best Hypothesis",
+          "body": "Spotting white beans on the floor beside a white-bean sack yields the best working explanation that they spilled from it, ready for empirical testing."
+        }
+      ],
+      "useCases": [
+        "现代临床医学诊断：医生先以溯因列出鉴别诊断假说清单，再用演绎推导出各病症应呈现的化验指标，最后逐项化验排除",
+        "数学定理形式化证明与编译器类型系统严格依赖演绎保真，而机器学习统计模型本质是高维数据上的自动归纳",
+        "侦探刑侦与航空事故黑匣子调查，依据有限碎片证据开展多轮溯因假设与物理仿真检验"
+      ],
+      "useCasesEn": [
+        "Clinical differential diagnosis: clinicians use abduction to generate candidate causes, deduction to predict lab biomarkers, and testing to rule them out.",
+        "Mathematical proofs and type systems rely on truth-preserving deduction, while statistical machine learning automates large-scale induction.",
+        "Forensic investigations and aviation accident analysis combining abductive root-cause hypotheses with physical simulation tests."
+      ],
+      "pitfalls": [
+        "把高置信度归纳误当成百分之百保真的演绎真理，忽视样本偏差与黑天鹅反例（如“火鸡农场主悖论”）",
+        "在溯因推理中陷入“肯定后件”谬误——发现“若下雨则地湿”且“地确实湿了”，便武断排除洒水车等其他合理解释"
+      ],
+      "pitfallsEn": [
+        "Mistaking high-confidence induction for deductive certainty leaves plans fragile against black-swan counterexamples (the classic inductivist turkey problem).",
+        "Treating a single abductive hypothesis as proven truth commits the fallacy of affirming the consequent—wet pavement might come from sprinklers, not rain."
+      ],
+      "relatedIds": [
+        "pl-falsifiability",
+        "pl-occams-razor",
+        "pl-strawman-fallacy"
+      ],
+      "references": [
+        {
+          "title": "Abduction — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/abduction/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Deductive, Inductive & Abductive Reasoning",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Abductive_reasoning",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "演绎、归纳与溯因推理",
+          "titleEn": "DEDUCTION, INDUCTION & ABDUCTION",
+          "nodes": [
+            {
+              "id": "rule",
+              "x": 0.5,
+              "y": 0.24,
+              "w": 0.22,
+              "zh": "普遍规律",
+              "en": "General Rule",
+              "subZh": "全称前提 A→B",
+              "subEn": "All A -> B",
+              "highlightPhase": [0, 0.34]
+            },
+            {
+              "id": "case",
+              "x": 0.19,
+              "y": 0.74,
+              "w": 0.21,
+              "zh": "具体案例",
+              "en": "Specific Case",
+              "subZh": "样本归属 x∈A",
+              "subEn": "Case x in A",
+              "highlightPhase": [0.34, 0.67]
+            },
+            {
+              "id": "obs",
+              "x": 0.81,
+              "y": 0.74,
+              "w": 0.21,
+              "zh": "观察结果",
+              "en": "Observation",
+              "subZh": "现象线索 x∈B",
+              "subEn": "Clue x in B",
+              "highlightPhase": [0.67, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "rule",
+              "to": "obs",
+              "start": 0.04,
+              "end": 0.32,
+              "labelZh": "1. 保真推演结果",
+              "labelEn": "1. Deduce Certain",
+              "accent": true
+            },
+            {
+              "from": "case",
+              "to": "rule",
+              "start": 0.36,
+              "end": 0.65,
+              "labelZh": "2. 样本泛化规律",
+              "labelEn": "2. Induce Pattern",
+              "accent": true
+            },
+            {
+              "from": "obs",
+              "to": "case",
+              "start": 0.68,
+              "end": 0.97,
+              "labelZh": "3. 反推最佳假说",
+              "labelEn": "3. Abduce Cause",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "deductive-path",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "演绎：规律推结果",
+            "labelEn": "Deductive Path"
+          },
+          {
+            "id": "inductive-path",
+            "start": 0.34,
+            "end": 0.67,
+            "labelZh": "归纳：案例提规律",
+            "labelEn": "Inductive Path"
+          },
+          {
+            "id": "abductive-path",
+            "start": 0.67,
+            "end": 1,
+            "labelZh": "溯因：线索猜原因",
+            "labelEn": "Abductive Path"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-strawman-fallacy",
+      "domainId": "philosophy",
+      "subDomainId": "pl-logic",
+      "topicId": "pl-fallacies",
+      "titleZh": "稻草人与逻辑谬误",
+      "titleEn": "Logical Fallacies & Strawman",
+      "intuition": "偷偷把对方审慎主张篡改成荒谬极端靶子再痛击，看似大获全胜实则原论丝毫无损",
+      "intuitionEn": "Secretly swaps a nuanced position for an absurd caricature that is easy to knock down, creating an illusion of victory.",
+      "difficulty": "beginner",
+      "tags": [
+        "逻辑谬误",
+        "稻草人论证",
+        "批判性思维",
+        "钢铁人原则"
+      ],
+      "tagsEn": [
+        "Logical Fallacy",
+        "Strawman Argument",
+        "Critical Thinking",
+        "Steelmanning"
+      ],
+      "definition": "非形式逻辑谬误指论证表面颇具说服力，却在语义偷换或相关性上暗藏断裂。其中“稻草人谬误（Strawman Fallacy）”在公共辩论与职场讨论中最为高频：反驳者不直接回应对方原本带有限定条件的真实观点，而是悄悄将其简化、夸大或扭曲成一个荒唐易碎的“稻草人替身”，随后义正词严地痛批这个假靶子，制造已经彻底驳倒对手的错觉。克制此类偏见的黄金解药是“善意原则”与“钢铁人论证（Steelmanning）”——先用比对手本人更严谨、最强韧的方式复述其立论，再针对核心前提展开交锋。",
+      "definitionEn": "Informal logical fallacies sound persuasive on the surface while harboring subtle relevance or meaning distortions. Among the most pervasive is the strawman fallacy: instead of engaging an opponent's actual nuanced claim, the critic silently replaces it with an exaggerated, fragile caricature, demolishes that decoy with ease, and claims victory while the original argument stands untouched. The antidote is the principle of charity and steelmanning—reconstructing the strongest, most defensible version of an opposing argument before critiquing its core premises.",
+      "naming": "Strawman（稻草人）喻指骑士练剑时竖起的易碎干草假人，刺穿它既省力又威风，却丝毫伤不到真正的对手。",
+      "namingEn": "Strawman evokes a stuffed training dummy—thrilling and effortless to impale, while leaving the real opponent completely unscathed.",
+      "analogy": {
+        "audience": "软件测试与代码评审视角",
+        "content": "像在哪里：稻草人谬误就像写单元测试时把一个复杂真实的线上依赖偷偷替换成永远返回错误码的假 Mock 对象，然后得意宣称“看，这个架构一跑就崩”——你打败的只是自己捏造的弱化模型，而非真实系统；钢铁人原则则像先帮对方把测试环境和边界条件配到最佳状态再做压测。不像在哪里：代码里的劣质 Mock 一跑集成测试就会露馅，而社交媒体短评里的稻草人往往因为顺应情绪共鸣，能收获成千上万点赞却无人察觉原话已被篡改。"
+      },
+      "analogyEn": {
+        "audience": "Software Testing & Code Review",
+        "content": "Where it fits: Building a strawman mirrors mocking a complex production service with a deliberately broken stub, watching it crash, and declaring the real architecture unworkable—you only defeated your own rigged dummy; steelmanning resembles tuning an opponent's benchmark properly before comparing results. Where it breaks down: Bad mocks fail real integration tests quickly, whereas viral social-media strawmen harvest applause precisely because audiences rarely check the original quote."
+      },
+      "steps": [
+        {
+          "phaseId": "state-claim",
+          "title": "确立温和且带限定边界的原始主张",
+          "body": "例如主张“我们应适当提高研发单元测试覆盖率，以减少核心支付模块回归故障”，前提克制且具象。"
+        },
+        {
+          "phaseId": "distort-target",
+          "title": "偷换概念将原论极化为稻草人靶子",
+          "body": "反驳者绕开原话，将其歪曲为“你居然想让全体工程师停下业务开发，花半年去追求 100% 形式主义测试”。"
+        },
+        {
+          "phaseId": "demolish-decoy",
+          "title": "高调痛击毫无防备的极端假靶",
+          "body": "接着痛陈“停掉新功能交付会让公司倒闭”，这段批评针对歪曲版本固然没错，却彻底跑偏了辩题。"
+        },
+        {
+          "phaseId": "false-victory",
+          "title": "制造虚假胜利，原始核心立论毫发无伤",
+          "body": "围观者若未核对原话便误以为胜负已分，实则原本关于“核心模块补强测试”的真实议题从未得到实质回应。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "state-claim",
+          "title": "Original Nuanced Claim Is Proposed",
+          "body": "A speaker proposes a bounded claim, such as raising unit-test coverage on core payment paths to cut regression bugs."
+        },
+        {
+          "phaseId": "distort-target",
+          "title": "Swap Nuance for an Extreme Decoy",
+          "body": "The critic bypasses the real scope and recasts it as 'you want to halt all product launches for six months chasing 100% test dogma.'"
+        },
+        {
+          "phaseId": "demolish-decoy",
+          "title": "Demolish the Fragile Caricature",
+          "body": "Attacking the absurdity of halting revenue ships easily wins emotional nods, even though nobody actually proposed it."
+        },
+        {
+          "phaseId": "false-victory",
+          "title": "Claim Illusionary Win While Core Claim Stands",
+          "body": "Spectators cheer an apparent knockout even though the original proposal about critical-path testing was never addressed."
+        }
+      ],
+      "useCases": [
+        "技术方案评审与架构 RFC 讨论，采用“先复述对方最强理由并获得对方点头确认，再提质疑”的钢铁人规范",
+        "新闻素养与公共政策辩论分析，快速识破滑坡谬误、非黑即白、诉诸人身与稻草人等高频话术陷阱",
+        "法律庭审交叉询问与辩论赛攻防，精准要求对方引用原话边界以戳穿偷换命题"
+      ],
+      "useCasesEn": [
+        "Engineering RFC reviews enforcing steelmanning: summarize an author's strongest rationale until they agree before raising critiques.",
+        "Media literacy and policy debate audits spotting strawmen alongside slippery slopes, false dilemmas, and ad hominem attacks.",
+        "Legal cross-examination and formal debate holding opponents strictly to quoted premises rather than distorted summaries."
+      ],
+      "pitfalls": [
+        "给任何令自己不悦的反驳都草率贴上“稻草人”标签（即“谬误谬误”），有时对方的确在合理归谬检验你的隐含前提",
+        "在网络争论中情绪上头时无意识地只挑对方阵营里最偏激的弱智言论当靶子（弱人谬误 / Weakmanning），陷入自我陶醉"
+      ],
+      "pitfallsEn": [
+        "Reflexively shouting 'strawman!' at every unwelcome critique (the fallacy fallacy), even when a critic validly exposes an unstated consequence of your premise.",
+        "Cherry-picking the weakest fringe voice from an opposing camp to attack instead of its strongest defenders (the 'weakman' variant)."
+      ],
+      "relatedIds": [
+        "pl-deduction-abduction",
+        "lg-framing-effect",
+        "ps-dunning-kruger"
+      ],
+      "references": [
+        {
+          "title": "Fallacies — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/fallacies/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Straw Man Argument & Principle of Charity",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Straw_man",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "稻草人与逻辑谬误",
+          "titleEn": "LOGICAL FALLACIES & STRAWMAN",
+          "nodes": [
+            {
+              "id": "orig",
+              "x": 0.16,
+              "y": 0.34,
+              "w": 0.19,
+              "zh": "原始主张",
+              "en": "Original Claim",
+              "subZh": "温和限定边界",
+              "subEn": "Nuanced Scope",
+              "highlightPhase": [0, 0.28]
+            },
+            {
+              "id": "steel",
+              "x": 0.51,
+              "y": 0.24,
+              "w": 0.19,
+              "zh": "正面交锋",
+              "en": "Direct Rebuttal",
+              "subZh": "被刻意绕开",
+              "subEn": "Bypassed",
+              "dimmed": true
+            },
+            {
+              "id": "decoy",
+              "x": 0.49,
+              "y": 0.74,
+              "w": 0.2,
+              "zh": "歪曲假靶",
+              "en": "Distorted Target",
+              "subZh": "极端夸张替身",
+              "subEn": "Caricature",
+              "highlightPhase": [0.24, 0.56]
+            },
+            {
+              "id": "hit",
+              "x": 0.82,
+              "y": 0.74,
+              "w": 0.19,
+              "zh": "轻松击倒",
+              "en": "Easy Attack",
+              "subZh": "痛批极端谬论",
+              "subEn": "Knockdown",
+              "highlightPhase": [0.54, 0.82]
+            },
+            {
+              "id": "untouched",
+              "x": 0.84,
+              "y": 0.3,
+              "w": 0.18,
+              "zh": "虚假胜利",
+              "en": "False Victory",
+              "subZh": "原论毫发无损",
+              "subEn": "Unrefuted",
+              "highlightPhase": [0.78, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "orig",
+              "to": "steel",
+              "start": 0.04,
+              "end": 0.24,
+              "labelZh": "跳过原论",
+              "labelEn": "Skipped",
+              "dashed": true
+            },
+            {
+              "from": "orig",
+              "to": "decoy",
+              "start": 0.22,
+              "end": 0.52,
+              "labelZh": "暗中歪曲",
+              "labelEn": "Distort",
+              "accent": true
+            },
+            {
+              "from": "decoy",
+              "to": "hit",
+              "start": 0.52,
+              "end": 0.8,
+              "labelZh": "猛烈抨击",
+              "labelEn": "Attack",
+              "accent": true
+            },
+            {
+              "from": "hit",
+              "to": "untouched",
+              "start": 0.78,
+              "end": 0.98,
+              "labelZh": "宣告获胜",
+              "labelEn": "Illusion",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "state-claim",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "提出原始立论",
+            "labelEn": "Original Claim"
+          },
+          {
+            "id": "distort-target",
+            "start": 0.25,
+            "end": 0.55,
+            "labelZh": "偷换歪曲成假靶",
+            "labelEn": "Distort Target"
+          },
+          {
+            "id": "demolish-decoy",
+            "start": 0.55,
+            "end": 0.8,
+            "labelZh": "轻松击倒替身",
+            "labelEn": "Demolish Decoy"
+          },
+          {
+            "id": "false-victory",
+            "start": 0.8,
+            "end": 1,
+            "labelZh": "虚假胜利原论未损",
+            "labelEn": "False Victory"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-falsifiability",
+      "domainId": "philosophy",
+      "subDomainId": "pl-epistemology",
+      "topicId": "pl-falsification",
+      "titleZh": "可证伪性与范式转移",
+      "titleEn": "Falsifiability & Paradigm Shift",
+      "intuition": "科学理论必须敢于做出能被实验推翻的风险预测，反常累积终将引爆旧范式更迭",
+      "intuitionEn": "Scientific theories must make risky, refutable predictions; accumulating anomalies eventually trigger a paradigm shift.",
+      "difficulty": "intermediate",
+      "tags": [
+        "卡尔·波普尔",
+        "托马斯·库恩",
+        "科学划界",
+        "反常危机"
+      ],
+      "tagsEn": [
+        "Karl Popper",
+        "Thomas Kuhn",
+        "Demarcation",
+        "Scientific Revolution"
+      ],
+      "definition": "科学哲学两大支柱分别从逻辑与历史维度刻画了科学进步的机制。卡尔·波普尔提出“可证伪性（Falsifiability）”作为科学与伪科学的划界标准：真正科学理论的价值不在于总能找到牵强附会的佐证，而在于它敢于划清“如果某实验出现结果 X，我即承认错误”的风险边界——例如爱因斯坦广义相对论预言 1919 年日食星光精确偏折角，一旦未观测到便会轰然倒塌。托马斯·库恩则补充了科学共同体的真实演化史：平时研究者在既有“常规科学范式”内解题，直到无法修补的反常观测不断堆积引发危机，最终由新范式（如从托勒密地心说到日心说、从牛顿力学到相对论）完成颠覆性“范式转移”。",
+      "definitionEn": "Two pillars of philosophy of science explain how knowledge advances logically and historically. Karl Popper proposed falsifiability as the demarcation criterion: a scientific claim earns status not by amassing vague confirmations, but by making bold, risky predictions that specify what empirical outcome would prove it wrong—such as Einstein predicting exact starlight deflection during the 1919 eclipse. Thomas Kuhn added the sociological arc: researchers solve puzzles inside a shared paradigm until stubborn anomalies accumulate into crisis, triggering a revolutionary paradigm shift to a new conceptual framework.",
+      "naming": "Falsifiability 强调“原则上可被经验反驳”；Paradigm Shift 由托马斯·库恩 1962 年名著《科学革命的结构》普及。",
+      "namingEn": "Falsifiability denotes openness in principle to empirical refutation; Paradigm Shift was popularized by Thomas Kuhn in The Structure of Scientific Revolutions (1962).",
+      "analogy": {
+        "audience": "软件工程与测试驱动开发视角",
+        "content": "像在哪里：可证伪性就像给系统写一条真正会挂红灯的自动化断言测试——一个无论输入什么都永远返回 `assert(true)` 的理论（如事后怎么圆都行的星象运势）毫无信息量，只有敢于写下明确预期阈值、一旦实测不符就立刻报错的假说才是真科学；范式转移则像在老单体架构上打满补丁终于积重难返后，团队推翻旧抽象重写一套全新底层模型。不像在哪里：代码重构可以直接删光旧分支，而物理学新范式（如相对论）在低速宏观极限下仍须精准兼容旧范式（牛顿力学）的近似成果。"
+      },
+      "analogyEn": {
+        "audience": "Test-Driven Software Engineer",
+        "content": "Where it fits: Falsifiability works like writing an automated test that can actually fail—an assertion that always returns true no matter the data (like vague horoscopes) carries zero information, whereas a falsifiable hypothesis names a concrete failure condition; a paradigm shift resembles retiring an anomaly-ridden legacy architecture for a cleaner foundational model. Where it breaks down: Software rewrites can discard old modules outright, whereas new physical paradigms like relativity must still recover old Newtonian predictions in everyday limits."
+      },
+      "steps": [
+        {
+          "phaseId": "bold-hypothesis",
+          "title": "提出结构明确的可检验假说",
+          "body": "构造清晰的因果机理模型，拒绝含糊逃避词，明确声明该模型禁止哪些现象在自然界中发生。"
+        },
+        {
+          "phaseId": "risky-prediction",
+          "title": "推导高风险的定量实验预言",
+          "body": "从理论中推导出与常识或竞争假说截然不同的具体数值预言（如水星近日点进动角或星光偏折量）。"
+        },
+        {
+          "phaseId": "empirical-test",
+          "title": "开展独立可复现的实证检验",
+          "body": "由独立实验团队在严控混淆变量的条件下采集真实观测数据，刻意尝试寻找能够击穿预言的反常证据。"
+        },
+        {
+          "phaseId": "refute-paradigm",
+          "title": "幸存暂留、证伪修正或引爆范式转移",
+          "body": "经受严苛检验的假说获得暂时确证；若顽固反常反复证伪核心预设，则催生全新范式重塑整个学科底座。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "bold-hypothesis",
+          "title": "Formulate a Clear, Testable Hypothesis",
+          "body": "State an explicit causal mechanism without escape clauses, clearly specifying what observations the theory forbids."
+        },
+        {
+          "phaseId": "risky-prediction",
+          "title": "Derive a Risky Quantitative Prediction",
+          "body": "Deduce an unexpected, measurable forecast—such as starlight bending or Mercury's perihelion shift—that separates the theory from rivals."
+        },
+        {
+          "phaseId": "empirical-test",
+          "title": "Run Independent Empirical Stress Tests",
+          "body": "Independent teams conduct controlled measurements actively trying to uncover anomalies that would falsify the prediction."
+        },
+        {
+          "phaseId": "refute-paradigm",
+          "title": "Corroborate, Refute, or Shift Paradigms",
+          "body": "Surviving risky tests earns provisional corroboration; persistent unpatchable anomalies trigger a revolutionary paradigm shift."
+        }
+      ],
+      "useCases": [
+        "1919 年爱丁顿日全食观测精确检验广义相对论星光偏折预言，一举取代统治两百年的牛顿绝对时空范式",
+        "现代互联网产品 A/B 实验事前注册“如果核心转化率未提升 2% 即否决上线”的证伪门槛，避免事后挑数据自欺",
+        "医学与心理学预注册研究（Pre-registration），提前锁定统计检验标准以遏制 p-hacking 与事后找补"
+      ],
+      "useCasesEn": [
+        "Eddington's 1919 solar eclipse test confirming General Relativity's risky light-bending prediction and supplanting Newtonian absolute space.",
+        "Product A/B experiments declaring pre-committed kill criteria upfront so teams avoid rationalizing null results after peeking at metrics.",
+        "Pre-registered clinical and psychology studies locking hypotheses beforehand to prevent post-hoc p-hacking."
+      ],
+      "pitfalls": [
+        "陷入“朴素证伪主义”——现实实验充满仪器误差与辅助假设（杜恒-蒯因论题），单次异常往往应先排查设备故障而非立刻全盘推翻成熟理论",
+        "滥用事后“特设性补丁”（Ad-hoc hypotheses）无限辩解——每当预言落空就临时加一条不可检验的借口，使原本科学的理论退化为不可证伪教条"
+      ],
+      "pitfallsEn": [
+        "Applying naive falsificationism—real experiments depend on auxiliary assumptions and calibrated instruments (Duhem-Quine thesis), so one noisy outlier warrants checking the sensor before tossing mature physics.",
+        "Piling on untestable ad-hoc excuses whenever a prediction fails immunizes a claim against refutation, stripping it of scientific content."
+      ],
+      "relatedIds": [
+        "pl-occams-razor",
+        "pl-deduction-abduction",
+        "ph-gravitational-lensing"
+      ],
+      "references": [
+        {
+          "title": "Karl Popper & Falsificationism — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/popper/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Thomas Kuhn & Paradigm Shifts — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/thomas-kuhn/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "可证伪性与范式转移",
+          "titleEn": "FALSIFIABILITY & PARADIGM SHIFT",
+          "metaZh": "波普尔检验",
+          "metaEn": "EMPIRICAL LOOP",
+          "centerZh": "风险证伪",
+          "centerEn": "FALSIFY CYCLE",
+          "cycleNodes": [
+            {
+              "labelZh": "大胆假说",
+              "labelEn": "Hypothesis"
+            },
+            {
+              "labelZh": "风险预测",
+              "labelEn": "Risky Predict"
+            },
+            {
+              "labelZh": "实证检验",
+              "labelEn": "Empirical Test"
+            },
+            {
+              "labelZh": "证伪或迭代",
+              "labelEn": "Refute / Shift"
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "bold-hypothesis",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "提出明确假说",
+            "labelEn": "Bold Hypothesis"
+          },
+          {
+            "id": "risky-prediction",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "导出风险预测",
+            "labelEn": "Risky Prediction"
+          },
+          {
+            "id": "empirical-test",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "独立实验检验",
+            "labelEn": "Empirical Test"
+          },
+          {
+            "id": "refute-paradigm",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "证伪与范式更迭",
+            "labelEn": "Refute or Shift"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-occams-razor",
+      "domainId": "philosophy",
+      "subDomainId": "pl-epistemology",
+      "topicId": "pl-occam",
+      "titleZh": "奥卡姆剃刀原则",
+      "titleEn": "Occam's Razor",
+      "intuition": "解释力相同时剔除多余假设，避免为拟合历史噪声堆砌繁琐补丁而丧失泛化力",
+      "intuitionEn": "Among equally explanatory models, shave off extra assumptions—excess complexity memorizes noise and destroys generalization.",
+      "difficulty": "beginner",
+      "tags": [
+        "简约原则",
+        "奥卡姆剃刀",
+        "过拟合权衡",
+        "模型选择"
+      ],
+      "tagsEn": [
+        "Parsimony",
+        "Occam's Razor",
+        "Overfitting Tradeoff",
+        "Model Selection"
+      ],
+      "definition": "奥卡姆剃刀（Occam's Razor）以 14 世纪英国方济各会逻辑学家奥卡姆的威廉命名，经典格言为“如无必要，勿增实体”（Entities must not be multiplied beyond necessity）。它并非断言“大自然永远简单”，而是一条严谨的方法论启发法则：当两个竞争假说对已知证据拥有同等解释力时，应优先采纳引入未知实体最少、自由参数更精炼的模型。在现代统计学习与信息论中，这一古老哲学洞见获得了精确数学形式——诸如最小描述长度（MDL）、贝叶斯因子与正则化惩罚项，清晰刻画了模型太简会欠拟合、过度繁琐则会死记噪声（过拟合）从而拉高未来预测误差的 U 形规律。",
+      "definitionEn": "Named after 14th-century logician William of Ockham, Occam's Razor advises not to multiply entities beyond necessity. Rather than claiming nature is always simple, it is a disciplined methodological heuristic: when rival hypotheses explain the observed evidence equally well, prefer the one introducing fewer unproven entities and free parameters. In modern statistics and information theory, this principle is formalized through Minimum Description Length (MDL), Bayesian model evidence, and regularization—capturing the U-shaped tradeoff where overly simple models underfit reality while needlessly complex models overfit noise and fail on new data.",
+      "naming": "Razor（剃刀）形象比喻用锋利思维刮掉论证和理论中多余累赘的假想实体与冗余特设补丁。",
+      "namingEn": "Razor evokes shaving away superfluous theoretical entities and ad-hoc assumptions from an explanation.",
+      "analogy": {
+        "audience": "机器学习与数据科学工程师视角",
+        "content": "像在哪里：奥卡姆剃刀简直就是统计学习里的偏差—方差权衡（Bias-Variance Tradeoff）与 L2 正则化：拿一条 20 次多项式曲折穿过 10 个带噪声散点虽然在历史训练集上误差归零，但面对新测试点瞬间飙升崩盘；反而是结构简练的二次曲线抓住了真实规律、泛化误差最低。不像在哪里：哲学思辨中的“简单性”往往取决于你选择的语言框架和背景先验，没有唯一固定的参数计数公式，必须始终受“不能以牺牲真实解释力为代价”的前提约束。"
+      },
+      "analogyEn": {
+        "audience": "Machine Learning Engineer",
+        "content": "Where it fits: Occam's Razor mirrors the bias-variance tradeoff and regularization—fitting a 20th-degree polynomial through ten noisy dots drives training error to zero yet explodes on unseen test data, whereas a compact quadratic captures the underlying law at the U-curve trough. Where it breaks down: In everyday philosophy, 'simplicity' lacks a single parameter count and depends on background language, and shaving too aggressively into underfitting violates the rule's 'equally explanatory' clause."
+      },
+      "steps": [
+        {
+          "phaseId": "underfit-simple",
+          "title": "过度简化导致解释力不足（欠拟合）",
+          "body": "若模型剥离了关键真实机制（曲线左端），连核心观测现象都无法吻合，此时绝不能盲目以“简单”为借口固守谬误。"
+        },
+        {
+          "phaseId": "parsimony-sweetspot",
+          "title": "抵达简约与解释力平衡的最优谷底",
+          "body": "在刚好能充分覆盖全部真实规律的复杂度节点，未知假设最少且泛化预测误差触底，呈现最高的解释效率。"
+        },
+        {
+          "phaseId": "overfit-epicycles",
+          "title": "堆砌特设补丁诱发过拟合崩盘",
+          "body": "继续增添多余实体或参数（如古天文学层层叠加的本轮均轮），虽把历史拟合压向零误差，却让新预测误差急剧反弹。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "underfit-simple",
+          "title": "Excessive Simplicity Underfits Reality",
+          "body": "Stripping away genuine causal factors leaves high error on the left side of the curve—simplicity never excuses failing to fit real evidence."
+        },
+        {
+          "phaseId": "parsimony-sweetspot",
+          "title": "Hit the Parsimony Sweet Spot",
+          "body": "At the trough of the U-curve, the model retains only essential mechanisms, minimizing unseen prediction error with clean explanatory power."
+        },
+        {
+          "phaseId": "overfit-epicycles",
+          "title": "Superfluous Entities Drive Overfitting",
+          "body": "Stacking ad-hoc patches—like ancient epicycles—forces training error toward zero while driving real-world generalization error sharply upward."
+        }
+      ],
+      "useCases": [
+        "开普勒椭圆轨道取代托勒密需要几十个嵌套圆周（本轮均轮）拼凑的地心说体系，以极简定律精准预测行星位置",
+        "医学临床诊断遵循“一元论”优先——先寻找能同时解释患者发热、皮疹与关节痛的单一病因，而非轻易假设同时巧合患上三种罕见病",
+        "软件架构克制“过度设计”与机器学习特征选择（AIC / BIC 信息准则），用复杂度惩罚防止臃肿抽象拖垮维护性与泛化"
+      ],
+      "useCasesEn": [
+        "Kepler's elliptical orbits replacing dozens of nested Ptolemaic epicycles with three concise laws of higher predictive accuracy.",
+        "Clinical diagnostic parsimony prioritizing a single unifying disease that accounts for all symptoms before assuming multiple rare coincidences.",
+        "AIC/BIC model selection in statistics and resisting premature microservice abstraction in software architecture."
+      ],
+      "pitfalls": [
+        "把它曲解为“越简单的解释就越正确”——爱因斯坦提醒过“应当尽可能简单，但不能比必要更简单”，复杂现实（如人体免疫或希格姆法则的复杂共病）常常需要足够丰富的机制",
+        "把奥卡姆剃刀当成拒绝严谨实证调查的偷懒盾牌——它只是确定实验验证优先级的启发规则，绝不能替代经验证据"
+      ],
+      "pitfallsEn": [
+        "Misquoting it as 'the simplest story is always true'—Einstein's caveat applies: make models as simple as possible, but no simpler; complex biology often genuinely involves multi-factor causes.",
+        "Using parsimony to dismiss empirical investigation outright—Occam's Razor sets testing priority, never substitutes for data."
+      ],
+      "relatedIds": [
+        "pl-falsifiability",
+        "ai-gradient-descent",
+        "pl-deduction-abduction"
+      ],
+      "references": [
+        {
+          "title": "Simplicity & Occam's Razor — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/simplicity/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Occam's Razor & Statistical Parsimony",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Occam%27s_razor",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "奥卡姆剃刀原则",
+          "titleEn": "OCCAM'S RAZOR",
+          "xAxisZh": "假设与参数复杂度",
+          "xAxisEn": "MODEL COMPLEXITY",
+          "yAxisZh": "泛化预测误差",
+          "yAxisEn": "PREDICTION ERROR",
+          "calloutZh": "简约最优甜蜜点",
+          "calloutEn": "Parsimony Sweet Spot",
+          "secondaryZh": "历史拟合误差 (过拟合)",
+          "secondaryEn": "Training Fit (Overfit)",
+          "curvePoints": [
+            [0, 0.88],
+            [0.14, 0.62],
+            [0.28, 0.34],
+            [0.42, 0.22],
+            [0.58, 0.32],
+            [0.76, 0.58],
+            [0.9, 0.8],
+            [1, 0.92]
+          ],
+          "baselinePoints": [
+            [0, 0.84],
+            [0.2, 0.56],
+            [0.42, 0.24],
+            [0.66, 0.14],
+            [0.85, 0.1],
+            [1, 0.08]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "underfit-simple",
+            "start": 0,
+            "end": 0.33,
+            "labelZh": "过度简化欠拟合",
+            "labelEn": "Underfit Too Simple"
+          },
+          {
+            "id": "parsimony-sweetspot",
+            "start": 0.33,
+            "end": 0.66,
+            "labelZh": "简约最优平衡谷",
+            "labelEn": "Parsimony Minimum"
+          },
+          {
+            "id": "overfit-epicycles",
+            "start": 0.66,
+            "end": 1,
+            "labelZh": "冗余假设过拟合",
+            "labelEn": "Overfit Complexity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-utilitarian-deontology",
+      "domainId": "philosophy",
+      "subDomainId": "pl-ethics",
+      "topicId": "pl-normative",
+      "titleZh": "功利主义与义务论",
+      "titleEn": "Utilitarianism vs Deontology",
+      "intuition": "功利主义核算结果总福祉最大化，义务论坚守不可逾越的道德律令与人的尊严底线",
+      "intuitionEn": "Utilitarianism weighs actions by aggregate net welfare, while deontology upholds inviolable duties and human dignity.",
+      "difficulty": "intermediate",
+      "tags": [
+        "规范伦理学",
+        "功利主义",
+        "康德义务论",
+        "电车难题"
+      ],
+      "tagsEn": [
+        "Normative Ethics",
+        "Utilitarianism",
+        "Kantian Deontology",
+        "Moral Dilemma"
+      ],
+      "definition": "功利主义与义务论是现代规范伦理学最核心的两大对立坐标系。以边沁和密尔为代表的功利主义（Utilitarianism）属于后果论：评判行为善恶的唯一标尺在于其可预见的总体后果，应当选择能为最大多数人带来最大净福祉（快乐减去痛苦）的方案。以伊曼努尔·康德为代表的义务论（Deontology）则断然拒绝仅凭结果算账：行为的正当性根植于动机与绝对律令（Categorical Imperative）——你只应按你同时愿意其成为普遍法则的准则行事，且永远要把自己与他人的理性人格当作目的本身，绝不可仅仅当作工具手段加以牺牲。在电车难题、AI 安全护栏与公共卫生决策中，两大框架的张力构成了现代制度伦理的核心议题。",
+      "definitionEn": "Utilitarianism and deontology form the two foundational rival pillars of normative ethics. Championed by Jeremy Bentham and John Stuart Mill, utilitarianism is consequentialist: an action is right insofar as it maximizes aggregate net well-being across all affected beings. Immanuel Kant's deontology rejects pure outcome arithmetic, grounding morality in rational duty and the Categorical Imperative—act only on maxims you can will as universal laws, and always treat humanity as an end in itself, never merely as a means. Their collision animates modern debates from triage medicine to AI safety guardrails.",
+      "naming": "Utilitarianism 源自拉丁语 utilis（有用、效用）；Deontology 源自希腊语 deon（义务、应当之事）与 logos（学说）。",
+      "namingEn": "Utilitarianism stems from Latin utilis (useful/utility); Deontology combines Greek deon (duty/obligation) and logos (study).",
+      "analogy": {
+        "audience": "AI 算法与分布式系统工程师视角",
+        "content": "像在哪里：功利主义就像一个带全局目标函数（Objective Function）的优化求解器，不断调参追求全集群平均吞吐最大或总延迟最小，必要时愿意牺牲个别边缘节点；义务论则像写入系统底层的硬性安全不变量（Hard Invariants / Guardrails）——无论全局收益提高多少，绝不允许越过“泄露用户隐私”或“牺牲无辜者生命”的绝对红线。不像在哪里：工程优化通常能用拉格朗日乘子把目标与约束写成一条光滑公式，而真实道德冲突中个体权利与群体存亡之间往往不存在无痛的数值换算。"
+      },
+      "analogyEn": {
+        "audience": "AI Optimization & Systems Engineer",
+        "content": "Where it fits: Utilitarianism resembles a global objective optimizer maximizing total cluster throughput even if one edge node starves, whereas deontology acts like hard safety invariants and access guardrails that forbid sacrificing an individual's basic rights regardless of global reward. Where it breaks down: Engineering problems can balance constraints with penalty weights, whereas real human tragedies admit no clean exchange rate between a violated right and aggregate benefit."
+      },
+      "steps": [
+        {
+          "phaseId": "dilemma-frame",
+          "title": "面对高冲突资源或生命道德困境",
+          "body": "在失控电车变轨、大流行呼吸机分配或紧急隐私监控等两难情境中，每个选项都伴随沉重代价。"
+        },
+        {
+          "phaseId": "dual-calculus",
+          "title": "后果效用核算与普遍义务律令并行审视",
+          "body": "功利路径量化比较不同行动后的伤亡与总福祉净值；义务路径检验该行为是否可普遍化以及是否把无辜者沦为工具。"
+        },
+        {
+          "phaseId": "normative-verdict",
+          "title": "在效率优化与权利底线间做出制度裁决",
+          "body": "现代法治与工程伦理常采用“权利底线约束下的功利优化”——先由义务论划定不可触碰红线，再在安全区内追求公共福祉最大化。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "dilemma-frame",
+          "title": "Confront a High-Stakes Moral Dilemma",
+          "body": "Scenarios like trolley switches, pandemic ventilator triage, or emergency surveillance force painful tradeoffs with no cost-free exit."
+        },
+        {
+          "phaseId": "dual-calculus",
+          "title": "Run Outcome Calculus vs Universal Duty",
+          "body": "Utilitarian analysis totals expected lives saved and suffering avoided; deontological scrutiny tests universalizability and whether an innocent person is used merely as a tool."
+        },
+        {
+          "phaseId": "normative-verdict",
+          "title": "Synthesize Guardrailed Ethical Policy",
+          "body": "Real institutions often pair both: deontological rights establish non-negotiable boundaries, while utilitarian efficiency optimizes welfare inside them."
+        }
+      ],
+      "useCases": [
+        "自动驾驶紧急避障策略与大语言模型安全对齐（Constitutional AI）：以义务论宪章划定绝不协助伤害的红线，兼顾助益效用",
+        "医学人体临床试验伦理审查（IRB）：即便强迫一人试药可能拯救万人（粗陋功利），义务论知情同意铁律绝对禁止侵犯受试者自主权",
+        "公共财政与卫生经济学采用质量调整生命年（QALY）进行疫苗与医保预算配置，是规则功利主义的典型落地"
+      ],
+      "useCasesEn": [
+        "AI safety alignment (such as Constitutional AI) combining strict deontological red lines with helpful utilitarian optimization.",
+        "Clinical trial Institutional Review Boards (IRBs) enforcing informed consent so no individual is coerced even to potentially cure thousands.",
+        "Public health economics allocating vaccine budgets via Quality-Adjusted Life Years (QALYs) as a structured rule-utilitarian tool."
+      ],
+      "pitfalls": [
+        "极端纯行动功利主义可能滑向“杀一救五”（器官收割困境）或多数人暴政，忽视少数群体的基本不可剥夺权利",
+        "僵化教条式义务论（如康德著名的“连面对持斧谋杀犯敲门也不能撒谎”）在现实极端情境下可能显得冷酷脱离后果"
+      ],
+      "pitfallsEn": [
+        "Unconstrained act-utilitarianism can justify monstrous tradeoffs like harvesting one healthy patient's organs to save five or imposing tyranny of the majority.",
+        "Rigid absolutist deontology (infamously forbidding even lying to an axe murderer at the door) can turn callously blind to catastrophic consequences."
+      ],
+      "relatedIds": [
+        "pl-veil-of-ignorance",
+        "pl-strawman-fallacy",
+        "ps-anchoring-effect"
+      ],
+      "references": [
+        {
+          "title": "Deontological Ethics — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ethics-deontological/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "The History of Utilitarianism — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/utilitarianism-history/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "功利主义与义务论",
+          "titleEn": "UTILITARIANISM VS DEONTOLOGY",
+          "nodes": [
+            {
+              "id": "dilemma",
+              "x": 0.16,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "道德困境",
+              "en": "Moral Dilemma",
+              "subZh": "价值冲突抉择",
+              "subEn": "Ethical Clash",
+              "highlightPhase": [0, 0.3]
+            },
+            {
+              "id": "util",
+              "x": 0.5,
+              "y": 0.27,
+              "w": 0.22,
+              "zh": "后果效用核算",
+              "en": "Outcome Calculus",
+              "subZh": "最大多数净福祉",
+              "subEn": "Max Net Welfare",
+              "highlightPhase": [0.26, 0.7]
+            },
+            {
+              "id": "deon",
+              "x": 0.5,
+              "y": 0.77,
+              "w": 0.22,
+              "zh": "普遍道德律令",
+              "en": "Universal Duty",
+              "subZh": "尊严与权利红线",
+              "subEn": "Rights Boundary",
+              "highlightPhase": [0.26, 0.7]
+            },
+            {
+              "id": "verdict",
+              "x": 0.84,
+              "y": 0.52,
+              "w": 0.18,
+              "zh": "伦理裁决",
+              "en": "Moral Verdict",
+              "subZh": "权衡或原则落地",
+              "subEn": "Normative Act",
+              "highlightPhase": [0.68, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "dilemma",
+              "to": "util",
+              "start": 0.06,
+              "end": 0.44,
+              "labelZh": "后果维度",
+              "labelEn": "Consequences",
+              "accent": true
+            },
+            {
+              "from": "dilemma",
+              "to": "deon",
+              "start": 0.06,
+              "end": 0.44,
+              "labelZh": "义务维度",
+              "labelEn": "Duty Rules",
+              "dashed": true
+            },
+            {
+              "from": "util",
+              "to": "verdict",
+              "start": 0.52,
+              "end": 0.94,
+              "labelZh": "福祉最大化",
+              "labelEn": "Net Utility",
+              "accent": true
+            },
+            {
+              "from": "deon",
+              "to": "verdict",
+              "start": 0.52,
+              "end": 0.94,
+              "labelZh": "守住尊严底线",
+              "labelEn": "Inviolable",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "dilemma-frame",
+            "start": 0,
+            "end": 0.3,
+            "labelZh": "面临伦理两难",
+            "labelEn": "Moral Dilemma"
+          },
+          {
+            "id": "dual-calculus",
+            "start": 0.3,
+            "end": 0.68,
+            "labelZh": "后果与义务并行审视",
+            "labelEn": "Dual Evaluation"
+          },
+          {
+            "id": "normative-verdict",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "形成规范判断",
+            "labelEn": "Normative Verdict"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pl-veil-of-ignorance",
+      "domainId": "philosophy",
+      "subDomainId": "pl-ethics",
+      "topicId": "pl-veil",
+      "titleZh": "无知之幕与分配正义",
+      "titleEn": "Veil of Ignorance",
+      "intuition": "在不知自己出身贫富强弱的盲态下共同立规，理性自利者反而会设计出护底公平制度",
+      "intuitionEn": "Designing social rules blind to your own wealth, talent, or status turns rational self-interest into fairness for the worst-off.",
+      "difficulty": "intermediate",
+      "tags": [
+        "约翰·罗尔斯",
+        "正义论",
+        "差异原则",
+        "思想实验"
+      ],
+      "tagsEn": [
+        "John Rawls",
+        "Distributive Justice",
+        "Difference Principle",
+        "Thought Experiment"
+      ],
+      "definition": "无知之幕（Veil of Ignorance）是美国政治哲学家约翰·罗尔斯在 1971 年名著《正义论》中提出的核心思想实验，旨在将公平转化为可推导的程序机制。假设所有立约者在“原初状态”下共同起草社会基本制度，但一道无知之幕彻底遮蔽了每个人自己的出身阶级、财富、天赋智力、健康状况、性别与人生偏好。正因为任何人都可能在幕布拉开后恰好沦为社会最弱势的成员，理性且厌恶风险的立约者会依据“极大极小策略（Maximin）”自发达成两条正义原则：第一，所有人享有平等的最高基本自由；第二，社会与经济不平等仅当它伴随公平机会开放，且最终能最大化改善最不利者处境（差异原则）时才具正当性。",
+      "definitionEn": "Introduced by John Rawls in A Theory of Justice (1971), the Veil of Ignorance is a procedural thought experiment for deriving impartial social rules. Imagine citizens designing society's basic institutions from an 'original position' where a thick veil conceals every person's own wealth, social class, natural talent, health, gender, and life goals. Knowing you could wake up in the most disadvantaged slot once the veil lifts, rational decision-makers apply a maximin strategy, converging on two principles: equal basic liberties for all, and the Difference Principle—permitting economic inequalities only when paired with fair equality of opportunity and structured to maximize the prospects of the least-advantaged.",
+      "naming": "Veil of Ignorance 意为“隔绝私利信息的无知帷幕”，与罗马正义女神蒙眼持天平的意象一脉相承。",
+      "namingEn": "Veil of Ignorance evokes a blind curtain blocking self-serving bias, echoing the classic blindfolded statue of Lady Justice.",
+      "analogy": {
+        "audience": "博弈论与机制设计视角",
+        "content": "像在哪里：它正是童年分蛋糕博弈“你切我先挑（I Cut, You Choose）”在社会宪法层面的宏大升级版——当你必须负责切蛋糕却不知道哪一块会落进自己盘子时，你出于纯粹的理性自保也会把每一块切得尽量均匀厚实；差异原则更像允许优秀厨师分得更大块奖励，前提是只要他把整块蛋糕做大到连最小那块也比原来更丰盛。不像在哪里：分蛋糕只涉及一次静态分配，而真实社会还要动态考量激励创新效率、跨代际责任以及人们并不完全一致的风险偏好。"
+      },
+      "analogyEn": {
+        "audience": "Game Theory & Mechanism Design",
+        "content": "Where it fits: The Veil of Ignorance scales up the classic 'I cut, you choose' cake-division protocol to constitutional design—when you slice the cake without knowing which piece you will receive, rational self-interest compels an impartial cut; the Difference Principle even permits larger slices for master bakers if doing so enlarges the smallest slice too. Where it breaks down: Static cake slicing ignores multi-generational dynamics, shifting innovation incentives, and varying attitudes toward risk."
+      },
+      "steps": [
+        {
+          "phaseId": "strip-identity",
+          "title": "拉下帷幕屏蔽个人身份与筹码",
+          "body": "彻底隐去立约者的家世背景、资产、健康体能与天赋优势，阻断强势者为自己量身定制偏袒规则的私利信息通路。"
+        },
+        {
+          "phaseId": "blind-contract",
+          "title": "在盲态原初状态下理性起草规则",
+          "body": "各方只保留一般经济学与社会学常识，必须为全员设计一套无论抽中任何人生盲盒都能坦然接受的基本制度。"
+        },
+        {
+          "phaseId": "maximin-floor",
+          "title": "运用极大极小策略托高最弱势底线",
+          "body": "为规避落入绝境的灾难风险，立约者优先保护基本权利与教育医疗兜底，并确立改善最不利者处境的差异原则。"
+        },
+        {
+          "phaseId": "fair-society",
+          "title": "拉开帷幕落地稳定可接受的公平秩序",
+          "body": "因规则本身诞生于无偏见程序而非强权胁迫，揭晓身份后各阶层均具备更强的制度认同与社会契约稳定性。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "strip-identity",
+          "title": "Strip Personal Status Behind the Veil",
+          "body": "Conceal wealth, natural talents, health, and social background so no participant can rig rules in favor of their own advantages."
+        },
+        {
+          "phaseId": "blind-contract",
+          "title": "Draft Constitutional Rules Blindly",
+          "body": "Equipped only with general knowledge of economics and human psychology, parties select basic rules suitable for any possible life draw."
+        },
+        {
+          "phaseId": "maximin-floor",
+          "title": "Apply Maximin to Elevate the Floor",
+          "body": "To guard against catastrophic misfortune, framers secure equal liberties and adopt the Difference Principle lifting the least-advantaged group."
+        },
+        {
+          "phaseId": "fair-society",
+          "title": "Lift the Veil onto a Stable Fair Order",
+          "body": "Because principles emerged from an impartial procedure rather than power bargaining, citizens hold durable consensus once identities appear."
+        }
+      ],
+      "useCases": [
+        "公共政策、税制与社会保障网评估——用“如果你随机重生为下个世纪普通公民，愿不愿意进入这套制度”检验规则公平性",
+        "AI 算法公平性与招聘/信贷模型审计，剥离受保护敏感属性并测试最不利子群体的错误拒绝率是否被推高",
+        "创业公司股权分配与合作协议起草，在各方尚未确认谁将承担最艰难冷板凳工作前预先约定公平退出与兑现条款"
+      ],
+      "useCasesEn": [
+        "Auditing tax, healthcare, and education policies by asking whether you would endorse them without knowing which income bracket you will enter.",
+        "Algorithmic fairness audits in hiring and lending models checking worst-group error rates rather than only aggregate accuracy.",
+        "Drafting startup founder vesting and dispute clauses before knowing which co-founder might face hardship or depart early."
+      ],
+      "pitfalls": [
+        "误把罗尔斯差异原则等同于“绝对结果平均主义”——罗尔斯恰恰承认合理收入差距可以激励创造更大社会财富，只要底层也实质受益",
+        "忽略现实风险偏好差异（哈萨尼的批评）：如果立约者不那么极端厌恶风险，在无知之幕后也可能选择期望平均效用最大而非纯粹托底"
+      ],
+      "pitfallsEn": [
+        "Confusing Rawls's Difference Principle with strict egalitarianism—Rawls explicitly welcomes inequalities that incentivize growth whenever they improve the worst-off group's position.",
+        "Assuming everyone is maximally risk-averse behind the veil; critics like John Harsanyi argued rational agents might instead maximize expected average utility."
+      ],
+      "relatedIds": [
+        "pl-utilitarian-deontology",
+        "ps-anchoring-effect",
+        "lg-framing-effect"
+      ],
+      "references": [
+        {
+          "title": "Original Position & Veil of Ignorance — Stanford Encyclopedia of Philosophy",
+          "source": "Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/original-position/",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Original Position & John Rawls's Theory of Justice",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Original_position",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "无知之幕与分配正义",
+          "titleEn": "VEIL OF IGNORANCE",
+          "stages": [
+            {
+              "zh": "剥离身份",
+              "en": "Strip Self",
+              "subZh": "隐去贫富天赋",
+              "subEn": "Hide Status"
+            },
+            {
+              "zh": "盲态立约",
+              "en": "Blind Rules",
+              "subZh": "无偏见定规",
+              "subEn": "Impartial Law"
+            },
+            {
+              "zh": "差异原则",
+              "en": "Maximin",
+              "subZh": "托底最弱势者",
+              "subEn": "Lift Worst-Off"
+            },
+            {
+              "zh": "正义社会",
+              "en": "Fair Order",
+              "subZh": "契约稳定运行",
+              "subEn": "Just Society"
+            }
+          ],
+          "flowLabelZh": "屏蔽私利筹码以程序化推导出公平社会契约",
+          "flowLabelEn": "BLOCK SELF-INTEREST TO DERIVE IMPARTIAL SOCIAL RULES",
+          "feedbackZh": "最坏处境校验：若沦为底层我能否坦然接受？",
+          "feedbackEn": "MAXIMIN CHECK: WOULD I ACCEPT THE LOWEST LOT?"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "strip-identity",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "屏蔽身份筹码",
+            "labelEn": "Strip Identity"
+          },
+          {
+            "id": "blind-contract",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "盲态起草规则",
+            "labelEn": "Blind Rule Design"
+          },
+          {
+            "id": "maximin-floor",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "托底最弱势群体",
+            "labelEn": "Protect Worst-Off"
+          },
+          {
+            "id": "fair-society",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "确立公平秩序",
+            "labelEn": "Fair Society"
+          }
+        ]
+      }
+    }
+  ]
+}

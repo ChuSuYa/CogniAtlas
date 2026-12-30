@@ -1,0 +1,1308 @@
+{
+  "format": "kpack",
+  "version": 1,
+  "id": "official-mechanics",
+  "name": "机械设计、公差与精密制造",
+  "nameEn": "Mechanics, Tolerancing & Precision Manufacturing",
+  "description": "知域官方机械与制造知识包：覆盖渐开线行星齿轮、四连杆机构运动、GD&T 几何公差基准、疲劳 S-N 曲线、五轴联动数控铣削与注塑成型工艺",
+  "descriptionEn": "Official CogniAtlas pack for mechanical engineering and manufacturing: involute planetary gear trains, four-bar linkage kinematics, GD&T datum reference frames, S-N fatigue curves, 5-axis CNC machining, and injection molding cycles.",
+  "cards": [
+    {
+      "id": "me-planetary-gear",
+      "domainId": "mechanics",
+      "subDomainId": "me-kinematics",
+      "topicId": "me-gears",
+      "titleZh": "渐开线与行星齿轮",
+      "titleEn": "Involute & Planetary Gears",
+      "intuition": "渐开线保证恒定角速度比，行星轮同轴多点分载实现紧凑大减速比",
+      "intuitionEn": "Involute teeth lock in a constant speed ratio while orbiting planet gears split torque coaxially for compact reduction.",
+      "difficulty": "intermediate",
+      "tags": [
+        "齿轮传动",
+        "渐开线",
+        "行星减速器",
+        "功率分流"
+      ],
+      "tagsEn": [
+        "Gear Train",
+        "Involute Profile",
+        "Epicyclic Reducer",
+        "Torque Splitting"
+      ],
+      "definition": "渐开线齿廓是由绷紧的细线从基圆展开时端点描出的几何曲线，两对渐开线齿轮啮合时接触点始终沿一条公切啮合线移动，因此即使中心距存在微小制造误差，瞬时传动比仍保持绝对恒定。将多个行星轮对称布置在中心太阳轮与外侧内齿圈之间，并通过行星架输出，即构成行星齿轮系。它利用多齿同时啮合分摊载荷并实现输入输出同轴，在同等体积下具备远高于普通平行轴齿轮的扭矩密度与多档速比切换能力。",
+      "definitionEn": "An involute gear tooth follows the curve traced by the taut end of a string unwinding from a base circle; because conjugate involute teeth always make contact along a straight line of action, their instantaneous velocity ratio remains strictly constant even under slight center-distance tolerance errors. Arranging multiple planet gears symmetrically between a central sun gear and an outer ring gear mounted on a rotating carrier forms a planetary (epicyclic) gear train, splitting torque across several meshes coaxially to achieve high reduction ratios and torque density in a compact footprint.",
+      "naming": "渐开线（Involute）源自拉丁语 involutus，意为展开卷绕；行星齿轮（Planetary / Epicyclic）因外围小齿轮既自转又绕中心太阳轮公转而得名。",
+      "namingEn": "Involute comes from Latin involutus (unrolled), describing the string-unwinding construction; planetary (epicyclic) reflects planet gears spinning on their own axes while orbiting a central sun gear.",
+      "analogy": {
+        "audience": "后端工程师视角",
+        "content": "像在哪里：太阳轮把高转速低扭矩的输入同时分发给三到四个对称的行星轮共同分担，就像负载均衡器把单一热点流量均匀扇出到多台无状态工作节点，再通过行星架汇总输出，大幅降低单点负载压力；渐开线齿廓则像严格幂等的通信协议，容忍微小安装偏移仍不丢步。不像在哪里：齿轮的机械刚性耦合意味着任意一颗行星轮断齿都会瞬间卡死整套轮系，无法像分布式节点那样自动摘除故障实例继续降级运行。"
+      },
+      "analogyEn": {
+        "audience": "Distributed Systems Engineer",
+        "content": "Where it fits: A central sun gear distributing input power simultaneously across three or four symmetrically spaced planet gears mirrors a load balancer fanning a single hot stream out to stateless workers before aggregating through the carrier, slashing per-tooth contact stress; the involute profile acts like a resilient wire protocol that maintains steady ratio despite small spacing jitter. Where it breaks down: Mechanical gears are rigidly coupled, so one fractured planet tooth jams the entire train immediately rather than letting a cluster gracefully shed a failed node."
+      },
+      "steps": [
+        {
+          "phaseId": "sun-input",
+          "title": "太阳轮高速输入扭矩",
+          "body": "原动机驱动中心太阳轮高速旋转，通过渐开线齿面沿固定压力角啮合线推动外围行星轮。"
+        },
+        {
+          "phaseId": "planet-mesh",
+          "title": "行星轮多点分载自转",
+          "body": "三至四个对称行星轮同时承受切向啮合力，在绕自身销轴自转的同时相互抵消径向不平衡力。"
+        },
+        {
+          "phaseId": "carrier-output",
+          "title": "行星架汇流低速大扭矩输出",
+          "body": "当外齿圈被制动固定时，行星轮沿内齿圈滚动并带动行星架同轴公转，输出放大数倍的扭矩。"
+        },
+        {
+          "phaseId": "ring-reaction",
+          "title": "切换外齿圈约束改变速比",
+          "body": "通过离合器分别锁止外齿圈、太阳轮或行星架，同一组行星排即可实现减速、超速与倒挡切换。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "sun-input",
+          "title": "High-Speed Sun Gear Input",
+          "body": "The prime mover spins the central sun gear, pushing surrounding planet teeth smoothly along a constant-pressure-angle line of action."
+        },
+        {
+          "phaseId": "planet-mesh",
+          "title": "Multi-Mesh Load Sharing on Planets",
+          "body": "Symmetrically spaced planet gears share tangential torque across multiple tooth contacts while canceling radial bearing loads."
+        },
+        {
+          "phaseId": "carrier-output",
+          "title": "Coaxial High-Torque Carrier Output",
+          "body": "With the outer ring held stationary, planets walk around the internal teeth and drive the carrier coaxially at reduced speed and multiplied torque."
+        },
+        {
+          "phaseId": "ring-reaction",
+          "title": "Ratio Shifting via Element Braking",
+          "body": "Selectively braking or coupling the ring, sun, or carrier enables reduction, overdrive, direct drive, or reverse from one compact gearset."
+        }
+      ],
+      "useCases": [
+        "汽车自动变速箱（AT）与丰田混动 E-CVT 动力分流机构，通过多组行星排组合无缝分配发动机与电机扭矩",
+        "工业机器人精密行星减速机与风电主齿轮箱，在狭小同轴空间内承受极高冲击扭矩",
+        "电动螺丝刀与无人机云台减速模组，利用高功率密度结构减轻终端重量"
+      ],
+      "useCasesEn": [
+        "Automatic automotive transmissions and hybrid power-split drives (such as e-CVT) blending engine and electric motor torque seamlessly.",
+        "Precision servo reducers in robotic actuators and wind-turbine main gearboxes needing coaxial torque density under shock loads.",
+        "Cordless power tools and compact actuator assemblies where mass and diameter constraints prohibit bulky parallel-shaft stages."
+      ],
+      "pitfalls": [
+        "忽略装配条件（太阳轮与内齿圈齿数之和须能被行星轮个数整除）会导致均布行星轮根本无法同时装入啮合",
+        "行星轮均载设计不良或制造偏心时，载荷会集中在单颗行星轮上，提前引发齿根弯曲疲劳断裂"
+      ],
+      "pitfallsEn": [
+        "Forgetting the assembly constraint (sun teeth plus ring teeth must be divisible by the number of evenly spaced planets) makes physical meshing impossible.",
+        "Poor load-sharing tolerances or rigid carrier pin errors overload one planet gear, causing premature tooth-root fatigue fracture."
+      ],
+      "relatedIds": [
+        "me-four-bar-linkage",
+        "me-sn-fatigue-curve",
+        "me-five-axis-cnc"
+      ],
+      "references": [
+        {
+          "title": "MIT 2.007 Design & Manufacturing I — Gear Fundamentals",
+          "source": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Epicyclic Gearing — Mechanics & Kinematics Overview",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Epicyclic_gearing",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "ring-hash",
+        "params": {
+          "titleZh": "渐开线与行星齿轮",
+          "titleEn": "INVOLUTE & PLANETARY GEARS",
+          "metaZh": "同轴分载",
+          "metaEn": "TORQUE SPLIT",
+          "centerZh": "恒速啮合",
+          "centerEn": "COAXIAL DRIVE",
+          "cycleNodes": [
+            {
+              "labelZh": "太阳轮输入",
+              "labelEn": "Sun Gear"
+            },
+            {
+              "labelZh": "行星轮分载",
+              "labelEn": "Planet Gears"
+            },
+            {
+              "labelZh": "行星架输出",
+              "labelEn": "Carrier"
+            },
+            {
+              "labelZh": "内齿圈反力",
+              "labelEn": "Ring Gear"
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "sun-input",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "太阳轮输入",
+            "labelEn": "Sun Input"
+          },
+          {
+            "id": "planet-mesh",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "行星轮分载",
+            "labelEn": "Planet Load Split"
+          },
+          {
+            "id": "carrier-output",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "行星架输出",
+            "labelEn": "Carrier Output"
+          },
+          {
+            "id": "ring-reaction",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "齿圈反力调速",
+            "labelEn": "Ring Reaction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "me-four-bar-linkage",
+      "domainId": "mechanics",
+      "subDomainId": "me-kinematics",
+      "topicId": "me-linkage",
+      "titleZh": "四连杆机构运动",
+      "titleEn": "Four-Bar Linkage Kinematics",
+      "intuition": "四根刚性杆件铰接成闭合链，借杆长比例把连续旋转化为精准往复或轨迹",
+      "intuitionEn": "Four rigid links pinned in a closed loop turn continuous rotation into precise oscillation or custom coupler paths.",
+      "difficulty": "beginner",
+      "tags": [
+        "平面连杆",
+        "格拉肖夫准则",
+        "曲柄摇杆",
+        "机构学"
+      ],
+      "tagsEn": [
+        "Planar Linkage",
+        "Grashof Criterion",
+        "Crank-Rocker",
+        "Mechanism Design"
+      ],
+      "definition": "平面四连杆机构是最基础的闭链低副机构，由固定不动的机架、输入曲柄、传递运动的连杆以及输出摇杆通过四个转动铰链首尾相连组成，整体具有 1 个自由度。根据格拉肖夫准则（Grashof's Law），只要最短杆与最长杆长度之和不大于其余两杆长度之和，机构中就至少存在一根能够作 360° 整周回转的曲柄。通过调整四根杆件的长度比和连杆上追踪点的位置，设计师无需复杂电子伺服即可实现雨刷摆动、汽车双叉臂悬架倾角控制和仿生步行轨迹。",
+      "definitionEn": "A planar four-bar linkage is the fundamental one-degree-of-freedom closed kinematic chain, formed by pinning a fixed ground frame, an input crank, a floating coupler link, and an output rocker into a loop. Under Grashof's criterion, at least one link can rotate a full 360 degrees whenever the sum of the shortest and longest link lengths is less than or equal to the sum of the other two. By tuning link length ratios and tracing points along the coupler, engineers synthesize windshield wiper sweeps, double-wishbone suspension camber curves, and walking-robot gaits with pure geometry.",
+      "naming": "四连杆（Four-Bar Linkage）将支撑两固定枢轴的机架本身也计为一根刚性杆件，与三根活动杆共同构成闭合四边形。",
+      "namingEn": "Four-Bar Linkage counts the stationary ground frame spanning the two fixed pivots as the fourth rigid bar alongside the three moving links.",
+      "analogy": {
+        "audience": "前端交互与动画工程师视角",
+        "content": "像在哪里：它就像把一个线性递增的时钟角度参数（曲柄匀速旋转），输入到由纯几何约束写死的非线性映射函数里，实时解算出带自然加减速、停顿与急回特性的输出曲线（摇杆摆角），类似无需关键帧插值表的物理缓动器。不像在哪里：CSS 弹簧曲线只需改几个数值就能任意调节，而四连杆一旦出现传输角过小或处于共线死点，就会发生机构自锁卡死，必须靠飞轮惯性或重新优化杆长规避。"
+      },
+      "analogyEn": {
+        "audience": "UI Motion & Graphics Engineer",
+        "content": "Where it fits: Driving a crank at constant angular speed acts like feeding a linear progress value into a pure geometric constraint solver that emits smooth acceleration, dwell, and quick-return curves on the output rocker—much like a hardware-encoded easing function. Where it breaks down: Unlike software springs that never jam, a physical four-bar linkage suffers dead-center lockups and soaring joint forces whenever its transmission angle collapses near zero."
+      },
+      "steps": [
+        {
+          "phaseId": "crank-rot",
+          "title": "最短杆作为曲柄整周回转",
+          "body": "电机驱动满足格拉肖夫条件的短曲柄作连续 360° 旋转，向闭环机构输入稳定角速度。"
+        },
+        {
+          "phaseId": "coupler-path",
+          "title": "浮动连杆执行平面复合运动",
+          "body": "连杆同时经历平动与转动，其上任意点可绘出近似直线或卵形的专用工程连杆曲线。"
+        },
+        {
+          "phaseId": "rocker-swing",
+          "title": "摇杆输出往复摆动与急回特性",
+          "body": "输出杆在两个极限夹角之间来回摆动，若左右摆程对应曲柄转角不等，还能自然形成慢推快回的急回行程。"
+        },
+        {
+          "phaseId": "ground-constraint",
+          "title": "固定机架闭合几何约束",
+          "body": "机架两端的固定铰链承受全部反作用力，保证整个四杆闭环维持单自由度的确定性运动。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "crank-rot",
+          "title": "Full-Revolution Crank Input",
+          "body": "An actuator spins the Grashof-compliant shortest link through a continuous 360-degree cycle to inject steady rotational energy."
+        },
+        {
+          "phaseId": "coupler-path",
+          "title": "Compound Planar Coupler Motion",
+          "body": "The floating coupler translates and rotates simultaneously, enabling points along its body to trace straight-line or D-shaped paths."
+        },
+        {
+          "phaseId": "rocker-swing",
+          "title": "Oscillating Rocker & Quick-Return",
+          "body": "The output link sweeps back and forth between limit angles, naturally producing asymmetric slow-working and fast-return strokes when offset."
+        },
+        {
+          "phaseId": "ground-constraint",
+          "title": "Closed Constraint via Ground Frame",
+          "body": "The stationary frame anchors both base pivots, absorbing reaction forces and preserving deterministic one-DOF kinematics."
+        }
+      ],
+      "useCases": [
+        "汽车双叉臂独立悬架，利用不等长上下控制臂精确控制车轮跳动时的外倾角与接地贴合度",
+        "汽车前挡风玻璃雨刷、折叠自行车车架锁扣与重型自卸卡车液压举升翻斗机构",
+        "高速包装机与缝纫机送料爪，利用连杆曲线完成无伺服的同步抓取与退刀"
+      ],
+      "useCasesEn": [
+        "Automotive double-wishbone suspensions using unequal upper and lower control arms to maintain optimal tire camber through wheel travel.",
+        "Windshield wiper assemblies, toggle-clamping locking pliers, and heavy-duty truck bed hydraulic tipping mechanisms.",
+        "High-speed packaging pick-and-place arms and sewing machine feed dogs tracing repeatable cyclic paths without servo motors."
+      ],
+      "pitfalls": [
+        "未校核最小传动角（一般应保持在 40° 以上），导致机构在高负载工况下效率骤降甚至卡死在共线死点",
+        "忽视铰链轴孔间隙与高速往复惯性力，引发严重冲击振动与副销早期磨损"
+      ],
+      "pitfallsEn": [
+        "Failing to keep the minimum transmission angle above roughly 40 degrees causes efficiency to plummet and invites dead-center jamming under load.",
+        "Ignoring pin-joint clearances and high-speed inertial shaking forces produces impact noise and accelerated bushing wear."
+      ],
+      "relatedIds": [
+        "me-planetary-gear",
+        "cg-rigging-weights",
+        "ds-easing-springs"
+      ],
+      "references": [
+        {
+          "title": "Four-Bar Linkage Kinematics — Stanford / Cornell KMODDL",
+          "source": "Cornell KMODDL",
+          "url": "https://kmoddl.library.cornell.edu/tutorials/02/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Four-Bar Linkage & Grashof Condition",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Four-bar_linkage",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "四连杆机构运动",
+          "titleEn": "FOUR-BAR LINKAGE KINEMATICS",
+          "nodes": [
+            {
+              "id": "crank",
+              "x": 0.18,
+              "y": 0.34,
+              "w": 0.18,
+              "zh": "曲柄输入",
+              "en": "Crank Input",
+              "subZh": "360° 整周",
+              "subEn": "360 deg Rot",
+              "highlightPhase": [0, 0.3]
+            },
+            {
+              "id": "coupler",
+              "x": 0.52,
+              "y": 0.25,
+              "w": 0.19,
+              "zh": "浮动连杆",
+              "en": "Coupler Link",
+              "subZh": "复合轨迹",
+              "subEn": "Planar Path",
+              "highlightPhase": [0.25, 0.58]
+            },
+            {
+              "id": "rocker",
+              "x": 0.82,
+              "y": 0.48,
+              "w": 0.18,
+              "zh": "摇杆输出",
+              "en": "Rocker Output",
+              "subZh": "往复摆角",
+              "subEn": "Oscillation",
+              "highlightPhase": [0.54, 0.82]
+            },
+            {
+              "id": "ground",
+              "x": 0.48,
+              "y": 0.76,
+              "w": 0.2,
+              "zh": "固定机架",
+              "en": "Ground Frame",
+              "subZh": "双枢轴基准",
+              "subEn": "Fixed Pivots",
+              "highlightPhase": [0.78, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "crank",
+              "to": "coupler",
+              "start": 0.04,
+              "end": 0.32,
+              "labelZh": "旋转驱动",
+              "labelEn": "Drive",
+              "accent": true
+            },
+            {
+              "from": "coupler",
+              "to": "rocker",
+              "start": 0.3,
+              "end": 0.62,
+              "labelZh": "传动角传递",
+              "labelEn": "Transfer",
+              "accent": true
+            },
+            {
+              "from": "rocker",
+              "to": "ground",
+              "start": 0.6,
+              "end": 0.82,
+              "labelZh": "反力支承",
+              "labelEn": "Reaction",
+              "dashed": true
+            },
+            {
+              "from": "ground",
+              "to": "crank",
+              "start": 0.8,
+              "end": 0.98,
+              "labelZh": "闭链约束",
+              "labelEn": "Loop Ref",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 5.5,
+        "phases": [
+          {
+            "id": "crank-rot",
+            "start": 0,
+            "end": 0.28,
+            "labelZh": "曲柄整周输入",
+            "labelEn": "Crank Drive"
+          },
+          {
+            "id": "coupler-path",
+            "start": 0.28,
+            "end": 0.56,
+            "labelZh": "连杆轨迹耦合",
+            "labelEn": "Coupler Sweep"
+          },
+          {
+            "id": "rocker-swing",
+            "start": 0.56,
+            "end": 0.8,
+            "labelZh": "摇杆往复输出",
+            "labelEn": "Rocker Swing"
+          },
+          {
+            "id": "ground-constraint",
+            "start": 0.8,
+            "end": 1,
+            "labelZh": "机架闭合约束",
+            "labelEn": "Ground Closure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "me-gdt-datums",
+      "domainId": "mechanics",
+      "subDomainId": "me-tolerance",
+      "topicId": "me-gdt",
+      "titleZh": "几何公差与基准体系",
+      "titleEn": "Geometric Dimensioning & Tolerancing",
+      "intuition": "以 3-2-1 基准体系锁死六个自由度，用圆柱公差带替代正负尺寸确保精密互换",
+      "intuitionEn": "A 3-2-1 datum reference frame locks all six degrees of freedom and defines functional tolerance zones for guaranteed assembly.",
+      "difficulty": "intermediate",
+      "tags": [
+        "GD&T",
+        "3-2-1 基准",
+        "位置度",
+        "公差配合"
+      ],
+      "tagsEn": [
+        "GD&T",
+        "3-2-1 Datums",
+        "True Position",
+        "Interchangeability"
+      ],
+      "definition": "几何尺寸与公差（GD&T，遵循 ASME Y14.5 与 ISO GPS 标准）是一套基于零件真实装配功能的符号化工程语言。相比传统容易产生歧义的“±”矩形坐标公差，GD&T 先依据 3-2-1 原理依次建立第一、第二、第三基准（Datum A/B/C），完整消除刚体在三维空间中的 3 个平移与 3 个旋转自由度，再以理论正确尺寸配合圆柱形位置度、平面度或轮廓度公差带约束关键特征。这既扩大了 57% 的有效加工合格面积，又让全球不同工厂制造的零件无需修配即可一次精准装配。",
+      "definitionEn": "Geometric Dimensioning and Tolerancing (GD&T, governed by ASME Y14.5 and ISO GPS) is a symbolic engineering language anchored to real assembly function rather than ambiguous plus-minus coordinate boxes. Using the 3-2-1 rule, a primary, secondary, and tertiary datum frame (A, B, C) eliminates all three translations and three rotations of a rigid part before constraining critical features within cylindrical true-position, flatness, or profile zones. This expands allowable manufacturing tolerance area by 57 percent over square zones while guaranteeing seamless interchangeability across global suppliers.",
+      "naming": "GD&T 是 Geometric Dimensioning and Tolerancing 的缩写；Datum 源自拉丁语“给定之物”，意指测量与装配的共同坐标起点。",
+      "namingEn": "GD&T stands for Geometric Dimensioning and Tolerancing; Datum comes from Latin for 'that which is given', denoting the shared coordinate origin for assembly and metrology.",
+      "analogy": {
+        "audience": "软件架构师与接口契约视角",
+        "content": "像在哪里：基准体系 A-B-C 就像强类型接口契约与确定性坐标系，明确规定“调用方先对齐哪个装配平面、再对准哪个销孔轴线”，而位置度公差带就像带边界检查的 Schema 验证器，只要零件落入功能包络内就保证能装配通过，避免过度收紧成本。不像在哪里：代码接口可以靠版本兼容层做适配器补丁，而金属零件一旦基准选错导致装配面与检测面脱节，整批模具和精密毛坯都会瞬间沦为无法挽回的废品。"
+      },
+      "analogyEn": {
+        "audience": "Software Architect",
+        "content": "Where it fits: A Datum A-B-C frame works like a strict API contract specifying the exact alignment order before validation, while a cylindrical true-position zone acts like a functional schema validator that accepts every part guaranteed to assemble instead of rejecting good hardware on overly tight rectangular bounds. Where it breaks down: Software can ship an adapter shim to bridge mismatched interfaces, whereas choosing non-functional datums on a machined casting leaves an entire production run physically un-assemblable."
+      },
+      "steps": [
+        {
+          "phaseId": "datum-a",
+          "title": "建立第一基准面锁定 3 自由度",
+          "body": "选取零件面积最大、实际贴合安装的基准面 A（三点接触），消除法向平移与两个方向的倾斜旋转。"
+        },
+        {
+          "phaseId": "datum-b",
+          "title": "确立第二基准轴锁定 2 自由度",
+          "body": "以垂直于基准面 A 的定位孔轴线或侧边为基准 B（两点接触），限制面内一维平移及绕法轴的转动。"
+        },
+        {
+          "phaseId": "datum-c",
+          "title": "锁定第三基准止动点归零自由度",
+          "body": "通过防转销或端面基准 C（单点接触）消除最后一个残余自由度，建立唯一确定的三维测量坐标系。"
+        },
+        {
+          "phaseId": "tol-zone",
+          "title": "检验特征落入功能公差带",
+          "body": "三坐标测量机或检具在 A-B-C 坐标系下采样关键孔位，确认其实际轴线完全位于直径 φ 的圆柱公差带内。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "datum-a",
+          "title": "Primary Datum Plane Locks 3 DOFs",
+          "body": "Contacting the primary mating face at three non-collinear points arrests vertical translation plus pitch and roll rotations."
+        },
+        {
+          "phaseId": "datum-b",
+          "title": "Secondary Datum Axis Locks 2 DOFs",
+          "body": "Aligning a perpendicular datum bore or edge with two points restricts one in-plane translation and in-plane yaw."
+        },
+        {
+          "phaseId": "datum-c",
+          "title": "Tertiary Datum Stop Locks Final DOF",
+          "body": "A single contact point on an anti-rotation tab or end face removes the last remaining degree of freedom, completing the frame."
+        },
+        {
+          "phaseId": "tol-zone",
+          "title": "Verify Features Inside Tolerance Zone",
+          "body": "A CMM or functional gage checks that each hole axis or surface profile lies completely inside its specified geometric tolerance envelope."
+        }
+      ],
+      "useCases": [
+        "航空发动机机匣与汽车动力总成缸体图纸标注，确保多国供应链零件零选配互换",
+        "最大实体要求（MMC）释放补偿公差，允许尺寸偏离极限时自动放大孔位位置度以大幅降低废品率",
+        "三坐标测量机（CMM）自动化检测程序编程，直接按基准顺序 A-B-C 建立工件坐标系"
+      ],
+      "useCasesEn": [
+        "Aerospace turbine casings and automotive powertrain blocks requiring interchangeable assembly across multi-continent suppliers.",
+        "Applying Maximum Material Condition (MMC) modifiers to unlock bonus position tolerance as hole size grows, cutting scrap cost.",
+        "Programming coordinate measuring machine (CMM) inspection routines directly from the blueprint's Datum A-B-C sequence."
+      ],
+      "pitfalls": [
+        "随意挑选漂亮但实际不参与装配定位的假想表面作为第一基准，导致车间加工合格但现场根本装不上",
+        "给非关键非配合特征滥标 0.01mm 级别严苛位置度，使加工和检测成本呈指数级飙升却毫无性能收益"
+      ],
+      "pitfallsEn": [
+        "Selecting an arbitrary cosmetic face as Datum A instead of the true functional mating surface yields parts that pass QA yet fail on the assembly line.",
+        "Over-tolerancing non-critical features with 0.01 mm callouts multiplies CNC and metrology costs exponentially without improving product performance."
+      ],
+      "relatedIds": [
+        "me-five-axis-cnc",
+        "me-injection-molding",
+        "me-sn-fatigue-curve"
+      ],
+      "references": [
+        {
+          "title": "ASME Y14.5 Dimensioning and Tolerancing Standard Overview",
+          "source": "ASME",
+          "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "NIST Engineering Statistics & Metrology — Geometric Tolerancing",
+          "source": "NIST",
+          "url": "https://www.nist.gov/programs-projects/dimensional-metrology",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "pipeline-queue",
+        "params": {
+          "mode": "flow",
+          "titleZh": "几何公差与基准体系",
+          "titleEn": "GEOMETRIC DIMENSIONING & TOLERANCING",
+          "stages": [
+            {
+              "zh": "基准面 A",
+              "en": "Datum A",
+              "subZh": "锁 3 自由度",
+              "subEn": "3 DOF Plane"
+            },
+            {
+              "zh": "基准轴 B",
+              "en": "Datum B",
+              "subZh": "锁 2 自由度",
+              "subEn": "2 DOF Axis"
+            },
+            {
+              "zh": "止动点 C",
+              "en": "Datum C",
+              "subZh": "锁 1 自由度",
+              "subEn": "1 DOF Stop"
+            },
+            {
+              "zh": "公差边界",
+              "en": "Tol Zone",
+              "subZh": "圆柱位置度",
+              "subEn": "True Pos"
+            }
+          ],
+          "flowLabelZh": "3-2-1 阶梯消除空间 6 自由度",
+          "flowLabelEn": "3-2-1 STEPWISE 6-DOF CONSTRAINT",
+          "feedbackZh": "CMM 三坐标基准对齐校验",
+          "feedbackEn": "CMM DATUM VERIFICATION"
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "datum-a",
+            "start": 0,
+            "end": 0.25,
+            "labelZh": "基准 A 锁三度",
+            "labelEn": "Datum A (3 DOF)"
+          },
+          {
+            "id": "datum-b",
+            "start": 0.25,
+            "end": 0.5,
+            "labelZh": "基准 B 锁两度",
+            "labelEn": "Datum B (2 DOF)"
+          },
+          {
+            "id": "datum-c",
+            "start": 0.5,
+            "end": 0.75,
+            "labelZh": "基准 C 锁余度",
+            "labelEn": "Datum C (1 DOF)"
+          },
+          {
+            "id": "tol-zone",
+            "start": 0.75,
+            "end": 1,
+            "labelZh": "功能公差带检验",
+            "labelEn": "Tolerance Envelope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "me-sn-fatigue-curve",
+      "domainId": "mechanics",
+      "subDomainId": "me-tolerance",
+      "topicId": "me-fatigue",
+      "titleZh": "应力集中与疲劳曲线",
+      "titleEn": "Stress Concentration & S-N Curve",
+      "intuition": "远低于屈服强度的反复载荷会在尖角裂纹处累积损伤，决定零件循环寿命边界",
+      "intuitionEn": "Repeated loads far below yield strength accumulate damage at sharp stress risers, defining finite life on the S-N curve.",
+      "difficulty": "intermediate",
+      "tags": [
+        "疲劳寿命",
+        "S-N 曲线",
+        "应力集中",
+        "断裂力学"
+      ],
+      "tagsEn": [
+        "Fatigue Life",
+        "Wohler S-N Curve",
+        "Stress Concentration",
+        "Endurance Limit"
+      ],
+      "definition": "超过八成的机械结构失效并非源于一次超载拉断，而是交变载荷日积月累引发的疲劳断裂。当零件表面存在尖锐直角、键槽或微裂纹时，局部力流被迫绕行挤密，产生数倍于名义应力的“应力集中”（系数 Kt）。S-N 曲线（沃勒曲线）以交变应力幅值 S 为纵轴、失效循环次数的对数 log(N) 为横轴，定量刻画载荷水平与寿命的负相关规律：钢铁类材料在约 10^6 次循环处出现趋于水平的“疲劳耐久极限”，低于该应力理论上可无限次服役；而铝合金等有色金属并无严格平台，必须按指定目标循环数开展有限寿命设计。",
+      "definitionEn": "Over eighty percent of structural mechanical failures arise not from a single static overload, but from fatigue under repeated cyclic loading well below yield strength. Whenever geometry changes abruptly—at sharp fillets, keyways, or holes—internal force paths crowd tightly, multiplying local peak stress by a stress concentration factor Kt. The S-N (Wohler) curve plots cyclic stress amplitude S against log cycles to failure log(N): ferrous alloys exhibit a horizontal endurance limit near 10^6 cycles below which infinite life is theoretically possible, whereas aluminum alloys keep sloping downward and demand finite-life design.",
+      "naming": "S-N 曲线由 19 世纪德国铁路工程师奥古斯特·沃勒在研究火车车轴莫名断裂时提出，S 代表 Stress（应力），N 代表 Number of cycles（循环次数）。",
+      "namingEn": "The S-N curve (Wohler diagram) was pioneered in the 1860s by German railway engineer August Wohler investigating sudden axle fractures; S stands for cyclic Stress and N for Number of cycles.",
+      "analogy": {
+        "audience": "系统可靠性与 SRE 工程师视角",
+        "content": "像在哪里：反复微小的交变载荷就像远未触及单次 OOM 阈值的缓慢内存泄漏或微小重连抖动，单次运行看似毫无异常，但经过百万次请求循环后必然在薄弱点触发雪崩宕机；零件尖角处的应力集中系数 Kt 就像缺少限流缓冲的热点接口，把全局平稳负载瞬间放大三倍击穿系统。不像在哪里：软件服务可以通过定时滚动重启清空累积状态，而金属晶格一旦萌生微观疲劳裂纹便不可逆转地持续扩展直至瞬断。"
+      },
+      "analogyEn": {
+        "audience": "Site Reliability Engineer",
+        "content": "Where it fits: Cyclic fatigue resembles a tiny memory leak far below peak RAM limits—each individual request looks healthy, yet millions of cycles inevitably exhaust headroom and crash the node; geometric stress concentrations act like an unbuffered hot partition amplifying nominal load threefold at one weak corner. Where it breaks down: Servers can reset accumulated state with a rolling restart, whereas microscopic fatigue cracks in metal lattice accumulate permanently and never self-heal."
+      },
+      "steps": [
+        {
+          "phaseId": "low-cycle",
+          "title": "高应力低周疲劳与局部屈服",
+          "body": "当循环应力接近屈服强度时，材料在数千次循环内便发生反复塑性变形，寿命曲线处于陡峭下降的左端区域。"
+        },
+        {
+          "phaseId": "finite-life",
+          "title": "应力集中加速微裂纹萌生扩展",
+          "body": "尖锐转角与粗糙刀痕处局部应力放大 Kt 倍，优先形成滑移带并逐周扩展为宏观海滩纹疲劳裂纹。"
+        },
+        {
+          "phaseId": "endurance-knee",
+          "title": "跨越拐点评估耐久极限或有限寿命",
+          "body": "通过增大过渡圆角、表面喷丸引入残余压应力将工作应力压低至 S-N 曲线膝点下方，确保服役周期安全无断。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "low-cycle",
+          "title": "High-Stress Low-Cycle Regime",
+          "body": "When cyclic amplitudes approach yield strength, localized plastic strain drives rapid failure within thousands of load reversals."
+        },
+        {
+          "phaseId": "finite-life",
+          "title": "Notch Stress Risers Nucleate Cracks",
+          "body": "Sharp fillets and machining scratches amplify local stress by Kt, nucleating microscopic cracks that propagate across beach-mark striations each cycle."
+        },
+        {
+          "phaseId": "endurance-knee",
+          "title": "Design Below the Endurance Knee",
+          "body": "Generous fillet radii and compressive shot-peening push working stresses below the knee (or below the target N-cycle cap for aluminum)."
+        }
+      ],
+      "useCases": [
+        "客机机翼铝蒙皮与方形舷窗改圆角设计（历史上的彗星号客机空难教训），彻底消除高空增压循环下的窗角应力集中",
+        "高速旋转传动轴阶梯处设置大过渡圆角与卸载槽，并结合表面喷丸强化延长千万次服役寿命",
+        "汽车底盘摆臂与风电叶片基于雨流计数法与 Miner 线性累积损伤法则校核随机变幅疲劳寿命"
+      ],
+      "useCasesEn": [
+        "Replacing square aircraft cabin windows with generous rounded corners (a lesson from early jetliner fuselage failures) to prevent pressurization fatigue.",
+        "Adding stress-relief grooves, large fillet radii, and shot-peening compressive layers to stepped rotating shafts.",
+        "Estimating variable-amplitude automotive suspension and wind-turbine blade life using rainflow counting and Miner's damage rule."
+      ],
+      "pitfalls": [
+        "误以为铝合金、钛合金或聚合物也像低碳钢一样拥有“绝对无限寿命水平平台”，导致高循环工况下意外断轴",
+        "只关注静强度安全系数达 3 倍以上，却忽略粗糙加工刀纹、腐蚀麻点与焊接热影响区带来的疲劳折减"
+      ],
+      "pitfallsEn": [
+        "Assuming aluminum alloys possess an infinite-life horizontal endurance limit like mild steel leads to unexpected late-life fractures.",
+        "Relying solely on static safety factors while ignoring rough machining marks, corrosion pits, and weld heat-affected zones drastically overestimates real life."
+      ],
+      "relatedIds": [
+        "me-gdt-datums",
+        "me-planetary-gear",
+        "me-injection-molding"
+      ],
+      "references": [
+        {
+          "title": "MIT 2.002 Mechanics & Materials II — Fatigue & S-N Curves",
+          "source": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Fatigue (Material) & S-N Diagram",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fatigue_(material)",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "curve-plot",
+        "params": {
+          "preset": "custom",
+          "titleZh": "应力集中与疲劳曲线",
+          "titleEn": "STRESS CONCENTRATION & S-N CURVE",
+          "xAxisZh": "循环次数 log(N)",
+          "xAxisEn": "LOG CYCLES (N)",
+          "yAxisZh": "交变应力幅值 S",
+          "yAxisEn": "STRESS AMP (S)",
+          "calloutZh": "耐久极限膝点",
+          "calloutEn": "Endurance Knee",
+          "secondaryZh": "缺口件折减 (Kt)",
+          "secondaryEn": "Notched Part (Kt)",
+          "curvePoints": [
+            [0, 0.9],
+            [0.14, 0.83],
+            [0.3, 0.69],
+            [0.48, 0.53],
+            [0.64, 0.4],
+            [0.82, 0.39],
+            [1, 0.39]
+          ],
+          "baselinePoints": [
+            [0, 0.72],
+            [0.16, 0.61],
+            [0.36, 0.45],
+            [0.58, 0.29],
+            [0.8, 0.21],
+            [1, 0.18]
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "low-cycle",
+            "start": 0,
+            "end": 0.34,
+            "labelZh": "高应力低周区",
+            "labelEn": "Low-Cycle Regime"
+          },
+          {
+            "id": "finite-life",
+            "start": 0.34,
+            "end": 0.68,
+            "labelZh": "缺口有限寿命",
+            "labelEn": "Notched Finite Life"
+          },
+          {
+            "id": "endurance-knee",
+            "start": 0.68,
+            "end": 1,
+            "labelZh": "耐久极限平台",
+            "labelEn": "Endurance Plateau"
+          }
+        ]
+      }
+    },
+    {
+      "id": "me-five-axis-cnc",
+      "domainId": "mechanics",
+      "subDomainId": "me-process",
+      "topicId": "me-cnc",
+      "titleZh": "五轴数控铣削路径",
+      "titleEn": "5-Axis CNC Machining",
+      "intuition": "在三直线轴叠加两旋转轴实时调姿，单次装夹即可连续精铣复杂空间曲面",
+      "intuitionEn": "Adding two rotary tilt axes to X/Y/Z linear motion lets a single setup continuously sculpt undercut freeform surfaces.",
+      "difficulty": "advanced",
+      "tags": [
+        "五轴联动",
+        "CAM 刀路",
+        "减材制造",
+        "RTCP"
+      ],
+      "tagsEn": [
+        "5-Axis CNC",
+        "CAM Toolpath",
+        "Subtractive Manufacturing",
+        "RTCP Control"
+      ],
+      "definition": "五轴联动数控铣削在传统 X、Y、Z 三个正交直线进给轴的基础上，再叠加两个旋转轴（如摇篮式工作台的 A/C 轴或主轴摆头的 B/C 轴），使铣刀能够以任意空间矢量姿态连续接近工件表面。借助 CAM 软件根据三维 NURBS 模型生成的刀轨与机床内置的刀尖点跟随功能（RTCP），刀具可以在一次装夹中完成叶轮叶片、深腔倒扣与多角度斜孔的高速精铣，既彻底消除了多次重新装夹带来的累积基准误差，又允许采用更短更刚性的刀具保持最佳切削线速度。",
+      "definitionEn": "Simultaneous 5-axis CNC machining augments standard X, Y, and Z linear axes with two rotary axes (such as trunnion A/C tables or swiveling B/C spindle heads), orienting the cutter along any spatial vector in real time. Powered by CAM-generated toolpaths from NURBS geometry and controller-level Rotation Tool Center Point (RTCP) compensation, the machine mills turbine impellers, deep pockets, and compound angles in a single setup—eliminating multi-fixture stackup errors while letting shorter, stiffer cutters maintain optimal chip load.",
+      "naming": "五轴指 3 个笛卡尔平移轴（X/Y/Z）与 2 个绕轴旋转轴（A/B/C 中任选其二）；CNC 为 Computer Numerical Control（计算机数字控制）。",
+      "namingEn": "5-Axis refers to three Cartesian linear axes (X, Y, Z) plus two rotational axes (chosen from A, B, C); CNC stands for Computer Numerical Control.",
+      "analogy": {
+        "audience": "三维图形与机器人工程师视角",
+        "content": "像在哪里：传统三轴铣床像只能垂直往下落笔的固定吊臂，遇到斜面就得停机拆下工件手工垫斜铁再校准；而五轴联动就像带六自由度逆运动学（IK）解算的机械臂雕刻师，能实时绕着曲面法向量丝滑倾转手腕，同时避开刀柄碰撞。不像在哪里：三维软件里的虚拟相机姿态变换毫无物理代价，而真实五轴机床一旦后处理器逆解跳变或忽视旋转轴限位，高速旋转的硬质合金主轴撞上夹具瞬间就会造成数十万元设备损毁。"
+      },
+      "analogyEn": {
+        "audience": "3D Graphics & Robotics Engineer",
+        "content": "Where it fits: A 3-axis mill is locked to vertical plunges, requiring manual refixturing for angled faces, whereas a simultaneous 5-axis machine behaves like an inverse-kinematics sculptor continuously tilting the cutter along surface normals while dodging holder collisions. Where it breaks down: Virtual camera rotations in 3D software are free, whereas a post-processor singularity flip on a real 5-axis mill can slam a 20,000-RPM spindle into a vise with catastrophic cost."
+      },
+      "steps": [
+        {
+          "phaseId": "cad-model",
+          "title": "输入参数化三维实体与基准",
+          "body": "导入带公差与基准标记的 CAD 实体模型，识别自由曲面曲率、深腔避让区域与毛坯余量。"
+        },
+        {
+          "phaseId": "cam-plan",
+          "title": "CAM 规划等残高刀路与防碰撞仿真",
+          "body": "在 CAM 中设定侧铣或球刀等步距策略，优化刀轴前倾角并全行程仿真刀柄与夹具干涉。"
+        },
+        {
+          "phaseId": "five-axis-sync",
+          "title": "X/Y/Z 与 A/C 轴 RTCP 联动插补",
+          "body": "数控系统同步驱动三直线轴与两旋转轴，实时补偿旋转摆动带来的刀尖偏移，保持恒定切深与进给。"
+        },
+        {
+          "phaseId": "finish-part",
+          "title": "一次装夹产出高精度复杂零件",
+          "body": "无需二次拆装即可完成五面特征与扭曲流道精加工，直接满足微米级位置度与镜面粗糙度要求。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "cad-model",
+          "title": "Import Parametric CAD Geometry",
+          "body": "Load the NURBS solid model with datum callouts to analyze surface curvature, undercut zones, and raw stock allowance."
+        },
+        {
+          "phaseId": "cam-plan",
+          "title": "Generate Collision-Free CAM Toolpaths",
+          "body": "Compute constant-scallop or swarf-milling paths, set optimal lead/lag tilt angles, and simulate full holder-fixture clearance."
+        },
+        {
+          "phaseId": "five-axis-sync",
+          "title": "Synchronize X/Y/Z & A/C via RTCP",
+          "body": "The CNC controller interpolates all five axes simultaneously while RTCP keeps the cutter tip locked onto the programmed contour."
+        },
+        {
+          "phaseId": "finish-part",
+          "title": "Deliver Single-Setup Precision Part",
+          "body": "Complex multi-sided features and twisted blades finish in one clamping, preserving tight datum alignment and smooth surface finish."
+        }
+      ],
+      "useCases": [
+        "航空发动机整体叶盘（Blisk）与涡轮增压器扭曲叶片流道的五轴侧铣精加工",
+        "骨科钛合金人工关节曲面与复杂精密注塑模具深腔镶件的一次成型铣削",
+        "航天轻量化拓扑优化铝锂合金舱体框架，多角度钻攻斜孔与薄壁减重槽"
+      ],
+      "useCasesEn": [
+        "Flank and point milling of aerospace jet-engine blisks and twisted turbocharger impellers.",
+        "Machining anatomical titanium orthopedic implants and deep-cavity precision mold inserts in a single setup.",
+        "Aerospace topology-optimized lightweight bulkhead frames requiring compound-angle bores and thin-wall pockets."
+      ],
+      "pitfalls": [
+        "刀轴路径经过旋转轴奇异点（如 A 轴接近 0° 时的 C 轴瞬间 180° 翻转）会在工件表面留下明显振纹甚至过切",
+        "把原本用简单 3+2 定位加工就能搞定的零件强行编程为五轴联动，既增加编程碰撞风险又降低刚性"
+      ],
+      "pitfallsEn": [
+        "Driving the tool vector through a rotary singularity (forcing a sudden 180-degree C-axis flip near A=0) gouges the part or leaves chatter scars.",
+        "Using full simultaneous 5-axis motion where indexed 3+2 positioning suffices lowers rigidity and needlessly increases crash risk."
+      ],
+      "relatedIds": [
+        "me-gdt-datums",
+        "cg-bezier-nurbs",
+        "me-injection-molding"
+      ],
+      "references": [
+        {
+          "title": "5-Axis CNC Machining Fundamentals & RTCP Guide",
+          "source": "Autodesk",
+          "url": "https://www.autodesk.com/products/fusion-360/blog/5-axis-cnc-machining-guide/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Numerical Control & Multi-Axis Milling",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Numerical_control",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "node-flow",
+        "params": {
+          "titleZh": "五轴数控铣削路径",
+          "titleEn": "5-AXIS CNC MACHINING",
+          "nodes": [
+            {
+              "id": "cad",
+              "x": 0.14,
+              "y": 0.52,
+              "w": 0.16,
+              "zh": "CAD 模型",
+              "en": "CAD Model",
+              "subZh": "NURBS 曲面",
+              "subEn": "NURBS Surf",
+              "highlightPhase": [0, 0.25]
+            },
+            {
+              "id": "cam",
+              "x": 0.37,
+              "y": 0.52,
+              "w": 0.17,
+              "zh": "CAM 刀路",
+              "en": "CAM Path",
+              "subZh": "防干涉规划",
+              "subEn": "G-Code Plan",
+              "highlightPhase": [0.22, 0.5]
+            },
+            {
+              "id": "linear",
+              "x": 0.62,
+              "y": 0.3,
+              "w": 0.17,
+              "zh": "X/Y/Z 进给",
+              "en": "X/Y/Z Linear",
+              "subZh": "三轴平移",
+              "subEn": "XYZ Feed",
+              "highlightPhase": [0.46, 0.76]
+            },
+            {
+              "id": "rotary",
+              "x": 0.62,
+              "y": 0.74,
+              "w": 0.17,
+              "zh": "A/C 摆转",
+              "en": "A/C Rotary",
+              "subZh": "刀轴调姿",
+              "subEn": "Tool Tilt",
+              "highlightPhase": [0.46, 0.76]
+            },
+            {
+              "id": "part",
+              "x": 0.86,
+              "y": 0.52,
+              "w": 0.16,
+              "zh": "精密成品",
+              "en": "Precision Part",
+              "subZh": "一次装夹",
+              "subEn": "1-Setup Cut",
+              "highlightPhase": [0.74, 1]
+            }
+          ],
+          "edges": [
+            {
+              "from": "cad",
+              "to": "cam",
+              "start": 0.04,
+              "end": 0.26,
+              "labelZh": "几何导入",
+              "labelEn": "Geometry",
+              "accent": true
+            },
+            {
+              "from": "cam",
+              "to": "linear",
+              "start": 0.28,
+              "end": 0.54,
+              "labelZh": "位置指令",
+              "labelEn": "Pos Cmd",
+              "accent": true
+            },
+            {
+              "from": "cam",
+              "to": "rotary",
+              "start": 0.28,
+              "end": 0.54,
+              "labelZh": "法向倾角",
+              "labelEn": "Tilt Vec",
+              "accent": true
+            },
+            {
+              "from": "linear",
+              "to": "part",
+              "start": 0.56,
+              "end": 0.84,
+              "labelZh": "连续切削",
+              "labelEn": "Mill Cut",
+              "accent": true
+            },
+            {
+              "from": "rotary",
+              "to": "part",
+              "start": 0.56,
+              "end": 0.84,
+              "labelZh": "RTCP 跟随",
+              "labelEn": "RTCP Sync",
+              "dashed": true
+            }
+          ]
+        },
+        "durationSec": 6.5,
+        "phases": [
+          {
+            "id": "cad-model",
+            "start": 0,
+            "end": 0.24,
+            "labelZh": "导入 CAD 实体",
+            "labelEn": "CAD Geometry"
+          },
+          {
+            "id": "cam-plan",
+            "start": 0.24,
+            "end": 0.5,
+            "labelZh": "CAM 刀路规划",
+            "labelEn": "CAM Toolpath"
+          },
+          {
+            "id": "five-axis-sync",
+            "start": 0.5,
+            "end": 0.76,
+            "labelZh": "五轴 RTCP 联动",
+            "labelEn": "5-Axis RTCP Sync"
+          },
+          {
+            "id": "finish-part",
+            "start": 0.76,
+            "end": 1,
+            "labelZh": "一次装夹成形",
+            "labelEn": "Precision Finish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "me-injection-molding",
+      "domainId": "mechanics",
+      "subDomainId": "me-process",
+      "topicId": "me-injection",
+      "titleZh": "注塑成型与冷却收缩",
+      "titleEn": "Injection Molding Cycle",
+      "intuition": "高温熔融塑料经合模注射、高压保压补缩与均匀冷却顶出，数十秒复刻精密壳体",
+      "intuitionEn": "Molten polymer fills a clamped steel mold, packs under pressure to offset thermal shrinkage, cools rigid, and ejects in seconds.",
+      "difficulty": "beginner",
+      "tags": [
+        "注塑工艺",
+        "保压补缩",
+        "拔模斜度",
+        "大批量制造"
+      ],
+      "tagsEn": [
+        "Injection Molding",
+        "Packing Pressure",
+        "Draft Angle",
+        "Mass Production"
+      ],
+      "definition": "注塑成型是消费电子、医疗耗材与汽车内饰大批量制造的支柱工艺，完整周期依次包含合模锁紧、螺杆高速注射充模、保压补缩、模内冷却定型与开模顶出五个紧密衔接的阶段。由于热塑性高分子从 200°C 以上熔体冷却固化时会发生显著体积收缩（0.4%～2.5%），工艺核心在于速度/压力切换点（V/P Switchover）后的保压阶段持续补料，直至浇口凝固；同时零件设计必须保持壁厚均匀并预留 1°～3° 拔模斜度，否则极易产生缩痕、翘曲变形与拉伤粘模。",
+      "definitionEn": "Injection molding is the backbone of mass manufacturing for consumer electronics, medical disposables, and automotive parts, cycling rapidly through clamping, high-speed injection filling, packing/holding, in-mold cooling, and ejection. Because molten thermoplastics shrink significantly in volume (0.4 to 2.5 percent) as they solidify from over 200 degrees Celsius, sustaining packing pressure after the velocity-to-pressure (V/P) switchover until gate freeze is critical; parts must also feature uniform wall thickness and 1-to-3-degree draft angles to prevent sink marks, warpage, and ejection drag.",
+      "naming": "注塑（Injection Molding）直指螺杆像巨型注射器一样将熔融塑料高速注入精密闭合钢模腔内固化成型。",
+      "namingEn": "Injection Molding describes the reciprocating screw acting like a high-pressure syringe injecting molten polymer into a closed precision steel cavity.",
+      "analogy": {
+        "audience": "软件工程与工业化发布视角",
+        "content": "像在哪里：前期花重金 CNC 精雕一套硬质钢模就像搭建高度自动化的 CI/CD 编译与镜像分发流水线——前期固定投入高昂，但一旦调试通畅，每 20 秒就能以极低边际成本稳定克隆出成千上万个尺寸一致的成品；保压补缩就像写入数据库后校验事务提交防止脏读缺损。不像在哪里：软件镜像部署零物理形变，而注塑冷却阶段哪怕局部加强筋过厚，都会因热胀冷缩不均把整块外壳拉弯翘曲，修改钢模更是代价高昂。"
+      },
+      "analogyEn": {
+        "audience": "Build & Release Engineer",
+        "content": "Where it fits: Investing heavily upfront in a hardened steel mold resembles engineering an automated build-and-release pipeline—high initial capital cost, followed by pennies-per-unit replication every twenty seconds; packing pressure acts like a commit verification step ensuring no missing volume remains. Where it breaks down: Software binaries never warp as they cool, whereas a single overly thick rib in an injection-molded shell shrinks unevenly, pulling the housing out of tolerance and demanding costly steel rework."
+      },
+      "steps": [
+        {
+          "phaseId": "clamp-inject",
+          "title": "高压锁模与熔体高速充模",
+          "body": "合模机构施加数十至数千吨锁模力压紧分型面，螺杆前进将熔融塑料迅速射入型腔并排除空气。"
+        },
+        {
+          "phaseId": "pack-hold",
+          "title": "V/P 切换与保压补缩",
+          "body": "型腔接近满料时从速度控制切换为恒压保压，持续挤入额外熔体抵消冷却收缩，直至浇口冻结密封。"
+        },
+        {
+          "phaseId": "cool-shrink",
+          "title": "随形水路均匀冷却定型",
+          "body": "冷却水带走聚合物潜热（通常占总周期 50% 以上），壁厚一致可避免局部残留内应力导致翘曲。"
+        },
+        {
+          "phaseId": "eject-draft",
+          "title": "开模并沿拔模斜度顶出脱件",
+          "body": "动模后退开启分型面，顶针平顺推出已硬化零件；预留拔模斜度让零件瞬间脱离型芯不留擦伤。"
+        }
+      ],
+      "stepsEn": [
+        {
+          "phaseId": "clamp-inject",
+          "title": "Mold Clamping & High-Speed Filling",
+          "body": "Hydraulic or electric toggles lock the mold halves with immense tonnage while the screw injects molten polymer rapidly into the cavity."
+        },
+        {
+          "phaseId": "pack-hold",
+          "title": "V/P Switchover & Packing Compensation",
+          "body": "Near 98 percent fill, control shifts from velocity to packing pressure, feeding extra melt to offset shrinkage until the gate freezes."
+        },
+        {
+          "phaseId": "cool-shrink",
+          "title": "Uniform Thermal Cooling & Solidification",
+          "body": "Cooling channels extract latent heat—often over half the total cycle time—while uniform walls minimize differential warpage."
+        },
+        {
+          "phaseId": "eject-draft",
+          "title": "Mold Opening & Drafted Ejection",
+          "body": "The mold opens and ejector pins push the rigid part free; built-in draft angles prevent friction drag and cosmetic scuffing."
+        }
+      ],
+      "useCases": [
+        "乐高积木 ABS 精密注塑，通过严控模温、保压与微米级模具公差实现数十年跨代严丝合缝咬合",
+        "智能手机中框纳米注塑（NMT）与一次性无菌医用注射器的多腔高速自动化生产",
+        "汽车保险杠与家电外壳采用模流分析（Moldflow）提前预测熔接痕、困气与翘曲变形"
+      ],
+      "useCasesEn": [
+        "Precision ABS molding of interlocking building bricks whose clutch power depends on micrometer mold tolerances and tightly regulated packing.",
+        "Multi-cavity high-speed production of sterile medical syringes and nano-molded metal-plastic smartphone frames.",
+        "Mold-flow simulation of automotive bumpers and appliance housings to eliminate weld lines, air traps, and warpage before cutting steel."
+      ],
+      "pitfalls": [
+        "设计厚薄悬殊的加强筋（超过主壁厚 60%）会在外观背面形成明显凹陷缩痕并拖长整机冷却节拍",
+        "遗忘垂直侧壁的拔模斜度或未处理侧向倒扣，导致开模顶白变形甚至被迫追加昂贵滑块机构"
+      ],
+      "pitfallsEn": [
+        "Making structural ribs thicker than 60 percent of the nominal wall causes visible cosmetic sink marks on the opposite face and lengthens cooling time.",
+        "Omitting draft angles on vertical walls or leaving unaddressed undercuts causes stress-whitening during ejection or requires expensive side-action slides."
+      ],
+      "relatedIds": [
+        "me-gdt-datums",
+        "me-five-axis-cnc",
+        "me-sn-fatigue-curve"
+      ],
+      "references": [
+        {
+          "title": "Injection Molding Design Guidelines — Protolabs",
+          "source": "Protolabs",
+          "url": "https://www.protolabs.com/services/injection-molding/plastic-injection-molding/design-guidelines/",
+          "kind": "guide",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "title": "Injection Moulding Process & Cycle Physics",
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Injection_moulding",
+          "kind": "doc",
+          "status": "ok",
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "motion": {
+        "kind": "template",
+        "scene": "timeline-tracks",
+        "params": {
+          "titleZh": "注塑成型与冷却收缩",
+          "titleEn": "INJECTION MOLDING CYCLE",
+          "tracks": [
+            {
+              "labelZh": "周期阶段",
+              "labelEn": "CYCLE SEQ",
+              "kind": "blocks",
+              "events": [
+                {
+                  "t": 0.02,
+                  "dur": 0.13,
+                  "labelZh": "合模",
+                  "labelEn": "Clamp"
+                },
+                {
+                  "t": 0.16,
+                  "dur": 0.15,
+                  "labelZh": "注射",
+                  "labelEn": "Inject",
+                  "accent": true
+                },
+                {
+                  "t": 0.32,
+                  "dur": 0.19,
+                  "labelZh": "保压",
+                  "labelEn": "Pack",
+                  "accent": true
+                },
+                {
+                  "t": 0.52,
+                  "dur": 0.32,
+                  "labelZh": "冷却固化",
+                  "labelEn": "Cooling"
+                },
+                {
+                  "t": 0.85,
+                  "dur": 0.13,
+                  "labelZh": "顶出",
+                  "labelEn": "Eject",
+                  "dim": true
+                }
+              ]
+            },
+            {
+              "labelZh": "模腔压力",
+              "labelEn": "PRESSURE",
+              "kind": "envelope",
+              "envelopePoints": [
+                [0, 0.06],
+                [0.15, 0.08],
+                [0.28, 0.94],
+                [0.34, 0.78],
+                [0.51, 0.74],
+                [0.68, 0.3],
+                [0.84, 0.08],
+                [1, 0.06]
+              ],
+              "events": [
+                {
+                  "t": 0.28,
+                  "labelZh": "V/P切换",
+                  "labelEn": "V/P"
+                },
+                {
+                  "t": 0.51,
+                  "labelZh": "浇口冻结",
+                  "labelEn": "Gate Freeze"
+                }
+              ]
+            },
+            {
+              "labelZh": "体积状态",
+              "labelEn": "SHRINKAGE",
+              "kind": "pulses",
+              "events": [
+                {
+                  "t": 0.34,
+                  "dur": 0.16,
+                  "labelZh": "熔体补缩",
+                  "labelEn": "Compensate",
+                  "accent": true
+                },
+                {
+                  "t": 0.68,
+                  "labelZh": "热收缩定型",
+                  "labelEn": "Solidify"
+                },
+                {
+                  "t": 0.9,
+                  "labelZh": "拔模脱出",
+                  "labelEn": "Draft Release"
+                }
+              ]
+            }
+          ]
+        },
+        "durationSec": 6,
+        "phases": [
+          {
+            "id": "clamp-inject",
+            "start": 0,
+            "end": 0.32,
+            "labelZh": "合模与注射充模",
+            "labelEn": "Clamp & Inject"
+          },
+          {
+            "id": "pack-hold",
+            "start": 0.32,
+            "end": 0.52,
+            "labelZh": "保压补缩阶段",
+            "labelEn": "Packing Hold"
+          },
+          {
+            "id": "cool-shrink",
+            "start": 0.52,
+            "end": 0.85,
+            "labelZh": "冷却与体积收缩",
+            "labelEn": "Cooling & Shrink"
+          },
+          {
+            "id": "eject-draft",
+            "start": 0.85,
+            "end": 1,
+            "labelZh": "开模拔模顶出",
+            "labelEn": "Eject Release"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 [package]
 name = "cogniatlas"
-version = "0.1.0"
+version = "1.0.1"
 description = "知域 · CogniAtlas — 全行业视觉认知知识库"
 authors = ["CogniAtlas"]
 edition = "2021"

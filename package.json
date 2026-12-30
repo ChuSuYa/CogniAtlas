@@ -1,7 +1,7 @@
 {
   "name": "cogniatlas",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "知域 · CogniAtlas — 全行业视觉认知知识库",
   "scripts": {
